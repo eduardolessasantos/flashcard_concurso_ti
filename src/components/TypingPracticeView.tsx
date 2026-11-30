@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   Keyboard, 
-  Sparkles, 
   BookOpen, 
   CheckCircle2, 
   AlertTriangle, 
@@ -16,10 +15,13 @@ import {
   ArrowLeft,
   Flame,
   Volume2,
-  VolumeX
+  VolumeX,
+  Code2
 } from 'lucide-react';
-import { LicaoDigitacao, TrechoConceito } from '../types';
+import { LicaoDigitacao, TrechoConceito, LicaoCodigoDigitacao, LinguagemCodigo } from '../types';
 import { TYPING_LESSONS } from '../data/typingLessonsData';
+import { CODE_TYPING_LESSONS } from '../data/codeTypingLessonsData';
+import { CodeTypingArena } from './CodeTypingArena';
 import { SectionBackdrop } from './SectionBackdrop';
 import bgTypingPractice from '../assets/images/bg_typing_practice_1795821324122.jpg';
 
@@ -28,10 +30,24 @@ interface TypingPracticeViewProps {
   onSelectTopicForFlashcards?: (topic: string) => void;
 }
 
+const AVAILABLE_LANGUAGES: Array<'Todas' | LinguagemCodigo> = [
+  'Todas',
+  'Python',
+  'Java',
+  'SQL',
+  'JavaScript',
+  'C',
+];
+
 export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
   onNavigateHome,
 }) => {
-  // Lesson Selection State
+  // Practice Mode: conceptual prose vs code completion
+  const [practiceMode, setPracticeMode] = useState<'conceitos' | 'codigo'>('conceitos');
+  const [selectedLanguage, setSelectedLanguage] = useState<'Todas' | LinguagemCodigo>('Todas');
+  const [selectedCodeLesson, setSelectedCodeLesson] = useState<LicaoCodigoDigitacao | null>(null);
+
+  // Lesson Selection State (Conceitos)
   const [selectedLesson, setSelectedLesson] = useState<LicaoDigitacao | null>(null);
   const [currentTrechoIndex, setCurrentTrechoIndex] = useState(0);
 
@@ -213,12 +229,19 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
     return Math.round((completedParts / selectedLesson.trechos.length) * 100);
   }, [selectedLesson, currentTrechoIndex, isTypingCompleted, typedText.length, targetText.length]);
 
+  const filteredCodeLessons = useMemo(() => {
+    if (selectedLanguage === 'Todas') return CODE_TYPING_LESSONS;
+    return CODE_TYPING_LESSONS.filter((lesson) => lesson.linguagem === selectedLanguage);
+  }, [selectedLanguage]);
+
+  const isInsideAnyLesson = Boolean(selectedLesson || selectedCodeLesson);
+
   return (
     <div className="relative min-h-screen bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
       <SectionBackdrop
         imageSrc={bgTypingPractice}
         alt="Mãos digitando texto em teclado mecânico durante estudo de tecnologia"
-        intensity={selectedLesson ? 'subtle' : 'balanced'}
+        intensity={isInsideAnyLesson ? 'subtle' : 'balanced'}
         position="center"
         priority
       />
@@ -226,37 +249,43 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
       <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20 px-4 py-3">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            {selectedLesson ? (
+            {isInsideAnyLesson ? (
               <button
-                onClick={() => setSelectedLesson(null)}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-medium"
+                type="button"
+                onClick={() => {
+                  setSelectedLesson(null);
+                  setSelectedCodeLesson(null);
+                }}
+                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-medium cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span className="hidden sm:inline">Ver Outros Temas</span>
               </button>
             ) : (
               <button
+                type="button"
                 onClick={onNavigateHome}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-medium"
+                className="min-h-[40px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-medium cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span className="hidden sm:inline">Início</span>
               </button>
             )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <div className="p-1.5 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30">
-                <Keyboard className="w-4 h-4" />
+                {selectedCodeLesson || practiceMode === 'codigo' ? (
+                  <Code2 className="w-4 h-4" />
+                ) : (
+                  <Keyboard className="w-4 h-4" />
+                )}
               </div>
               <div>
-                <h1 className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+                <h1 className="text-sm sm:text-base font-bold text-white">
                   Aprenda por Digitação
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    Com Mentor
-                  </span>
                 </h1>
                 <p className="text-[11px] text-slate-400 hidden sm:block">
-                  Memorização ativa com feedback pedagógico a cada trecho concluído
+                  Conceitos de edital e código em Python, Java, SQL, JavaScript e C
                 </p>
               </div>
             </div>
@@ -282,78 +311,186 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
 
       {/* Main Container */}
       <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
-        {!selectedLesson ? (
+        {selectedCodeLesson ? (
+          <CodeTypingArena
+            lesson={selectedCodeLesson}
+            onExitLesson={() => setSelectedCodeLesson(null)}
+            playClickSound={playClickSound}
+            playSuccessSound={playSuccessSound}
+          />
+        ) : !selectedLesson ? (
           /* ================= SCREEN 1: LESSON SELECTOR ================= */
           <div className="space-y-6">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Fixação Muscular e Cognitiva</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Escolha um Conceito para Digitar & Dominar
-              </h2>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Digite os conceitos mais cobrados de TI caractere por caractere. A cada parágrafo completado, o professor analisa a teoria com você e alerta sobre pegadinhas de bancas.
+            <div className="text-center max-w-2xl mx-auto space-y-3">
+              <p className="text-xs font-semibold text-indigo-300 tracking-wide">
+                Fixação Muscular e Cognitiva para Concursos de TI
               </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-balance">
+                {practiceMode === 'codigo'
+                  ? 'Complete Trechos de Código nas Linguagens de Prova'
+                  : 'Escolha um Conceito para Digitar & Dominar'}
+              </h2>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                {practiceMode === 'codigo'
+                  ? 'Treine sintaxe real em Python, Java, SQL, JavaScript e C preenchendo a parte essencial que faz o algoritmo operar corretamente.'
+                  : 'Digite os conceitos mais cobrados de TI caractere por caractere. A cada parágrafo completado, o professor analisa a teoria e alerta sobre pegadinhas de bancas.'}
+              </p>
+
+              {/* Mode Segmented Switcher */}
+              <div
+                role="tablist"
+                aria-label="Modo de prática de digitação"
+                className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-800 mt-2"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={practiceMode === 'conceitos'}
+                  onClick={() => setPracticeMode('conceitos')}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                    practiceMode === 'conceitos'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Conceitos & Teoria</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={practiceMode === 'codigo'}
+                  onClick={() => setPracticeMode('codigo')}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                    practiceMode === 'codigo'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>Completar Código</span>
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {TYPING_LESSONS.map((lesson) => (
-                <div
-                  key={lesson.id}
-                  onClick={() => {
-                    setSelectedLesson(lesson);
-                    handleRestartLesson();
-                  }}
-                  className="group relative bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-300 shadow-lg hover:shadow-indigo-500/10 cursor-pointer flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                        {lesson.topico}
-                      </span>
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        {lesson.banca && (
-                          <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px] font-bold">
-                            {lesson.banca}
+            {practiceMode === 'codigo' ? (
+              <div className="space-y-5">
+                {/* Language Filter Bar */}
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  {AVAILABLE_LANGUAGES.map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => setSelectedLanguage(lang)}
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer border ${
+                        selectedLanguage === lang
+                          ? 'bg-indigo-600/25 border-indigo-400/60 text-white'
+                          : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+                      }`}
+                    >
+                      {lang}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Code Lessons Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredCodeLessons.map((lesson) => (
+                    <button
+                      key={lesson.id}
+                      type="button"
+                      onClick={() => setSelectedCodeLesson(lesson)}
+                      className="text-left group relative bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-200 shadow-lg flex flex-col justify-between cursor-pointer"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+                          <span className="font-semibold text-indigo-300">
+                            {lesson.linguagem} · {lesson.banca}
                           </span>
-                        )}
-                        <span className="flex items-center gap-1 text-[11px]">
+                          <span className="flex items-center gap-1 font-mono tabular-nums text-[11px]">
+                            <Clock className="w-3 h-3 text-slate-500" />
+                            {lesson.tempoEstimadoMin} min
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
+                          {lesson.titulo}
+                        </h3>
+
+                        <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                          {lesson.descricao}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-400">
+                        <span>{lesson.desafios.length} desafios de código</span>
+                        <span className="flex items-center gap-1 text-slate-200 group-hover:text-indigo-300 group-hover:translate-x-0.5 transition-transform">
+                          Completar Código <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {TYPING_LESSONS.map((lesson) => (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedLesson(lesson);
+                      handleRestartLesson();
+                    }}
+                    className="text-left group relative bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-200 shadow-lg flex flex-col justify-between cursor-pointer"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+                        <span className="font-semibold text-indigo-300">
+                          {lesson.topico}
+                          {lesson.banca ? ` · ${lesson.banca}` : ''}
+                        </span>
+                        <span className="flex items-center gap-1 font-mono tabular-nums text-[11px]">
                           <Clock className="w-3 h-3 text-slate-500" />
                           {lesson.tempoEstimadoMin} min
                         </span>
                       </div>
+
+                      <h3 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
+                        {lesson.titulo}
+                      </h3>
+
+                      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                        {lesson.descricao}
+                      </p>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      {lesson.titulo}
-                    </h3>
-
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                      {lesson.descricao}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform">
-                    <span>{lesson.trechos.length} trechos conceituais</span>
-                    <span className="flex items-center gap-1 text-slate-200 group-hover:text-indigo-300">
-                      Iniciar Treino <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                    <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-400">
+                      <span>{lesson.trechos.length} trechos conceituais</span>
+                      <span className="flex items-center gap-1 text-slate-200 group-hover:text-indigo-300 group-hover:translate-x-0.5 transition-transform">
+                        Iniciar Treino <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Methodology Explanatory Banner */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-slate-900 to-slate-900 border border-indigo-500/20 flex flex-col sm:flex-row items-center gap-4 text-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row items-center gap-4 text-xs">
               <div className="p-3 bg-indigo-600/20 text-indigo-400 rounded-xl shrink-0">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-bold text-white text-sm">Por que a digitação orientada funciona?</h4>
+                <h4 className="font-bold text-white text-sm">
+                  {practiceMode === 'codigo'
+                    ? 'Por que completar código sem autocomplete funciona?'
+                    : 'Por que a digitação orientada funciona?'}
+                </h4>
                 <p className="text-slate-400 leading-relaxed">
-                  A digitação ativa estimula o córtex motor enquanto a leitura passiva gera falsa impressão de domínio. Ao unir a cadência do teclado à intervenção pontual do professor, sua mente associa palavras exatas com o contexto das questões de prova.
+                  {practiceMode === 'codigo'
+                    ? 'Nas provas de concurso não existe IDE com autocompletar. Ao preencher lacunas funcionais em Python, Java, SQL, JavaScript e C, você consolida sintaxe exata, ordem de cláusulas e pegadinhas das bancas.'
+                    : 'A digitação ativa estimula o córtex motor enquanto a leitura passiva gera falsa impressão de domínio. Ao unir a cadência do teclado à intervenção pontual do professor, sua mente associa palavras exatas com o contexto das questões de prova.'}
                 </p>
               </div>
             </div>

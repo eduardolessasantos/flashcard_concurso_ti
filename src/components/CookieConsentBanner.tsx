@@ -50,9 +50,9 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
       role="dialog"
       aria-live="polite"
       aria-label="Preferências de cookies e privacidade"
-      className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4 pointer-events-none"
+      className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] sm:bottom-16 z-[9999] px-3 sm:px-4 pointer-events-none"
     >
-      <div className="max-w-5xl mx-auto pointer-events-auto rounded-2xl bg-slate-900/95 backdrop-blur-md border border-slate-700/90 shadow-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <div className="max-w-5xl mx-auto pointer-events-auto rounded-2xl bg-slate-900/95 backdrop-blur-md border border-slate-700/90 shadow-2xl px-4 py-4 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3 max-w-2xl">
           <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
             {consent ? <ShieldCheck className="w-4 h-4" /> : <Cookie className="w-4 h-4" />}
@@ -77,18 +77,18 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0 justify-end">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 sm:justify-end">
           <button
             type="button"
             onClick={() => handleDecision('rejected')}
-            className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+            className="min-h-[44px] sm:min-h-[40px] px-4 py-2.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             Recusar não essenciais
           </button>
           <button
             type="button"
             onClick={() => handleDecision('accepted')}
-            className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+            className="min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer shadow-sm"
           >
             Aceitar todos
           </button>

@@ -196,3 +196,44 @@ export interface LicaoDigitacao {
   tempoEstimadoMin: number;
   trechos: TrechoConceito[];
 }
+
+export type LinguagemCodigo = 'Python' | 'Java' | 'SQL' | 'JavaScript' | 'C';
+
+export interface DesafioCodigo {
+  id: string;
+  titulo: string;
+  objetivo: string;
+  /** Linhas exibidas antes da linha com lacuna */
+  linhasAntes: string[];
+  /** Prefixo na mesma linha antes do trecho que o usuário deve digitar */
+  prefixoLacuna: string;
+  /** Trecho exato esperado para completar e fazer o código funcionar */
+  lacunaResposta: string;
+  /** Variações sintaticamente equivalentes aceitas na validação */
+  respostasAceitas?: string[];
+  /** Sufixo na mesma linha após o trecho digitado */
+  sufixoLacuna: string;
+  /** Linhas exibidas depois da linha com lacuna */
+  linhasDepois: string[];
+  /** Saída esperada ao executar o código completo */
+  saidaEsperada: string;
+  /** Dica contextual exibida sob demanda */
+  dicaSintaxe: string;
+  /** Explicação pedagógica do professor após concluir */
+  explicacaoProfessor: string;
+  /** Pegadinha recorrente de banca */
+  alertaBanca?: string;
+  /** Pergunta relâmpago opcional de fixação */
+  perguntaFixacao?: PerguntaFixacao;
+}
+
+export interface LicaoCodigoDigitacao {
+  id: string;
+  titulo: string;
+  linguagem: LinguagemCodigo;
+  banca: Banca | 'Geral';
+  dificuldade: 'iniciante' | 'intermediario' | 'avancado';
+  descricao: string;
+  tempoEstimadoMin: number;
+  desafios: DesafioCodigo[];
+}

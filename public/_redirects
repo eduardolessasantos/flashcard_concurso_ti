@@ -13,6 +13,9 @@
 /termos-de-uso           /termos/                 301!
 /termos-de-uso/          /termos/                 301!
 /contato                 /contato/                301!
+/blog/hash-vs-arvore-b-mais   /blog/hash-vs-arvore-b-mais/   301!
+/blog/7-principios-da-lgpd    /blog/7-principios-da-lgpd/    301!
+/blog                         /blog/                         301!
 
 # SPA fallback para navegação React
 /*                       /index.html              200

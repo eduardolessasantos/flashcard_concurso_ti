@@ -19,6 +19,24 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://flashconcursoti.com.br/blog/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/blog/7-principios-da-lgpd/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://flashconcursoti.com.br/guias/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>

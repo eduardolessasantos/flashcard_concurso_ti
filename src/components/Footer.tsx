@@ -25,7 +25,7 @@ interface FooterProps {
   onOpenEducationalGuide?: () => void;
   onOpenCookiePreferences?: () => void;
   onNavigateRoute?: (route: 'sobre' | 'privacidade' | 'termos' | 'contato' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti') => void;
-  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti') => void;
+  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'blog') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -133,6 +133,21 @@ export const Footer: React.FC<FooterProps> = ({
                 <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
                 Cadernos & Guias Teóricos
               </button>
+            </li>
+            <li>
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (onSelectView) {
+                    e.preventDefault();
+                    onSelectView('blog');
+                  }
+                }}
+                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
+              >
+                <FileText className="w-3.5 h-3.5 text-blue-400" />
+                <span>Blog de Artigos & Macetes</span>
+              </a>
             </li>
             <li>
               <a 

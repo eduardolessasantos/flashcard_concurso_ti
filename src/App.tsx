@@ -20,7 +20,7 @@ import { PreparatoriosView } from './components/PreparatoriosView';
 import { GuiaCarreiraView } from './components/GuiaCarreiraView';
 import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
-import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
+import { BlogView } from './components/BlogView';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
 import { 
@@ -59,7 +59,17 @@ import {
 const STORAGE_KEY_CARDS = 'flashcards_ti_cards_v2';
 const STORAGE_KEY_STATS = 'flashcards_ti_stats_v2';
 
-export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | StaticRoute;
+export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | StaticRoute;
+
+function parseBlogSlugFromPath(pathname: string): string | null {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (clean === 'blog') return null;
+  if (clean.startsWith('blog/')) {
+    const slug = clean.slice('blog/'.length).split('/')[0];
+    return slug || null;
+  }
+  return null;
+}
 
 export default function App() {
   const { 
@@ -76,10 +86,19 @@ export default function App() {
 
   const isAuthenticated = !!user;
 
-  // Active View Mode: Home Landing, Flashcards, Study Guides, Preparatórios de TI, Guia de Carreira, Aprenda por Digitação, or Institutional Static
+  // Active Blog Article Slug (null = central blog listing)
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(() => {
+    if (typeof window !== 'undefined') {
+      return parseBlogSlugFromPath(window.location.pathname);
+    }
+    return null;
+  });
+
+  // Active View Mode: Home Landing, Flashcards, Study Guides, Preparatórios de TI, Guia de Carreira, Aprenda por Digitação, Blog, or Institutional Static
   const [currentView, setCurrentView] = useState<ExtendedViewMode>(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (path === 'blog' || path.startsWith('blog/')) return 'blog';
       if (path === 'sobre') return 'sobre';
       if (path === 'privacidade' || path === 'politica-de-privacidade') return 'privacidade';
       if (path === 'termos' || path === 'termos-de-uso') return 'termos';
@@ -98,7 +117,10 @@ export default function App() {
   useEffect(() => {
     const handleLocation = () => {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-      if (path === 'sobre') setCurrentView('sobre');
+      if (path === 'blog' || path.startsWith('blog/')) {
+        setActiveBlogSlug(parseBlogSlugFromPath(window.location.pathname));
+        setCurrentView('blog');
+      } else if (path === 'sobre') setCurrentView('sobre');
       else if (path === 'privacidade' || path === 'politica-de-privacidade') setCurrentView('privacidade');
       else if (path === 'termos' || path === 'termos-de-uso') setCurrentView('termos');
       else if (path === 'contato') setCurrentView('contato');
@@ -114,9 +136,23 @@ export default function App() {
   }, []);
 
   const navigateToView = (view: ExtendedViewMode) => {
+    if (view === 'blog') {
+      navigateToBlog(null);
+      return;
+    }
     const url = view === 'home' ? '/' : `/${view}`;
     window.history.pushState({}, '', url);
+    setActiveBlogSlug(null);
     setCurrentView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToBlog = (slug?: string | null) => {
+    const targetSlug = slug || null;
+    const url = targetSlug ? `/blog/${targetSlug}` : '/blog';
+    window.history.pushState({}, '', url);
+    setActiveBlogSlug(targetSlug);
+    setCurrentView('blog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -665,6 +701,17 @@ export default function App() {
                 Novo
               </span>
             </button>
+
+            <button
+              onClick={() => navigateToBlog(null)}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                currentView === 'blog'
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <span>Blog</span>
+            </button>
           </nav>
         </div>
 
@@ -773,6 +820,14 @@ export default function App() {
           <span>Digitação</span>
           <span className="text-[9px] px-1 py-0.2 bg-emerald-500/30 text-emerald-300 rounded-full font-bold">Novo</span>
         </button>
+        <button
+          onClick={() => navigateToBlog(null)}
+          className={`px-3 py-1 rounded-full whitespace-nowrap font-medium ${
+            currentView === 'blog' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Blog
+        </button>
       </div>
 
       {/* Gamification Floating Toast Notification */}
@@ -798,8 +853,16 @@ export default function App() {
           onNavigateToCarreira={navigateToCarreira}
           onNavigateToGuides={navigateToGuides}
           onNavigateToDigitacao={navigateToDigitacao}
+          onNavigateToBlog={() => navigateToBlog(null)}
           onNavigateToStatic={(route) => navigateToView(route as ExtendedViewMode)}
           onOpenAuthModal={() => setIsAuthModalOpen(true)}
+        />
+      ) : currentView === 'blog' ? (
+        <BlogView
+          activeSlug={activeBlogSlug}
+          onSelectArticle={(slug) => navigateToBlog(slug)}
+          onNavigateToDigitacao={navigateToDigitacao}
+          onNavigateToFlashcards={() => navigateToFlashcards()}
         />
       ) : ['sobre', 'privacidade', 'termos', 'contato'].includes(currentView) ? (
         <StaticPageView
@@ -1026,9 +1089,6 @@ export default function App() {
                   <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
                 </button>
               </div>
-
-              {/* Área Reservada: Vitrine de Afiliados Mercado Livre */}
-              <MercadoLivreShowcase variant="compact" />
 
             </div>
 

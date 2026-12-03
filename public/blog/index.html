@@ -134,6 +134,30 @@
         "timeRequired": "PT5M",
         "educationalLevel": "Básico",
         "description": "Macete: finally SEMPRE executa. Revisão rápida de estruturas mutáveis e tratamento de exceções em Python 3."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Por onde começar nos concursos de TI: editais, bancas e ciclo de estudos",
+        "articleSection": "Estratégia & Editais",
+        "timeRequired": "PT6M",
+        "educationalLevel": "Básico",
+        "description": "Escolha de foco, perfil das bancas Cebraspe, FGV, FCC e Cesgranrio e como montar um ciclo de estudos 60/40 sustentável."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "O núcleo duro da TI: como dominar as disciplinas de maior peso",
+        "articleSection": "Estratégia & Editais",
+        "timeRequired": "PT7M",
+        "educationalLevel": "Intermediário",
+        "description": "Os pilares que concentram cerca de 70% das provas de TI: Engenharia de Software, Governança, Banco de Dados, Desenvolvimento, Redes e Segurança."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Revisão, caderno de erros e reta final: transformando teoria em pontos",
+        "articleSection": "Estratégia & Editais",
+        "timeRequired": "PT6M",
+        "educationalLevel": "Intermediário",
+        "description": "Método do caderno de erros enxuto, revisões espaçadas de 15 a 20 minutos e estratégia de simulados cronometrados na reta final."
       }
     ]
   }
@@ -166,6 +190,10 @@
       --cat-itil: #7c3aed;
       --cat-itil-soft: #f5f3ff;
       --cat-itil-border: #ddd6fe;
+
+      --cat-estrategia: #0891b2;
+      --cat-estrategia-soft: #ecfeff;
+      --cat-estrategia-border: #a5f3fc;
 
       --radius-card: 16px;
       --radius-btn: 12px;
@@ -412,6 +440,19 @@
       box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
     }
 
+    .filter-btn[data-category="estrategia"] .filter-dot { background: var(--cat-estrategia); }
+    .filter-btn[data-category="estrategia"]:hover {
+      border-color: var(--cat-estrategia);
+      background: var(--cat-estrategia-soft);
+      color: #0e7490;
+    }
+    .filter-btn[data-category="estrategia"].is-active {
+      background: var(--cat-estrategia);
+      border-color: var(--cat-estrategia);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(8, 145, 178, 0.35);
+    }
+
     .filter-btn[data-category="lgpd"] .filter-dot { background: var(--cat-lgpd); }
     .filter-btn[data-category="lgpd"]:hover {
       border-color: var(--cat-lgpd);
@@ -512,6 +553,13 @@
     }
 
     /* Cores temáticas por card */
+    .article-card[data-category="estrategia"] {
+      --card-accent: var(--cat-estrategia);
+      --card-soft: var(--cat-estrategia-soft);
+      --card-soft-border: var(--cat-estrategia-border);
+      --card-accent-dark: #0e7490;
+    }
+
     .article-card[data-category="lgpd"] {
       --card-accent: var(--cat-lgpd);
       --card-soft: var(--cat-lgpd-soft);
@@ -1022,6 +1070,15 @@
             <button
               type="button"
               class="filter-btn"
+              data-category="estrategia"
+              aria-pressed="false"
+            >
+              <span class="filter-dot" aria-hidden="true"></span>
+              Estratégia &amp; Editais
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
               data-category="lgpd"
               aria-pressed="false"
             >
@@ -1058,7 +1115,7 @@
           </div>
 
           <p id="results-status" class="results-status" aria-live="polite">
-            Exibindo 6 artigos
+            Exibindo 9 artigos
           </p>
         </div>
       </div>
@@ -1222,6 +1279,83 @@
             </button>
           </article>
 
+          <!-- Card 7: Estratégia & Editais -->
+          <article class="article-card" data-category="estrategia" data-article-id="por-onde-comecar-concursos-ti">
+            <div class="card-top">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="badge badge-time">6 min de leitura</span>
+                <span class="badge badge-level-basico">Básico</span>
+              </div>
+            </div>
+
+            <span class="card-category-label">Estratégia &amp; Editais</span>
+            <h2 class="card-title">Por onde começar nos concursos de TI: editais, bancas e ciclo de estudos</h2>
+            <p class="card-macete" title="Macete: Foco primeiro, ciclo 60/40 e questões na 1ª semana">
+              <strong>Macete:</strong> Foco primeiro, ciclo 60/40 e questões na 1ª semana
+            </p>
+            <button type="button" class="card-cta" data-open-article="por-onde-comecar-concursos-ti">
+              Ler + Treinar →
+            </button>
+          </article>
+
+          <!-- Card 8: Estratégia & Editais -->
+          <article class="article-card" data-category="estrategia" data-article-id="nucleo-duro-ti-disciplinas-maior-peso">
+            <div class="card-top">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="badge badge-time">7 min de leitura</span>
+                <span class="badge badge-level-intermediario">Intermediário</span>
+              </div>
+            </div>
+
+            <span class="card-category-label">Estratégia &amp; Editais</span>
+            <h2 class="card-title">O núcleo duro da TI: como dominar as disciplinas de maior peso</h2>
+            <p class="card-macete" title="Macete: 70% da prova mora em 4 pilares de TI">
+              <strong>Macete:</strong> 70% da prova mora em 4 pilares de TI
+            </p>
+            <button type="button" class="card-cta" data-open-article="nucleo-duro-ti-disciplinas-maior-peso">
+              Ler + Treinar →
+            </button>
+          </article>
+
+          <!-- Card 9: Estratégia & Editais -->
+          <article class="article-card" data-category="estrategia" data-article-id="revisao-caderno-de-erros-reta-final">
+            <div class="card-top">
+              <div class="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="badge badge-time">6 min de leitura</span>
+                <span class="badge badge-level-intermediario">Intermediário</span>
+              </div>
+            </div>
+
+            <span class="card-category-label">Estratégia &amp; Editais</span>
+            <h2 class="card-title">Revisão, caderno de erros e reta final: transformando teoria em pontos</h2>
+            <p class="card-macete" title="Macete: Caderno de erros em 1 linha + micro-revisão de 15 min">
+              <strong>Macete:</strong> Caderno de erros em 1 linha + micro-revisão de 15 min
+            </p>
+            <button type="button" class="card-cta" data-open-article="revisao-caderno-de-erros-reta-final">
+              Ler + Treinar →
+            </button>
+          </article>
+
         </div>
 
         <!-- Vitrine Centralizada de Afiliados Mercado Livre -->
@@ -1328,6 +1462,7 @@
 
       var CATEGORY_LABELS = {
         all: 'todas as categorias',
+        estrategia: 'Estratégia & Editais',
         lgpd: 'LGPD & Segurança',
         bd: 'Banco de Dados & Redes',
         code: 'Java / Python / Lógica',
@@ -1430,6 +1565,54 @@
             question: 'Em Python, o bloco else associado a uma estrutura try/except é executado apenas quando nenhuma exceção é levantada no bloco try.',
             answer: 'CERTO',
             explanation: 'Certo! O else roda somente se o try concluir sem erros, enquanto o finally roda incondicionalmente.'
+          }
+        },
+        'por-onde-comecar-concursos-ti': {
+          meta: 'Estratégia & Editais · Básico · 6 min de leitura',
+          title: 'Por onde começar nos concursos de TI: editais, bancas e ciclo de estudos',
+          macete: 'Macete: Escolha 1 bloco de foco, monte ciclo 60% TI / 40% Básicas em blocos de 50–60 min e resolva questões desde a 1ª semana.',
+          points: [
+            'Divida seu foco entre grandes blocos: tribunais e controle (TRFs, TREs, TCU, CGU), bancos/empresas públicas (BB, Caixa, Serpro, Dataprev, Petrobras) ou carreiras policiais/fiscais.',
+            'Conheça a banca: Cebraspe exige rigor conceitual (Certo/Errado onde 1 errada anula 1 certa); FGV traz enunciados longos e pegadinhas; FCC e Cesgranrio são mais diretas e literais.',
+            'Troque grades rígidas por ciclo de estudos flexível alternando blocos de 50 a 60 minutos com questões desde a primeira semana.'
+          ],
+          code: 'Ciclo Inicial Recomendado (Pré-Edital):\n- 60% Conhecimentos Específicos de TI\n- 40% Conhecimentos Básicos (Português, RLM, Direito)\n- Blocos de 50–60 min + Questões da banca toda semana',
+          quiz: {
+            question: 'Para quem trabalha ou tem rotina variável, estudar um edital de TI em ordem linear — tentando zerar uma matéria antes de resolver questões — é mais eficiente do que usar um ciclo de estudos.',
+            answer: 'ERRADO',
+            explanation: 'Errado! O estudo linear sem questões gera esquecimento rápido; o ciclo de estudos em blocos de 50–60 min com questões desde a semana 1 é muito mais sustentável.'
+          }
+        },
+        'nucleo-duro-ti-disciplinas-maior-peso': {
+          meta: 'Estratégia & Editais · Intermediário · 7 min de leitura',
+          title: 'O núcleo duro da TI: como dominar as disciplinas de maior peso',
+          macete: 'Macete: Cerca de 70% da prova específica de TI se concentra em 4 pilares (Eng. Software/Gestão, BD, Dev e Redes/Segurança).',
+          points: [
+            'Engenharia de Software & Governança: ciclo de vida, ágil (Scrum/Kanban/XP), requisitos, testes, GoF, ITIL, COBIT e PMBOK — estude por resumos comparativos (ex: incidente vs problema; verificação vs validação).',
+            'Banco de Dados & Desenvolvimento: DER, 1FN–BCNF, ACID, SQL (JOIN, GROUP BY, HAVING), DW/OLAP/NoSQL e leitura manual de código no papel sem IDE.',
+            'Redes & Segurança: TCP/IP, OSI, protocolos (HTTP/DNS/DHCP/TLS), sub-redes IPv4/IPv6, criptografia, ICP-Brasil, OWASP Top 10, ISO 27001/27002 e LGPD.'
+          ],
+          code: '4 Pilares do Núcleo Duro (~70% da prova):\n1. Eng. Software + ITIL / COBIT / PMBOK\n2. Banco de Dados (SQL, ACID, Normalização, BI/NoSQL)\n3. Desenvolvimento (POO, Estruturas, Complexidade)\n4. Redes (TCP/IP, Sub-redes) + Segurança (ISO 27002, LGPD)',
+          quiz: {
+            question: 'Na Engenharia de Software, validação verifica se o produto atende às necessidades reais do usuário, enquanto verificação checa a conformidade com as especificações técnicas.',
+            answer: 'CERTO',
+            explanation: 'Certo! Verificação = construir o produto corretamente; Validação = construir o produto certo para o cliente.'
+          }
+        },
+        'revisao-caderno-de-erros-reta-final': {
+          meta: 'Estratégia & Editais · Intermediário · 6 min de leitura',
+          title: 'Revisão, caderno de erros e reta final: transformando teoria em pontos',
+          macete: 'Macete: Anote erros e chutes em 1 linha, faça micro-revisões de 15–20 min e corte materiais longos após o edital.',
+          points: [
+            'Caderno de erros enxuto: ao errar uma questão ou acertar no chute, anote em 1 linha a lacuna exata e revise semanalmente.',
+            'Combine micro-revisões diárias de 15–20 min com provas anteriores mensais na íntegra para manter o conteúdo vivo.',
+            'No pós-edital: faça simulados cronometrados em tempo real, corte cursos longos, priorize lei seca/questões recentes e trate tópicos inéditos com pragmatismo.'
+          ],
+          code: 'Protocolo Reta Final (Pós-Edital):\n[1] Simulado cronometrado (treine a ordem do caderno)\n[2] Revisão semanal do Caderno de Erros (erros + chutes)\n[3] Lei seca (Direito e LGPD) + questões recentes da banca\n[4] Tópico inédito -> fundamentos e docs resumidas',
+          quiz: {
+            question: 'No método do caderno de erros, questões acertadas no chute também devem ser registradas, pois indicam uma lacuna real que pode custar pontos no dia da prova.',
+            answer: 'CERTO',
+            explanation: 'Certo! Tanto erros quanto acertos no chute revelam fragilidades que precisam ser corrigidas nas revisões semanais.'
           }
         }
       };

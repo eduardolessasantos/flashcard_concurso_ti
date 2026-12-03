@@ -4,8 +4,11 @@ import imgGofPadroes from '../assets/images/blog_gof_padroes_1796239527972.jpg';
 import imgJavaCollections from '../assets/images/blog_java_collections_1796239531688.jpg';
 import imgItil4Valor from '../assets/images/blog_itil4_valor_1796239532501.jpg';
 import imgPythonExcecoes from '../assets/images/blog_python_excecoes_1796239530422.jpg';
+import imgEstrategiaCiclo from '../assets/images/blog_estrategia_ciclo_1796262132843.jpg';
+import imgNucleoDuroTi from '../assets/images/blog_nucleo_duro_ti_1796262135358.jpg';
+import imgRevisaoRetaFinal from '../assets/images/blog_revisao_reta_final_1796262136435.jpg';
 
-export type BlogCategoryId = 'lgpd' | 'bd' | 'code' | 'itil';
+export type BlogCategoryId = 'estrategia' | 'lgpd' | 'bd' | 'code' | 'itil';
 
 export interface BlogCategoryMeta {
   id: BlogCategoryId;
@@ -17,6 +20,14 @@ export interface BlogCategoryMeta {
 }
 
 export const BLOG_CATEGORIES: Record<BlogCategoryId, BlogCategoryMeta> = {
+  estrategia: {
+    id: 'estrategia',
+    label: 'Estratégia & Editais',
+    color: '#0891B2',
+    softBg: '#ECFEFF',
+    softBorder: '#A5F3FC',
+    darkText: '#0E7490',
+  },
   lgpd: {
     id: 'lgpd',
     label: 'LGPD & Segurança',
@@ -58,6 +69,12 @@ export interface BlogQuestionOption {
   explicacao: string;
 }
 
+export interface BlogArticleSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: { label?: string; text: string }[];
+}
+
 export interface BlogArticle {
   slug: string;
   category: BlogCategoryId;
@@ -71,6 +88,7 @@ export interface BlogArticle {
   introHeading: string;
   introParagraphs: string[];
   explanationParagraphs?: string[];
+  sections?: BlogArticleSection[];
   tableTitle: string;
   tableHeaders: string[];
   tableRows: string[][];
@@ -639,6 +657,374 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'python concurso ti fgv',
         'keyerror python get',
         'excecoes python prova',
+      ],
+    },
+  },
+  {
+    slug: 'por-onde-comecar-concursos-ti',
+    category: 'estrategia',
+    readingTime: '6 min de leitura',
+    level: 'Básico',
+    title: 'Por onde começar nos concursos de TI: editais, bancas e ciclo de estudos',
+    cardMacete: 'Foco primeiro, ciclo 60/40 e questões na 1ª semana',
+    articleMacete: 'Escolha 1 foco (Tribunal, Banco ou Fiscal/Policial) + Ciclo 60% TI / 40% Básicas + Questões desde a semana 1',
+    image: imgEstrategiaCiclo,
+    imageAlt:
+      'Ilustração flat design de ciclo de estudos circular com bússola e roteiro de edital para concursos de TI',
+    introHeading: 'Estratégia antes de abrir a primeira apostila',
+    introParagraphs: [
+      'Entrar no universo dos concursos públicos para Tecnologia da Informação exige mais estratégia do que volume bruto de horas. Diferente de outras áreas tradicionais, a TI possui editais extensos, cobrança simultânea de conceitos teóricos e sintaxe prática, além de uma divisão clara entre disciplinas básicas e específicas. Quem começa tentando "zerar" um edital linha por linha de forma linear costuma travar antes mesmo de chegar à metade do conteúdo.',
+      'O primeiro passo prático é escolher um foco principal antes de abrir qualquer apostila. Os concursos de TI no Brasil se dividem em grandes blocos: tribunais e órgãos de controle (como TRFs, TREs, TCU e CGU), bancos e empresas públicas (Banco do Brasil, Caixa, Petrobras, Serpro, Dataprev) e carreiras policiais ou fiscais com especialidade em TI. Cada grupo tem um peso distinto para disciplinas como Direito Administrativo, Constitucional, Raciocínio Lógico e Língua Portuguesa, além de priorizar diferentes eixos dentro da própria computação.',
+    ],
+    sections: [
+      {
+        heading: 'Entendendo o perfil da banca organizadora',
+        paragraphs: [
+          'Mesmo dominando o conteúdo técnico, o candidato perde pontos preciosos se não conhecer o estilo da banca:',
+        ],
+        bullets: [
+          {
+            label: 'Cebraspe (Cespe)',
+            text: 'Costuma cobrar itens de Certo ou Errado (onde uma errada anula uma certa) ou múltipla escolha com forte apelo conceitual. Exige precisão terminológica em normas, frameworks e padrões de projeto.',
+          },
+          {
+            label: 'FGV',
+            text: 'Conhecida por enunciados longos, cenários práticos e pegadinhas de interpretação, tanto em Língua Portuguesa quanto em Engenharia de Software, Governança e Segurança da Informação.',
+          },
+          {
+            label: 'FCC e Cesgranrio',
+            text: 'Apresentam cobrança mais direta e literal de definições, diagramas, comandos SQL e algoritmos, sendo muito comuns em tribunais e concursos bancários.',
+          },
+        ],
+      },
+      {
+        heading: 'Montando um ciclo de estudos sustentável',
+        paragraphs: [
+          'Em vez de uma grade rígida por dias da semana, o ciclo de estudos funciona melhor para quem trabalha ou tem rotina variável. A lógica é alternar blocos de 50 a 60 minutos entre disciplinas básicas e específicas, garantindo contato frequente com todas as frentes:',
+        ],
+        bullets: [
+          {
+            label: 'Mapeie o núcleo comum',
+            text: 'Língua Portuguesa, Raciocínio Lógico/Matemática, Noções de Direito (quando aplicável) e os pilares centrais da TI.',
+          },
+          {
+            label: 'Distribua o peso',
+            text: 'No pré-edital, uma boa proporção inicial é destinar cerca de 60% do tempo para Conhecimentos Específicos e 40% para Básicos, ajustando conforme a sua facilidade em cada matéria.',
+          },
+          {
+            label: 'Inclua resolução de questões desde a primeira semana',
+            text: 'Estudar teoria sem testar o entendimento em questões anteriores cria uma falsa sensação de domínio.',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Mapa rápido: perfil das principais bancas de TI',
+    tableHeaders: ['Banca', 'Estilo de cobrança', 'Onde costuma aparecer', 'Ponto de atenção'],
+    tableRows: [
+      [
+        'Cebraspe (Cespe)',
+        'Certo/Errado (1 errada anula 1 certa) ou múltipla escolha altamente conceitual.',
+        'TCU, CGU, Serpro, Dataprev, Polícia Federal e tribunais federais.',
+        'Precisão terminológica em normas ISO, LGPD, ITIL, COBIT e padrões de projeto.',
+      ],
+      [
+        'FGV',
+        'Enunciados longos com estudos de caso práticos e pegadinhas de interpretação.',
+        'Receita Federal, SEFAZ, Tribunais de Justiça e Ministérios Públicos.',
+        'Interpretação rigorosa em Português, Engenharia de Software e Governança.',
+      ],
+      [
+        'FCC e Cesgranrio',
+        'Cobrança mais direta e literal de definições, diagramas, SQL e algoritmos.',
+        'Banco do Brasil, Caixa, Petrobras, TRTs e TREs.',
+        'Treinar leitura rápida de código, sintaxe SQL e conceitos clássicos de livro-texto.',
+      ],
+    ],
+    questionBancaStyle: 'Checklist Prático em Formato de Questão · Planejamento TI',
+    questionStatement:
+      'Um profissional de TI que trabalha 8 horas por dia decidiu iniciar sua preparação no pré-edital para cargos de Analista de TI em tribunais e órgãos de controle. Considerando as boas práticas de planejamento para concursos de TI, assinale a estratégia mais sustentável:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'Tentar esgotar completamente uma única disciplina do edital por mês em ordem linear antes de resolver qualquer questão de prova.',
+        correta: false,
+        explicacao:
+          'Incorreta. Estudar o edital linearmente sem resolver questões desde o início provoca esquecimento rápido das matérias iniciais e cria falsa sensação de domínio.',
+      },
+      {
+        letra: 'B',
+        texto: 'Definir um bloco de foco, estruturar um ciclo de estudos em blocos de 50 a 60 minutos (cerca de 60% TI e 40% Básicas) e resolver questões da banca desde a primeira semana.',
+        correta: true,
+        explicacao:
+          'Correta! O ciclo flexível mantém contato frequente com básicas e específicas mesmo em rotinas variáveis, enquanto as questões calibram o estudo ao estilo real da banca.',
+      },
+      {
+        letra: 'C',
+        texto: 'Estudar exclusivamente disciplinas de programação, deixando Língua Portuguesa, Direito e Raciocínio Lógico apenas para a semana anterior à prova.',
+        correta: false,
+        explicacao:
+          'Incorreta. Em tribunais e órgãos de controle, as disciplinas básicas têm peso decisivo e frequentemente exigem pontuação mínima para evitar eliminação.',
+      },
+      {
+        letra: 'D',
+        texto: 'Ignorar o perfil da banca organizadora, já que Cebraspe, FGV, FCC e Cesgranrio cobram os conteúdos técnicos exatamente com o mesmo formato de enunciado.',
+        correta: false,
+        explicacao:
+          'Incorreta. Cada banca possui estilo próprio: Cebraspe exige rigor conceitual, FGV explora cenários e interpretação, e FCC/Cesgranrio privilegiam cobrança mais direta e literal.',
+      },
+    ],
+    conclusionText:
+      'Definiu seu bloco de concursos e montou seu ciclo 60/40? Comece hoje mesmo a transformar teoria em memória ativa com blocos curtos de prática diária.',
+    relatedSlugs: [
+      'nucleo-duro-ti-disciplinas-maior-peso',
+      'revisao-caderno-de-erros-reta-final',
+      'hash-vs-arvore-b-mais',
+    ],
+    seo: {
+      title: 'Por onde começar nos concursos de TI: Editais, Bancas e Ciclo',
+      description:
+        'Guia direto para iniciar nos concursos públicos de TI: escolha de foco, perfil de Cebraspe, FGV, FCC e Cesgranrio e como montar um ciclo 60/40.',
+      keywords: [
+        'por onde comecar concursos ti',
+        'ciclo de estudos ti concurso',
+        'bancas concurso ti cebraspe fgv',
+        'editais ti como estudar',
+        'concurso publico tecnologia da informacao',
+      ],
+    },
+  },
+  {
+    slug: 'nucleo-duro-ti-disciplinas-maior-peso',
+    category: 'estrategia',
+    readingTime: '7 min de leitura',
+    level: 'Intermediário',
+    title: 'O núcleo duro da TI: como dominar as disciplinas de maior peso',
+    cardMacete: '70% da prova mora em 4 pilares de TI',
+    articleMacete: 'Domine os 4 pilares (Eng. Software/Gestão, BD, Dev e Redes/Segurança) antes de caçar tópicos raros do edital',
+    image: imgNucleoDuroTi,
+    imageAlt:
+      'Ilustração flat design dos quatro pilares centrais da Tecnologia da Informação em concursos públicos',
+    introHeading: 'Onde estão 70% dos pontos da prova específica',
+    introParagraphs: [
+      'Ao analisar dezenas de editais recentes da área de Tecnologia da Informação, fica evidente que cerca de 70% das questões específicas se concentram em quatro ou cinco grandes pilares. Saber onde investir energia faz toda a diferença entre ficar estagnado na nota de corte e brigar pelas primeiras vagas.',
+    ],
+    sections: [
+      {
+        heading: 'Engenharia de Software, Governança e Gestão',
+        paragraphs: [
+          'É a frente que mais gera dúvidas porque mistura teoria consolidada com guias de mercado que mudam de versão. Em Engenharia de Software, o foco deve estar em modelos de ciclo de vida, agilidade (Scrum, Kanban, XP), engenharia de requisitos, testes de software, métricas e padrões de projeto (Design Patterns). Já em Governança e Gestão de TI, estude ITIL (foco em práticas de gerenciamento de serviços e cadeia de valor), COBIT (objetivos de governança e gestão) e PMBOK (grupos de processos, domínios de desempenho e abordagens ágeis/híbridas).',
+          'A armadilha aqui é estudar esses guias como se fossem livros literários. O caminho mais eficiente é montar resumos comparativos de conceitos-chave (como a diferença entre incidente e problema na ITIL, ou entre verificação e validação na Engenharia de Software) e validar o aprendizado com baterias de questões da banca-alvo.',
+        ],
+      },
+      {
+        heading: 'Banco de Dados, Desenvolvimento e Arquitetura',
+        paragraphs: [
+          'Em Banco de Dados, domine modelagem conceitual (DER), normalização (1FN, 2FN, 3FN e BCNF), álgebra relacional, transações (propriedades ACID e níveis de isolamento) e, principalmente, SQL (joins, subconsultas, funções de agregação e cláusulas GROUP BY / HAVING). Nos editais atuais, conceitos de Data Warehouse, OLAP, ETL e bancos NoSQL também aparecem com frequência crescente.',
+          'Na parte de Desenvolvimento de Sistemas, o segredo é treinar leitura de código no papel. Mesmo que você programe no dia a dia, a prova exige rastreamento manual de laços, recursividade, orientação a objetos (herança, polimorfismo, encapsulamento, interfaces), estruturas de dados e complexidade de algoritmos sem o auxílio de uma IDE.',
+        ],
+      },
+      {
+        heading: 'Redes de Computadores e Segurança da Informação',
+        paragraphs: [
+          'Em Redes, concentre-se na arquitetura TCP/IP e modelo OSI, protocolos essenciais (HTTP/HTTPS, DNS, DHCP, SMTP, SSH, TLS), endereçamento IPv4/IPv6 e cálculo de sub-redes. Em Segurança da Informação, priorize criptografia simétrica e assimétrica, certificação digital (ICP-Brasil), controle de acesso, vulnerabilidades clássicas (como OWASP Top 10) e normas da família ISO/IEC 27001 e 27002, além da LGPD, que se tornou presença quase obrigatória nos editais.',
+        ],
+      },
+    ],
+    tableTitle: 'Mapa do Núcleo Duro de TI: o que priorizar em cada frente',
+    tableHeaders: ['Pilar de TI', 'Tópicos campeões de cobrança', 'Como estudar com eficiência'],
+    tableRows: [
+      [
+        'Eng. de Software & Governança',
+        'Scrum/Kanban/XP, requisitos, testes, GoF, ITIL 4, COBIT e PMBOK.',
+        'Resumos comparativos (ex: incidente vs problema; verificação vs validação) + questões da banca.',
+      ],
+      [
+        'Banco de Dados & BI',
+        'DER, normalização (1FN–BCNF), ACID, SQL (JOIN, GROUP BY, HAVING), DW/OLAP/ETL e NoSQL.',
+        'Praticar consultas SQL e identificar rapidamente violações de formas normais e níveis de isolamento.',
+      ],
+      [
+        'Desenvolvimento & Arquitetura',
+        'POO, estruturas de dados, recursividade, complexidade de algoritmos (Big-O) e sintaxe Java/Python.',
+        'Fazer teste de mesa (rastreamento manual no papel) sem depender de IDE ou autocomplete.',
+      ],
+      [
+        'Redes & Segurança',
+        'TCP/IP, OSI, HTTP/DNS/TLS, sub-redes IPv4/IPv6, criptografia, ICP-Brasil, OWASP Top 10, ISO 27001/27002 e LGPD.',
+        'Flashcards para portas, camadas, normas e diferenças entre criptografia simétrica e assimétrica.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Núcleo Duro de TI',
+    questionStatement:
+      'Durante uma revisão integrada dos principais pilares cobrados em concursos de TI, quatro afirmações técnicas foram apresentadas a um candidato. Assinale a única alternativa tecnicamente correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'Na ITIL, incidente e problema são sinônimos exatos, ambos definidos como a causa raiz desconhecida de uma falha em produção.',
+        correta: false,
+        explicacao:
+          'Incorreta. Na ITIL, incidente é uma interrupção não planejada (ou redução de qualidade) de um serviço; problema é a causa (ou potencial causa) de um ou mais incidentes.',
+      },
+      {
+        letra: 'B',
+        texto: 'Em SQL, a cláusula HAVING filtra grupos produzidos pelo GROUP BY (podendo usar funções de agregação), enquanto a cláusula WHERE filtra linhas individuais antes do agrupamento.',
+        correta: true,
+        explicacao:
+          'Correta! Essa é uma das distinções mais cobradas em Banco de Dados: WHERE atua antes do GROUP BY sobre registros individuais, e HAVING filtra os grupos já agregados.',
+      },
+      {
+        letra: 'C',
+        texto: 'Em Engenharia de Software, validação verifica apenas se o código segue padrões sintáticos internos, enquanto verificação confirma se o sistema atende às necessidades reais do cliente.',
+        correta: false,
+        explicacao:
+          'Incorreta — os conceitos foram invertidos! Verificação checa se estamos construindo o produto corretamente (conformidade com especificação); Validação checa se estamos construindo o produto certo (necessidade do usuário).',
+      },
+      {
+        letra: 'D',
+        texto: 'Na certificação digital ICP-Brasil, a assinatura digital garante confidencialidade absoluta da mensagem ao cifrar o conteúdo com a chave pública do remetente.',
+        correta: false,
+        explicacao:
+          'Incorreta. A assinatura digital usa a chave privada do remetente sobre o hash da mensagem para garantir autenticidade, integridade e não repúdio — não confidencialidade.',
+      },
+    ],
+    conclusionText:
+      'Concentrar sua energia primeiro nesse núcleo duro de TI garante a base de ~70% da prova. Use os flashcards e o treino de código para fixar cada pilar sem sobrecarga.',
+    relatedSlugs: [
+      'por-onde-comecar-concursos-ti',
+      'revisao-caderno-de-erros-reta-final',
+      '7-principios-da-lgpd',
+    ],
+    seo: {
+      title: 'Núcleo Duro da TI em Concursos: Disciplinas de Maior Peso',
+      description:
+        'Descubra os pilares que concentram 70% das provas de TI: Engenharia de Software, ITIL/COBIT, Banco de Dados, Desenvolvimento, Redes e Segurança.',
+      keywords: [
+        'materias mais cobradas concurso ti',
+        'nucleo duro ti concursos',
+        'engenharia de software banco de dados concurso',
+        'redes seguranca da informacao concurso ti',
+        'o que estudar para concurso de ti',
+      ],
+    },
+  },
+  {
+    slug: 'revisao-caderno-de-erros-reta-final',
+    category: 'estrategia',
+    readingTime: '6 min de leitura',
+    level: 'Intermediário',
+    title: 'Revisão, caderno de erros e reta final: transformando teoria em pontos',
+    cardMacete: 'Caderno de erros em 1 linha + micro-revisão de 15 min',
+    articleMacete: 'Não releia tudo: anote o erro em 1 linha, faça micro-revisões de 15–20 min e corte materiais longos no pós-edital',
+    image: imgRevisaoRetaFinal,
+    imageAlt:
+      'Ilustração flat design de caderno de erros aberto com cronômetro de simulado e curva de evolução na reta final',
+    introHeading: 'Por que estudar muito não basta sem retenção',
+    introParagraphs: [
+      'Muitos candidatos de TI acumulam centenas de horas de videoaulas e PDFs lidos, mas chegam ao dia da prova com a sensação de já terem visto o assunto sem conseguir lembrar o detalhe exato que define a questão. Isso acontece porque a aprovação não depende apenas do que você estuda pela primeira vez, mas do que você consegue reter e recuperar sob pressão.',
+    ],
+    sections: [
+      {
+        heading: 'O método do caderno de erros',
+        paragraphs: [
+          'Mais útil do que reler resumos completos é manter um caderno de erros enxuto. Sempre que errar uma questão ou acertar no chute, registre em uma linha qual foi a lacuna: uma confusão entre dois protocolos, uma exceção da norma, uma pegadinha de interpretação ou um comando SQL mal lido. Ao revisar esse caderno semanalmente, você ataca diretamente os pontos que realmente tiram sua nota.',
+        ],
+      },
+      {
+        heading: 'Revisões espaçadas e simulados cronometrados',
+        paragraphs: [
+          'Para não deixar o conteúdo esfriar, combine micro-revisões de 15 a 20 minutos ao final do dia (olhando anotações rápidas do que estudou na semana) com revisões mensais baseadas em resolução de provas anteriores na íntegra.',
+          'Quando o edital for publicado, mude a estratégia:',
+        ],
+        bullets: [
+          {
+            label: 'Faça simulados com tempo real de prova',
+            text: 'Calcule o tempo médio por questão e treine a ordem em que você resolve o caderno (muitos aprovados começam pelas específicas, onde a pontuação vale mais ou o raciocínio exige mais frescor mental).',
+          },
+          {
+            label: 'Corte novos materiais longos',
+            text: 'Na reta final, priorize revisões direcionadas, lei seca (nos tópicos de Direito e LGPD) e questões recentes da banca organizadora.',
+          },
+          {
+            label: 'Ajuste os tópicos inéditos com pragmatismo',
+            text: 'Se o edital trouxe uma tecnologia muito específica que nunca caiu antes, estude os fundamentos e a documentação oficial resumida para garantir os pontos básicos sem sacrificar a revisão das matérias centrais.',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Virada de chave: rotina de Pré-Edital vs Reta Final (Pós-Edital)',
+    tableHeaders: ['Dimensão', 'No Pré-Edital', 'Na Reta Final (Pós-Edital)'],
+    tableRows: [
+      [
+        'Materiais de estudo',
+        'Construção de base sólida nos 4 pilares de TI e disciplinas básicas.',
+        'Corte novos cursos longos; foque em revisões direcionadas, lei seca (Direito/LGPD) e questões recentes.',
+      ],
+      [
+        'Revisões',
+        'Micro-revisões diárias de 15–20 min + caderno de erros revisado semanalmente.',
+        'Revisão intensiva do caderno de erros e flashcards de alta incidência (Active Recall / SRS).',
+      ],
+      [
+        'Simulados',
+        'Provas anteriores mensais para medir evolução geral.',
+        'Simulados cronometrados em tempo real treinando a ordem de resolução do caderno.',
+      ],
+      [
+        'Tópicos inéditos',
+        'Foco no núcleo comum recorrente das bancas.',
+        'Pragmatismo: fundamentos e documentação oficial resumida sem sacrificar matérias centrais.',
+      ],
+    ],
+    questionBancaStyle: 'Simulação Estratégica · Retenção & Pós-Edital',
+    questionStatement:
+      'Faltando 35 dias para a prova de Analista de TI, o edital recém-publicado manteve o núcleo clássico (Engenharia de Software, Banco de Dados, Redes, Segurança e LGPD) e adicionou um framework inédito que nunca foi cobrado pela banca. Qual conduta maximiza a pontuação final do candidato?',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'Suspender as revisões das matérias centrais por três semanas para assistir a um curso completo de 80 horas sobre o framework inédito.',
+        correta: false,
+        explicacao:
+          'Incorreta. Sacrificar a revisão das matérias centrais por um tópico inédito costuma custar muito mais pontos no núcleo duro do que os poucos itens que o tema novo trará.',
+      },
+      {
+        letra: 'B',
+        texto: 'Reler integralmente todos os PDFs teóricos do início ao fim, evitando fazer simulados cronometrados para não gerar ansiedade.',
+        correta: false,
+        explicacao:
+          'Incorreta. Releitura passiva de materiais extensos tem baixa retenção na reta final, e deixar de treinar gestão de tempo em simulados aumenta o risco de não concluir a prova.',
+      },
+      {
+        letra: 'C',
+        texto: 'Priorizar revisões pelo caderno de erros, lei seca de LGPD, simulados cronometrados e estudar apenas os fundamentos e documentação resumida do tópico inédito.',
+        correta: true,
+        explicacao:
+          'Correta! Essa abordagem protege os pontos do núcleo duro via revisão ativa e caderno de erros, ajusta o ritmo de prova e aborda o tema inédito com pragmatismo.',
+      },
+      {
+        letra: 'D',
+        texto: 'Registrar no caderno de erros apenas as questões que errou, ignorando completamente as questões acertadas no chute durante os simulados.',
+        correta: false,
+        explicacao:
+          'Incorreta. Acertar no chute mascara uma lacuna real de conhecimento; no dia da prova a sorte pode não se repetir, por isso chutes também entram no caderno de erros.',
+      },
+    ],
+    conclusionText:
+      'Transforme seu caderno de erros em revisão ativa diária de 15 minutos: crie flashcards personalizados das suas lacunas e treine digitação técnica para fixar sem releitura passiva.',
+    relatedSlugs: [
+      'por-onde-comecar-concursos-ti',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+      'itil4-cadeia-de-valor',
+    ],
+    seo: {
+      title: 'Revisão, Caderno de Erros e Reta Final para Concursos de TI',
+      description:
+        'Aprenda a usar caderno de erros em 1 linha, revisões espaçadas de 15 minutos e simulados cronometrados para transformar teoria em pontos na prova de TI.',
+      keywords: [
+        'caderno de erros concurso ti',
+        'revisao espacada concursos ti',
+        'reta final pos edital ti',
+        'simulados cronometrados concurso',
+        'como revisar para concurso de ti',
       ],
     },
   },

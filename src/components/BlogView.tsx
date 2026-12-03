@@ -12,6 +12,7 @@ import {
   Lightbulb,
   BookOpen,
   Keyboard,
+  Compass,
 } from 'lucide-react';
 import {
   BLOG_ARTICLES,
@@ -34,6 +35,8 @@ const CategoryIcon: React.FC<{ category: BlogCategoryId; className?: string }> =
   className = 'w-6 h-6',
 }) => {
   switch (category) {
+    case 'estrategia':
+      return <Compass className={className} />;
     case 'lgpd':
       return <Shield className={className} />;
     case 'bd':
@@ -182,6 +185,40 @@ export const BlogView: React.FC<BlogViewProps> = ({
                   <p key={idx} className="text-base text-slate-700 leading-relaxed">
                     {paragraph}
                   </p>
+                ))}
+              </div>
+            )}
+
+            {activeArticle.sections && activeArticle.sections.length > 0 && (
+              <div className="space-y-7 pt-2">
+                {activeArticle.sections.map((section, sIdx) => (
+                  <div key={sIdx} className="space-y-3.5">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs.map((paragraph, pIdx) => (
+                      <p key={pIdx} className="text-base text-slate-700 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                    {section.bullets && section.bullets.length > 0 && (
+                      <ul className="space-y-2.5 pt-1">
+                        {section.bullets.map((bullet, bIdx) => (
+                          <li
+                            key={bIdx}
+                            className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm sm:text-base text-slate-700 leading-relaxed"
+                          >
+                            {bullet.label && (
+                              <strong className="text-[#1E3A8A] font-bold">
+                                {bullet.label}:{' '}
+                              </strong>
+                            )}
+                            <span>{bullet.text}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 ))}
               </div>
             )}
@@ -412,7 +449,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
       ? BLOG_ARTICLES
       : BLOG_ARTICLES.filter((article) => article.category === selectedCategory);
 
-  const categoryList: BlogCategoryId[] = ['lgpd', 'bd', 'code', 'itil'];
+  const categoryList: BlogCategoryId[] = ['estrategia', 'lgpd', 'bd', 'code', 'itil'];
 
   return (
     <div className="min-h-screen bg-white text-slate-900">

@@ -41,13 +41,13 @@
         try {
           savedConsent = window.localStorage.getItem('flashconcursoti_cookie_consent_v1');
         } catch (e) {}
-        var initialState = savedConsent === 'accepted' ? 'granted' : 'denied';
+        var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+        var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
         gtag('consent', 'default', {
-          ad_storage: initialState,
-          ad_user_data: initialState,
-          ad_personalization: initialState,
-          analytics_storage: initialState,
-          wait_for_update: 500
+          ad_storage: adsState,
+          ad_user_data: adsState,
+          ad_personalization: adsState,
+          analytics_storage: analyticsState
         });
       })();
       gtag('js', new Date());

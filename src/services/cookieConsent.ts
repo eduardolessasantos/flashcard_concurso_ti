@@ -37,6 +37,22 @@ export function applyGoogleConsent(status: CookieConsentStatus): void {
   }
 }
 
+export const GA_MEASUREMENT_ID = 'G-B91XT5E6VF';
+
+export function trackPageView(path: string, title?: string): void {
+  if (typeof window === 'undefined') return;
+  if (getCookieConsent() === 'rejected') return;
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: path,
+      page_location: window.location.href,
+      page_title: title || document.title,
+      send_to: GA_MEASUREMENT_ID,
+    });
+  }
+}
+
 export function saveCookieConsent(status: CookieConsentStatus): void {
   if (typeof window === 'undefined') return;
   try {

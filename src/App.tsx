@@ -22,6 +22,7 @@ import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
 import { BlogView } from './components/BlogView';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
 import { 
   loadGamificationState, 
@@ -130,6 +131,7 @@ export default function App() {
       else if (path === 'guias' || path === 'cadernos') setCurrentView('guides');
       else if (path === 'flashcards' || path === 'estudar' || path === 'praticar') setCurrentView('flashcards');
       else if (path === '' || path === 'index.html' || path === 'home') setCurrentView('home');
+      trackPageView(window.location.pathname + window.location.search);
     };
     window.addEventListener('popstate', handleLocation);
     return () => window.removeEventListener('popstate', handleLocation);
@@ -144,6 +146,7 @@ export default function App() {
     window.history.pushState({}, '', url);
     setActiveBlogSlug(null);
     setCurrentView(view);
+    trackPageView(url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -153,6 +156,7 @@ export default function App() {
     window.history.pushState({}, '', url);
     setActiveBlogSlug(targetSlug);
     setCurrentView('blog');
+    trackPageView(url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

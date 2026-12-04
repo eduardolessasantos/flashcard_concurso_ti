@@ -858,6 +858,7 @@ export default function App() {
           onNavigateToGuides={navigateToGuides}
           onNavigateToDigitacao={navigateToDigitacao}
           onNavigateToBlog={() => navigateToBlog(null)}
+          onSelectBlogArticle={(slug) => navigateToBlog(slug)}
           onNavigateToStatic={(route) => navigateToView(route as ExtendedViewMode)}
           onOpenAuthModal={() => setIsAuthModalOpen(true)}
         />

@@ -14,8 +14,21 @@
 /termos-de-uso/          /termos/                 301!
 /contato                 /contato/                301!
 /blog/hash-vs-arvore-b-mais   /blog/hash-vs-arvore-b-mais/   301!
-/blog/7-principios-da-lgpd    /blog/7-principios-da-lgpd/    301!
-/blog                         /blog/                         301!
+/blog/7-principios-da-lgpd   /blog/7-principios-da-lgpd/   301!
+/blog/gof-3-padroes-fgv   /blog/gof-3-padroes-fgv/   301!
+/blog/list-vs-set-vs-map-java   /blog/list-vs-set-vs-map-java/   301!
+/blog/itil4-cadeia-de-valor   /blog/itil4-cadeia-de-valor/   301!
+/blog/python-list-dict-try-except   /blog/python-list-dict-try-except/   301!
+/blog/por-onde-comecar-concursos-ti   /blog/por-onde-comecar-concursos-ti/   301!
+/blog/nucleo-duro-ti-disciplinas-maior-peso   /blog/nucleo-duro-ti-disciplinas-maior-peso/   301!
+/blog/revisao-caderno-de-erros-reta-final   /blog/revisao-caderno-de-erros-reta-final/   301!
+/blog/normalizacao-banco-de-dados-1fn-2fn-3fn   /blog/normalizacao-banco-de-dados-1fn-2fn-3fn/   301!
+/blog/propriedades-acid-niveis-isolamento-sql   /blog/propriedades-acid-niveis-isolamento-sql/   301!
+/blog/iso-27002-2022-4-temas-93-controles   /blog/iso-27002-2022-4-temas-93-controles/   301!
+/blog/criptografia-simetrica-assimetrica-assinatura-digital   /blog/criptografia-simetrica-assimetrica-assinatura-digital/   301!
+/blog/cobit-2019-governanca-vs-gestao-edm   /blog/cobit-2019-governanca-vs-gestao-edm/   301!
+/blog/modelo-osi-vs-tcp-ip-portas-protocolos   /blog/modelo-osi-vs-tcp-ip-portas-protocolos/   301!
+/blog                    /blog/                   301!
 
 # SPA fallback para navegação React
 /*                       /index.html              200

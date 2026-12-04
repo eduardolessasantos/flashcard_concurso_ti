@@ -14,6 +14,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { Topico, Banca } from '../types';
+import { BLOG_ARTICLES, BLOG_CATEGORIES } from '../data/blogArticlesData';
 import { SectionBackdrop } from './SectionBackdrop';
 import bgHomeHeroStudying from '../assets/images/bg_home_hero_studying_1795821319377.jpg';
 import bgHomeFocusStudy from '../assets/images/bg_home_focus_study_1795821321610.jpg';
@@ -25,6 +26,7 @@ interface HomePageLandingProps {
   onNavigateToGuides: () => void;
   onNavigateToDigitacao?: () => void;
   onNavigateToBlog?: () => void;
+  onSelectBlogArticle?: (slug: string) => void;
   onNavigateToStatic: (route: 'sobre' | 'privacidade' | 'termos' | 'contato') => void;
   onOpenAuthModal?: () => void;
 }
@@ -85,6 +87,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   onNavigateToGuides,
   onNavigateToDigitacao,
   onNavigateToBlog,
+  onSelectBlogArticle,
 }) => {
   const [selectedSampleIndex, setSelectedSampleIndex] = useState(0);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
@@ -418,6 +421,88 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 </div>
               );
             })}
+          </div>
+
+          {/* ================= 3. ARTIGOS & GUIAS EM DESTAQUE (CONTEÚDO EDITORIAL) ================= */}
+          <div className="pt-4 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1.5">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                  Artigos recentes do Blog de TI para Concursos
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+                  Resumos autorais com tabelas comparativas, macetes e questões comentadas cobrindo editais, Banco de Dados, Segurança (LGPD e ISO 27002), Redes, Programação e Governança (ITIL 4 e COBIT 2019).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateToBlog?.()}
+                className="text-xs sm:text-sm font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Ver todos os {BLOG_ARTICLES.length} artigos</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                'por-onde-comecar-concursos-ti',
+                'nucleo-duro-ti-disciplinas-maior-peso',
+                'normalizacao-banco-de-dados-1fn-2fn-3fn',
+                'iso-27002-2022-4-temas-93-controles',
+                'cobit-2019-governanca-vs-gestao-edm',
+                'revisao-caderno-de-erros-reta-final',
+              ]
+                .map((slug) => BLOG_ARTICLES.find((a) => a.slug === slug))
+                .filter((a): a is NonNullable<typeof a> => Boolean(a))
+                .map((article) => {
+                  const cat = BLOG_CATEGORIES[article.category];
+                  return (
+                    <a
+                      key={article.slug}
+                      href={`/blog/${article.slug}/`}
+                      onClick={(e) => {
+                        if (onSelectBlogArticle) {
+                          e.preventDefault();
+                          onSelectBlogArticle(article.slug);
+                        }
+                      }}
+                      className="group bg-slate-900/90 border border-slate-800 hover:border-indigo-500/40 rounded-2xl p-5 transition-colors flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-xs text-slate-400">
+                          <span className="font-semibold text-indigo-300">{cat.label}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{article.readingTime}</span>
+                        </div>
+                        <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors leading-snug">
+                          {article.title}
+                        </h3>
+                        <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                          {article.seo.description}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-400 group-hover:text-indigo-300">
+                        <span>Ler artigo completo</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  );
+                })}
+            </div>
+          </div>
+
+          {/* Metodologia Resumida (Conteúdo Educacional Estruturado) */}
+          <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-7 space-y-3">
+            <h2 className="text-lg sm:text-xl font-extrabold text-white">
+              Por que combinar leitura rápida, recordação ativa e prática de código funciona?
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Nos concursos públicos de Tecnologia da Informação (como TRFs, TREs, TCU, CGU, Receita Federal, Banco do Brasil, Caixa, Serpro e Dataprev), o maior desafio não é encontrar material — é reter centenas de conceitos de Engenharia de Software, Banco de Dados, Redes, Segurança da Informação, LGPD, ITIL 4 e COBIT 2019 até o dia da prova.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              No <strong>Flash Concurso TI</strong>, você aprende o conceito central nos artigos e cadernos teóricos, testa a memória imediatamente com flashcards de repetição espaçada (SRS) e fixa a sintaxe de SQL, Python, Java e JavaScript na digitação guiada. Todo o acervo é produzido de forma independente e atualizado continuamente para acompanhar o perfil de cobrança das bancas FGV, Cebraspe, FCC e Cesgranrio.
+            </p>
           </div>
 
           {/* Compact Career Link Row */}

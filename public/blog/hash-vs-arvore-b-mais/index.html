@@ -3,36 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hash vs Árvore B+: o macete pra não errar | Blog Flash Concurso TI</title>
-  <meta
-    name="description"
-    content="Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV."
-  />
-  <meta
-    name="keywords"
-    content="hash vs arvore b+, indice hash concurso, arvore b+ banco de dados, banco de dados concurso ti, indexacao sql fgv cebraspe"
-  />
+  <title>Hash vs Árvore B+: o macete pra não errar em concursos | Blog Flash Concurso TI</title>
+  <meta name="description" content="Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV." />
+  <meta name="keywords" content="hash vs arvore b+, indice hash concurso, arvore b+ banco de dados, banco de dados concurso ti, indexacao sql fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/" />
 
+  <!-- OpenGraph -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
   <meta property="og:title" content="Hash vs Árvore B+: o macete pra não errar" />
-  <meta
-    property="og:description"
-    content="EXATA = Hash / ENTRE ou ORDEM = Árvore. Tabela comparativa e questão comentada alternativa por alternativa para concursos de TI."
-  />
+  <meta property="og:description" content="Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV." />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/" />
+  <meta property="article:published_time" content="2026-12-01" />
+  <meta property="article:modified_time" content="2026-12-04" />
+  <meta property="article:author" content="Eduardo Lessa" />
 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hash vs Árvore B+: o macete pra não errar" />
+  <meta name="twitter:description" content="Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV." />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
   <script>
@@ -53,23 +60,41 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
 
+  <!-- Schema.org BlogPosting -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Hash vs Árvore B+: o macete pra não errar",
-    "description": "Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV.",
-    "inLanguage": "pt-BR",
-    "articleSection": "Banco de Dados & Redes",
-    "timeRequired": "PT5M",
-    "educationalLevel": "Intermediário",
-    "url": "https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Flash Concurso TI",
-      "url": "https://flashconcursoti.com.br/"
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hash vs Árvore B+: o macete pra não errar",
+  "description": "Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Banco de Dados & Redes",
+  "timeRequired": "PT5M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-04",
+  "keywords": "hash vs arvore b+, indice hash concurso, arvore b+ banco de dados, banco de dados concurso ti, indexacao sql fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.svg"
     }
   }
+}
   </script>
 
   <style>
@@ -149,7 +174,6 @@
       padding: 36px 20px 72px;
     }
 
-    /* Cabeçalho do Artigo */
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -169,9 +193,9 @@
     }
 
     .meta-cat {
-      background: #f0fdf4;
-      color: #16a34a;
-      border: 1px solid #bbf7d0;
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
     }
 
     .meta-time {
@@ -179,23 +203,50 @@
       color: #334155;
     }
 
-    .meta-level {
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
       background: #fef3c7;
       color: #92400e;
       border: 1px solid #fde68a;
     }
 
     h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
       font-weight: 800;
       color: var(--heading-blue);
       line-height: 1.18;
       letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
       margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
     }
 
     h2 {
-      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
       font-weight: 800;
       color: var(--heading-blue);
       letter-spacing: -0.015em;
@@ -206,7 +257,24 @@
     p {
       color: var(--text-main);
       margin-bottom: 16px;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
     }
 
     /* Box Amarelo de Macete */
@@ -229,20 +297,20 @@
     }
 
     .macete-text {
-      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
       font-weight: 800;
       color: var(--macete-text);
       margin: 0;
       line-height: 1.4;
     }
 
-    /* Seção Dúvida da Prova */
+    /* Box Intro / Dúvida da Prova */
     .doubt-box {
       background: #f8fafc;
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-box);
       padding: 22px 24px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .doubt-box h2 {
@@ -266,9 +334,9 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 600px;
+      min-width: 580px;
       text-align: left;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     thead th {
@@ -301,16 +369,6 @@
     .col-structure {
       font-weight: 800;
       color: var(--heading-blue);
-      white-space: nowrap;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #0f172a;
     }
 
     /* Questão Comentada */
@@ -337,7 +395,7 @@
     }
 
     .question-statement {
-      font-size: 1rem;
+      font-size: 0.99rem;
       font-weight: 500;
       color: #0f172a;
       margin-bottom: 20px;
@@ -393,11 +451,11 @@
       font-weight: 600;
       color: #0f172a;
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .option-comment {
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin: 0 0 0 38px;
       line-height: 1.55;
@@ -426,9 +484,16 @@
 
     .cta-green-box p {
       color: #166534;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 20px;
       font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .cta-green-btn {
@@ -443,7 +508,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       border-radius: var(--radius-box);
       box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
       transition: background-color 160ms ease, transform 160ms ease;
@@ -454,9 +519,73 @@
       transform: translateY(-1px);
     }
 
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    /* Card Sobre o Autor (E-E-A-T) */
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
     /* Artigos Relacionados */
     .related-section {
-      margin-top: 48px;
+      margin-top: 44px;
       padding-top: 32px;
       border-top: 1px solid var(--border-soft);
     }
@@ -492,27 +621,26 @@
     .mini-cat {
       font-size: 0.74rem;
       font-weight: 700;
-      color: #2563eb;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .mini-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--heading-blue);
       line-height: 1.35;
     }
 
     .mini-macete {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       margin: 0;
     }
 
     .article-footer {
       border-top: 1px solid var(--border-soft);
-      padding: 24px 20px;
+      padding: 26px 20px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -524,6 +652,10 @@
       font-weight: 600;
       text-decoration: none;
       margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
     }
 
     @media (min-width: 680px) {
@@ -543,33 +675,34 @@
 
   <main class="article-wrapper">
     <article>
-      <!-- Cabeçalho com categoria, tempo de leitura e nível -->
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
           <span class="meta-badge meta-time">5 min de leitura</span>
-          <span class="meta-badge meta-level">Intermediário</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
         </div>
         <h1>Hash vs Árvore B+: o macete pra não errar</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-04">Atualizado em 04/12/2026</time>
+        </div>
       </header>
 
-      <!-- Box de destaque amarelo com o macete -->
       <aside class="macete-box" aria-label="Macete de prova">
         <span class="macete-label">Macete pra não errar na prova</span>
         <p class="macete-text">EXATA = Hash / ENTRE ou ORDEM = Árvore</p>
       </aside>
 
-      <!-- Seção A dúvida da prova (1 parágrafo) -->
-      <section class="doubt-box" aria-labelledby="duvida-prova">
-        <h2 id="duvida-prova">A dúvida da prova</h2>
-        <p>
-          Em provas da FGV, Cebraspe e Cesgranrio, a pegadinha clássica de Bancos de Dados coloca duas consultas SQL lado a lado — uma com <code>WHERE cpf = '123'</code> e outra com <code>WHERE data BETWEEN '2025-01-01' AND '2025-12-31' ORDER BY data</code> — e pergunta qual índice o SGBD deve usar. Muita gente lembra que o índice Hash tem acesso em <strong>O(1)</strong> e marca Hash para tudo, esquecendo que a função de espalhamento embaralha as chaves nos buckets e destrói qualquer noção de ordem; por isso, sempre que aparecer intervalo (<code>BETWEEN</code>, <code>&gt;</code>, <code>&lt;</code>), prefixo (<code>LIKE 'TI%'</code>) ou ordenação (<code>ORDER BY</code>), a estrutura correta é a <strong>Árvore B+</strong>.
-        </p>
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">A dúvida da prova</h2>
+        <p>Em questões de Bancos de Dados da FGV e do Cebraspe, a pegadinha clássica não pede para você implementar um índice do zero: ela descreve uma consulta SQL com igualdade exata, faixa de datas ou ordenação e pergunta qual estrutura de índice entrega melhor desempenho. O candidato que tenta decorar dezenas de propriedades técnicas trava na hora H — mas basta olhar o operador do WHERE ou a presença de ORDER BY para matar a questão em segundos.</p>
       </section>
 
-      <!-- Tabela comparativa visual -->
+
+
       <section aria-labelledby="tabela-comparativa">
-        <h2 id="tabela-comparativa">Tabela Comparativa: Hash vs Árvore B+</h2>
+        <h2 id="tabela-comparativa">Comparativo direto: Índice Hash vs Índice Árvore B+</h2>
         <div class="table-container">
           <table>
             <thead>
@@ -583,63 +716,45 @@
             <tbody>
               <tr>
                 <td class="col-structure">Índice Hash</td>
-                <td>
-                  Aplica uma função matemática sobre a chave para calcular diretamente o endereço do bucket em tempo médio <strong>O(1)</strong>, sem manter as chaves ordenadas.
-                </td>
-                <td>
-                  Exclusivamente em buscas por <strong>igualdade exata</strong> (<code>=</code>) e junções por igualdade (hash join).
-                </td>
-                <td>
-                  <code>WHERE matricula = 4092</code> ou busca direta de CPF único em tabela transacional.
-                </td>
+                <td>Aplica uma função de espalhamento (hash) sobre a chave para calcular diretamente o endereço (bucket) em tempo médio O(1), sem manter as chaves ordenadas.</td>
+                <td>Consultas de busca por igualdade exata (=), como localizar um único CPF, matrícula ou chave primária específica.</td>
+                <td>WHERE cpf = &#39;123.456.789-00&#39; — a banca tenta confundir dizendo que Hash acelera BETWEEN ou ORDER BY (FALSO!).</td>
               </tr>
               <tr>
                 <td class="col-structure">Árvore B+</td>
-                <td>
-                  Árvore balanceada onde os nós internos guiam a busca em <strong>O(log n)</strong> e <strong>todas as chaves ficam ordenadas nos nós-folha encadeados</strong>.
-                </td>
-                <td>
-                  Consultas por <strong>intervalo</strong> (<code>BETWEEN</code>, <code>&gt;=</code>, <code>&lt;=</code>), <code>ORDER BY</code>, <code>MIN/MAX</code>, prefixo (<code>LIKE 'ANA%'</code>) e também igualdade.
-                </td>
-                <td>
-                  <code>WHERE salario BETWEEN 10000 AND 18000 ORDER BY salario</code>.
-                </td>
+                <td>Mantém todas as chaves ordenadas em uma árvore balanceada com os nós-folha encadeados em lista ligada, garantindo acesso em O(log n) e varredura sequencial rápida.</td>
+                <td>Consultas por intervalo (BETWEEN, &gt;, &lt;, &gt;=, &lt;=), ordenação (ORDER BY), agrupamento e busca por prefixo (LIKE &#39;TI%&#39;).</td>
+                <td>WHERE salario BETWEEN 12000 AND 20000 ORDER BY salario — estrutura padrão da maioria dos SGBDs relacionais.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Seção Questão Comentada -->
       <section aria-labelledby="questao-comentada">
         <h2 id="questao-comentada">Questão Comentada</h2>
         <div class="question-box">
           <span class="question-tag">Questão Autoral no Estilo FGV · Banco de Dados</span>
-          <p class="question-statement">
-            Um analista de bancos de dados precisa otimizar duas consultas críticas em um SGBD relacional de grande porte:<br />
-            <strong>Consulta 1:</strong> <code>SELECT nome FROM servidores WHERE cpf = '12345678900';</code><br />
-            <strong>Consulta 2:</strong> <code>SELECT nome, salario FROM servidores WHERE salario BETWEEN 12000 AND 20000 ORDER BY salario ASC;</code><br />
-            Considerando o funcionamento interno dos índices Hash e Árvore B+, assinale a alternativa correta:
-          </p>
+          <p class="question-statement">Um analista de TI precisa otimizar duas consultas críticas em um banco de dados PostgreSQL com 40 milhões de registros na tabela de pagamentos: a Consulta 1 filtra registros por igualdade exata na coluna codigo_transacao (WHERE codigo_transacao = &#39;TX99481&#39;), e a Consulta 2 extrai relatórios mensais filtrando por intervalo de datas e ordenando os resultados (WHERE data_pagamento BETWEEN &#39;2026-01-01&#39; AND &#39;2026-01-31&#39; ORDER BY data_pagamento). Considerando as características das estruturas de indexação Hash e Árvore B+, assinale a alternativa correta.</p>
 
           <ul class="options-list">
             <li class="option-card">
               <div class="option-header">
                 <span class="option-letter">A</span>
-                <p class="option-text">O índice Hash é o mais indicado para ambas as consultas, pois garante acesso em O(1) e mantém os buckets ordenados para a cláusula BETWEEN.</p>
+                <p class="option-text">O índice Hash deve ser aplicado à Consulta 2, pois a função de espalhamento mantém as datas contíguas em disco e acelera cláusulas BETWEEN e ORDER BY.</p>
               </div>
               <p class="option-comment">
-                <strong>Errada:</strong> A função Hash espalha as chaves de forma pseudoaleatória pelos buckets; ela NÃO preserva ordenação e, portanto, é ineficaz para <code>BETWEEN</code> e <code>ORDER BY</code>.
+                <strong>Errada:</strong> Incorreta. A função Hash espalha as chaves de forma pseudoaleatória pelos buckets justamente para evitar colisões; ela NÃO preserva ordenação e, portanto, é ineficaz para BETWEEN e ORDER BY.
               </p>
             </li>
 
             <li class="option-card is-correct">
               <div class="option-header">
                 <span class="option-letter">B</span>
-                <p class="option-text">O índice Hash atende com máxima eficiência à Consulta 1 (busca por igualdade exata), enquanto a Árvore B+ é a estrutura indicada para a Consulta 2 (intervalo e ordenação).</p>
+                <p class="option-text">O índice Hash atende com máxima eficiência à Consulta 1 (busca por igualdade exata), enquanto a Árvore B+ é a estrutura indicada para a Consulta 2 (busca por intervalo e ordenação).</p>
               </div>
               <p class="option-comment">
-                <strong>Gabarito (Correta):</strong> Igualdade exata (<code>=</code>) aproveita o acesso direto O(1) do Hash; já intervalos (<code>BETWEEN</code>) e ordenação (<code>ORDER BY</code>) dependem das chaves ordenadas e das folhas encadeadas da Árvore B+.
+                <strong>Gabarito (Correta):</strong> Correta! Igualdade exata (=) aproveita o acesso direto O(1) do Hash; já intervalos (BETWEEN) e ordenação (ORDER BY) dependem das chaves ordenadas e das folhas encadeadas da Árvore B+.
               </p>
             </li>
 
@@ -649,52 +764,63 @@
                 <p class="option-text">A Árvore B+ só consegue responder a consultas por faixa de valores, sendo incapaz de executar buscas por igualdade exata como a da Consulta 1.</p>
               </div>
               <p class="option-comment">
-                <strong>Errada:</strong> A Árvore B+ também responde muito bem a buscas por igualdade exata em O(log n) — por isso é o índice padrão dos SGBDs. A limitação é do Hash, que só serve para igualdade.
+                <strong>Errada:</strong> Incorreta. A Árvore B+ também responde muito bem a buscas por igualdade exata em O(log n) — por isso é o índice padrão dos SGBDs. A diferença é que o Hash é especializado exclusivamente em igualdade.
               </p>
             </li>
 
             <li class="option-card">
               <div class="option-header">
                 <span class="option-letter">D</span>
-                <p class="option-text">Na Árvore B+, os ponteiros para os registros de dados ficam distribuídos nos nós internos e não há encadeamento entre os nós-folha.</p>
+                <p class="option-text">Na Árvore B+, os ponteiros para os registros de dados ficam distribuídos nos nós internos e não há encadeamento entre os nós-folha, exigindo retorno constante à raiz em consultas BETWEEN.</p>
               </div>
               <p class="option-comment">
-                <strong>Errada:</strong> Essa é a pegadinha entre Árvore B e Árvore B+: na Árvore B+, todas as chaves e ponteiros para dados ficam nos nós-folha, que são encadeados sequencialmente para varreduras rápidas de faixa.
+                <strong>Errada:</strong> Incorreta. Essa é a confusão clássica entre Árvore B e Árvore B+: na Árvore B+, todas as chaves e ponteiros de dados ficam nos nós-folha, que são ligados sequencialmente entre si para varreduras rápidas de intervalo.
               </p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- Box final verde com botão CTA -->
-      <section class="cta-green-box" aria-label="Chamada para treino de digitação">
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
         <h2>Fixe o conceito praticando agora</h2>
-        <p>
-          Viu igualdade pura (<code>=</code>)? Pense em Hash. Viu faixa (<code>BETWEEN</code>, <code>&gt;</code>, <code>&lt;</code>) ou <code>ORDER BY</code>? Vá de Árvore B+. Agora fixe comandos SQL e conceitos digitando na prática!
-        </p>
-        <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-          Treinar isso agora na Digitação →
-        </a>
+        <p>Viu operador de igualdade pura? Pense em Hash. Viu faixa (BETWEEN, &gt;, &lt;), prefixo ou ORDER BY? Vá de Árvore B+ sem hesitar.</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
       </section>
 
-      <!-- Artigos relacionados com 3 mini-cards -->
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
       <section class="related-section" aria-labelledby="artigos-relacionados">
         <h2 id="artigos-relacionados">Artigos relacionados</h2>
         <div class="related-grid">
           <a href="/blog/7-principios-da-lgpd/" class="mini-card">
-            <span class="mini-cat">LGPD &amp; Segurança</span>
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
             <span class="mini-title">7 Princípios da LGPD com exemplos de prova</span>
             <p class="mini-macete">Macete: Finalidade é o porquê</p>
           </a>
 
-          <a href="/blog/list-vs-set-vs-map-java" class="mini-card">
-            <span class="mini-cat" style="color:#ea580c;">Java / Python / Lógica</span>
+          <a href="/blog/list-vs-set-vs-map-java/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
             <span class="mini-title">List vs Set vs Map em Java</span>
             <p class="mini-macete">Macete: Não pode repetir = Set</p>
           </a>
 
-          <a href="/blog/python-list-dict-try-except" class="mini-card">
-            <span class="mini-cat" style="color:#ea580c;">Java / Python / Lógica</span>
+          <a href="/blog/python-list-dict-try-except/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
             <span class="mini-title">Python: List, Dict e Try/Except</span>
             <p class="mini-macete">Macete: finally SEMPRE executa</p>
           </a>
@@ -709,7 +835,10 @@
       <a href="/blog/">Blog</a>
       <a href="/flashcards">Flashcards</a>
       <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
       <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
     </p>
   </footer>
 </body>

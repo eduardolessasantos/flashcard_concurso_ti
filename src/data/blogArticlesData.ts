@@ -7,6 +7,18 @@ import imgPythonExcecoes from '../assets/images/blog_python_excecoes_17962395304
 import imgEstrategiaCiclo from '../assets/images/blog_estrategia_ciclo_1796262132843.jpg';
 import imgNucleoDuroTi from '../assets/images/blog_nucleo_duro_ti_1796262135358.jpg';
 import imgRevisaoRetaFinal from '../assets/images/blog_revisao_reta_final_1796262136435.jpg';
+import imgNormalizacaoBd from '../assets/images/blog_normalizacao_bd_1796417526211.jpg';
+import imgAcidIsolamento from '../assets/images/blog_acid_isolamento_1796417525208.jpg';
+import imgIso27002 from '../assets/images/blog_iso_27002_1796417527751.jpg';
+import imgCriptografiaChaves from '../assets/images/blog_criptografia_chaves_1796417526059.jpg';
+import imgCobit2019 from '../assets/images/blog_cobit_2019_1796417526371.jpg';
+import imgOsiTcpIp from '../assets/images/blog_osi_tcpip_1796417526983.jpg';
+
+export const BLOG_AUTHOR = {
+  name: 'Eduardo Lessa',
+  role: 'Engenheiro de Software & Especialista em Concursos de TI',
+  bio: 'Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).',
+};
 
 export type BlogCategoryId = 'estrategia' | 'lgpd' | 'bd' | 'code' | 'itil';
 
@@ -80,6 +92,8 @@ export interface BlogArticle {
   category: BlogCategoryId;
   readingTime: string;
   level: 'Básico' | 'Intermediário';
+  publishedAt?: string;
+  updatedAt?: string;
   title: string;
   cardMacete: string;
   articleMacete: string;
@@ -1028,7 +1042,717 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       ],
     },
   },
+  {
+    slug: 'normalizacao-banco-de-dados-1fn-2fn-3fn',
+    category: 'bd',
+    readingTime: '6 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério',
+    cardMacete: '1FN = atômico / 2FN = sem parcial / 3FN = sem transitiva',
+    articleMacete: '1FN = só valores atômicos / 2FN = depende da chave TODA / 3FN = depende SÓ da chave (sem transitiva)',
+    image: imgNormalizacaoBd,
+    imageAlt:
+      'Ilustração flat design de tabelas relacionais conectadas por chaves primárias ilustrando normalização de banco de dados',
+    introHeading: 'Por que normalização cai em quase toda prova de Banco de Dados',
+    introParagraphs: [
+      'A normalização de bancos de dados relacionais é um dos temas com maior taxa de cobrança em concursos para Analista de TI, Auditor Fiscal e Desenvolvedor. O motivo é simples: as bancas conseguem avaliar, em uma única tabela de 4 colunas, se o candidato entende redundância, anomalias de inserção/atualização/exclusão e dependências funcionais.',
+      'O erro mais frequente na prova é tentar decorar definições acadêmicas longas e travar quando a FGV ou o Cebraspe apresentam uma tabela real (como Pedido, Matrícula ou NotaFiscal) perguntando qual forma normal foi violada. A boa notícia é que existe um filtro sequencial de três perguntas rápidas que resolve quase todas as questões.',
+    ],
+    sections: [
+      {
+        heading: 'O teste rápido das 3 Formas Normais + BCNF',
+        paragraphs: [
+          'Lembre que as formas normais são cumulativas: para uma tabela estar na 3FN, ela obrigatoriamente já precisa respeitar a 1FN e a 2FN. Na hora da prova, verifique sempre na ordem:',
+        ],
+        bullets: [
+          {
+            label: '1ª Forma Normal (1FN — Atomicidade)',
+            text: 'Cada célula da tabela deve guardar apenas um valor indivisível (atômico). Se uma coluna "Telefones" guarda "21-9999, 21-8888" ou existe um grupo repetitivo ("Tel1, Tel2, Tel3"), a 1FN foi violada.',
+          },
+          {
+            label: '2ª Forma Normal (2FN — Sem Dependência Parcial)',
+            text: 'Só faz sentido verificar violação da 2FN quando a chave primária é COMPOSTA (ex: ID_Pedido + ID_Produto). Se um atributo não-chave depende apenas de parte dessa chave (como Nome_Produto dependendo só de ID_Produto), há dependência parcial e violação da 2FN.',
+          },
+          {
+            label: '3ª Forma Normal (3FN — Sem Dependência Transitiva)',
+            text: 'Nenhum atributo não-chave pode depender de outro atributo não-chave. Exemplo clássico: na tabela Servidor(Matricula, Cod_Cargo, Nome_Cargo), Nome_Cargo depende de Cod_Cargo (que não é chave). Isso é dependência transitiva e viola a 3FN.',
+          },
+          {
+            label: 'Forma Normal de Boyce-Codd (BCNF)',
+            text: 'É um refinamento mais rígido da 3FN: todo determinante (lado esquerdo de uma dependência funcional não trivial) precisa ser uma superchave (ou chave candidata).',
+          },
+        ],
+      },
+      {
+        heading: 'Quando desnormalizar cai na prova',
+        paragraphs: [
+          'Cebraspe e FGV também cobram o outro lado da moeda: normalizar reduz redundância e protege contra anomalias de escrita (ideal em sistemas transacionais OLTP), mas aumenta a quantidade de JOINs nas consultas. Por isso, em Data Warehouses (OLAP), é comum desnormalizar propositalmente — como ocorre no Esquema Estrela (Star Schema) — para acelerar leituras analíticas.',
+        ],
+      },
+    ],
+    tableTitle: 'Resumo comparativo: 1FN, 2FN, 3FN e BCNF para revisão rápida',
+    tableHeaders: ['Forma Normal', 'O que elimina', 'Pergunta-chave na prova', 'Exemplo clássico de violação'],
+    tableRows: [
+      [
+        '1FN',
+        'Atributos multivalorados, compostos e grupos repetitivos.',
+        'Todos os campos guardam um único valor atômico?',
+        'Coluna "Habilidades" armazenando "Java, Python, SQL" na mesma célula.',
+      ],
+      [
+        '2FN',
+        'Dependência funcional parcial (exige estar na 1FN).',
+        'A chave é composta e algum campo depende só de parte dela?',
+        'ItemPedido(ID_Pedido, ID_Prod, Nome_Prod): Nome_Prod depende só de ID_Prod.',
+      ],
+      [
+        '3FN',
+        'Dependência funcional transitiva (exige estar na 2FN).',
+        'Um campo não-chave determina outro campo não-chave?',
+        'Cliente(CPF, CEP, Cidade): Cidade depende de CEP, e não diretamente do CPF.',
+      ],
+      [
+        'BCNF',
+        'Determinantes que não sejam superchaves (versão mais restrita da 3FN).',
+        'Em toda dependência X -> Y não trivial, X é superchave?',
+        'Tabela com múltiplas chaves candidatas sobrepostas onde um atributo não-chave determina parte de uma chave.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Modelagem & Normalização',
+    questionStatement:
+      'Considere a relação Emprestimo(ID_Emprestimo, CPF_Servidor, Nome_Servidor, Data_Retirada), cuja chave primária é exclusivamente o atributo simples ID_Emprestimo. Todos os atributos possuem valores atômicos e cada CPF_Servidor identifica unicamente um Nome_Servidor. Sobre o nível de normalização dessa tabela, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'A tabela viola a 1ª Forma Normal (1FN), pois possui um atributo identificador numérico junto a campos textuais.',
+        correta: false,
+        explicacao:
+          'Incorreta. A 1FN exige apenas valores atômicos (sem atributos multivalorados ou grupos repetitivos), o que o enunciado confirma estar atendido.',
+      },
+      {
+        letra: 'B',
+        texto: 'A tabela viola a 2ª Forma Normal (2FN), pois Nome_Servidor possui dependência funcional parcial em relação à chave primária.',
+        correta: false,
+        explicacao:
+          'Incorreta! Pegadinha clássica: a chave primária é SIMPLES (apenas ID_Emprestimo). Toda tabela em 1FN com chave primária simples já está automaticamente na 2FN, pois não existe dependência parcial sem chave composta.',
+      },
+      {
+        letra: 'C',
+        texto: 'A tabela está na 2ª Forma Normal (2FN), mas viola a 3ª Forma Normal (3FN) devido à dependência transitiva entre ID_Emprestimo -> CPF_Servidor -> Nome_Servidor.',
+        correta: true,
+        explicacao:
+          'Correta! Como a chave é simples e os valores são atômicos, ela atende à 1FN e à 2FN; porém Nome_Servidor depende de CPF_Servidor (um atributo não-chave), caracterizando dependência transitiva e violação da 3FN.',
+      },
+      {
+        letra: 'D',
+        texto: 'A tabela já está na Forma Normal de Boyce-Codd (BCNF), pois cada empréstimo tem apenas um identificador único.',
+        correta: false,
+        explicacao:
+          'Incorreta. Como viola a 3FN (CPF_Servidor determina Nome_Servidor sem ser superchave), ela tampouco atende à BCNF.',
+      },
+    ],
+    conclusionText:
+      'Antes de marcar 2FN na prova, cheque se a chave primária é composta. Chave simples em 1FN já está na 2FN; se um campo não-chave determina outro, o erro é na 3FN.',
+    relatedSlugs: [
+      'hash-vs-arvore-b-mais',
+      'propriedades-acid-niveis-isolamento-sql',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+    ],
+    seo: {
+      title: 'Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) | Resumo',
+      description:
+        'Domine 1FN, 2FN, 3FN e BCNF para concursos de TI com macete rápido, tabela comparativa e questão comentada estilo FGV sobre dependência transitiva.',
+      keywords: [
+        'normalizacao banco de dados concurso',
+        '1fn 2fn 3fn bcnf resumo',
+        'dependencia parcial e transitiva',
+        'banco de dados fgv cebraspe',
+        'formas normais sql concurso ti',
+      ],
+    },
+  },
+  {
+    slug: 'propriedades-acid-niveis-isolamento-sql',
+    category: 'bd',
+    readingTime: '6 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'Transações ACID e Níveis de Isolamento SQL: guia de prova',
+    cardMacete: 'Dirty → Non-Repeatable → Phantom',
+    articleMacete: 'ACID garante integridade; na escada ANSI SQL, cada nível bloqueia mais 1 fenômeno (Leitura Suja → Não Repetível → Fantasma)',
+    image: imgAcidIsolamento,
+    imageAlt:
+      'Ilustração flat design de banco de dados protegido por cadeados e ícones atômicos representando transações ACID',
+    introHeading: 'Onde as bancas derrubam candidatos em transações SQL',
+    introParagraphs: [
+      'Quase todo concurseiro de TI conhece de cor o significado da sigla ACID (Atomicidade, Consistência, Isolamento e Durabilidade). Justamente por isso, FGV, Cebraspe e Cesgranrio foram além: hoje as questões cobram qual módulo do SGBD garante cada propriedade e, principalmente, qual nível de isolamento ANSI SQL bloqueia leitura suja, leitura não repetível e leitura fantasma.',
+      'Visualizar os níveis de isolamento como uma escada de quatro degraus resolve o assunto de uma vez por todas: quanto mais alto você sobe na escada, maior a consistência e menor a concorrência (mais bloqueios e menor desempenho em paralelo).',
+    ],
+    sections: [
+      {
+        heading: 'As 4 propriedades ACID sem confusão',
+        paragraphs: [
+          'Use o exemplo clássico de uma transferência bancária de R$ 500 da conta A para a conta B para nunca inverter Atomicidade e Durabilidade:',
+        ],
+        bullets: [
+          {
+            label: 'Atomicidade ("tudo ou nada")',
+            text: 'Ou o débito em A e o crédito em B acontecem juntos, ou a transação sofre ROLLBACK completo em caso de falha. Garantida pelo gerenciador de recuperação/transações via log (UNDO).',
+          },
+          {
+            label: 'Consistência',
+            text: 'A transação leva o banco de um estado válido a outro estado válido, respeitando restrições de integridade (chaves, CHECK, triggers e regras de negócio).',
+          },
+          {
+            label: 'Isolamento',
+            text: 'Transações concorrentes não devem interferir indevidamente umas nas outras, produzindo resultado equivalente a uma execução serial. Garantido pelo controle de concorrência (locks / MVCC).',
+          },
+          {
+            label: 'Durabilidade',
+            text: 'Após o COMMIT confirmado, as alterações persistem permanentemente mesmo que falte energia ou o servidor reinicie logo em seguida (log REDO / write-ahead logging).',
+          },
+        ],
+      },
+      {
+        heading: 'Os 3 fenômenos de concorrência do padrão ANSI SQL',
+        paragraphs: [
+          'Antes de decorar a tabela de isolamento, entenda a diferença exata entre os três problemas de leitura concorrente:',
+        ],
+        bullets: [
+          {
+            label: 'Leitura Suja (Dirty Read)',
+            text: 'Uma transação lê dados modificados por outra transação que ainda NÃO fez COMMIT (e pode sofrer ROLLBACK depois).',
+          },
+          {
+            label: 'Leitura Não Repetível (Non-Repeatable Read)',
+            text: 'A mesma transação lê a mesma linha duas vezes e encontra valores diferentes porque outra transação alterou (UPDATE) ou apagou (DELETE) aquela linha e fez COMMIT no intervalo.',
+          },
+          {
+            label: 'Leitura Fantasma (Phantom Read)',
+            text: 'A mesma transação executa duas vezes uma consulta com filtro (ex: WHERE salario > 10000) e aparecem novas linhas inseridas (INSERT com COMMIT) por outra transação no meio do caminho.',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Escada dos 4 Níveis de Isolamento ANSI SQL',
+    tableHeaders: ['Nível de Isolamento', 'Leitura Suja', 'Leitura Não Repetível', 'Leitura Fantasma'],
+    tableRows: [
+      ['1. READ UNCOMMITTED', 'Pode ocorrer', 'Pode ocorrer', 'Pode ocorrer'],
+      ['2. READ COMMITTED', 'Bloqueada', 'Pode ocorrer', 'Pode ocorrer'],
+      ['3. REPEATABLE READ', 'Bloqueada', 'Bloqueada', 'Pode ocorrer (no padrão ANSI)'],
+      ['4. SERIALIZABLE', 'Bloqueada', 'Bloqueada', 'Bloqueada'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo Cebraspe / FGV · Transações SQL',
+    questionStatement:
+      'Em um SGBD relacional compatível com o padrão ANSI SQL-92, uma aplicação financeira precisa impedir que transações leiam alterações ainda não confirmadas (dirty read) e também garantir que, ao ler um mesmo registro duas vezes dentro da mesma transação, o valor não mude por UPDATE concorrente (non-repeatable read), aceitando ainda eventual risco de linhas fantasmas para preservar melhor concorrência. O nível de isolamento mínimo que atende exatamente a esse requisito é:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'READ UNCOMMITTED.',
+        correta: false,
+        explicacao:
+          'Incorreta. READ UNCOMMITTED é o nível mais permissivo e permite os três fenômenos, inclusive leitura suja.',
+      },
+      {
+        letra: 'B',
+        texto: 'READ COMMITTED.',
+        correta: false,
+        explicacao:
+          'Incorreta. READ COMMITTED bloqueia apenas a leitura suja, mas ainda permite leitura não repetível e leitura fantasma.',
+      },
+      {
+        letra: 'C',
+        texto: 'REPEATABLE READ.',
+        correta: true,
+        explicacao:
+          'Correta! Na escada ANSI SQL, REPEATABLE READ bloqueia leitura suja e leitura não repetível, sendo o nível mínimo exato antes de SERIALIZABLE.',
+      },
+      {
+        letra: 'D',
+        texto: 'SERIALIZABLE.',
+        correta: false,
+        explicacao:
+          'Incorreta porque o enunciado pede o nível MÍNIMO que ainda aceita linhas fantasmas para preservar melhor concorrência; SERIALIZABLE bloqueia também fantasmas com maior custo de concorrência.',
+      },
+    ],
+    conclusionText:
+      'Desenhou a escada mental (Uncommitted -> Committed -> Repeatable -> Serializable) eliminando um fenômeno por degrau? Você acerta qualquer questão de isolamento SQL.',
+    relatedSlugs: [
+      'normalizacao-banco-de-dados-1fn-2fn-3fn',
+      'hash-vs-arvore-b-mais',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+    ],
+    seo: {
+      title: 'ACID e Níveis de Isolamento SQL: Tabela e Macete para Provas',
+      description:
+        'Domine propriedades ACID, dirty read, non-repeatable read, phantom read e a tabela ANSI SQL de níveis de isolamento para concursos de TI.',
+      keywords: [
+        'propriedades acid concurso',
+        'niveis de isolamento sql',
+        'dirty read phantom read resumo',
+        'read committed repeatable read serializable',
+        'banco de dados transacoes fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'iso-27002-2022-4-temas-93-controles',
+    category: 'lgpd',
+    readingTime: '6 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles',
+    cardMacete: '4 temas (OPFT) e 93 controles (11 novos)',
+    articleMacete: 'ISO 27002:2022 = 4 temas (Organizacionais, Pessoas, Físicos e Tecnológicos) + 93 controles (11 novos) + 5 atributos',
+    image: imgIso27002,
+    imageAlt:
+      'Ilustração flat design de escudo azul dividido em quatro quadrantes representando os quatro temas da ISO 27002:2022',
+    introHeading: 'A mudança da ISO 27002 que virou questão obrigatória',
+    introParagraphs: [
+      'Se você estudou por apostilas antigas, cuidado redobrado: a versão 2013 da norma ABNT NBR ISO/IEC 27002 possuía 14 seções e 114 controles. Com a atualização de 2022, a estrutura foi completamente reorganizada para apenas 4 grandes temas e 93 controles — e as bancas adoram testar quem ficou preso aos números antigos.',
+      'Outro detalhe crucial para provas de Segurança da Informação é não confundir a ISO/IEC 27001 com a ISO/IEC 27002: a 27001 define os requisitos certificáveis de um Sistema de Gestão de Segurança da Informação (SGSI), enquanto a 27002 é um código de prática (guia de referência de controles) — logo, uma organização se certifica na 27001, e não na 27002.',
+    ],
+    sections: [
+      {
+        heading: 'Os 4 temas da ISO/IEC 27002:2022 (OPFT)',
+        paragraphs: [
+          'Memorize a sigla OPFT junto com a distribuição exata dos 93 controles (sendo 11 controles novos, como Inteligência de Ameaças, Segurança da Informação para Uso de Serviços em Nuvem, Mascaramento de Dados e Codificação Segura):',
+        ],
+        bullets: [
+          {
+            label: 'Controles Organizacionais (Seção 5 — 37 controles)',
+            text: 'Maior bloco da norma. Cobre políticas de segurança, papéis e responsabilidades, gestão de ativos, inteligência de ameaças, uso seguro de nuvem e gestão de incidentes.',
+          },
+          {
+            label: 'Controles de Pessoas (Seção 6 — 8 controles)',
+            text: 'Menor bloco da norma. Trata de seleção pré-contratação, conscientização e treinamento, processo disciplinar e trabalho remoto.',
+          },
+          {
+            label: 'Controles Físicos (Seção 7 — 14 controles)',
+            text: 'Abrange perímetros de segurança física, monitoramento físico, proteção contra ameaças ambientais, cabeamento e descarte seguro de equipamentos.',
+          },
+          {
+            label: 'Controles Tecnológicos (Seção 8 — 34 controles)',
+            text: 'Reúne dispositivos de usuário final, privilégios de acesso, proteção contra malware, gestão de vulnerabilidades técnicas, backup, registro de logs, criptografia, mascaramento de dados e codificação segura.',
+          },
+        ],
+      },
+      {
+        heading: 'Novidade de prova: os 5 atributos de classificação',
+        paragraphs: [
+          'Além dos 4 temas, a ISO 27002:2022 introduziu 5 atributos para filtrar e agrupar controles conforme a necessidade da organização: Tipo de Controle (Preventivo, Detectivo, Corretivo), Propriedades de Segurança da Informação (Confidencialidade, Integridade, Disponibilidade), Conceitos de Cibersegurança (Identificar, Proteger, Detectar, Responder, Recuperar), Capacidades Operacionais e Domínios de Segurança.',
+        ],
+      },
+    ],
+    tableTitle: 'Comparativo: ISO/IEC 27002:2013 vs ISO/IEC 27002:2022',
+    tableHeaders: ['Aspecto', 'Versão 2013 (Antiga)', 'Versão 2022 (Atual)', 'Pegadinha de prova'],
+    tableRows: [
+      ['Estrutura principal', '14 seções (domínios)', '4 temas (OPFT)', 'Cebraspe afirma que a versão 2022 manteve 14 domínios (ERRADO).'],
+      ['Total de controles', '114 controles', '93 controles (11 novos)', 'Não houve "eliminação" de segurança; vários controles foram fundidos.'],
+      ['Atributos de filtragem', 'Não existiam', '5 atributos (Tipo, CID, Ciber, Operacional, Domínio)', 'Cobrança dos 3 tipos de controle: Preventivo, Detectivo e Corretivo.'],
+      ['Certificação', 'Não certificável (guia)', 'Não certificável (guia)', 'Quem certifica o SGSI é a ISO/IEC 27001, nunca a 27002.'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Segurança da Informação (ISO 27002:2022)',
+    questionStatement:
+      'A respeito da estrutura e finalidade da norma ABNT NBR ISO/IEC 27002:2022, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'A norma estabelece requisitos obrigatórios para auditoria e certificação formal de um Sistema de Gestão de Segurança da Informação (SGSI), substituindo a ISO/IEC 27001.',
+        correta: false,
+        explicacao:
+          'Incorreta. A ISO/IEC 27002 é um guia de referência de controles e não é certificável; a norma de requisitos certificáveis do SGSI continua sendo a ISO/IEC 27001.',
+      },
+      {
+        letra: 'B',
+        texto: 'A versão 2022 reorganizou o catálogo em 4 temas (Organizacionais, Pessoas, Físicos e Tecnológicos), totalizando 93 controles e introduzindo atributos de classificação.',
+        correta: true,
+        explicacao:
+          'Correta! Essa é exatamente a estrutura oficial da ISO/IEC 27002:2022: 4 temas (37 + 8 + 14 + 34 = 93 controles), incluindo 11 novos controles e 5 atributos.',
+      },
+      {
+        letra: 'C',
+        texto: 'Os controles de Pessoas concentram a maior parte da norma, com 37 controles, enquanto os controles Organizacionais possuem apenas 8 controles.',
+        correta: false,
+        explicacao:
+          'Incorreta — os números foram invertidos! Organizacionais tem 37 controles (maior bloco) e Pessoas tem 8 controles (menor bloco).',
+      },
+      {
+        letra: 'D',
+        texto: 'O atributo "Tipo de Controle" classifica os controles exclusivamente em Públicos, Privados e Híbridos.',
+        correta: false,
+        explicacao:
+          'Incorreta. Na ISO 27002:2022, o atributo Tipo de Controle classifica os controles em Preventivo, Detectivo e Corretivo.',
+      },
+    ],
+    conclusionText:
+      'Guardou OPFT (37 Organizacionais, 8 Pessoas, 14 Físicos, 34 Tecnológicos = 93 controles) e que certificação é na 27001? Esse é ponto rápido garantido na sua prova.',
+    relatedSlugs: [
+      '7-principios-da-lgpd',
+      'criptografia-simetrica-assimetrica-assinatura-digital',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+    ],
+    seo: {
+      title: 'ISO/IEC 27002:2022 para Concursos: 4 Temas e 93 Controles',
+      description:
+        'Resumo direto da ABNT NBR ISO/IEC 27002:2022 para concursos de TI: os 4 temas (OPFT), 93 controles, 5 atributos, tabela comparativa e questão estilo FGV.',
+      keywords: [
+        'iso 27002 2022 concurso',
+        '4 temas 93 controles iso 27002',
+        'diferenca iso 27001 e 27002',
+        'seguranca da informacao fgv cebraspe',
+        'atributos iso 27002 resumo',
+      ],
+    },
+  },
+  {
+    slug: 'criptografia-simetrica-assimetrica-assinatura-digital',
+    category: 'lgpd',
+    readingTime: '6 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'Criptografia Simétrica, Assimétrica e Assinatura Digital para provas',
+    cardMacete: 'Assinar = chave PRIVADA de quem envia',
+    articleMacete: 'Confidencialidade = chave PÚBLICA do destinatário / Assinatura Digital = chave PRIVADA do remetente sobre o HASH',
+    image: imgCriptografiaChaves,
+    imageAlt:
+      'Ilustração flat design de chaves criptográficas dourada e ciano ao lado de documento com selo de assinatura digital',
+    introHeading: 'A troca de chaves que mais faz candidatos perderem pontos',
+    introParagraphs: [
+      'Criptografia e Assinatura Digital estão entre os temas mais recorrentes em provas de Segurança da Informação da FGV, Cebraspe e Cesgranrio. Quase toda questão gira em torno de uma única pegadinha: trocar a chave pública pela chave privada ou trocar o dono da chave (remetente vs destinatário).',
+      'Se você fixar quem precisa manter o segredo em cada operação, nunca mais vai errar: para esconder o conteúdo de todo mundo menos de Maria (confidencialidade), cifre com a chave pública de Maria (só a privada dela abre). Para provar que foi João quem assinou (assinatura digital), João cifra o resumo hash com a chave privada dele (qualquer um confere com a pública de João).',
+    ],
+    sections: [
+      {
+        heading: 'Simétrica, Assimétrica e Hash: o papel de cada uma',
+        paragraphs: [
+          'Em sistemas reais como HTTPS/TLS e certificados ICP-Brasil, esses três mecanismos trabalham juntos porque cada um resolve um problema diferente:',
+        ],
+        bullets: [
+          {
+            label: 'Criptografia Simétrica (AES, 3DES, ChaCha20)',
+            text: 'Usa a MESMA chave secreta para cifrar e decifrar. É muito rápida e ideal para grandes volumes de dados, mas exige um canal seguro para combinar/distribuir a chave.',
+          },
+          {
+            label: 'Criptografia Assimétrica (RSA, ECC, Diffie-Hellman)',
+            text: 'Usa um par matematicamente ligado: chave pública (divulgada livremente) e chave privada (guardada em sigilo). É mais lenta, mas resolve a distribuição de chaves e permite assinatura digital.',
+          },
+          {
+            label: 'Função Hash (SHA-256, SHA-3)',
+            text: 'Gera um resumo criptográfico de tamanho fixo em sentido único (irreversível). Serve para verificar INTEGRIDADE — qualquer bit alterado muda completamente o hash. Atenção: hash NÃO é criptografia reversível!',
+          },
+        ],
+      },
+      {
+        heading: 'O que a Assinatura Digital garante (e o que NÃO garante)',
+        paragraphs: [
+          'A assinatura digital é criada aplicando a chave privada do remetente sobre o hash da mensagem. Ela garante exatamente três propriedades: Autenticidade (quem enviou), Integridade (não foi alterada) e Não Repúdio / Irretratabilidade (o autor não pode negar que assinou). Pegadinha campeã de prova: a assinatura digital, por si só, NÃO garante Confidencialidade — o documento pode trafegar legível, apenas assinado!',
+        ],
+      },
+    ],
+    tableTitle: 'Tabela de bolso: Simétrica vs Assimétrica vs Assinatura Digital',
+    tableHeaders: ['Mecanismo', 'Chave usada', 'Principais algoritmos', 'Propriedades garantidas'],
+    tableRows: [
+      ['Criptografia Simétrica', '1 chave secreta compartilhada', 'AES, ChaCha20, 3DES', 'Confidencialidade com alto desempenho.'],
+      ['Criptografia Assimétrica (Sigilo)', 'Pública do destinatário cifra; Privada do destinatário decifra', 'RSA, ECC (Curvas Elípticas)', 'Confidencialidade sem troca prévia de segredo.'],
+      ['Função Hash', 'Nenhuma chave (unidirecional)', 'SHA-256, SHA-3 (MD5/SHA-1 obsoletos)', 'Integridade da mensagem.'],
+      ['Assinatura Digital', 'Privada do remetente assina o hash; Pública do remetente verifica', 'RSA + SHA-256, ECDSA (ICP-Brasil)', 'Autenticidade, Integridade e Não Repúdio (NÃO sigilo).'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Criptografia & ICP-Brasil',
+    questionStatement:
+      'Ana precisa enviar um parecer técnico oficial para Bruno garantindo que o documento seja autêntico, íntegro e que Ana não possa negar posteriormente sua autoria, sem exigir que o texto trafegue sigiloso. Para assinar digitalmente o parecer segundo o padrão de chaves públicas (ICP-Brasil), Ana deve:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'Cifrar o parecer inteiro com a chave pública de Bruno, garantindo assim autenticidade e não repúdio.',
+        correta: false,
+        explicacao:
+          'Incorreta. Cifrar com a chave pública de Bruno garante confidencialidade para Bruno, mas qualquer pessoa conhece a chave pública dele — logo isso não prova que foi Ana quem enviou.',
+      },
+      {
+        letra: 'B',
+        texto: 'Calcular o resumo criptográfico (hash) do parecer e cifrar esse hash utilizando a sua própria chave privada (de Ana).',
+        correta: true,
+        explicacao:
+          'Correta! Na assinatura digital, calcula-se o hash do documento e cifra-se esse resumo com a chave privada do remetente (Ana); Bruno validará usando a chave pública de Ana.',
+      },
+      {
+        letra: 'C',
+        texto: 'Aplicar o algoritmo simétrico AES sobre o parecer usando a chave privada de Bruno e enviar a chave em anexo.',
+        correta: false,
+        explicacao:
+          'Incorreta. AES é simétrico (não usa par pública/privada), Ana jamais tem acesso à chave privada de Bruno e enviar chave secreta em anexo quebra toda a segurança.',
+      },
+      {
+        letra: 'D',
+        texto: 'Calcular o hash SHA-256 do parecer e cifrá-lo com a chave pública de Ana, impedindo que terceiros leiam o documento.',
+        correta: false,
+        explicacao:
+          'Incorreta em dois pontos: assinatura usa a chave PRIVADA de Ana (não a pública) e assinatura digital não provê confidencialidade ao texto original.',
+      },
+    ],
+    conclusionText:
+      'Fixou a regra de ouro? Sigilo usa a pública de quem RECEBE; assinatura usa a privada de quem ENVIA sobre o hash — e assinatura sozinha não dá confidencialidade.',
+    relatedSlugs: [
+      'iso-27002-2022-4-temas-93-controles',
+      '7-principios-da-lgpd',
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
+    ],
+    seo: {
+      title: 'Criptografia Simétrica, Assimétrica e Assinatura Digital | Resumo',
+      description:
+        'Entenda AES, RSA, SHA-256 e assinatura digital (ICP-Brasil) sem confundir chave pública e privada com tabela comparativa e questão comentada.',
+      keywords: [
+        'criptografia simetrica e assimetrica concurso',
+        'assinatura digital chave privada ou publica',
+        'icp brasil concurso ti',
+        'hash sha256 integridade',
+        'seguranca da informacao fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'cobit-2019-governanca-vs-gestao-edm',
+    category: 'itil',
+    readingTime: '6 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'COBIT 2019: Governança vs Gestão e os 5 domínios que mais caem',
+    cardMacete: 'EDM = Governança / APO, BAI, DSS, MEA = Gestão',
+    articleMacete: 'COBIT 2019 tem 40 objetivos em 5 domínios: só EDM (5 objetivos) é Governança; APO, BAI, DSS e MEA (35 objetivos) são Gestão',
+    image: imgCobit2019,
+    imageAlt:
+      'Ilustração flat design de engrenagem superior de governança EDM coordenando quatro engrenagens de gestão no COBIT 2019',
+    introHeading: 'A distinção que resolve metade das questões de COBIT 2019',
+    introParagraphs: [
+      'Nas provas de Governança de TI para tribunais, órgãos de controle (TCU, CGU, TCEs) e bancos, o COBIT 2019 é presença constante ao lado do ITIL 4. O tema favorito absoluto dos examinadores é a separação clara entre Governança e Gestão — e saber exatamente qual dos 5 domínios pertence a cada lado.',
+      'Também vale ficar atento à atualização de números entre o COBIT 5 e o COBIT 2019: o COBIT 5 tinha 37 processos e 5 princípios; já o COBIT 2019 expandiu para 40 objetivos de governança e gestão e separou os princípios em 6 princípios para um Sistema de Governança e 3 princípios para o Framework de Governança.',
+    ],
+    sections: [
+      {
+        heading: 'Governança vs Gestão no COBIT 2019',
+        paragraphs: [
+          'Enquanto a Governança (Conselho Diretor / Alta Administração) avalia necessidades das partes interessadas, direciona prioridades e monitora o desempenho, a Gestão (Diretoria Executiva) planeja, constrói, executa e monitora as atividades alinhadas à direção definida pela Governança:',
+        ],
+        bullets: [
+          {
+            label: 'EDM — Avaliar, Dirigir e Monitorar (5 objetivos — ÚNICO domínio de Governança)',
+            text: 'Define o framework de governança, entrega de benefícios, otimização de riscos, otimização de recursos e engajamento das partes interessadas.',
+          },
+          {
+            label: 'APO — Alinhar, Planejar e Organizar (14 objetivos — Gestão)',
+            text: 'Cuida da estratégia, arquitetura corporativa, inovação, portfólio, orçamento, recursos humanos, riscos, segurança e dados.',
+          },
+          {
+            label: 'BAI — Construir, Adquirir e Implementar (11 objetivos — Gestão)',
+            text: 'Foca em programas, requisitos, construção de soluções, disponibilidade/capacidade, mudanças organizacionais, mudanças de TI e projetos.',
+          },
+          {
+            label: 'DSS — Entregar, Servir e Suportar (6 objetivos — Gestão)',
+            text: 'Concentra a operação diária, solicitações e incidentes, problemas, continuidade, serviços de segurança e controles de processos de negócio.',
+          },
+          {
+            label: 'MEA — Monitorar, Avaliar e Analisar (4 objetivos — Gestão)',
+            text: 'Trata do monitoramento de desempenho e conformidade, sistema de controle interno, conformidade externa e garantia (assurance).',
+          },
+        ],
+      },
+      {
+        heading: 'Os 7 Componentes de um Sistema de Governança (antigos Habilitadores)',
+        paragraphs: [
+          'No COBIT 5 eles se chamavam "Habilitadores"; no COBIT 2019 passaram a se chamar Componentes de um Sistema de Governança — e continuam sendo 7: Processos; Estruturas Organizacionais; Princípios, Políticas e Frameworks; Informação; Cultura, Ética e Comportamento; Pessoas, Habilidades e Competências; e Serviços, Infraestrutura e Aplicações.',
+        ],
+      },
+    ],
+    tableTitle: 'Mapa dos 5 domínios e 40 objetivos do COBIT 2019',
+    tableHeaders: ['Domínio', 'Escopo', 'Qtd. Objetivos', 'Foco principal'],
+    tableRows: [
+      ['EDM', 'Governança', '5 objetivos', 'Avaliar, Dirigir e Monitorar (Conselho Diretor).'],
+      ['APO', 'Gestão', '14 objetivos', 'Alinhar, Planejar e Organizar estratégia, dados e segurança.'],
+      ['BAI', 'Gestão', '11 objetivos', 'Construir, Adquirir e Implementar soluções, projetos e mudanças.'],
+      ['DSS', 'Gestão', '6 objetivos', 'Entregar, Servir e Suportar operação, incidentes e continuidade.'],
+      ['MEA', 'Gestão', '4 objetivos', 'Monitorar, Avaliar e Analisar conformidade e controles internos.'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Governança de TI (COBIT 2019)',
+    questionStatement:
+      'De acordo com o modelo de referência do COBIT 2019, que organiza 40 objetivos de governança e gestão em cinco domínios, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'Os domínios EDM e MEA compõem conjuntamente a área de Governança, enquanto APO, BAI e DSS formam a área de Gestão.',
+        correta: false,
+        explicacao:
+          'Incorreta! Essa é a pegadinha mais clássica do COBIT: MEA (Monitorar, Avaliar e Analisar) pertence à GESTÃO. Apenas EDM pertence à Governança.',
+      },
+      {
+        letra: 'B',
+        texto: 'O domínio EDM (Avaliar, Dirigir e Monitorar) é o único domínio de Governança, enquanto APO, BAI, DSS e MEA compõem os quatro domínios de Gestão.',
+        correta: true,
+        explicacao:
+          'Correta! São 5 objetivos de Governança no domínio EDM e 35 objetivos de Gestão distribuídos em APO (14), BAI (11), DSS (6) e MEA (4), totalizando 40 objetivos.',
+      },
+      {
+        letra: 'C',
+        texto: 'O COBIT 2019 reduziu o total de objetivos de governança e gestão de 40 para 37, eliminando o domínio de continuidade de serviços.',
+        correta: false,
+        explicacao:
+          'Incorreta — foi exatamente o oposto! O COBIT 5 tinha 37 processos e o COBIT 2019 ampliou para 40 objetivos (adicionando dados, projetos gerenciados e garantia).',
+      },
+      {
+        letra: 'D',
+        texto: 'No COBIT 2019, a gestão de incidentes e problemas de serviço em produção concentra-se no domínio BAI.',
+        correta: false,
+        explicacao:
+          'Incorreta. Operação diária, solicitações de serviço, incidentes e problemas pertencem ao domínio DSS (Entregar, Servir e Suportar).',
+      },
+    ],
+    conclusionText:
+      'Nunca caia na pegadinha do MEA: só EDM é Governança. APO, BAI, DSS e MEA formam os 4 domínios de Gestão, somando 40 objetivos no COBIT 2019.',
+    relatedSlugs: [
+      'itil4-cadeia-de-valor',
+      'iso-27002-2022-4-temas-93-controles',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+    ],
+    seo: {
+      title: 'COBIT 2019 para Concursos: Governança (EDM) vs Gestão e Domínios',
+      description:
+        'Domine os 5 domínios (EDM, APO, BAI, DSS, MEA), os 40 objetivos e os 7 componentes do COBIT 2019 com tabela resumo e questão comentada estilo FGV.',
+      keywords: [
+        'cobit 2019 concurso ti',
+        'edm apo bai dss mea resumo',
+        'governanca vs gestao cobit 2019',
+        '40 objetivos cobit 2019',
+        'governanca de ti fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'modelo-osi-vs-tcp-ip-portas-protocolos',
+    category: 'bd',
+    readingTime: '6 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-04',
+    updatedAt: '2026-12-04',
+    title: 'Modelo OSI vs TCP/IP e portas essenciais em provas de TI',
+    cardMacete: 'HTTP 80 · HTTPS 443 · DNS 53 · SSH 22',
+    articleMacete: 'OSI = 7 camadas (F-E-R-T-S-A-A) / TCP-IP = 4 camadas (Acesso, Internet, Transporte, Aplicação) / TCP = confiável · UDP = rápido',
+    image: imgOsiTcpIp,
+    imageAlt:
+      'Ilustração flat design comparando a pilha de 7 camadas do Modelo OSI e as 4 camadas da arquitetura TCP/IP',
+    introHeading: 'Por que camadas, protocolos e portas são questão certa em Redes',
+    introParagraphs: [
+      'Em Redes de Computadores para concursos públicos, duas perguntas aparecem repetidamente em praticamente todos os editais de Analista e Técnico em TI: em qual camada do modelo OSI (ou TCP/IP) atua determinado protocolo ou equipamento, e qual porta padrão e protocolo de transporte (TCP ou UDP) cada serviço utiliza.',
+      'A boa notícia é que você não precisa decorar centenas de RFCs para gabaritar essas questões. Dominar o mapeamento entre as 7 camadas do OSI e as 4 camadas do TCP/IP, a diferença entre TCP e UDP e uma lista enxuta de 10 protocolos com suas portas padrão cobre a grande maioria das cobranças.',
+    ],
+    sections: [
+      {
+        heading: 'Mapeamento OSI (7 camadas) ↔ TCP/IP (4 camadas)',
+        paragraphs: [
+          'De baixo para cima, lembre que o TCP/IP agrupa as duas camadas inferiores do OSI em uma só (Acesso à Rede) e as três camadas superiores em Aplicação:',
+        ],
+        bullets: [
+          {
+            label: 'Camada 1 (Física) + Camada 2 (Enlace) ↔ Acesso à Rede (TCP/IP)',
+            text: 'Física trabalha com bits (cabos, hubs, repetidores). Enlace trabalha com quadros/frames e endereço MAC (Ethernet, Wi-Fi 802.11, switches Layer 2, ARP).',
+          },
+          {
+            label: 'Camada 3 (Rede) ↔ Internet (TCP/IP)',
+            text: 'Trabalha com pacotes/datagramas, endereçamento lógico IP (IPv4/IPv6) e roteamento (roteadores, ICMP, OSPF, BGP).',
+          },
+          {
+            label: 'Camada 4 (Transporte) ↔ Transporte (TCP/IP)',
+            text: 'Comunicação fim a fim entre processos por portas: TCP (orientado à conexão, confiável, controle de fluxo e congestionamento, handshake em 3 vias) e UDP (sem conexão, menor sobrecarga, ideal para DNS, DHCP, streaming e VoIP).',
+          },
+          {
+            label: 'Camadas 5 (Sessão), 6 (Apresentação) e 7 (Aplicação) ↔ Aplicação (TCP/IP)',
+            text: 'Onde operam os protocolos voltados ao usuário e serviços: HTTP/HTTPS, DNS, DHCP, SMTP, IMAP, POP3, SSH, FTP e SNMP.',
+          },
+        ],
+      },
+      {
+        heading: 'Pegadinhas clássicas de protocolos e portas',
+        paragraphs: [
+          'Fique alerta a três trocas clássicas em provas da FGV e do Cebraspe: primeiro, SMTP (porta 25/587) serve para ENVIAR e-mails, enquanto POP3 (110) e IMAP (143) servem para RECEBER/acessar mensagens. Segundo, DNS usa principalmente UDP na porta 53 para consultas rápidas, mas recorre a TCP na porta 53 para transferências de zona e respostas grandes. Terceiro, SNMP (gerência de rede, portas 161/162) roda sobre UDP, e não sobre TCP.',
+        ],
+      },
+    ],
+    tableTitle: 'Protocolos, transporte e portas padrão que mais caem',
+    tableHeaders: ['Protocolo', 'Transporte', 'Porta padrão', 'Função principal'],
+    tableRows: [
+      ['HTTP / HTTPS', 'TCP', '80 / 443', 'Navegação web (HTTPS adiciona criptografia TLS/SSL).'],
+      ['SSH / Telnet', 'TCP', '22 / 23', 'Acesso remoto por terminal (SSH é cifrado; Telnet é texto puro).'],
+      ['DNS', 'UDP (e TCP)', '53', 'Resolução de nomes de domínio para endereços IP.'],
+      ['DHCP', 'UDP', '67 (serv) / 68 (cli)', 'Atribuição dinâmica automática de IP, máscara, gateway e DNS.'],
+      ['SMTP / POP3 / IMAP', 'TCP', '25 / 110 / 143', 'Envio de e-mail (SMTP) e recebimento/sincronização (POP3/IMAP).'],
+      ['FTP / SNMP', 'TCP / UDP', '20-21 / 161-162', 'Transferência de arquivos (FTP) e gerenciamento de ativos de rede (SNMP).'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Redes de Computadores',
+    questionStatement:
+      'Um administrador de redes está configurando regras de firewall para liberar serviços essenciais em um órgão público. Considerando a arquitetura TCP/IP e o comportamento padrão dos protocolos, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto: 'O protocolo SMTP atua na camada de Transporte e utiliza a porta 110 para permitir que clientes baixem mensagens de suas caixas postais.',
+        correta: false,
+        explicacao:
+          'Incorreta em tudo: SMTP é protocolo da camada de Aplicação voltado ao ENVIO de e-mails (porta 25/587); baixar mensagens na porta 110 é função do POP3.',
+      },
+      {
+        letra: 'B',
+        texto: 'O protocolo SSH opera na camada de Aplicação sobre TCP (porta padrão 22), oferecendo acesso remoto autenticado e criptografado em substituição ao Telnet.',
+        correta: true,
+        explicacao:
+          'Correta! SSH utiliza TCP porta 22 com criptografia de ponta a ponta, substituindo o antigo Telnet (porta 23), que trafegava credenciais em texto claro.',
+      },
+      {
+        letra: 'C',
+        texto: 'O protocolo ICMP (usado no comando ping) opera na camada de Transporte sobre UDP para garantir entrega ordenada de pacotes entre aplicações.',
+        correta: false,
+        explicacao:
+          'Incorreta. ICMP pertence à camada de Rede/Internet (junto ao IP) para mensagens de diagnóstico e erro — e UDP tampouco garante entrega ordenada.',
+      },
+      {
+        letra: 'D',
+        texto: 'Switches tradicionais de camada 2 encaminham quadros baseando-se exclusivamente em endereços IP de destino, dispensando tabelas de endereços MAC.',
+        correta: false,
+        explicacao:
+          'Incorreta. Switches de camada 2 (Enlace) tomam decisões de encaminhamento usando endereços físicos MAC; encaminhamento por endereço lógico IP é papel do roteador (camada 3).',
+      },
+    ],
+    conclusionText:
+      'Revisou as 7 camadas do OSI, as 4 do TCP/IP e a tabela de portas padrão? Agora pratique na Digitação e nos Flashcards para memorizar sem hesitar.',
+    relatedSlugs: [
+      'criptografia-simetrica-assimetrica-assinatura-digital',
+      'hash-vs-arvore-b-mais',
+      'nucleo-duro-ti-disciplinas-maior-peso',
+    ],
+    seo: {
+      title: 'Modelo OSI vs TCP/IP e Portas Essenciais para Concursos de TI',
+      description:
+        'Compare as 7 camadas do Modelo OSI e 4 do TCP/IP, revise TCP vs UDP e memorize as portas padrão (HTTP, HTTPS, SSH, DNS, DHCP, SMTP) para provas.',
+      keywords: [
+        'modelo osi vs tcp ip concurso',
+        'portas protocolos redes concurso ti',
+        'tcp vs udp resumo',
+        'http https ssh dns smtp portas',
+        'redes de computadores fgv cebraspe',
+      ],
+    },
+  },
 ];
 
 export const getBlogArticleBySlug = (slug: string): BlogArticle | undefined =>
   BLOG_ARTICLES.find((article) => article.slug === slug);
+
+export function formatBlogDateBR(isoDate?: string): string {
+  const dateStr = isoDate || '2026-12-04';
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return dateStr;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}

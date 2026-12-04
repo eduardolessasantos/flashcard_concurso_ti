@@ -13,12 +13,16 @@ import {
   BookOpen,
   Keyboard,
   Compass,
+  User,
+  Calendar,
 } from 'lucide-react';
 import {
   BLOG_ARTICLES,
+  BLOG_AUTHOR,
   BLOG_CATEGORIES,
   BlogArticle,
   BlogCategoryId,
+  formatBlogDateBR,
   getBlogArticleBySlug,
 } from '../data/blogArticlesData';
 import { MercadoLivreShowcase } from './MercadoLivreShowcase';
@@ -65,7 +69,12 @@ export const BlogView: React.FC<BlogViewProps> = ({
   useEffect(() => {
     setSelectedOption(null);
     setShowAllComments(true);
-  }, [activeSlug]);
+    if (typeof document !== 'undefined') {
+      document.title = activeArticle
+        ? `${activeArticle.seo.title} | Flash Concurso TI`
+        : 'Blog Flash Concurso TI – Artigos e Macetes para Concursos de TI';
+    }
+  }, [activeSlug, activeArticle]);
 
   // ==================== ARTICLE PAGE (CLEAN WHITE, NO AD SIDEBAR) ====================
   if (activeArticle) {
@@ -125,6 +134,19 @@ export const BlogView: React.FC<BlogViewProps> = ({
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E3A8A] tracking-tight leading-tight text-balance">
               {activeArticle.title}
             </h1>
+
+            {/* Metadados de Autoria e Curadoria (E-E-A-T) */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+                <User className="w-3.5 h-3.5 text-[#1E3A8A]" />
+                Por {BLOG_AUTHOR.name}
+              </span>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                Atualizado em {formatBlogDateBR(activeArticle.updatedAt || activeArticle.publishedAt)}
+              </span>
+            </div>
 
             {/* Ilustração quadrada padronizada do artigo */}
             <div className="pt-2 flex flex-col sm:flex-row items-center gap-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
@@ -391,6 +413,27 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 <BookOpen className="w-4 h-4" />
                 <span>Revisar nos Flashcards</span>
               </button>
+            </div>
+          </section>
+
+          {/* 7.5. Sobre o Autor (Sinal Editorial E-E-A-T) */}
+          <section
+            aria-label="Sobre o autor"
+            className="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col sm:flex-row items-start gap-4"
+          >
+            <div className="w-11 h-11 rounded-xl bg-[#1E3A8A] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+              EL
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-extrabold text-[#1E3A8A]">
+                {BLOG_AUTHOR.name}
+              </p>
+              <p className="text-xs font-semibold text-slate-500">
+                {BLOG_AUTHOR.role}
+              </p>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-0.5">
+                {BLOG_AUTHOR.bio}
+              </p>
             </div>
           </section>
 

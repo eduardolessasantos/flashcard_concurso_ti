@@ -108,6 +108,14 @@ export interface BlogArticle {
   introParagraphs: string[];
   explanationParagraphs?: string[];
   sections?: BlogArticleSection[];
+  animatedGif?: {
+    src: string;
+    alt: string;
+    title: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
   tableTitle: string;
   tableHeaders: string[];
   tableRows: string[][];
@@ -1819,6 +1827,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
     ],
+    animatedGif: {
+      src: '/assets/gifs/mensageria-exchanges.gif',
+      alt: 'Animação comparando o roteamento de mensagens nos Exchanges Direct, Fanout, Topic e Headers no protocolo AMQP/RabbitMQ',
+      title: 'Animação na prática: como cada tipo de Exchange roteia a mensagem',
+      caption:
+        'Acompanhe o trajeto da mensagem do Produtor ao Exchange e às Filas nos 4 modos cobrados em prova: Direct (chave exata), Fanout (broadcast), Topic (* e #) e Headers (x-match).',
+      width: 840,
+      height: 460,
+    },
     tableTitle: 'Comparativo completo: Exchanges do AMQP e casos de aplicação',
     tableHeaders: ['Tipo de Exchange', 'Como faz o roteamento', 'Usa Routing Key?', 'Caso de uso típico em prova'],
     tableRows: [
@@ -1925,6 +1942,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     imageAlt:
       'Ilustração flat design de blocos criptográficos encadeados com escudos de verificação simbolizando blockchain e livro-razão distribuído',
     introHeading: 'Como a Blockchain saiu das criptomoedas e entrou forte nos editais de TI',
+    animatedGif: {
+      src: '/assets/gifs/blockchain-cadeia.gif',
+      alt: 'Animação ilustrando o encadeamento de blocos por Hash SHA-256, o efeito avalanche ao adulterar um bloco e a rejeição da fraude pelos nós validadores de consenso',
+      title: 'Animação na prática: encadeamento por Hash, efeito avalanche e consenso',
+      caption:
+        'Veja passo a passo por que a Blockchain é imutável: alterar 1 bit no Bloco #2 muda seu Hash SHA-256, quebra o elo com o Bloco #3 e faz os nós validadores rejeitarem a fraude.',
+      width: 840,
+      height: 460,
+    },
     introParagraphs: [
       'Nos últimos anos, Blockchain deixou de ser um tópico restrito a finanças digitais e passou a figurar com peso em editais de bancos públicos (Banco do Brasil, Caixa, Banco Central), estatais de tecnologia (Serpro, Dataprev) e órgãos de controle (TCU, CGU e tribunais). Impulsionado por projetos reais como o Drex (Real Digital do Banco Central) e a Rede Blockchain Brasil (RBB), o tema hoje é cobrado de forma técnica e prática por FGV, Cebraspe e Cesgranrio.',
       'As bancas raramente perguntam sobre cotação de moedas: o foco real está na arquitetura de livro-razão distribuído (DLT), nas propriedades criptográficas que garantem integridade e imutabilidade, nos algoritmos de consenso (PoW, PoS, PBFT), na diferença entre redes públicas, privadas e de consórcio, nos Smart Contracts (com Oráculos) e nos desafios de aplicação com a LGPD.',
@@ -2334,6 +2360,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
     ],
+    animatedGif: {
+      src: '/assets/gifs/html-css-bootstrap-grid.gif',
+      alt: 'Animação demonstrando o sistema responsivo de 12 colunas do Bootstrap 5 (col-12, col-md-6, col-lg-4) e a diferença entre content-box e border-box no CSS Box Model',
+      title: 'Animação na prática: Grid de 12 colunas Mobile-First e CSS Box Model',
+      caption:
+        'Visualize como class="col-12 col-md-6 col-lg-4" reorganiza os cards conforme a largura da tela (xs, md e lg) e por que box-sizing: border-box mantém a largura final exata.',
+      width: 840,
+      height: 460,
+    },
     tableTitle: 'Resumo comparativo: técnicas de HTML5, CSS3 e Bootstrap que mais caem',
     tableHeaders: ['Técnica / Recurso', 'Tecnologia', 'Aplicação prática', 'Pegadinha clássica de prova'],
     tableRows: [
@@ -2440,6 +2475,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     imageAlt:
       'Ilustração flat design de árvore DOM interativa conectada por setas de eventos e ciclo de Event Loop assíncrono do JavaScript',
     introHeading: 'Por que JavaScript é a linguagem web mais cobrada em provas de TI',
+    animatedGif: {
+      src: '/assets/gifs/javascript-event-loop.gif',
+      alt: 'Animação passo a passo do Event Loop do JavaScript mostrando Call Stack, fila de Microtasks (Promise.then) e fila de Macrotasks (setTimeout) produzindo a saída A, D, C, B',
+      title: 'Animação na prática: Event Loop (Call Stack, Microtasks e Macrotasks)',
+      caption:
+        'Entenda visualmente por que Promise.resolve().then() executa ANTES de setTimeout(..., 0): após esvaziar a Call Stack, o Event Loop drena todas as Microtasks antes da próxima Macrotask.',
+      width: 840,
+      height: 460,
+    },
     introParagraphs: [
       'JavaScript (ECMAScript) é o motor responsável por transformar páginas estáticas em aplicações web dinâmicas e interativas — atualizando elementos sem recarregar a página, validando formulários em tempo real, reagindo a eventos do usuário e consumindo APIs REST de forma assíncrona. Por estar presente tanto no navegador quanto no back-end (Node.js), aparece em peso nas provas do Banco do Brasil, Caixa, Serpro, Dataprev, tribunais e concursos fiscais.',
       'As bancas (Cesgranrio, FGV e Cebraspe) dividem a cobrança em duas frentes claras: técnicas de dinamização de páginas (DOM, Eventos, Fetch API/AJAX e Web Storage) e pegadinhas clássicas da linguagem (escopo de var/let/const, hoisting, == vs ===, closures, métodos de array e a ordem de execução assíncrona no Event Loop).',

@@ -319,6 +319,35 @@
       margin-bottom: 0;
     }
 
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
     .table-container {
       width: 100%;
       overflow-x: auto;
@@ -713,6 +742,23 @@
           <li><strong>Ponto-a-Ponto (Queue) vs Publish/Subscribe (Pub/Sub):</strong> No modelo Ponto-a-Ponto (Competing Consumers), vários consumidores leem a MESMA fila, mas cada mensagem é entregue a apenas UM consumidor (escalabilidade horizontal de tarefas). No modelo Pub/Sub (ex.: Fanout ou Topic com múltiplas filas), cada serviço assinante recebe sua própria cópia do evento.</li>
           <li><strong>Garantia de entrega e Idempotência:</strong> Em sistemas distribuídos com confirmação manual (ACK), a garantia mais comum em produção é At-least-once (pelo menos uma vez): se o consumidor cair antes de enviar o ACK, a mensagem é reentregue. Por isso, a banca sempre cobra que os consumidores sejam IDEMPOTENTES — processar a mesma mensagem duas vezes deve gerar o mesmo resultado final sem duplicar cobranças ou registros.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Animação na prática: como cada tipo de Exchange roteia a mensagem</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/mensageria-exchanges.gif"
+              alt="Animação comparando o roteamento de mensagens nos Exchanges Direct, Fanout, Topic e Headers no protocolo AMQP/RabbitMQ"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Acompanhe o trajeto da mensagem do Produtor ao Exchange e às Filas nos 4 modos cobrados em prova: Direct (chave exata), Fanout (broadcast), Topic (* e #) e Headers (x-match).</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="tabela-comparativa">

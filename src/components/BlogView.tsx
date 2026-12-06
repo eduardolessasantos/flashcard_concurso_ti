@@ -246,6 +246,31 @@ export const BlogView: React.FC<BlogViewProps> = ({
             )}
           </section>
 
+          {/* 4.5. Animação explicativa (GIF didático) */}
+          {activeArticle.animatedGif && (
+            <section className="space-y-3" aria-label={activeArticle.animatedGif.title}>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">
+                {activeArticle.animatedGif.title}
+              </h2>
+              <figure className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3.5 shadow-sm space-y-2.5">
+                <div className="overflow-hidden rounded-lg bg-white border border-slate-200/80">
+                  <img
+                    src={activeArticle.animatedGif.src}
+                    alt={activeArticle.animatedGif.alt}
+                    width={activeArticle.animatedGif.width}
+                    height={activeArticle.animatedGif.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <figcaption className="px-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {activeArticle.animatedGif.caption}
+                </figcaption>
+              </figure>
+            </section>
+          )}
+
           {/* 5. Tabela comparativa visual com zebrado */}
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">

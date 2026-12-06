@@ -319,6 +319,35 @@
       margin-bottom: 0;
     }
 
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
     .table-container {
       width: 100%;
       overflow-x: auto;
@@ -722,6 +751,23 @@
           <li><strong>Casos reais cobrados em certames brasileiros:</strong> Drex (Real Digital do Banco Central — infraestrutura permissionada para ativos tokenizados e liquidação atômica com smart contracts), Rede Blockchain Brasil — RBB (parceria TCU/BNDES para rastreabilidade de gastos públicos e licitações), registro imutável de diplomas e certidões, rastreabilidade logística (agronegócio/medicamentos), identidade digital autossoberana (SSI) e tokenização/DeFi.</li>
           <li><strong>Conflito clássico: Imutabilidade da Blockchain vs LGPD:</strong> A LGPD garante ao titular o direito de retificação e eliminação de dados pessoais, mas a blockchain é imutável por projeto. A arquitetura recomendada (e cobrada em provas discursivas e objetivas) é manter os dados pessoais OFF-CHAIN (em banco convencional criptografado, passível de exclusão) e gravar ON-CHAIN apenas o hash/prova criptográfica e os logs de consentimento.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Animação na prática: encadeamento por Hash, efeito avalanche e consenso</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/blockchain-cadeia.gif"
+              alt="Animação ilustrando o encadeamento de blocos por Hash SHA-256, o efeito avalanche ao adulterar um bloco e a rejeição da fraude pelos nós validadores de consenso"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Veja passo a passo por que a Blockchain é imutável: alterar 1 bit no Bloco #2 muda seu Hash SHA-256, quebra o elo com o Bloco #3 e faz os nós validadores rejeitarem a fraude.</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="tabela-comparativa">

@@ -319,6 +319,35 @@
       margin-bottom: 0;
     }
 
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
     .table-container {
       width: 100%;
       overflow-x: auto;
@@ -714,6 +743,23 @@
           <li><strong>Métodos funcionais de Array (map, filter, reduce):</strong> map() transforma cada item retornando um novo array do mesmo tamanho; filter() cria um novo array apenas com elementos que atendem a uma condição booleana; reduce() condensa todos os itens em um único resultado acumulado (soma, média, agrupamento). Nenhum dos três modifica o array original.</li>
           <li><strong>Event Loop: Microtasks (Promises) vs Macrotasks (setTimeout):</strong> JavaScript executa em thread única (single-threaded), mas lida com operações assíncronas via Event Loop. Regra de ouro para acertar questões de ordem de impressão: 1º roda todo o código síncrono na Call Stack; 2º esvazia TODA a fila de Microtasks (Promise.then, catch, continuação de await); 3º só depois executa a próxima Macrotask (setTimeout, setInterval). Logo, Promise.resolve().then(...) SEMPRE imprime antes de setTimeout(..., 0)!</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Animação na prática: Event Loop (Call Stack, Microtasks e Macrotasks)</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/javascript-event-loop.gif"
+              alt="Animação passo a passo do Event Loop do JavaScript mostrando Call Stack, fila de Microtasks (Promise.then) e fila de Macrotasks (setTimeout) produzindo a saída A, D, C, B"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Entenda visualmente por que Promise.resolve().then() executa ANTES de setTimeout(..., 0): após esvaziar a Call Stack, o Event Loop drena todas as Microtasks antes da próxima Macrotask.</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="tabela-comparativa">

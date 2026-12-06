@@ -130,6 +130,25 @@ ${paragraphs}${bullets}
     })
     .join('\n\n');
 
+  const animatedGifHtml = article.animatedGif
+    ? `\n      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">${escapeHtml(article.animatedGif.title)}</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="${escapeHtml(article.animatedGif.src)}"
+              alt="${escapeHtml(article.animatedGif.alt)}"
+              width="${Number(article.animatedGif.width || 840)}"
+              height="${Number(article.animatedGif.height || 460)}"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>${escapeHtml(article.animatedGif.caption)}</figcaption>
+        </figure>
+      </section>\n`
+    : '';
+
   const tableHeadersHtml = (article.tableHeaders || [])
     .map((h) => `                <th>${escapeHtml(h)}</th>`)
     .join('\n');
@@ -463,6 +482,35 @@ ${JSON.stringify(ldJson, null, 2)}
 
     .doubt-box p:last-child {
       margin-bottom: 0;
+    }
+
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
     .table-container {
@@ -839,7 +887,7 @@ ${introParagraphsHtml}
       </section>
 ${explanationHtml}
 ${sectionsHtml}
-
+${animatedGifHtml}
       <section aria-labelledby="tabela-comparativa">
         <h2 id="tabela-comparativa">${escapeHtml(article.tableTitle)}</h2>
         <div class="table-container">

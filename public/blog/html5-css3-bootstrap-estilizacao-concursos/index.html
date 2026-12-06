@@ -319,6 +319,35 @@
       margin-bottom: 0;
     }
 
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
     .table-container {
       width: 100%;
       overflow-x: auto;
@@ -722,6 +751,23 @@
           <li><strong>Breakpoints Mobile-First do Bootstrap 5:</strong> Os prefixos são cumulativos de baixo para cima: padrão sem prefixo (xs, &lt;576px), sm (≥576px), md (≥768px), lg (≥992px), xl (≥1200px) e xxl (≥1400px). Exemplo clássico de prova: class=&quot;col-12 col-md-6 col-lg-4&quot; exibe 1 coluna no celular (12/12), 2 colunas no tablet (6/12) e 3 colunas no desktop (4/12).</li>
           <li><strong>Utilitários e componentes prontos:</strong> Espaçamento rápido com m-* (margin) e p-* (padding) seguidos de direção (t, b, s/start, e/end, x, y — ex.: px-4, mt-3); utilitários de exibição responsiva (d-none d-md-block oculta no mobile e mostra a partir de md); botões (.btn .btn-primary), alertas (.alert .alert-warning), tabelas (.table .table-striped) e barras de navegação (.navbar).</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Animação na prática: Grid de 12 colunas Mobile-First e CSS Box Model</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/html-css-bootstrap-grid.gif"
+              alt="Animação demonstrando o sistema responsivo de 12 colunas do Bootstrap 5 (col-12, col-md-6, col-lg-4) e a diferença entre content-box e border-box no CSS Box Model"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Visualize como class=&quot;col-12 col-md-6 col-lg-4&quot; reorganiza os cards conforme a largura da tela (xs, md e lg) e por que box-sizing: border-box mantém a largura final exata.</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="tabela-comparativa">

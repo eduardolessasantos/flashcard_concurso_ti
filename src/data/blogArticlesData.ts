@@ -13,6 +13,9 @@ import imgIso27002 from '../assets/images/blog_iso_27002_1796417527751.jpg';
 import imgCriptografiaChaves from '../assets/images/blog_criptografia_chaves_1796417526059.jpg';
 import imgCobit2019 from '../assets/images/blog_cobit_2019_1796417526371.jpg';
 import imgOsiTcpIp from '../assets/images/blog_osi_tcpip_1796417526983.jpg';
+import imgMensageriaExchanges from '../assets/images/blog_mensageria_exchanges_1796517243706.jpg';
+import imgBlockchainConcursos from '../assets/images/blog_blockchain_concursos_1796517243594.jpg';
+import imgCloudModelosServico from '../assets/images/blog_cloud_modelos_servico_1796518052016.jpg';
 
 export const BLOG_AUTHOR = {
   name: 'Eduardo Lessa',
@@ -1742,6 +1745,505 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'tcp vs udp resumo',
         'http https ssh dns smtp portas',
         'redes de computadores fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'mensageria-tipos-de-exchange-filas',
+    category: 'code',
+    readingTime: '7 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-05',
+    title: 'Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers',
+    cardMacete: 'Direct = exata / Fanout = broadcast / Topic = curingas (* e #)',
+    articleMacete:
+      'Direct = chave exata · Fanout = todas as filas (broadcast) · Topic = * (1 palavra) e # (0 ou mais) · Headers = cabeçalho (all/any)',
+    image: imgMensageriaExchanges,
+    imageAlt:
+      'Ilustração flat design de hub broker de mensageria roteando envelopes para múltiplas filas de processamento assíncrono',
+    introHeading: 'Por que mensageria e Exchanges caem tanto em provas de TI',
+    introParagraphs: [
+      'Com a consolidação da arquitetura de microsserviços e sistemas orientados a eventos em órgãos públicos, bancos e empresas estatais (como Serpro, Dataprev, Banco do Brasil, Caixa e tribunais), mensageria assíncrona virou assunto recorrente em provas da FGV, Cebraspe e Cesgranrio. Em vez de fazer um serviço chamar outro diretamente via HTTP síncrono e derrubar tudo se houver lentidão, o produtor publica uma mensagem em um broker (como RabbitMQ ou Apache Kafka) e segue seu fluxo com baixo acoplamento e tolerância a picos de tráfego.',
+      'A primeira pegadinha clássica sobre o protocolo AMQP (base do RabbitMQ) é justamente o papel do Exchange: o produtor NUNCA envia mensagens diretamente para uma fila. Ele envia a mensagem para um Exchange, que consulta suas regras de vinculação (bindings) para decidir para qual fila — ou para quantas filas — aquela mensagem será roteada.',
+    ],
+    sections: [
+      {
+        heading: 'Os 4 tipos de Exchange no AMQP e onde cada um é aplicado',
+        paragraphs: [
+          'As bancas adoram descrever um cenário corporativo real (envio de notificações, filtragem de logs, roteamento por múltiplos atributos) e perguntar qual tipo de Exchange resolve o problema com menor complexidade. Entenda os quatro modelos essenciais:',
+        ],
+        bullets: [
+          {
+            label: 'Direct Exchange (Roteamento por chave exata)',
+            text: 'Encaminha a mensagem somente para as filas cuja binding key seja 100% idêntica à routing key informada pelo produtor. É aplicado quando cada evento precisa ir para um destino específico e bem definido — por exemplo, separar processamento de pagamentos por modalidade (pagamento.pix, pagamento.boleto) ou enviar logs críticos (nivel.erro) para uma fila exclusiva de alertas.',
+          },
+          {
+            label: 'Fanout Exchange (Broadcast / Publish-Subscribe puro)',
+            text: 'Ignora completamente a routing key e replica uma cópia da mensagem para TODAS as filas vinculadas àquele Exchange. É o tipo ideal para eventos de negócio que interessam a vários microsserviços independentes ao mesmo tempo: ao confirmar um "pedido.aprovado", o Fanout dispara em paralelo a fila de e-mail, a fila de emissão fiscal, a fila de atualização de estoque e a fila de auditoria.',
+          },
+          {
+            label: 'Topic Exchange (Roteamento hierárquico com curingas)',
+            text: 'Avalia routing keys compostas por palavras separadas por ponto (ex.: tribunal.rj.processo.urgente) usando dois curingas que caem literalmente em prova: o asterisco (*) substitui EXATAMENTE UMA palavra, enquanto a cerquilha (#) substitui ZERO OU MAIS palavras. Aplicado em cenários multi-domínio e telemetria flexível — por exemplo, uma fila inscrita em "*.rj.#" recebe todos os eventos do Rio de Janeiro, enquanto "#.urgente" captura qualquer urgência de qualquer órgão.',
+          },
+          {
+            label: 'Headers Exchange (Roteamento por metadados do cabeçalho)',
+            text: 'Também ignora a routing key e decide o destino comparando pares chave-valor nos cabeçalhos (headers) da mensagem. Controla a combinação pelo argumento especial x-match: com "x-match = all" exige que TODOS os cabeçalhos batam (lógica AND); com "x-match = any" basta que PELO MENOS UM cabeçalho coincida (lógica OR). É usado quando o roteamento depende de múltiplos critérios não hierárquicos (ex.: formato=pdf, prioridade=alta e origem=externa).',
+          },
+        ],
+      },
+      {
+        heading: 'Conceitos extras de mensageria que derrubam candidatos',
+        paragraphs: [
+          'Além dos quatro Exchanges principais, quatro mecanismos completam o repertório cobrado em editais de Arquitetura de Software e Sistemas Distribuídos:',
+        ],
+        bullets: [
+          {
+            label: 'Default Exchange (Exchange padrão sem nome "")',
+            text: 'É um Direct Exchange implícito pré-criado pelo broker no qual toda fila criada é automaticamente vinculada com uma binding key igual ao próprio nome da fila — útil para filas simples ponto-a-ponto.',
+          },
+          {
+            label: 'Dead Letter Exchange (DLX) e Dead Letter Queue (DLQ)',
+            text: 'Quando uma mensagem falha repetidamente (rejeitada via nack/reject sem requeue), expira por TTL (Time-To-Live) ou excede o limite máximo da fila, o broker a encaminha para uma DLX ligada a uma Dead Letter Queue. Isso impede que uma mensagem corrompida ("poison pill") trave a fila principal e permite análise posterior e reprocessamento seguro.',
+          },
+          {
+            label: 'Ponto-a-Ponto (Queue) vs Publish/Subscribe (Pub/Sub)',
+            text: 'No modelo Ponto-a-Ponto (Competing Consumers), vários consumidores leem a MESMA fila, mas cada mensagem é entregue a apenas UM consumidor (escalabilidade horizontal de tarefas). No modelo Pub/Sub (ex.: Fanout ou Topic com múltiplas filas), cada serviço assinante recebe sua própria cópia do evento.',
+          },
+          {
+            label: 'Garantia de entrega e Idempotência',
+            text: 'Em sistemas distribuídos com confirmação manual (ACK), a garantia mais comum em produção é At-least-once (pelo menos uma vez): se o consumidor cair antes de enviar o ACK, a mensagem é reentregue. Por isso, a banca sempre cobra que os consumidores sejam IDEMPOTENTES — processar a mesma mensagem duas vezes deve gerar o mesmo resultado final sem duplicar cobranças ou registros.',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Comparativo completo: Exchanges do AMQP e casos de aplicação',
+    tableHeaders: ['Tipo de Exchange', 'Como faz o roteamento', 'Usa Routing Key?', 'Caso de uso típico em prova'],
+    tableRows: [
+      [
+        'Direct',
+        'Correspondência exata (routing key == binding key).',
+        'Sim (exata)',
+        'Direcionar tarefas ou logs por categoria fixa (ex.: "erro", "pagamento.pix").',
+      ],
+      [
+        'Fanout',
+        'Envia cópia da mensagem para TODAS as filas vinculadas (broadcast).',
+        'Não (ignora)',
+        'Notificar múltiplos serviços ao mesmo tempo (e-mail, estoque, NF, cache).',
+      ],
+      [
+        'Topic',
+        'Padrões separados por ponto com curingas: * (1 palavra) e # (0 ou mais).',
+        'Sim (curingas)',
+        'Roteamento flexível por região/serviço/severidade (ex.: "sp.*.erro" ou "#.critico").',
+      ],
+      [
+        'Headers',
+        'Compara atributos do cabeçalho com x-match = all (AND) ou any (OR).',
+        'Não (ignora)',
+        'Regras com múltiplos critérios independentes (ex.: formato=pdf + prioridade=alta).',
+      ],
+      [
+        'Dead Letter (DLX)',
+        'Recebe mensagens rejeitadas sem requeue, expiradas (TTL) ou excedentes.',
+        'Opcional',
+        'Isolar mensagens com falha ("poison pill") em uma DLQ para auditoria e retry.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Arquitetura e Mensageria',
+    questionStatement:
+      'Uma instituição pública projeta sua arquitetura orientada a eventos com RabbitMQ (AMQP). O setor de Auditoria precisa receber todas as mensagens cujo tipo seja "contrato" em qualquer estado do país (como "rj.contrato.criado" ou "sp.contrato.aditivo.assinado"), enquanto o serviço de Monitoramento precisa receber apenas eventos de um único estado seguidos de exatamente um subnível e terminados em "erro" (como "mg.pagamento.erro"). Além disso, o time precisa que todo evento de "cadastro.concluido" seja entregue integralmente a quatro microsserviços distintos sem filtragem por chave. Assinale a alternativa que apresenta, respectivamente, os tipos de Exchange e o padrão de curingas corretos.',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Direct Exchange para Auditoria e Monitoramento (usando o curinga % para múltiplos níveis) e Headers Exchange para o broadcast de cadastro.concluido.',
+        correta: false,
+        explicacao:
+          'Incorreta. Direct Exchange exige correspondência exata e não suporta curingas (além de % ser curinga de SQL LIKE, não do AMQP); para broadcast irrestrito sem filtragem, usa-se Fanout.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Topic Exchange para Auditoria e Monitoramento (com * representando exatamente uma palavra e # representando zero ou mais palavras) e Fanout Exchange para replicar cadastro.concluido a todos os quatro microsserviços.',
+        correta: true,
+        explicacao:
+          'Correta! Topic Exchange resolve padrões hierárquicos: "*.contrato.#" captura qualquer estado com zero ou mais níveis após "contrato", enquanto "*.pagamento.erro" ou "*.*.erro" usa "*" para exatamente uma palavra. Já Fanout faz broadcast para todas as filas vinculadas ignorando a routing key.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Topic Exchange para Auditoria e Monitoramento, sendo que o símbolo * substitui zero ou mais palavras e o símbolo # substitui exatamente uma palavra, combinado com Direct Exchange para o broadcast.',
+        correta: false,
+        explicacao:
+          'Incorreta — pegadinha clássica de inversão dos curingas! No AMQP Topic Exchange, * (asterisco) = exatamente UMA palavra, e # (cerquilha) = ZERO ou MAIS palavras. Além disso, broadcast puro é papel do Fanout.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Fanout Exchange para Auditoria e Monitoramento, pois o Fanout filtra mensagens por expressões regulares na routing key, e Dead Letter Exchange (DLX) para entregar cadastro.concluido aos quatro serviços.',
+        correta: false,
+        explicacao:
+          'Incorreta. Fanout ignora totalmente a routing key (não faz filtragem), e a Dead Letter Exchange (DLX) serve para encaminhar mensagens rejeitadas, expiradas ou descartadas — nunca como roteador principal de broadcast.',
+      },
+    ],
+    conclusionText:
+      'Gravou o papel dos Exchanges Direct, Fanout, Topic (* e #), Headers e DLX? Agora leve esse raciocínio para o treino prático de Digitação e Flashcards para fixar de vez.',
+    relatedSlugs: [
+      'gof-3-padroes-fgv',
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
+      'propriedades-acid-niveis-isolamento-sql',
+    ],
+    seo: {
+      title: 'Mensageria e Tipos de Exchange (Direct, Fanout, Topic, Headers)',
+      description:
+        'Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV.',
+      keywords: [
+        'mensageria concursos ti',
+        'tipos de exchange rabbitmq amqp',
+        'direct fanout topic headers exchange',
+        'dead letter queue dlx concurso',
+        'arquitetura orientada a eventos fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'blockchain-concursos-ti-conceitos-aplicacoes',
+    category: 'lgpd',
+    readingTime: '7 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-05',
+    title: 'Blockchain nos concursos de TI: conceitos, consenso e aplicações',
+    cardMacete: 'Imutável via Hash do bloco anterior + Consenso distribuído',
+    articleMacete:
+      'Hash do bloco anterior = imutabilidade · Merkle Tree = prova em O(log n) · Pública = sem permissão · Privada/Consórcio = permissionada · LGPD = dados off-chain + hash on-chain',
+    image: imgBlockchainConcursos,
+    imageAlt:
+      'Ilustração flat design de blocos criptográficos encadeados com escudos de verificação simbolizando blockchain e livro-razão distribuído',
+    introHeading: 'Como a Blockchain saiu das criptomoedas e entrou forte nos editais de TI',
+    introParagraphs: [
+      'Nos últimos anos, Blockchain deixou de ser um tópico restrito a finanças digitais e passou a figurar com peso em editais de bancos públicos (Banco do Brasil, Caixa, Banco Central), estatais de tecnologia (Serpro, Dataprev) e órgãos de controle (TCU, CGU e tribunais). Impulsionado por projetos reais como o Drex (Real Digital do Banco Central) e a Rede Blockchain Brasil (RBB), o tema hoje é cobrado de forma técnica e prática por FGV, Cebraspe e Cesgranrio.',
+      'As bancas raramente perguntam sobre cotação de moedas: o foco real está na arquitetura de livro-razão distribuído (DLT), nas propriedades criptográficas que garantem integridade e imutabilidade, nos algoritmos de consenso (PoW, PoS, PBFT), na diferença entre redes públicas, privadas e de consórcio, nos Smart Contracts (com Oráculos) e nos desafios de aplicação com a LGPD.',
+    ],
+    sections: [
+      {
+        heading: 'Fundamentos técnicos: DLT, encadeamento por Hash e Merkle Tree',
+        paragraphs: [
+          'Antes de comparar tipos de rede, domine os quatro blocos de construção que fundamentam praticamente todas as questões teóricas de prova:',
+        ],
+        bullets: [
+          {
+            label: 'DLT vs Blockchain',
+            text: 'DLT (Distributed Ledger Technology) é o gênero: qualquer livro-razão replicado e sincronizado entre múltiplos nós sem autoridade central única. Toda Blockchain é uma DLT que organiza registros em blocos encadeados cronologicamente, mas nem toda DLT é uma Blockchain (existem DLTs baseadas em grafos acíclicos dirigidos — DAG).',
+          },
+          {
+            label: 'Encadeamento criptográfico (Hash do bloco anterior)',
+            text: 'Cada bloco armazena suas transações, carimbo de tempo (timestamp), metadados (como nonce) e o HASH criptográfico (ex.: SHA-256) do cabeçalho do bloco imediatamente anterior — formando uma cadeia que volta até o Bloco Gênesis. Alterar um único bit em um bloco passado modifica seu hash e quebra todos os blocos seguintes (efeito avalanche), tornando adulterações imediatamente detectáveis.',
+          },
+          {
+            label: 'Árvore de Merkle (Merkle Tree)',
+            text: 'As transações de um bloco são resumidas em pares por funções de hash até formar uma única raiz chamada Merkle Root no cabeçalho do bloco. Isso permite comprovar de forma rápida e segura (complexidade O(log n)) que uma transação faz parte do bloco sem precisar baixar todas as transações da rede (verificação leve / SPV).',
+          },
+          {
+            label: 'Pegadinha de Segurança: Integridade ≠ Confidencialidade',
+            text: 'A assinatura digital com criptografia assimétrica garante autenticidade, integridade e não repúdio das transações. Porém, em blockchains públicas, os dados gravados no livro-razão ficam VISÍVEIS a todos os participantes (são pseudônimos, não secretos). Logo, blockchain pública por si só NÃO garante confidencialidade automática.',
+          },
+        ],
+      },
+      {
+        heading: 'Algoritmos de consenso e tipos de rede (Pública, Privada e Consórcio)',
+        paragraphs: [
+          'Sem um servidor central decidindo a verdade, os nós precisam de um protocolo de consenso para concordar sobre qual bloco é válido e evitar o problema do gasto duplo (double spending):',
+        ],
+        bullets: [
+          {
+            label: 'Proof of Work (PoW — Prova de Trabalho)',
+            text: 'Mineradores competem usando poder computacional para encontrar um nonce cujo hash atenda à dificuldade da rede. Oferece altíssima resistência a ataques em redes abertas (ex.: Bitcoin), mas possui alto consumo de energia elétrica, maior latência e menor vazão de transações por segundo (TPS).',
+          },
+          {
+            label: 'Proof of Stake (PoS — Prova de Participação)',
+            text: 'Validadores bloqueiam criptoativos como garantia econômica (stake) para propor e atestar blocos; comportamentos desonestos sofrem penalidade financeira (slashing). Reduz drasticamente o consumo energético frente ao PoW (ex.: Ethereum atual).',
+          },
+          {
+            label: 'Consenso Permissionado (PBFT, Raft, PoA / IBFT)',
+            text: 'Em redes corporativas e governamentais onde os validadores são entidades conhecidas e autorizadas, dispensa-se a mineração custosa em favor de algoritmos tolerantes a falhas bizantinas (PBFT/IBFT) ou Prova de Autoridade (PoA), oferecendo finalidade imediata e alta vazão (ex.: Hyperledger Fabric e Hyperledger Besu).',
+          },
+        ],
+      },
+      {
+        heading: 'Smart Contracts, Oráculos, Aplicações no Setor Público e LGPD',
+        paragraphs: [
+          'A metade aplicada das provas concentra-se em como governos, bancos e empresas usam a tecnologia no mundo real — e onde ela esbarra em limites técnicos e jurídicos:',
+        ],
+        bullets: [
+          {
+            label: 'Smart Contracts e Oráculos (Oracles)',
+            text: 'Contratos Inteligentes são programas determinísticos e autoexecutáveis gravados na blockchain: quando a condição prevista ocorre, a ação é executada automaticamente sem intermediários. Como a blockchain é um ambiente isolado, ela depende de ORÁCULOS (serviços confiáveis externos) para receber dados do mundo real (off-chain), como taxas de juros, status de entrega ou APIs governamentais.',
+          },
+          {
+            label: 'Casos reais cobrados em certames brasileiros',
+            text: 'Drex (Real Digital do Banco Central — infraestrutura permissionada para ativos tokenizados e liquidação atômica com smart contracts), Rede Blockchain Brasil — RBB (parceria TCU/BNDES para rastreabilidade de gastos públicos e licitações), registro imutável de diplomas e certidões, rastreabilidade logística (agronegócio/medicamentos), identidade digital autossoberana (SSI) e tokenização/DeFi.',
+          },
+          {
+            label: 'Conflito clássico: Imutabilidade da Blockchain vs LGPD',
+            text: 'A LGPD garante ao titular o direito de retificação e eliminação de dados pessoais, mas a blockchain é imutável por projeto. A arquitetura recomendada (e cobrada em provas discursivas e objetivas) é manter os dados pessoais OFF-CHAIN (em banco convencional criptografado, passível de exclusão) e gravar ON-CHAIN apenas o hash/prova criptográfica e os logs de consentimento.',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Comparativo de prova: Blockchain Pública vs Privada vs Consórcio',
+    tableHeaders: ['Característica', 'Pública (Permissionless)', 'Privada (Permissionada)', 'Consórcio / Federada'],
+    tableRows: [
+      [
+        'Quem participa e valida',
+        'Aberta a qualquer pessoa na internet sem autorização prévia.',
+        'Controlada por uma única organização que define quem lê e valida.',
+        'Governada por um grupo pré-selecionado de instituições (bancos ou órgãos públicos).',
+      ],
+      [
+        'Consenso predominante',
+        'PoW (Prova de Trabalho) ou PoS (Prova de Participação).',
+        'PBFT, Raft ou PoA (sem mineração, baixa latência).',
+        'PBFT / IBFT / QBFT ou PoA entre os membros do consórcio.',
+      ],
+      [
+        'Desempenho e custo',
+        'Menor vazão (TPS) e maior custo/latência em troca de máxima descentralização.',
+        'Alta velocidade, menor custo energético e privacidade controlada.',
+        'Alta velocidade e governança compartilhada sem ponto único de controle.',
+      ],
+      [
+        'Exemplos típicos em prova',
+        'Bitcoin, Ethereum (mainnet), finanças descentralizadas (DeFi).',
+        'Auditoria interna corporativa, controle de supply chain de uma empresa.',
+        'Drex (Banco Central + instituições financeiras) e Rede Blockchain Brasil (TCU/BNDES).',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo Cebraspe / FGV · Blockchain e Aplicações',
+    questionStatement:
+      'Um consórcio de órgãos públicos estaduais avalia adotar uma rede Blockchain permissionada para registrar o ciclo de vida de contratos administrativos e licitações, garantindo rastreabilidade e conformidade com a LGPD. Considerando os fundamentos técnicos e as boas práticas de aplicação da tecnologia Blockchain, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Por utilizar funções de hash criptográfico no encadeamento de blocos, toda rede Blockchain pública assegura automaticamente confidencialidade plena dos dados gravados, impedindo que terceiros leiam as transações.',
+        correta: false,
+        explicacao:
+          'Incorreta! Pegadinha clássica: hash e encadeamento garantem INTEGRIDADE e detecção de alterações, mas em blockchains públicas o livro-razão é aberto e legível por qualquer nó (pseudonimato ≠ confidencialidade).',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Para conciliar a imutabilidade da blockchain com o direito de eliminação de dados pessoais previsto na LGPD, recomenda-se armazenar os dados pessoais off-chain e registrar on-chain apenas seus hashes criptográficos para comprovação de integridade.',
+        correta: true,
+        explicacao:
+          'Correta! Esse é o padrão arquitetural consagrado em provas: manter dados pessoais sensíveis fora da cadeia (off-chain, onde podem ser excluídos ou anonimizados) e gravar na blockchain (on-chain) apenas o hash ou referência auditável.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Smart Contracts são capazes de consultar diretamente APIs externas de bancos e sensores IoT sem depender de componentes intermediários, mantendo o determinismo nativo da rede.',
+        correta: false,
+        explicacao:
+          'Incorreta. Smart Contracts rodam de forma isolada e determinística dentro da blockchain; para acessar dados externos (off-chain) como cotações, APIs ou sensores, dependem obrigatoriamente de ORÁCULOS (Oracles).',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Em uma rede de consórcio composta por órgãos públicos previamente identificados, o algoritmo Proof of Work (PoW) é obrigatório para evitar o gasto duplo, sendo inviável o uso de protocolos como PBFT ou PoA.',
+        correta: false,
+        explicacao:
+          'Incorreta. Em redes permissionadas (privadas ou de consórcio), os nós validadores são conhecidos e autorizados; por isso utilizam-se consensos mais eficientes como PBFT/IBFT, Raft ou PoA, dispensando o custo energético do PoW.',
+      },
+    ],
+    conclusionText:
+      'Consolidou DLT, Merkle Tree, consenso (PoW/PoS/PBFT), Smart Contracts com Oráculos e a arquitetura off-chain para LGPD? Agora pratique nos Flashcards e na Digitação para fixar antes da prova.',
+    relatedSlugs: [
+      'criptografia-simetrica-assimetrica-assinatura-digital',
+      '7-principios-da-lgpd',
+      'iso-27002-2022-4-temas-93-controles',
+    ],
+    seo: {
+      title: 'Blockchain nos Concursos de TI: Guia Completo, Consenso e Aplicações',
+      description:
+        'Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada.',
+      keywords: [
+        'blockchain concursos ti',
+        'dlt merkle tree proof of work proof of stake',
+        'smart contracts oraculos blockchain',
+        'blockchain publica privada consorcio',
+        'blockchain lgpd drex rbb fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'cloud-computing-iaas-paas-saas-modelos-servico',
+    category: 'itil',
+    readingTime: '7 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-05',
+    title: 'Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática',
+    cardMacete: 'IaaS = infra / PaaS = código / SaaS = pronto / FaaS = evento',
+    articleMacete:
+      'IaaS = você gerencia o SO · PaaS = você cuida só do código e dados · SaaS = você só usa · FaaS = paga só quando a função roda (e dados/acessos são SEMPRE sua responsabilidade!)',
+    image: imgCloudModelosServico,
+    imageAlt:
+      'Ilustração flat design de nuvem conectada a três camadas de arquitetura representando IaaS, PaaS e SaaS',
+    introHeading: 'Por que modelos de serviço em Cloud Computing caem em quase toda prova de TI',
+    introParagraphs: [
+      'A computação em nuvem (definida no padrão clássico NIST SP 800-145) transformou a forma como órgãos públicos e empresas contratam tecnologia: saiu o modelo pesado de compra antecipada de servidores físicos (CAPEX) e entrou o modelo sob demanda pago conforme o uso (OPEX), sustentado pelas cinco características essenciais do NIST — autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos (pooling), elasticidade rápida e serviço medido.',
+      'Em provas da FGV, Cebraspe, FCC e Cesgranrio, a questão mais frequente apresenta necessidades reais de uma organização (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo de serviço — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega, além de cobrar quem responde pela segurança em cada camada.',
+    ],
+    sections: [
+      {
+        heading: 'Os 3 modelos clássicos do NIST: uso e vantagens para a organização',
+        paragraphs: [
+          'A maneira mais segura de nunca confundir IaaS, PaaS e SaaS é observar onde termina a responsabilidade do provedor de nuvem e onde começa o trabalho da equipe interna da organização:',
+        ],
+        bullets: [
+          {
+            label: 'IaaS — Infraestrutura como Serviço (Infrastructure as a Service)',
+            text: 'O provedor fornece poder computacional virtualizado (máquinas virtuais, armazenamento, redes virtuais e balanceadores — ex.: AWS EC2, Azure Virtual Machines, Google Compute Engine). A organização continua responsável por instalar e atualizar o Sistema Operacional (SO), patches de segurança, middleware, runtime e suas aplicações. Vantagens: máximo controle técnico, suporte a sistemas legados ou com requisitos específicos de SO (migração lift-and-shift), eliminação de custos com data center físico e elasticidade rápida.',
+          },
+          {
+            label: 'PaaS — Plataforma como Serviço (Platform as a Service)',
+            text: 'O provedor entrega não só a infraestrutura, mas também o sistema operacional, runtime, escalonamento automático e ferramentas prontas para implantar código (ex.: Google App Engine, Azure App Service, AWS Elastic Beanstalk). A equipe da organização foca exclusivamente no desenvolvimento da aplicação e nos seus dados, sem se preocupar com patches de SO ou provisionamento de servidores. Vantagens: drástica aceleração do time-to-market, maior produtividade dos desenvolvedores e menor sobrecarga operacional.',
+          },
+          {
+            label: 'SaaS — Software como Serviço (Software as a Service)',
+            text: 'O provedor entrega a aplicação completa pronta para consumo pelo usuário final via navegador ou API (ex.: Microsoft 365, Google Workspace, Salesforce, sistemas de CRM/ERP em nuvem). A organização não programa nem mantém servidores — apenas administra contas de usuários, permissões, configurações e governança dos dados inseridos. Vantagens: implantação imediata, custo previsível por assinatura, atualizações contínuas transparentes e acesso multiplataforma.',
+          },
+        ],
+      },
+      {
+        heading: 'Outros modelos "as a Service" (XaaS) cada vez mais cobrados em editais',
+        paragraphs: [
+          'Os editais mais recentes (especialmente FGV, Cebraspe e concursos bancários/fiscais) foram além da tríade clássica e passaram a cobrar modelos especializados derivados dela:',
+        ],
+        bullets: [
+          {
+            label: 'FaaS — Função como Serviço (Serverless)',
+            text: 'Evolução voltada a eventos (ex.: AWS Lambda, Google Cloud Functions, Azure Functions): a organização sobe apenas funções isoladas que executam sob demanda (ao chegar uma requisição HTTP, mensagem em fila ou arquivo no storage). Vantagens: escala automaticamente até zero (scale-to-zero) e cobrança estrita por tempo de execução, reduzindo custos em cargas intermitentes ou imprevisíveis.',
+          },
+          {
+            label: 'CaaS — Contêiner como Serviço (Container as a Service)',
+            text: 'Situa-se entre IaaS e PaaS, oferecendo orquestração gerenciada de contêineres (ex.: Amazon EKS, Google GKE, Azure AKS). Vantagens: altíssima portabilidade entre nuvens (ajuda a evitar vendor lock-in), padronização entre desenvolvimento e produção e uso eficiente de recursos em arquiteturas de microsserviços.',
+          },
+          {
+            label: 'DBaaS — Banco de Dados como Serviço (Database as a Service)',
+            text: 'SGBDs relacionais ou NoSQL gerenciados pelo provedor (ex.: Amazon RDS, Cloud SQL, Azure Cosmos DB) com backup automatizado, failover e patching. Vantagens: alta disponibilidade pronta de fábrica e redução do trabalho operacional repetitivo de administração de banco.',
+          },
+          {
+            label: 'DRaaS e SECaaS (Continuidade e Segurança como Serviço)',
+            text: 'DRaaS (Disaster Recovery as a Service) fornece replicação e recuperação rápida de desastres com RPO/RTO reduzidos sem manter um segundo data center ocioso; SECaaS (Security as a Service) entrega controles gerenciados como WAF, SIEM, proteção DDoS e gestão de identidades.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos de implantação, Multicloud e a pegadinha da Responsabilidade Compartilhada',
+        paragraphs: [
+          'Não confunda modelos de SERVIÇO (IaaS, PaaS, SaaS) com modelos de IMPLANTAÇÃO (Pública, Privada, Híbrida e Comunitária). A Nuvem Pública maximiza economia de escala; a Privada oferece isolamento dedicado para exigências regulatórias rígidas; a Híbrida combina ambiente local/privado com nuvem pública (ex.: manter dados sensíveis internos e absorver picos na nuvem pública — cloud bursting); e a Comunitária atende organizações com interesses e normas comuns (como consórcios públicos). Já a estratégia Multicloud usa dois ou mais provedores distintos para elevar resiliência e reduzir dependência tecnológica (vendor lock-in).',
+          'A pegadinha número um das bancas está no Modelo de Responsabilidade Compartilhada: o provedor cuida da segurança DA nuvem (hardware físico, rede física, data center), enquanto a organização contratante cuida da segurança NA nuvem. Mesmo no SaaS — modelo mais gerenciado — a governança, a classificação dos dados, o controle de acesso (IAM/MFA) e a conformidade com a LGPD NUNCA deixam de ser responsabilidade da organização.',
+        ],
+      },
+    ],
+    tableTitle: 'Comparativo prático: modelos de serviço em Cloud Computing e suas vantagens',
+    tableHeaders: ['Modelo', 'O que a organização gerencia', 'Principal vantagem organizacional', 'Exemplos de prova'],
+    tableRows: [
+      [
+        'IaaS',
+        'Sistema Operacional, patches, middleware, runtime, aplicações e dados.',
+        'Máximo controle, suporte a legados (lift-and-shift) e fim do CAPEX físico.',
+        'AWS EC2, Azure VMs, Google Compute Engine.',
+      ],
+      [
+        'PaaS',
+        'Apenas suas aplicações (código), configurações e dados.',
+        'Acelera entregas (time-to-market) sem gerenciar servidores ou SO.',
+        'Google App Engine, Azure App Service, Elastic Beanstalk.',
+      ],
+      [
+        'SaaS',
+        'Usuários, permissões de acesso, configurações e governança dos dados.',
+        'Uso imediato sem desenvolvimento, atualizações automáticas e OPEX previsível.',
+        'Microsoft 365, Google Workspace, Salesforce.',
+      ],
+      [
+        'FaaS (Serverless)',
+        'Apenas o código das funções e os gatilhos de eventos.',
+        'Escala automática até zero e cobrança exata por execução intermitente.',
+        'AWS Lambda, Cloud Functions, Azure Functions.',
+      ],
+      [
+        'CaaS',
+        'Imagens de contêineres, manifestos de orquestração e aplicações.',
+        'Portabilidade entre nuvens (menor lock-in) e agilidade em microsserviços.',
+        'Amazon EKS, Google GKE, Azure AKS.',
+      ],
+      [
+        'DBaaS',
+        'Modelagem de schemas, consultas SQL/NoSQL, índices e controle de acesso.',
+        'Backups, replicação e alta disponibilidade gerenciados automaticamente.',
+        'Amazon RDS, Google Cloud SQL, Azure Cosmos DB.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Computação em Nuvem',
+    questionStatement:
+      'Uma autarquia federal está modernizando seu parque tecnológico em nuvem e precisa escolher o modelo de serviço mais adequado para três cenários: (1) migrar um sistema legado que depende de bibliotecas específicas no kernel do sistema operacional Linux; (2) disponibilizar uma nova API desenvolvida internamente sem que a equipe precise administrar servidores nem aplicar patches de sistema operacional; e (3) oferecer suíte pronta de e-mail e edição colaborativa de documentos para 8.000 servidores. Assinale a alternativa correta quanto aos modelos indicados e à responsabilidade de segurança.',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Os cenários 1, 2 e 3 correspondem, respectivamente, a PaaS, IaaS e SaaS, sendo que no modelo SaaS toda a responsabilidade pela proteção dos dados e pela gestão de identidades dos usuários passa exclusivamente ao provedor.',
+        correta: false,
+        explicacao:
+          'Incorreta em dois pontos: inverte IaaS (cenário 1, que exige controle do SO) com PaaS (cenário 2, foco no código), e cai na pegadinha clássica da responsabilidade compartilhada — dados e identidades continuam sendo responsabilidade da organização mesmo no SaaS.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Os cenários 1, 2 e 3 correspondem, respectivamente, a IaaS, PaaS e SaaS; em todos esses modelos, a governança dos dados e o controle de acessos dos usuários permanecem sob responsabilidade da autarquia.',
+        correta: true,
+        explicacao:
+          'Correta! IaaS entrega controle total do SO para o legado (cenário 1); PaaS abstrai SO/servidores para focar na API (cenário 2); SaaS entrega a suíte colaborativa pronta (cenário 3). E, pelo Modelo de Responsabilidade Compartilhada, dados e gestão de identidades/acessos são sempre dever do cliente.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'O cenário 1 deve usar SaaS para permitir customização do kernel Linux, o cenário 2 deve usar FaaS porque exige servidores físicos dedicados, e o cenário 3 deve usar IaaS.',
+        correta: false,
+        explicacao:
+          'Incorreta. SaaS não dá acesso ao kernel do SO, FaaS (Serverless) abstrai completamente os servidores (não exige hardware físico dedicado) e e-mail corporativo pronto é o exemplo clássico de SaaS, não de IaaS.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'A adoção de nuvem híbrida elimina a necessidade de definir entre IaaS, PaaS e SaaS, pois modelos de implantação substituem integralmente os modelos de serviço no padrão NIST.',
+        correta: false,
+        explicacao:
+          'Incorreta. Modelos de implantação (Pública, Privada, Híbrida, Comunitária) dizem ONDE e para QUEM a infraestrutura está hospedada, enquanto modelos de serviço (IaaS, PaaS, SaaS) definem o NÍVEL DE ABSTRAÇÃO entregue — são dimensões complementares, não substitutas.',
+      },
+    ],
+    conclusionText:
+      'Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.',
+    relatedSlugs: [
+      'mensageria-tipos-de-exchange-filas',
+      'iso-27002-2022-4-temas-93-controles',
+      'cobit-2019-governanca-vs-gestao-edm',
+    ],
+    seo: {
+      title: 'Cloud Computing: IaaS, PaaS, SaaS, FaaS e CaaS para Concursos',
+      description:
+        'Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada.',
+      keywords: [
+        'cloud computing concursos ti',
+        'iaas paas saas diferencas vantagens',
+        'faas serverless caas dbaas concurso',
+        'modelo responsabilidade compartilhada nuvem',
+        'computacao em nuvem nist fgv cebraspe',
       ],
     },
   },

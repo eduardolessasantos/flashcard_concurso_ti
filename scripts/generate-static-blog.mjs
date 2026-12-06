@@ -1,0 +1,2001 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { transform } from 'esbuild';
+
+const ROOT = process.cwd();
+const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
+const TODAY = '2026-12-05';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function parseMinutesToISO(readingTime) {
+  const m = String(readingTime || '').match(/(\d+)/);
+  return `PT${m ? m[1] : '5'}M`;
+}
+
+function getCategoryIconSvg(categoryId) {
+  switch (categoryId) {
+    case 'estrategia':
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`;
+    case 'lgpd':
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>`;
+    case 'bd':
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`;
+    case 'code':
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+    case 'itil':
+    default:
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`;
+  }
+}
+
+async function loadBlogModule() {
+  const rawTs = fs.readFileSync(DATA_PATH, 'utf8');
+  const cleanedTs = rawTs.replace(
+    /^import\s+([A-Za-z0-9_$]+)\s+from\s+['"][^'"]+\.(?:jpg|jpeg|png|webp|svg)['"];\s*$/gm,
+    'const $1 = "";'
+  );
+  const { code } = await transform(cleanedTs, {
+    loader: 'ts',
+    format: 'esm',
+    target: 'es2022',
+  });
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf8').toString('base64')}`;
+  return import(dataUrl);
+}
+
+function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR) {
+  const cat = categories[article.category];
+  const publishedIso = article.publishedAt || '2026-12-01';
+  const updatedIso = article.updatedAt || TODAY;
+  const formattedUpdated = formatBlogDateBR(updatedIso);
+  const canonicalUrl = `https://flashconcursoti.com.br/blog/${article.slug}/`;
+  const levelBadgeClass = article.level === 'Básico' ? 'meta-level-basico' : 'meta-level-intermediario';
+
+  const ldJson = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.seo.description,
+    inLanguage: 'pt-BR',
+    articleSection: cat.label,
+    timeRequired: parseMinutesToISO(article.readingTime),
+    educationalLevel: article.level,
+    datePublished: publishedIso,
+    dateModified: updatedIso,
+    keywords: article.seo.keywords.join(', '),
+    url: canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: author.name,
+      jobTitle: author.role,
+      url: 'https://flashconcursoti.com.br/sobre/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Flash Concurso TI',
+      url: 'https://flashconcursoti.com.br/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://flashconcursoti.com.br/favicon.svg',
+      },
+    },
+  };
+
+  const introParagraphsHtml = (article.introParagraphs || [])
+    .map((p) => `        <p>${escapeHtml(p)}</p>`)
+    .join('\n');
+
+  const explanationHtml =
+    article.explanationParagraphs && article.explanationParagraphs.length > 0
+      ? `\n      <section class="content-block" aria-label="Explicação direta">\n${article.explanationParagraphs
+          .map((p) => `        <p>${escapeHtml(p)}</p>`)
+          .join('\n')}\n      </section>\n`
+      : '';
+
+  const sectionsHtml = (article.sections || [])
+    .map((sec, idx) => {
+      const secId = `secao-${idx + 1}`;
+      const paragraphs = (sec.paragraphs || [])
+        .map((p) => `        <p>${escapeHtml(p)}</p>`)
+        .join('\n');
+      const bullets =
+        sec.bullets && sec.bullets.length > 0
+          ? `\n        <ul class="detail-list">\n${sec.bullets
+              .map(
+                (b) =>
+                  `          <li>${
+                    b.label ? `<strong>${escapeHtml(b.label)}:</strong> ` : ''
+                  }${escapeHtml(b.text)}</li>`
+              )
+              .join('\n')}\n        </ul>`
+          : '';
+      return `      <section aria-labelledby="${secId}">
+        <h2 id="${secId}">${escapeHtml(sec.heading)}</h2>
+${paragraphs}${bullets}
+      </section>`;
+    })
+    .join('\n\n');
+
+  const tableHeadersHtml = (article.tableHeaders || [])
+    .map((h) => `                <th>${escapeHtml(h)}</th>`)
+    .join('\n');
+
+  const tableRowsHtml = (article.tableRows || [])
+    .map((row) => {
+      const cells = row
+        .map((cell, ci) =>
+          ci === 0
+            ? `                <td class="col-structure">${escapeHtml(cell)}</td>`
+            : `                <td>${escapeHtml(cell)}</td>`
+        )
+        .join('\n');
+      return `              <tr>\n${cells}\n              </tr>`;
+    })
+    .join('\n');
+
+  const optionsHtml = (article.questionOptions || [])
+    .map((opt) => {
+      const isCorrectClass = opt.correta ? ' is-correct' : '';
+      const prefix = opt.correta ? 'Gabarito (Correta):' : 'Errada:';
+      return `            <li class="option-card${isCorrectClass}">
+              <div class="option-header">
+                <span class="option-letter">${escapeHtml(opt.letra)}</span>
+                <p class="option-text">${escapeHtml(opt.texto)}</p>
+              </div>
+              <p class="option-comment">
+                <strong>${prefix}</strong> ${escapeHtml(opt.explicacao)}
+              </p>
+            </li>`;
+    })
+    .join('\n\n');
+
+  const relatedCardsHtml = (article.relatedSlugs || [])
+    .map((slug) => allArticlesMap.get(slug))
+    .filter(Boolean)
+    .map((rel) => {
+      const relCat = categories[rel.category];
+      return `          <a href="/blog/${escapeHtml(rel.slug)}/" class="mini-card">
+            <span class="mini-cat" style="color:${escapeHtml(relCat.color)};">${escapeHtml(relCat.label)}</span>
+            <span class="mini-title">${escapeHtml(rel.title)}</span>
+            <p class="mini-macete">Macete: ${escapeHtml(rel.cardMacete)}</p>
+          </a>`;
+    })
+    .join('\n\n');
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(article.seo.title)} | Blog Flash Concurso TI</title>
+  <meta name="description" content="${escapeHtml(article.seo.description)}" />
+  <meta name="keywords" content="${escapeHtml(article.seo.keywords.join(', '))}" />
+  <meta name="author" content="${escapeHtml(author.name)}" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="${canonicalUrl}" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="${escapeHtml(article.title)}" />
+  <meta property="og:description" content="${escapeHtml(article.seo.description)}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="article:published_time" content="${publishedIso}" />
+  <meta property="article:modified_time" content="${updatedIso}" />
+  <meta property="article:author" content="${escapeHtml(author.name)}" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(article.title)}" />
+  <meta name="twitter:description" content="${escapeHtml(article.seo.description)}" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+${JSON.stringify(ldJson, null, 2)}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: ${escapeHtml(cat.softBg)};
+      color: ${escapeHtml(cat.darkText)};
+      border: 1px solid ${escapeHtml(cat.softBorder)};
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">${escapeHtml(cat.label)}</span>
+          <span class="meta-badge meta-time">${escapeHtml(article.readingTime)}</span>
+          <span class="meta-badge ${levelBadgeClass}">${escapeHtml(article.level)}</span>
+        </div>
+        <h1>${escapeHtml(article.title)}</h1>
+        <div class="author-byline">
+          <span>Por <strong>${escapeHtml(author.name)}</strong> (${escapeHtml(author.role)})</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="${updatedIso}">Atualizado em ${escapeHtml(formattedUpdated)}</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">${escapeHtml(article.articleMacete)}</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">${escapeHtml(article.introHeading)}</h2>
+${introParagraphsHtml}
+      </section>
+${explanationHtml}
+${sectionsHtml}
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">${escapeHtml(article.tableTitle)}</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+${tableHeadersHtml}
+              </tr>
+            </thead>
+            <tbody>
+${tableRowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">${escapeHtml(article.questionBancaStyle)}</span>
+          <p class="question-statement">${escapeHtml(article.questionStatement)}</p>
+
+          <ul class="options-list">
+${optionsHtml}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>${escapeHtml(article.conclusionText)}</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">${escapeHtml(author.name)}</p>
+          <p class="author-role">${escapeHtml(author.role)}</p>
+          <p class="author-bio">${escapeHtml(author.bio)}</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+${relatedCardsHtml}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function renderBlogIndexHtml(articles, categories, author) {
+  const blogLdJson = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Blog Flash Concurso TI',
+    description:
+      'Artigos técnicos e estratégicos para fixar os temas mais cobrados em concursos públicos de Tecnologia da Informação, com tabelas comparativas, questões comentadas, flashcards e treino de digitação de código.',
+    url: 'https://flashconcursoti.com.br/blog/',
+    inLanguage: 'pt-BR',
+    author: {
+      '@type': 'Person',
+      name: author.name,
+      jobTitle: author.role,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Flash Concurso TI',
+      url: 'https://flashconcursoti.com.br/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://flashconcursoti.com.br/favicon.svg',
+      },
+    },
+    blogPost: articles.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: a.title,
+      url: `https://flashconcursoti.com.br/blog/${a.slug}/`,
+      articleSection: categories[a.category].label,
+      timeRequired: parseMinutesToISO(a.readingTime),
+      educationalLevel: a.level,
+      datePublished: a.publishedAt || '2026-12-01',
+      dateModified: a.updatedAt || TODAY,
+      description: a.seo.description,
+    })),
+  };
+
+  const cardsHtml = articles
+    .map((article) => {
+      const cat = categories[article.category];
+      const levelClass = article.level === 'Básico' ? 'badge-level-basico' : 'badge-level-intermediario';
+      const href = `/blog/${escapeHtml(article.slug)}/`;
+      return `          <article class="article-card" data-category="${escapeHtml(article.category)}">
+            <div class="card-top">
+              <div class="category-icon" aria-hidden="true">
+                ${getCategoryIconSvg(article.category)}
+              </div>
+              <div class="card-badges">
+                <span class="badge badge-time">${escapeHtml(article.readingTime)}</span>
+                <span class="badge ${levelClass}">${escapeHtml(article.level)}</span>
+              </div>
+            </div>
+
+            <span class="card-category-label">${escapeHtml(cat.label)}</span>
+            <h2 class="card-title"><a href="${href}" class="card-title-link">${escapeHtml(article.title)}</a></h2>
+            <p class="card-macete" title="Macete: ${escapeHtml(article.cardMacete)}">
+              <strong>Macete:</strong> ${escapeHtml(article.cardMacete)}
+            </p>
+            <a href="${href}" class="card-cta">
+              Ler + Treinar →
+            </a>
+          </article>`;
+    })
+    .join('\n\n');
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI</title>
+  <meta
+    name="description"
+    content="Artigos completos e objetivos para concursos públicos de TI: Cloud Computing (IaaS, PaaS, SaaS), Mensageria, Blockchain, LGPD, ISO 27002, Banco de Dados, Redes, Java, Python, ITIL 4 e COBIT 2019."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI" />
+  <meta
+    property="og:description"
+    content="Artigos rápidos pra fixar antes da prova: Cloud Computing, Mensageria, Blockchain, LGPD, Banco de Dados, Redes, Java, Python, Padrões GoF, ITIL 4 e COBIT 2019."
+  />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI" />
+  <meta
+    name="twitter:description"
+    content="Artigos rápidos pra fixar antes da prova com macetes de concurso de TI, tabelas comparativas, questões comentadas e treino de código."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+
+  <!-- Schema.org Structured Data (Blog + ${articles.length} BlogPostings) -->
+  <script type="application/ld+json">
+${JSON.stringify(blogLdJson, null, 2)}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-hover: #cbd5e1;
+
+      --cat-lgpd: #2563eb;
+      --cat-lgpd-soft: #eff6ff;
+      --cat-lgpd-border: #bfdbfe;
+
+      --cat-bd: #16a34a;
+      --cat-bd-soft: #f0fdf4;
+      --cat-bd-border: #bbf7d0;
+
+      --cat-code: #ea580c;
+      --cat-code-soft: #fff7ed;
+      --cat-code-border: #fed7aa;
+
+      --cat-itil: #7c3aed;
+      --cat-itil-soft: #f5f3ff;
+      --cat-itil-border: #ddd6fe;
+
+      --cat-estrategia: #0891b2;
+      --cat-estrategia-soft: #ecfeff;
+      --cat-estrategia-border: #a5f3fc;
+
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-card-hover: 0 14px 32px -6px rgba(15, 23, 42, 0.11), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+      --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: top var(--transition-fast);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color var(--transition-fast);
+    }
+
+    .top-nav a:hover,
+    .top-nav a[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    .top-nav a[aria-current="page"] {
+      font-weight: 700;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--text-primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .header-cta:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .blog-hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid #f1f5f9;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 62ch;
+    }
+
+    .filters-section {
+      padding: 24px 0 12px;
+    }
+
+    .filters-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-hover);
+      background: var(--bg-subtle);
+    }
+
+    .filter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .filter-btn[data-category="all"].is-active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .filter-btn[data-category="estrategia"] .filter-dot { background: var(--cat-estrategia); }
+    .filter-btn[data-category="estrategia"]:hover {
+      border-color: var(--cat-estrategia);
+      background: var(--cat-estrategia-soft);
+      color: #0e7490;
+    }
+    .filter-btn[data-category="estrategia"].is-active {
+      background: var(--cat-estrategia);
+      border-color: var(--cat-estrategia);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(8, 145, 178, 0.35);
+    }
+
+    .filter-btn[data-category="lgpd"] .filter-dot { background: var(--cat-lgpd); }
+    .filter-btn[data-category="lgpd"]:hover {
+      border-color: var(--cat-lgpd);
+      background: var(--cat-lgpd-soft);
+      color: #1d4ed8;
+    }
+    .filter-btn[data-category="lgpd"].is-active {
+      background: var(--cat-lgpd);
+      border-color: var(--cat-lgpd);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .filter-btn[data-category="bd"] .filter-dot { background: var(--cat-bd); }
+    .filter-btn[data-category="bd"]:hover {
+      border-color: var(--cat-bd);
+      background: var(--cat-bd-soft);
+      color: #15803d;
+    }
+    .filter-btn[data-category="bd"].is-active {
+      background: var(--cat-bd);
+      border-color: var(--cat-bd);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(22, 163, 74, 0.35);
+    }
+
+    .filter-btn[data-category="code"] .filter-dot { background: var(--cat-code); }
+    .filter-btn[data-category="code"]:hover {
+      border-color: var(--cat-code);
+      background: var(--cat-code-soft);
+      color: #c2410c;
+    }
+    .filter-btn[data-category="code"].is-active {
+      background: var(--cat-code);
+      border-color: var(--cat-code);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(234, 88, 12, 0.35);
+    }
+
+    .filter-btn[data-category="itil"] .filter-dot { background: var(--cat-itil); }
+    .filter-btn[data-category="itil"]:hover {
+      border-color: var(--cat-itil);
+      background: var(--cat-itil-soft);
+      color: #6d28d9;
+    }
+    .filter-btn[data-category="itil"].is-active {
+      background: var(--cat-itil);
+      border-color: var(--cat-itil);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.35);
+    }
+
+    .filter-btn.is-active .filter-dot {
+      background: #ffffff;
+    }
+
+    .results-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .articles-section {
+      padding: 16px 0 64px;
+      flex: 1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .article-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--card-accent, var(--border-hover));
+    }
+
+    .article-card.is-hidden {
+      display: none;
+    }
+
+    .article-card[data-category="estrategia"] {
+      --card-accent: var(--cat-estrategia);
+      --card-soft: var(--cat-estrategia-soft);
+      --card-soft-border: var(--cat-estrategia-border);
+      --card-accent-dark: #0e7490;
+    }
+
+    .article-card[data-category="lgpd"] {
+      --card-accent: var(--cat-lgpd);
+      --card-soft: var(--cat-lgpd-soft);
+      --card-soft-border: var(--cat-lgpd-border);
+      --card-accent-dark: #1d4ed8;
+    }
+
+    .article-card[data-category="bd"] {
+      --card-accent: var(--cat-bd);
+      --card-soft: var(--cat-bd-soft);
+      --card-soft-border: var(--cat-bd-border);
+      --card-accent-dark: #15803d;
+    }
+
+    .article-card[data-category="code"] {
+      --card-accent: var(--cat-code);
+      --card-soft: var(--cat-code-soft);
+      --card-soft-border: var(--cat-code-border);
+      --card-accent-dark: #c2410c;
+    }
+
+    .article-card[data-category="itil"] {
+      --card-accent: var(--cat-itil);
+      --card-soft: var(--cat-itil-soft);
+      --card-soft-border: var(--cat-itil-border);
+      --card-accent-dark: #6d28d9;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1px solid var(--card-soft-border);
+      color: var(--card-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .category-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .card-category-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--card-accent-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+
+    .card-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title-link:hover {
+      color: var(--card-accent-dark);
+    }
+
+    .card-macete {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--card-soft-border);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-macete strong {
+      color: var(--card-accent-dark);
+      font-weight: 700;
+    }
+
+    .card-cta {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: var(--radius-btn);
+      background: var(--card-accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .card-cta:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 32px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .top-nav {
+        display: flex;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para os artigos</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">TI</span>
+        <span>Flash Concurso TI</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/flashcards">Flashcards</a>
+        <a href="/digitacao">Digitação</a>
+        <a href="/concursos-abertos/">Concursos</a>
+      </nav>
+
+      <a href="/flashcards" class="header-cta">Treinar Agora →</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="blog-hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Blog Flash Concurso TI</h1>
+          <p class="hero-subtitle">
+            Artigos rápidos pra fixar antes da prova — com tabelas comparativas, macetes objetivos e questões comentadas no estilo FGV e Cebraspe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-section" aria-label="Filtrar artigos por categoria">
+      <div class="container">
+        <div class="filters-header">
+          <div class="filters-bar" role="group" aria-label="Categorias do blog">
+            <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">
+              Todos (${articles.length})
+            </button>
+            <button type="button" class="filter-btn" data-category="estrategia" aria-pressed="false">
+              <span class="filter-dot" aria-hidden="true"></span>
+              Estratégia &amp; Editais
+            </button>
+            <button type="button" class="filter-btn" data-category="lgpd" aria-pressed="false">
+              <span class="filter-dot" aria-hidden="true"></span>
+              LGPD &amp; Segurança
+            </button>
+            <button type="button" class="filter-btn" data-category="bd" aria-pressed="false">
+              <span class="filter-dot" aria-hidden="true"></span>
+              Banco de Dados &amp; Redes
+            </button>
+            <button type="button" class="filter-btn" data-category="code" aria-pressed="false">
+              <span class="filter-dot" aria-hidden="true"></span>
+              Java / Python / Lógica
+            </button>
+            <button type="button" class="filter-btn" data-category="itil" aria-pressed="false">
+              <span class="filter-dot" aria-hidden="true"></span>
+              ITIL / COBIT / Gestão
+            </button>
+          </div>
+          <p id="results-status" class="results-status" aria-live="polite">
+            Exibindo ${articles.length} artigos
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="articles-section" aria-label="Lista de artigos">
+      <div class="container">
+        <div class="cards-grid" id="articles-grid">
+${cardsHtml}
+        </div>
+
+        <!-- Vitrine Centralizada de Afiliados Mercado Livre -->
+        <aside aria-label="Recomendações para seu setup de estudos" style="margin-top:44px;padding:24px;border-radius:16px;border:1px solid #fde68a;background:#fffbeb;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+            <div style="max-width:640px;">
+              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.75rem;font-weight:700;margin-bottom:8px;">
+                Parceiro Oficial · Mercado Livre
+              </span>
+              <h2 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-bottom:6px;">
+                Setup &amp; Livros de TI recomendados para concurseiros
+              </h2>
+              <p style="font-size:0.9rem;color:#475569;margin:0;">
+                Seleção de teclados mecânicos, fones com cancelamento de ruído, notebooks e livros clássicos de Banco de Dados, Engenharia de Software e Redes com entrega rápida.
+              </p>
+            </div>
+            <a
+              href="https://meli.la/2J9BVcf"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:12px;background:#ffe600;color:#0f172a;font-weight:800;font-size:0.92rem;text-decoration:none;box-shadow:0 6px 16px -6px rgba(202,138,4,0.45);"
+            >
+              Ver ofertas no Mercado Livre →
+            </a>
+          </div>
+          <p style="margin-top:14px;padding-top:12px;border-top:1px solid #fde68a;font-size:0.76rem;color:#78716c;">
+            Este site contém links de afiliado. Ao comprar por eles, recebemos uma pequena comissão, sem custo extra para você.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p><strong>Flash Concurso TI</strong> — Estudo ativo para concursos públicos de TI.</p>
+          <p class="footer-disclaimer">
+            Plataforma educacional independente, sem vínculo com bancas ou órgãos públicos.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="/">Início</a>
+          <a href="/flashcards">Flashcards</a>
+          <a href="/digitacao">Digitação</a>
+          <a href="/sobre/">Sobre</a>
+          <a href="/privacidade/">Privacidade</a>
+          <a href="/termos/">Termos de Uso</a>
+          <a href="/contato/">Contato</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CATEGORY_LABELS = {
+        all: 'todas as categorias',
+        estrategia: 'Estratégia & Editais',
+        lgpd: 'LGPD & Segurança',
+        bd: 'Banco de Dados & Redes',
+        code: 'Java / Python / Lógica',
+        itil: 'ITIL / COBIT / Gestão'
+      };
+
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.article-card'));
+      var resultsStatus = document.getElementById('results-status');
+      var activeCategory = 'all';
+
+      function applyFilter(category) {
+        activeCategory = category;
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var matches = category === 'all' || card.getAttribute('data-category') === category;
+          card.classList.toggle('is-hidden', !matches);
+          if (matches) visibleCount += 1;
+        });
+
+        filterButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-category') === category;
+          btn.classList.toggle('is-active', isSelected);
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+
+        var suffix = visibleCount === 1 ? 'artigo' : 'artigos';
+        if (category === 'all') {
+          resultsStatus.textContent = 'Exibindo ' + visibleCount + ' ' + suffix;
+        } else {
+          resultsStatus.textContent = 'Exibindo ' + visibleCount + ' ' + suffix + ' em ' + CATEGORY_LABELS[category];
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-category');
+          if (selected !== 'all' && selected === activeCategory) {
+            applyFilter('all');
+          } else {
+            applyFilter(selected);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function renderRedirects(articles) {
+  const blogRedirects = articles
+    .map((a) => `/blog/${a.slug}   /blog/${a.slug}/   301!`)
+    .join('\n');
+
+  return `# Redirecionamentos 301 explícitos para garantir a versão canônica com barra (trailing slash) exigida pelo Search Console
+/guias/iso-27002-2022   /guias/iso-27002-2022/   301!
+/guias/lgpd-concursos    /guias/lgpd-concursos/    301!
+/guias/itil4-cobit2019   /guias/itil4-cobit2019/   301!
+/guias                   /guias/                  301!
+/concursos-abertos       /concursos-abertos/      301!
+/guia-carreira-ti        /guia-carreira-ti/       301!
+/sobre                   /sobre/                  301!
+/privacidade             /privacidade/            301!
+/politica-de-privacidade /privacidade/            301!
+/politica-de-privacidade/ /privacidade/           301!
+/termos                  /termos/                 301!
+/termos-de-uso           /termos/                 301!
+/termos-de-uso/          /termos/                 301!
+/contato                 /contato/                301!
+${blogRedirects}
+/blog                    /blog/                   301!
+
+# SPA fallback para navegação React
+/*                       /index.html              200
+`;
+}
+
+function renderSitemap(articles) {
+  const blogEntries = articles
+    .map(
+      (a) => `  <url>
+    <loc>https://flashconcursoti.com.br/blog/${a.slug}/</loc>
+    <lastmod>${a.updatedAt || '2026-12-04'}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://flashconcursoti.com.br/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/concursos-abertos/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/guia-carreira-ti/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/blog/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+${blogEntries}
+  <url>
+    <loc>https://flashconcursoti.com.br/guias/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/guias/iso-27002-2022/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/guias/lgpd-concursos/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/guias/itil4-cobit2019/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/sobre/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/privacidade/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/termos/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/contato/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+`;
+}
+
+async function main() {
+  const { BLOG_ARTICLES, BLOG_CATEGORIES, BLOG_AUTHOR, formatBlogDateBR } = await loadBlogModule();
+  const articlesMap = new Map(BLOG_ARTICLES.map((a) => [a.slug, a]));
+
+  fs.mkdirSync(BLOG_DIR, { recursive: true });
+
+  for (const article of BLOG_ARTICLES) {
+    const dir = path.join(BLOG_DIR, article.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const html = renderArticleHtml(article, articlesMap, BLOG_CATEGORIES, BLOG_AUTHOR, formatBlogDateBR);
+    fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
+  }
+
+  fs.writeFileSync(
+    path.join(BLOG_DIR, 'index.html'),
+    renderBlogIndexHtml(BLOG_ARTICLES, BLOG_CATEGORIES, BLOG_AUTHOR),
+    'utf8'
+  );
+  fs.writeFileSync(path.join(PUBLIC_DIR, '_redirects'), renderRedirects(BLOG_ARTICLES), 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemap(BLOG_ARTICLES), 'utf8');
+
+  console.log(`Generated ${BLOG_ARTICLES.length} static blog article pages + blog index + _redirects + sitemap.xml`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

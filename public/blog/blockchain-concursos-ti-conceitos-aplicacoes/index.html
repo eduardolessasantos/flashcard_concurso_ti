@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain nos Concursos de TI: Guia Completo, Consenso e Aplicações | Blog Flash Concurso TI</title>
+  <meta name="description" content="Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada." />
+  <meta name="keywords" content="blockchain concursos ti, dlt merkle tree proof of work proof of stake, smart contracts oraculos blockchain, blockchain publica privada consorcio, blockchain lgpd drex rbb fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/blockchain-concursos-ti-conceitos-aplicacoes/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Blockchain nos concursos de TI: conceitos, consenso e aplicações" />
+  <meta property="og:description" content="Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/blockchain-concursos-ti-conceitos-aplicacoes/" />
+  <meta property="article:published_time" content="2026-12-05" />
+  <meta property="article:modified_time" content="2026-12-05" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blockchain nos concursos de TI: conceitos, consenso e aplicações" />
+  <meta name="twitter:description" content="Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Blockchain nos concursos de TI: conceitos, consenso e aplicações",
+  "description": "Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada.",
+  "inLanguage": "pt-BR",
+  "articleSection": "LGPD & Segurança",
+  "timeRequired": "PT7M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "keywords": "blockchain concursos ti, dlt merkle tree proof of work proof of stake, smart contracts oraculos blockchain, blockchain publica privada consorcio, blockchain lgpd drex rbb fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/blockchain-concursos-ti-conceitos-aplicacoes/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/blockchain-concursos-ti-conceitos-aplicacoes/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.svg"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">LGPD &amp; Segurança</span>
+          <span class="meta-badge meta-time">7 min de leitura</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
+        </div>
+        <h1>Blockchain nos concursos de TI: conceitos, consenso e aplicações</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-05">Atualizado em 05/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">Hash do bloco anterior = imutabilidade · Merkle Tree = prova em O(log n) · Pública = sem permissão · Privada/Consórcio = permissionada · LGPD = dados off-chain + hash on-chain</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Como a Blockchain saiu das criptomoedas e entrou forte nos editais de TI</h2>
+        <p>Nos últimos anos, Blockchain deixou de ser um tópico restrito a finanças digitais e passou a figurar com peso em editais de bancos públicos (Banco do Brasil, Caixa, Banco Central), estatais de tecnologia (Serpro, Dataprev) e órgãos de controle (TCU, CGU e tribunais). Impulsionado por projetos reais como o Drex (Real Digital do Banco Central) e a Rede Blockchain Brasil (RBB), o tema hoje é cobrado de forma técnica e prática por FGV, Cebraspe e Cesgranrio.</p>
+        <p>As bancas raramente perguntam sobre cotação de moedas: o foco real está na arquitetura de livro-razão distribuído (DLT), nas propriedades criptográficas que garantem integridade e imutabilidade, nos algoritmos de consenso (PoW, PoS, PBFT), na diferença entre redes públicas, privadas e de consórcio, nos Smart Contracts (com Oráculos) e nos desafios de aplicação com a LGPD.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">Fundamentos técnicos: DLT, encadeamento por Hash e Merkle Tree</h2>
+        <p>Antes de comparar tipos de rede, domine os quatro blocos de construção que fundamentam praticamente todas as questões teóricas de prova:</p>
+        <ul class="detail-list">
+          <li><strong>DLT vs Blockchain:</strong> DLT (Distributed Ledger Technology) é o gênero: qualquer livro-razão replicado e sincronizado entre múltiplos nós sem autoridade central única. Toda Blockchain é uma DLT que organiza registros em blocos encadeados cronologicamente, mas nem toda DLT é uma Blockchain (existem DLTs baseadas em grafos acíclicos dirigidos — DAG).</li>
+          <li><strong>Encadeamento criptográfico (Hash do bloco anterior):</strong> Cada bloco armazena suas transações, carimbo de tempo (timestamp), metadados (como nonce) e o HASH criptográfico (ex.: SHA-256) do cabeçalho do bloco imediatamente anterior — formando uma cadeia que volta até o Bloco Gênesis. Alterar um único bit em um bloco passado modifica seu hash e quebra todos os blocos seguintes (efeito avalanche), tornando adulterações imediatamente detectáveis.</li>
+          <li><strong>Árvore de Merkle (Merkle Tree):</strong> As transações de um bloco são resumidas em pares por funções de hash até formar uma única raiz chamada Merkle Root no cabeçalho do bloco. Isso permite comprovar de forma rápida e segura (complexidade O(log n)) que uma transação faz parte do bloco sem precisar baixar todas as transações da rede (verificação leve / SPV).</li>
+          <li><strong>Pegadinha de Segurança: Integridade ≠ Confidencialidade:</strong> A assinatura digital com criptografia assimétrica garante autenticidade, integridade e não repúdio das transações. Porém, em blockchains públicas, os dados gravados no livro-razão ficam VISÍVEIS a todos os participantes (são pseudônimos, não secretos). Logo, blockchain pública por si só NÃO garante confidencialidade automática.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">Algoritmos de consenso e tipos de rede (Pública, Privada e Consórcio)</h2>
+        <p>Sem um servidor central decidindo a verdade, os nós precisam de um protocolo de consenso para concordar sobre qual bloco é válido e evitar o problema do gasto duplo (double spending):</p>
+        <ul class="detail-list">
+          <li><strong>Proof of Work (PoW — Prova de Trabalho):</strong> Mineradores competem usando poder computacional para encontrar um nonce cujo hash atenda à dificuldade da rede. Oferece altíssima resistência a ataques em redes abertas (ex.: Bitcoin), mas possui alto consumo de energia elétrica, maior latência e menor vazão de transações por segundo (TPS).</li>
+          <li><strong>Proof of Stake (PoS — Prova de Participação):</strong> Validadores bloqueiam criptoativos como garantia econômica (stake) para propor e atestar blocos; comportamentos desonestos sofrem penalidade financeira (slashing). Reduz drasticamente o consumo energético frente ao PoW (ex.: Ethereum atual).</li>
+          <li><strong>Consenso Permissionado (PBFT, Raft, PoA / IBFT):</strong> Em redes corporativas e governamentais onde os validadores são entidades conhecidas e autorizadas, dispensa-se a mineração custosa em favor de algoritmos tolerantes a falhas bizantinas (PBFT/IBFT) ou Prova de Autoridade (PoA), oferecendo finalidade imediata e alta vazão (ex.: Hyperledger Fabric e Hyperledger Besu).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">Smart Contracts, Oráculos, Aplicações no Setor Público e LGPD</h2>
+        <p>A metade aplicada das provas concentra-se em como governos, bancos e empresas usam a tecnologia no mundo real — e onde ela esbarra em limites técnicos e jurídicos:</p>
+        <ul class="detail-list">
+          <li><strong>Smart Contracts e Oráculos (Oracles):</strong> Contratos Inteligentes são programas determinísticos e autoexecutáveis gravados na blockchain: quando a condição prevista ocorre, a ação é executada automaticamente sem intermediários. Como a blockchain é um ambiente isolado, ela depende de ORÁCULOS (serviços confiáveis externos) para receber dados do mundo real (off-chain), como taxas de juros, status de entrega ou APIs governamentais.</li>
+          <li><strong>Casos reais cobrados em certames brasileiros:</strong> Drex (Real Digital do Banco Central — infraestrutura permissionada para ativos tokenizados e liquidação atômica com smart contracts), Rede Blockchain Brasil — RBB (parceria TCU/BNDES para rastreabilidade de gastos públicos e licitações), registro imutável de diplomas e certidões, rastreabilidade logística (agronegócio/medicamentos), identidade digital autossoberana (SSI) e tokenização/DeFi.</li>
+          <li><strong>Conflito clássico: Imutabilidade da Blockchain vs LGPD:</strong> A LGPD garante ao titular o direito de retificação e eliminação de dados pessoais, mas a blockchain é imutável por projeto. A arquitetura recomendada (e cobrada em provas discursivas e objetivas) é manter os dados pessoais OFF-CHAIN (em banco convencional criptografado, passível de exclusão) e gravar ON-CHAIN apenas o hash/prova criptográfica e os logs de consentimento.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Comparativo de prova: Blockchain Pública vs Privada vs Consórcio</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Pública (Permissionless)</th>
+                <th>Privada (Permissionada)</th>
+                <th>Consórcio / Federada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">Quem participa e valida</td>
+                <td>Aberta a qualquer pessoa na internet sem autorização prévia.</td>
+                <td>Controlada por uma única organização que define quem lê e valida.</td>
+                <td>Governada por um grupo pré-selecionado de instituições (bancos ou órgãos públicos).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Consenso predominante</td>
+                <td>PoW (Prova de Trabalho) ou PoS (Prova de Participação).</td>
+                <td>PBFT, Raft ou PoA (sem mineração, baixa latência).</td>
+                <td>PBFT / IBFT / QBFT ou PoA entre os membros do consórcio.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Desempenho e custo</td>
+                <td>Menor vazão (TPS) e maior custo/latência em troca de máxima descentralização.</td>
+                <td>Alta velocidade, menor custo energético e privacidade controlada.</td>
+                <td>Alta velocidade e governança compartilhada sem ponto único de controle.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Exemplos típicos em prova</td>
+                <td>Bitcoin, Ethereum (mainnet), finanças descentralizadas (DeFi).</td>
+                <td>Auditoria interna corporativa, controle de supply chain de uma empresa.</td>
+                <td>Drex (Banco Central + instituições financeiras) e Rede Blockchain Brasil (TCU/BNDES).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo Cebraspe / FGV · Blockchain e Aplicações</span>
+          <p class="question-statement">Um consórcio de órgãos públicos estaduais avalia adotar uma rede Blockchain permissionada para registrar o ciclo de vida de contratos administrativos e licitações, garantindo rastreabilidade e conformidade com a LGPD. Considerando os fundamentos técnicos e as boas práticas de aplicação da tecnologia Blockchain, assinale a alternativa correta:</p>
+
+          <ul class="options-list">
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">Por utilizar funções de hash criptográfico no encadeamento de blocos, toda rede Blockchain pública assegura automaticamente confidencialidade plena dos dados gravados, impedindo que terceiros leiam as transações.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta! Pegadinha clássica: hash e encadeamento garantem INTEGRIDADE e detecção de alterações, mas em blockchains públicas o livro-razão é aberto e legível por qualquer nó (pseudonimato ≠ confidencialidade).
+              </p>
+            </li>
+
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">Para conciliar a imutabilidade da blockchain com o direito de eliminação de dados pessoais previsto na LGPD, recomenda-se armazenar os dados pessoais off-chain e registrar on-chain apenas seus hashes criptográficos para comprovação de integridade.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! Esse é o padrão arquitetural consagrado em provas: manter dados pessoais sensíveis fora da cadeia (off-chain, onde podem ser excluídos ou anonimizados) e gravar na blockchain (on-chain) apenas o hash ou referência auditável.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">Smart Contracts são capazes de consultar diretamente APIs externas de bancos e sensores IoT sem depender de componentes intermediários, mantendo o determinismo nativo da rede.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. Smart Contracts rodam de forma isolada e determinística dentro da blockchain; para acessar dados externos (off-chain) como cotações, APIs ou sensores, dependem obrigatoriamente de ORÁCULOS (Oracles).
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">Em uma rede de consórcio composta por órgãos públicos previamente identificados, o algoritmo Proof of Work (PoW) é obrigatório para evitar o gasto duplo, sendo inviável o uso de protocolos como PBFT ou PoA.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. Em redes permissionadas (privadas ou de consórcio), os nós validadores são conhecidos e autorizados; por isso utilizam-se consensos mais eficientes como PBFT/IBFT, Raft ou PoA, dispensando o custo energético do PoW.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Consolidou DLT, Merkle Tree, consenso (PoW/PoS/PBFT), Smart Contracts com Oráculos e a arquitetura off-chain para LGPD? Agora pratique nos Flashcards e na Digitação para fixar antes da prova.</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/criptografia-simetrica-assimetrica-assinatura-digital/" class="mini-card">
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
+            <span class="mini-title">Criptografia Simétrica, Assimétrica e Assinatura Digital para provas</span>
+            <p class="mini-macete">Macete: Assinar = chave PRIVADA de quem envia</p>
+          </a>
+
+          <a href="/blog/7-principios-da-lgpd/" class="mini-card">
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
+            <span class="mini-title">7 Princípios da LGPD com exemplos de prova</span>
+            <p class="mini-macete">Macete: Finalidade é o porquê</p>
+          </a>
+
+          <a href="/blog/iso-27002-2022-4-temas-93-controles/" class="mini-card">
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
+            <span class="mini-title">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</span>
+            <p class="mini-macete">Macete: 4 temas (OPFT) e 93 controles (11 novos)</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

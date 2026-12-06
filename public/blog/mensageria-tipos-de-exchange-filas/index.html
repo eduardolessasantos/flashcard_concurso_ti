@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensageria e Tipos de Exchange (Direct, Fanout, Topic, Headers) | Blog Flash Concurso TI</title>
+  <meta name="description" content="Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV." />
+  <meta name="keywords" content="mensageria concursos ti, tipos de exchange rabbitmq amqp, direct fanout topic headers exchange, dead letter queue dlx concurso, arquitetura orientada a eventos fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/mensageria-tipos-de-exchange-filas/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers" />
+  <meta property="og:description" content="Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/mensageria-tipos-de-exchange-filas/" />
+  <meta property="article:published_time" content="2026-12-05" />
+  <meta property="article:modified_time" content="2026-12-05" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers" />
+  <meta name="twitter:description" content="Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers",
+  "description": "Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Java / Python / Lógica",
+  "timeRequired": "PT7M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "keywords": "mensageria concursos ti, tipos de exchange rabbitmq amqp, direct fanout topic headers exchange, dead letter queue dlx concurso, arquitetura orientada a eventos fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/mensageria-tipos-de-exchange-filas/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/mensageria-tipos-de-exchange-filas/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.svg"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">Java / Python / Lógica</span>
+          <span class="meta-badge meta-time">7 min de leitura</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
+        </div>
+        <h1>Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-05">Atualizado em 05/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">Direct = chave exata · Fanout = todas as filas (broadcast) · Topic = * (1 palavra) e # (0 ou mais) · Headers = cabeçalho (all/any)</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Por que mensageria e Exchanges caem tanto em provas de TI</h2>
+        <p>Com a consolidação da arquitetura de microsserviços e sistemas orientados a eventos em órgãos públicos, bancos e empresas estatais (como Serpro, Dataprev, Banco do Brasil, Caixa e tribunais), mensageria assíncrona virou assunto recorrente em provas da FGV, Cebraspe e Cesgranrio. Em vez de fazer um serviço chamar outro diretamente via HTTP síncrono e derrubar tudo se houver lentidão, o produtor publica uma mensagem em um broker (como RabbitMQ ou Apache Kafka) e segue seu fluxo com baixo acoplamento e tolerância a picos de tráfego.</p>
+        <p>A primeira pegadinha clássica sobre o protocolo AMQP (base do RabbitMQ) é justamente o papel do Exchange: o produtor NUNCA envia mensagens diretamente para uma fila. Ele envia a mensagem para um Exchange, que consulta suas regras de vinculação (bindings) para decidir para qual fila — ou para quantas filas — aquela mensagem será roteada.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">Os 4 tipos de Exchange no AMQP e onde cada um é aplicado</h2>
+        <p>As bancas adoram descrever um cenário corporativo real (envio de notificações, filtragem de logs, roteamento por múltiplos atributos) e perguntar qual tipo de Exchange resolve o problema com menor complexidade. Entenda os quatro modelos essenciais:</p>
+        <ul class="detail-list">
+          <li><strong>Direct Exchange (Roteamento por chave exata):</strong> Encaminha a mensagem somente para as filas cuja binding key seja 100% idêntica à routing key informada pelo produtor. É aplicado quando cada evento precisa ir para um destino específico e bem definido — por exemplo, separar processamento de pagamentos por modalidade (pagamento.pix, pagamento.boleto) ou enviar logs críticos (nivel.erro) para uma fila exclusiva de alertas.</li>
+          <li><strong>Fanout Exchange (Broadcast / Publish-Subscribe puro):</strong> Ignora completamente a routing key e replica uma cópia da mensagem para TODAS as filas vinculadas àquele Exchange. É o tipo ideal para eventos de negócio que interessam a vários microsserviços independentes ao mesmo tempo: ao confirmar um &quot;pedido.aprovado&quot;, o Fanout dispara em paralelo a fila de e-mail, a fila de emissão fiscal, a fila de atualização de estoque e a fila de auditoria.</li>
+          <li><strong>Topic Exchange (Roteamento hierárquico com curingas):</strong> Avalia routing keys compostas por palavras separadas por ponto (ex.: tribunal.rj.processo.urgente) usando dois curingas que caem literalmente em prova: o asterisco (*) substitui EXATAMENTE UMA palavra, enquanto a cerquilha (#) substitui ZERO OU MAIS palavras. Aplicado em cenários multi-domínio e telemetria flexível — por exemplo, uma fila inscrita em &quot;*.rj.#&quot; recebe todos os eventos do Rio de Janeiro, enquanto &quot;#.urgente&quot; captura qualquer urgência de qualquer órgão.</li>
+          <li><strong>Headers Exchange (Roteamento por metadados do cabeçalho):</strong> Também ignora a routing key e decide o destino comparando pares chave-valor nos cabeçalhos (headers) da mensagem. Controla a combinação pelo argumento especial x-match: com &quot;x-match = all&quot; exige que TODOS os cabeçalhos batam (lógica AND); com &quot;x-match = any&quot; basta que PELO MENOS UM cabeçalho coincida (lógica OR). É usado quando o roteamento depende de múltiplos critérios não hierárquicos (ex.: formato=pdf, prioridade=alta e origem=externa).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">Conceitos extras de mensageria que derrubam candidatos</h2>
+        <p>Além dos quatro Exchanges principais, quatro mecanismos completam o repertório cobrado em editais de Arquitetura de Software e Sistemas Distribuídos:</p>
+        <ul class="detail-list">
+          <li><strong>Default Exchange (Exchange padrão sem nome &quot;&quot;):</strong> É um Direct Exchange implícito pré-criado pelo broker no qual toda fila criada é automaticamente vinculada com uma binding key igual ao próprio nome da fila — útil para filas simples ponto-a-ponto.</li>
+          <li><strong>Dead Letter Exchange (DLX) e Dead Letter Queue (DLQ):</strong> Quando uma mensagem falha repetidamente (rejeitada via nack/reject sem requeue), expira por TTL (Time-To-Live) ou excede o limite máximo da fila, o broker a encaminha para uma DLX ligada a uma Dead Letter Queue. Isso impede que uma mensagem corrompida (&quot;poison pill&quot;) trave a fila principal e permite análise posterior e reprocessamento seguro.</li>
+          <li><strong>Ponto-a-Ponto (Queue) vs Publish/Subscribe (Pub/Sub):</strong> No modelo Ponto-a-Ponto (Competing Consumers), vários consumidores leem a MESMA fila, mas cada mensagem é entregue a apenas UM consumidor (escalabilidade horizontal de tarefas). No modelo Pub/Sub (ex.: Fanout ou Topic com múltiplas filas), cada serviço assinante recebe sua própria cópia do evento.</li>
+          <li><strong>Garantia de entrega e Idempotência:</strong> Em sistemas distribuídos com confirmação manual (ACK), a garantia mais comum em produção é At-least-once (pelo menos uma vez): se o consumidor cair antes de enviar o ACK, a mensagem é reentregue. Por isso, a banca sempre cobra que os consumidores sejam IDEMPOTENTES — processar a mesma mensagem duas vezes deve gerar o mesmo resultado final sem duplicar cobranças ou registros.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Comparativo completo: Exchanges do AMQP e casos de aplicação</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de Exchange</th>
+                <th>Como faz o roteamento</th>
+                <th>Usa Routing Key?</th>
+                <th>Caso de uso típico em prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">Direct</td>
+                <td>Correspondência exata (routing key == binding key).</td>
+                <td>Sim (exata)</td>
+                <td>Direcionar tarefas ou logs por categoria fixa (ex.: &quot;erro&quot;, &quot;pagamento.pix&quot;).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Fanout</td>
+                <td>Envia cópia da mensagem para TODAS as filas vinculadas (broadcast).</td>
+                <td>Não (ignora)</td>
+                <td>Notificar múltiplos serviços ao mesmo tempo (e-mail, estoque, NF, cache).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Topic</td>
+                <td>Padrões separados por ponto com curingas: * (1 palavra) e # (0 ou mais).</td>
+                <td>Sim (curingas)</td>
+                <td>Roteamento flexível por região/serviço/severidade (ex.: &quot;sp.*.erro&quot; ou &quot;#.critico&quot;).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Headers</td>
+                <td>Compara atributos do cabeçalho com x-match = all (AND) ou any (OR).</td>
+                <td>Não (ignora)</td>
+                <td>Regras com múltiplos critérios independentes (ex.: formato=pdf + prioridade=alta).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Dead Letter (DLX)</td>
+                <td>Recebe mensagens rejeitadas sem requeue, expiradas (TTL) ou excedentes.</td>
+                <td>Opcional</td>
+                <td>Isolar mensagens com falha (&quot;poison pill&quot;) em uma DLQ para auditoria e retry.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV · Arquitetura e Mensageria</span>
+          <p class="question-statement">Uma instituição pública projeta sua arquitetura orientada a eventos com RabbitMQ (AMQP). O setor de Auditoria precisa receber todas as mensagens cujo tipo seja &quot;contrato&quot; em qualquer estado do país (como &quot;rj.contrato.criado&quot; ou &quot;sp.contrato.aditivo.assinado&quot;), enquanto o serviço de Monitoramento precisa receber apenas eventos de um único estado seguidos de exatamente um subnível e terminados em &quot;erro&quot; (como &quot;mg.pagamento.erro&quot;). Além disso, o time precisa que todo evento de &quot;cadastro.concluido&quot; seja entregue integralmente a quatro microsserviços distintos sem filtragem por chave. Assinale a alternativa que apresenta, respectivamente, os tipos de Exchange e o padrão de curingas corretos.</p>
+
+          <ul class="options-list">
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">Direct Exchange para Auditoria e Monitoramento (usando o curinga % para múltiplos níveis) e Headers Exchange para o broadcast de cadastro.concluido.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. Direct Exchange exige correspondência exata e não suporta curingas (além de % ser curinga de SQL LIKE, não do AMQP); para broadcast irrestrito sem filtragem, usa-se Fanout.
+              </p>
+            </li>
+
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">Topic Exchange para Auditoria e Monitoramento (com * representando exatamente uma palavra e # representando zero ou mais palavras) e Fanout Exchange para replicar cadastro.concluido a todos os quatro microsserviços.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! Topic Exchange resolve padrões hierárquicos: &quot;*.contrato.#&quot; captura qualquer estado com zero ou mais níveis após &quot;contrato&quot;, enquanto &quot;*.pagamento.erro&quot; ou &quot;*.*.erro&quot; usa &quot;*&quot; para exatamente uma palavra. Já Fanout faz broadcast para todas as filas vinculadas ignorando a routing key.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">Topic Exchange para Auditoria e Monitoramento, sendo que o símbolo * substitui zero ou mais palavras e o símbolo # substitui exatamente uma palavra, combinado com Direct Exchange para o broadcast.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta — pegadinha clássica de inversão dos curingas! No AMQP Topic Exchange, * (asterisco) = exatamente UMA palavra, e # (cerquilha) = ZERO ou MAIS palavras. Além disso, broadcast puro é papel do Fanout.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">Fanout Exchange para Auditoria e Monitoramento, pois o Fanout filtra mensagens por expressões regulares na routing key, e Dead Letter Exchange (DLX) para entregar cadastro.concluido aos quatro serviços.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. Fanout ignora totalmente a routing key (não faz filtragem), e a Dead Letter Exchange (DLX) serve para encaminhar mensagens rejeitadas, expiradas ou descartadas — nunca como roteador principal de broadcast.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Gravou o papel dos Exchanges Direct, Fanout, Topic (* e #), Headers e DLX? Agora leve esse raciocínio para o treino prático de Digitação e Flashcards para fixar de vez.</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/gof-3-padroes-fgv/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">GoF: Os 3 padrões que a FGV mais cobra</span>
+            <p class="mini-macete">Macete: Observer = avisa todo mundo</p>
+          </a>
+
+          <a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</span>
+            <p class="mini-macete">Macete: HTTP 80 · HTTPS 443 · DNS 53 · SSH 22</p>
+          </a>
+
+          <a href="/blog/propriedades-acid-niveis-isolamento-sql/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Transações ACID e Níveis de Isolamento SQL: guia de prova</span>
+            <p class="mini-macete">Macete: Dirty → Non-Repeatable → Phantom</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

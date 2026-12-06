@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Computing: IaaS, PaaS, SaaS, FaaS e CaaS para Concursos | Blog Flash Concurso TI</title>
+  <meta name="description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+  <meta name="keywords" content="cloud computing concursos ti, iaas paas saas diferencas vantagens, faas serverless caas dbaas concurso, modelo responsabilidade compartilhada nuvem, computacao em nuvem nist fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática" />
+  <meta property="og:description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/" />
+  <meta property="article:published_time" content="2026-12-05" />
+  <meta property="article:modified_time" content="2026-12-05" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática" />
+  <meta name="twitter:description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática",
+  "description": "Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada.",
+  "inLanguage": "pt-BR",
+  "articleSection": "ITIL / COBIT / Gestão",
+  "timeRequired": "PT7M",
+  "educationalLevel": "Básico",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "keywords": "cloud computing concursos ti, iaas paas saas diferencas vantagens, faas serverless caas dbaas concurso, modelo responsabilidade compartilhada nuvem, computacao em nuvem nist fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.svg"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #F5F3FF;
+      color: #6D28D9;
+      border: 1px solid #DDD6FE;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">ITIL / COBIT / Gestão</span>
+          <span class="meta-badge meta-time">7 min de leitura</span>
+          <span class="meta-badge meta-level-basico">Básico</span>
+        </div>
+        <h1>Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-05">Atualizado em 05/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">IaaS = você gerencia o SO · PaaS = você cuida só do código e dados · SaaS = você só usa · FaaS = paga só quando a função roda (e dados/acessos são SEMPRE sua responsabilidade!)</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Por que modelos de serviço em Cloud Computing caem em quase toda prova de TI</h2>
+        <p>A computação em nuvem (definida no padrão clássico NIST SP 800-145) transformou a forma como órgãos públicos e empresas contratam tecnologia: saiu o modelo pesado de compra antecipada de servidores físicos (CAPEX) e entrou o modelo sob demanda pago conforme o uso (OPEX), sustentado pelas cinco características essenciais do NIST — autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos (pooling), elasticidade rápida e serviço medido.</p>
+        <p>Em provas da FGV, Cebraspe, FCC e Cesgranrio, a questão mais frequente apresenta necessidades reais de uma organização (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo de serviço — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega, além de cobrar quem responde pela segurança em cada camada.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">Os 3 modelos clássicos do NIST: uso e vantagens para a organização</h2>
+        <p>A maneira mais segura de nunca confundir IaaS, PaaS e SaaS é observar onde termina a responsabilidade do provedor de nuvem e onde começa o trabalho da equipe interna da organização:</p>
+        <ul class="detail-list">
+          <li><strong>IaaS — Infraestrutura como Serviço (Infrastructure as a Service):</strong> O provedor fornece poder computacional virtualizado (máquinas virtuais, armazenamento, redes virtuais e balanceadores — ex.: AWS EC2, Azure Virtual Machines, Google Compute Engine). A organização continua responsável por instalar e atualizar o Sistema Operacional (SO), patches de segurança, middleware, runtime e suas aplicações. Vantagens: máximo controle técnico, suporte a sistemas legados ou com requisitos específicos de SO (migração lift-and-shift), eliminação de custos com data center físico e elasticidade rápida.</li>
+          <li><strong>PaaS — Plataforma como Serviço (Platform as a Service):</strong> O provedor entrega não só a infraestrutura, mas também o sistema operacional, runtime, escalonamento automático e ferramentas prontas para implantar código (ex.: Google App Engine, Azure App Service, AWS Elastic Beanstalk). A equipe da organização foca exclusivamente no desenvolvimento da aplicação e nos seus dados, sem se preocupar com patches de SO ou provisionamento de servidores. Vantagens: drástica aceleração do time-to-market, maior produtividade dos desenvolvedores e menor sobrecarga operacional.</li>
+          <li><strong>SaaS — Software como Serviço (Software as a Service):</strong> O provedor entrega a aplicação completa pronta para consumo pelo usuário final via navegador ou API (ex.: Microsoft 365, Google Workspace, Salesforce, sistemas de CRM/ERP em nuvem). A organização não programa nem mantém servidores — apenas administra contas de usuários, permissões, configurações e governança dos dados inseridos. Vantagens: implantação imediata, custo previsível por assinatura, atualizações contínuas transparentes e acesso multiplataforma.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">Outros modelos &quot;as a Service&quot; (XaaS) cada vez mais cobrados em editais</h2>
+        <p>Os editais mais recentes (especialmente FGV, Cebraspe e concursos bancários/fiscais) foram além da tríade clássica e passaram a cobrar modelos especializados derivados dela:</p>
+        <ul class="detail-list">
+          <li><strong>FaaS — Função como Serviço (Serverless):</strong> Evolução voltada a eventos (ex.: AWS Lambda, Google Cloud Functions, Azure Functions): a organização sobe apenas funções isoladas que executam sob demanda (ao chegar uma requisição HTTP, mensagem em fila ou arquivo no storage). Vantagens: escala automaticamente até zero (scale-to-zero) e cobrança estrita por tempo de execução, reduzindo custos em cargas intermitentes ou imprevisíveis.</li>
+          <li><strong>CaaS — Contêiner como Serviço (Container as a Service):</strong> Situa-se entre IaaS e PaaS, oferecendo orquestração gerenciada de contêineres (ex.: Amazon EKS, Google GKE, Azure AKS). Vantagens: altíssima portabilidade entre nuvens (ajuda a evitar vendor lock-in), padronização entre desenvolvimento e produção e uso eficiente de recursos em arquiteturas de microsserviços.</li>
+          <li><strong>DBaaS — Banco de Dados como Serviço (Database as a Service):</strong> SGBDs relacionais ou NoSQL gerenciados pelo provedor (ex.: Amazon RDS, Cloud SQL, Azure Cosmos DB) com backup automatizado, failover e patching. Vantagens: alta disponibilidade pronta de fábrica e redução do trabalho operacional repetitivo de administração de banco.</li>
+          <li><strong>DRaaS e SECaaS (Continuidade e Segurança como Serviço):</strong> DRaaS (Disaster Recovery as a Service) fornece replicação e recuperação rápida de desastres com RPO/RTO reduzidos sem manter um segundo data center ocioso; SECaaS (Security as a Service) entrega controles gerenciados como WAF, SIEM, proteção DDoS e gestão de identidades.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">Modelos de implantação, Multicloud e a pegadinha da Responsabilidade Compartilhada</h2>
+        <p>Não confunda modelos de SERVIÇO (IaaS, PaaS, SaaS) com modelos de IMPLANTAÇÃO (Pública, Privada, Híbrida e Comunitária). A Nuvem Pública maximiza economia de escala; a Privada oferece isolamento dedicado para exigências regulatórias rígidas; a Híbrida combina ambiente local/privado com nuvem pública (ex.: manter dados sensíveis internos e absorver picos na nuvem pública — cloud bursting); e a Comunitária atende organizações com interesses e normas comuns (como consórcios públicos). Já a estratégia Multicloud usa dois ou mais provedores distintos para elevar resiliência e reduzir dependência tecnológica (vendor lock-in).</p>
+        <p>A pegadinha número um das bancas está no Modelo de Responsabilidade Compartilhada: o provedor cuida da segurança DA nuvem (hardware físico, rede física, data center), enquanto a organização contratante cuida da segurança NA nuvem. Mesmo no SaaS — modelo mais gerenciado — a governança, a classificação dos dados, o controle de acesso (IAM/MFA) e a conformidade com a LGPD NUNCA deixam de ser responsabilidade da organização.</p>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Comparativo prático: modelos de serviço em Cloud Computing e suas vantagens</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>O que a organização gerencia</th>
+                <th>Principal vantagem organizacional</th>
+                <th>Exemplos de prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">IaaS</td>
+                <td>Sistema Operacional, patches, middleware, runtime, aplicações e dados.</td>
+                <td>Máximo controle, suporte a legados (lift-and-shift) e fim do CAPEX físico.</td>
+                <td>AWS EC2, Azure VMs, Google Compute Engine.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">PaaS</td>
+                <td>Apenas suas aplicações (código), configurações e dados.</td>
+                <td>Acelera entregas (time-to-market) sem gerenciar servidores ou SO.</td>
+                <td>Google App Engine, Azure App Service, Elastic Beanstalk.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">SaaS</td>
+                <td>Usuários, permissões de acesso, configurações e governança dos dados.</td>
+                <td>Uso imediato sem desenvolvimento, atualizações automáticas e OPEX previsível.</td>
+                <td>Microsoft 365, Google Workspace, Salesforce.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">FaaS (Serverless)</td>
+                <td>Apenas o código das funções e os gatilhos de eventos.</td>
+                <td>Escala automática até zero e cobrança exata por execução intermitente.</td>
+                <td>AWS Lambda, Cloud Functions, Azure Functions.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">CaaS</td>
+                <td>Imagens de contêineres, manifestos de orquestração e aplicações.</td>
+                <td>Portabilidade entre nuvens (menor lock-in) e agilidade em microsserviços.</td>
+                <td>Amazon EKS, Google GKE, Azure AKS.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">DBaaS</td>
+                <td>Modelagem de schemas, consultas SQL/NoSQL, índices e controle de acesso.</td>
+                <td>Backups, replicação e alta disponibilidade gerenciados automaticamente.</td>
+                <td>Amazon RDS, Google Cloud SQL, Azure Cosmos DB.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV · Computação em Nuvem</span>
+          <p class="question-statement">Uma autarquia federal está modernizando seu parque tecnológico em nuvem e precisa escolher o modelo de serviço mais adequado para três cenários: (1) migrar um sistema legado que depende de bibliotecas específicas no kernel do sistema operacional Linux; (2) disponibilizar uma nova API desenvolvida internamente sem que a equipe precise administrar servidores nem aplicar patches de sistema operacional; e (3) oferecer suíte pronta de e-mail e edição colaborativa de documentos para 8.000 servidores. Assinale a alternativa correta quanto aos modelos indicados e à responsabilidade de segurança.</p>
+
+          <ul class="options-list">
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">Os cenários 1, 2 e 3 correspondem, respectivamente, a PaaS, IaaS e SaaS, sendo que no modelo SaaS toda a responsabilidade pela proteção dos dados e pela gestão de identidades dos usuários passa exclusivamente ao provedor.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta em dois pontos: inverte IaaS (cenário 1, que exige controle do SO) com PaaS (cenário 2, foco no código), e cai na pegadinha clássica da responsabilidade compartilhada — dados e identidades continuam sendo responsabilidade da organização mesmo no SaaS.
+              </p>
+            </li>
+
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">Os cenários 1, 2 e 3 correspondem, respectivamente, a IaaS, PaaS e SaaS; em todos esses modelos, a governança dos dados e o controle de acessos dos usuários permanecem sob responsabilidade da autarquia.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! IaaS entrega controle total do SO para o legado (cenário 1); PaaS abstrai SO/servidores para focar na API (cenário 2); SaaS entrega a suíte colaborativa pronta (cenário 3). E, pelo Modelo de Responsabilidade Compartilhada, dados e gestão de identidades/acessos são sempre dever do cliente.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">O cenário 1 deve usar SaaS para permitir customização do kernel Linux, o cenário 2 deve usar FaaS porque exige servidores físicos dedicados, e o cenário 3 deve usar IaaS.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. SaaS não dá acesso ao kernel do SO, FaaS (Serverless) abstrai completamente os servidores (não exige hardware físico dedicado) e e-mail corporativo pronto é o exemplo clássico de SaaS, não de IaaS.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">A adoção de nuvem híbrida elimina a necessidade de definir entre IaaS, PaaS e SaaS, pois modelos de implantação substituem integralmente os modelos de serviço no padrão NIST.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. Modelos de implantação (Pública, Privada, Híbrida, Comunitária) dizem ONDE e para QUEM a infraestrutura está hospedada, enquanto modelos de serviço (IaaS, PaaS, SaaS) definem o NÍVEL DE ABSTRAÇÃO entregue — são dimensões complementares, não substitutas.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/mensageria-tipos-de-exchange-filas/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers</span>
+            <p class="mini-macete">Macete: Direct = exata / Fanout = broadcast / Topic = curingas (* e #)</p>
+          </a>
+
+          <a href="/blog/iso-27002-2022-4-temas-93-controles/" class="mini-card">
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
+            <span class="mini-title">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</span>
+            <p class="mini-macete">Macete: 4 temas (OPFT) e 93 controles (11 novos)</p>
+          </a>
+
+          <a href="/blog/cobit-2019-governanca-vs-gestao-edm/" class="mini-card">
+            <span class="mini-cat" style="color:#7C3AED;">ITIL / COBIT / Gestão</span>
+            <span class="mini-title">COBIT 2019: Governança vs Gestão e os 5 domínios que mais caem</span>
+            <p class="mini-macete">Macete: EDM = Governança / APO, BAI, DSS, MEA = Gestão</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -16,6 +16,8 @@ import imgOsiTcpIp from '../assets/images/blog_osi_tcpip_1796417526983.jpg';
 import imgMensageriaExchanges from '../assets/images/blog_mensageria_exchanges_1796517243706.jpg';
 import imgBlockchainConcursos from '../assets/images/blog_blockchain_concursos_1796517243594.jpg';
 import imgCloudModelosServico from '../assets/images/blog_cloud_modelos_servico_1796518052016.jpg';
+import imgHtmlCssBootstrap from '../assets/images/blog_html_css_bootstrap_1796559169021.jpg';
+import imgJavascriptDomAsync from '../assets/images/blog_javascript_dom_async_1796559170218.jpg';
 
 export const BLOG_AUTHOR = {
   name: 'Eduardo Lessa',
@@ -2244,6 +2246,346 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'faas serverless caas dbaas concurso',
         'modelo responsabilidade compartilhada nuvem',
         'computacao em nuvem nist fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'html5-css3-bootstrap-estilizacao-concursos',
+    category: 'code',
+    readingTime: '7 min de leitura',
+    level: 'Básico',
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+    title: 'HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames',
+    cardMacete: 'HTML = estrutura / CSS = ID > Classe > Tag / Bootstrap = 12 colunas',
+    articleMacete:
+      'Especificidade: Inline > ID (#) > Classe (.) > Tag · Flexbox = 1D (linha OU coluna) · Grid = 2D (linhas E colunas) · Bootstrap = grade de 12 colunas Mobile-First',
+    image: imgHtmlCssBootstrap,
+    imageAlt:
+      'Ilustração flat design de janela de navegador com layout responsivo em grade colorida, paleta de estilização CSS e wireframe mobile',
+    introHeading: 'Como HTML5, CSS3 e Bootstrap aparecem nas provas de Desenvolvimento Web',
+    introParagraphs: [
+      'HTML5, CSS3 e Bootstrap formam o tripé de estilização e interface cobrado em quase todos os editais de Desenvolvimento Web (Banco do Brasil, Caixa, Serpro, Dataprev, TRFs, TREs e prefeituras). A cobrança segue a separação de responsabilidades da W3C: HTML define a estrutura e o significado semântico do documento, CSS controla a apresentação visual e o layout responsivo, e o Bootstrap acelera a construção de interfaces padronizadas com seu sistema de grade de 12 colunas.',
+      'Nas questões de FGV, Cebraspe, Cesgranrio e FCC, o erro mais comum não é desconhecer a sintaxe básica, mas cair em detalhes técnicos recorrentes: cálculo do Box Model com border-box vs content-box, desempate de especificidade entre seletores CSS, diferença entre Flexbox e CSS Grid e leitura correta dos breakpoints responsivos do Bootstrap.',
+    ],
+    sections: [
+      {
+        heading: 'HTML5 Semântico, Formulários e Acessibilidade',
+        paragraphs: [
+          'Antes de estilizar qualquer página, as bancas testam se você entende o papel estrutural das tags do HTML5 e como elas impactam acessibilidade (WCAG / e-MAG) e mecanismos de busca (SEO):',
+        ],
+        bullets: [
+          {
+            label: 'Tags semânticas vs genéricas',
+            text: 'Use <header>, <nav>, <main>, <section>, <article>, <aside> e <footer> para dar significado real ao conteúdo, em vez de empilhar <div> e <span> para tudo. Leitores de tela e buscadores dependem dessas marcas para navegar pela página.',
+          },
+          {
+            label: 'Elementos block vs inline',
+            text: 'Elementos de bloco (<div>, <p>, <h1>, <section>) iniciam em nova linha e ocupam 100% da largura disponível por padrão. Elementos inline (<span>, <a>, <strong>) fluem na mesma linha e ignoram width/height diretos (salvo se alterados para inline-block).',
+          },
+          {
+            label: 'Formulários HTML5 e acessibilidade',
+            text: 'Atributos nativos como required, pattern, placeholder e tipos semânticos (email, date, number) validam dados já no navegador. Para acessibilidade, associe <label for="campo"> ao id do <input> e preencha sempre o atributo alt nas tags <img>.',
+          },
+        ],
+      },
+      {
+        heading: 'Principais técnicas de estilização em CSS3 cobradas em prova',
+        paragraphs: [
+          'Quatro fundamentos de CSS concentram a maior parte das questões de prova — inclusive questões práticas com trechos de código pedindo a cor final de um texto ou a largura total de uma caixa:',
+        ],
+        bullets: [
+          {
+            label: 'Box Model (Modelo de Caixa) e box-sizing',
+            text: 'Todo elemento HTML é renderizado como uma caixa composta de dentro para fora por: content (conteúdo) → padding (espaçamento interno) → border (borda) → margin (espaçamento externo). Pegadinha clássica: no padrão content-box, width: 200px + padding: 20px + border: 5px ocupa 250px totais (200 + 40 + 10); já com box-sizing: border-box, os 200px JÁ incluem padding e border!',
+          },
+          {
+            label: 'Especificidade e Cascata (quem vence o conflito)',
+            text: 'Quando duas regras CSS disputam o mesmo elemento, vence a de maior especificidade na hierarquia: Seletor de tag (p, div) < Classe / Atributo / Pseudo-classe (.card, [type="text"], :hover) < ID (#cabecalho) < Estilo inline (style="...") < !important. Em caso de empate de especificidade, vence a regra declarada POR ÚLTIMO.',
+          },
+          {
+            label: 'Posicionamento (position)',
+            text: 'static é o padrão (ignora top/left); relative desloca o elemento em relação à sua posição normal preservando seu espaço original; absolute remove o elemento do fluxo normal e o posiciona relativo ao ancestral posicionado (não-static) mais próximo; fixed trava o elemento na janela (viewport) mesmo ao rolar; sticky alterna entre relative e fixed ao atingir um limiar de rolagem.',
+          },
+          {
+            label: 'Flexbox (1D), CSS Grid (2D) e Media Queries',
+            text: 'Flexbox (display: flex) organiza itens em UMA dimensão (linha OU coluna), usando justify-content para o eixo principal e align-items para o eixo cruzado. CSS Grid (display: grid) organiza em DUAS dimensões simultâneas (linhas E colunas, com grid-template-columns e gap). Já Media Queries (@media (min-width: 768px)) adaptam regras ao tamanho da tela — base do design Mobile-First.',
+          },
+        ],
+      },
+      {
+        heading: 'Bootstrap: sistema de grade de 12 colunas e classes utilitárias',
+        paragraphs: [
+          'O Bootstrap é o framework CSS mais cobrado em concursos de TI no Brasil. As bancas focam principalmente na estrutura do Grid System responsivo e nas classes utilitárias:',
+        ],
+        bullets: [
+          {
+            label: 'Estrutura obrigatória de 12 colunas',
+            text: 'A hierarquia padrão é .container (largura fixa responsiva) ou .container-fluid (100% da largura) → .row (linha flexível) → .col-* (colunas). Cada linha divide o espaço em 12 colunas: se uma linha tiver duas divs com col-md-6, cada uma ocupa metade (6/12 = 50%). Se a soma passar de 12, a coluna excedente quebra automaticamente para a próxima linha.',
+          },
+          {
+            label: 'Breakpoints Mobile-First do Bootstrap 5',
+            text: 'Os prefixos são cumulativos de baixo para cima: padrão sem prefixo (xs, <576px), sm (≥576px), md (≥768px), lg (≥992px), xl (≥1200px) e xxl (≥1400px). Exemplo clássico de prova: class="col-12 col-md-6 col-lg-4" exibe 1 coluna no celular (12/12), 2 colunas no tablet (6/12) e 3 colunas no desktop (4/12).',
+          },
+          {
+            label: 'Utilitários e componentes prontos',
+            text: 'Espaçamento rápido com m-* (margin) e p-* (padding) seguidos de direção (t, b, s/start, e/end, x, y — ex.: px-4, mt-3); utilitários de exibição responsiva (d-none d-md-block oculta no mobile e mostra a partir de md); botões (.btn .btn-primary), alertas (.alert .alert-warning), tabelas (.table .table-striped) e barras de navegação (.navbar).',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Resumo comparativo: técnicas de HTML5, CSS3 e Bootstrap que mais caem',
+    tableHeaders: ['Técnica / Recurso', 'Tecnologia', 'Aplicação prática', 'Pegadinha clássica de prova'],
+    tableRows: [
+      [
+        'Tags semânticas (<main>, <article>, <nav>)',
+        'HTML5',
+        'Estruturar o documento com significado para SEO e acessibilidade.',
+        'Afirmar que <div> e <span> possuem valor semântico equivalente a <section> e <nav> (FALSO).',
+      ],
+      [
+        'Box Model (box-sizing)',
+        'CSS3',
+        'Controlar como padding e border afetam a largura/altura do elemento.',
+        'Esquecer que content-box SOMA padding e border ao width, enquanto border-box os INCLUI.',
+      ],
+      [
+        'Especificidade (#id vs .classe vs tag)',
+        'CSS3',
+        'Resolver conflitos de cascata entre múltiplas regras CSS.',
+        'Achar que 2 classes vencem 1 ID: um único seletor de ID (#) tem peso superior a várias classes (.).',
+      ],
+      [
+        'Flexbox vs CSS Grid',
+        'CSS3',
+        'Construir alinhamentos em 1 eixo (Flexbox) ou grades 2D (Grid).',
+        'Trocar as dimensões: Flexbox = unidimensional (1D); CSS Grid = bidimensional (2D).',
+      ],
+      [
+        'Grid de 12 colunas (.col-12 .col-md-6 .col-lg-4)',
+        'Bootstrap',
+        'Criar layouts responsivos Mobile-First sem escrever Media Queries manuais.',
+        'Confundir o número da classe com quantidade de colunas: col-4 ocupa 4 de 12 (ou seja, cabem 3 blocos por linha!).',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · HTML5, CSS3 e Bootstrap',
+    questionStatement:
+      'Um desenvolvedor front-end precisa estilizar um portal governamental responsivo. No arquivo CSS, existem duas regras aplicáveis ao mesmo parágrafo <p id="destaque" class="aviso">Texto</p>: a primeira regra define #destaque { color: navy; } e a segunda regra (escrita logo abaixo) define p.aviso { color: red; }. Além disso, em um layout Bootstrap 5, um conjunto de cards usa as classes "col-12 col-md-6 col-lg-3" dentro de uma ".row". Com base nas especificações de CSS3 e Bootstrap, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'O parágrafo será exibido na cor red, pois a regra p.aviso foi declarada por último no CSS, e os cards serão exibidos em 3 colunas por linha em telas grandes (lg).',
+        correta: false,
+        explicacao:
+          'Incorreta em ambos os pontos: a ordem no arquivo só desempata regras de MESMA especificidade (aqui #destaque vence p.aviso), e col-lg-3 significa 3/12 de largura, resultando em 4 cards por linha (12 ÷ 3 = 4), não 3.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'O parágrafo será exibido na cor navy (pois o seletor de ID #destaque possui especificidade superior a p.aviso), e o Bootstrap exibirá 1 card por linha em telas pequenas, 2 por linha a partir de md e 4 por linha a partir de lg.',
+        correta: true,
+        explicacao:
+          'Correta! Na especificidade CSS, #destaque (1,0,0) supera p.aviso (0,1,1) independentemente da ordem de declaração. No grid de 12 colunas do Bootstrap: col-12 = 1 por linha (12÷12), col-md-6 = 2 por linha (12÷6) e col-lg-3 = 4 por linha (12÷3).',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Com box-sizing: border-box, o padding e a borda declarados em um card do Bootstrap são somados externamente à largura width, fazendo a soma ultrapassar 12 colunas na .row.',
+        correta: false,
+        explicacao:
+          'Incorreta! O comportamento descrito é o de content-box. Com box-sizing: border-box (padrão adotado pelo Bootstrap), padding e border ficam INCLUÍDOS dentro da largura total declarada.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'O CSS Grid é estritamente unidimensional (alinhando apenas linhas ou colunas por vez), enquanto o Flexbox é o módulo bidimensional criado para controlar linhas e colunas simultaneamente.',
+        correta: false,
+        explicacao:
+          'Incorreta — inversão clássica de prova! Flexbox é unidimensional (1D: linha OU coluna) e CSS Grid é bidimensional (2D: linhas E colunas ao mesmo tempo).',
+      },
+    ],
+    conclusionText:
+      'Revisou HTML5 semântico, Box Model, especificidade CSS, Flexbox vs Grid e o sistema de 12 colunas do Bootstrap? Agora fixe tudo praticando nos Flashcards e na Digitação de Código.',
+    relatedSlugs: [
+      'javascript-dinamizacao-sites-concursos-ti',
+      'gof-3-padroes-fgv',
+      'mensageria-tipos-de-exchange-filas',
+    ],
+    seo: {
+      title: 'HTML5, CSS3 e Bootstrap para Concursos de TI: Guia de Estilização',
+      description:
+        'Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada.',
+      keywords: [
+        'html5 css3 bootstrap concursos ti',
+        'especificidade css box model border-box',
+        'flexbox vs css grid concurso',
+        'bootstrap 12 colunas breakpoints col-md col-lg',
+        'desenvolvimento web front-end fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'javascript-dinamizacao-sites-concursos-ti',
+    category: 'code',
+    readingTime: '7 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+    title: 'JavaScript na prática: dinamização de sites e o que cai em provas',
+    cardMacete: '=== valor E tipo / let e const = bloco / DOM + Fetch + Event Loop',
+    articleMacete:
+      'var = função · let/const = bloco · === compara valor E tipo · textContent evita XSS · Event Loop: Síncrono → Microtasks (Promise) → Macrotasks (setTimeout)',
+    image: imgJavascriptDomAsync,
+    imageAlt:
+      'Ilustração flat design de árvore DOM interativa conectada por setas de eventos e ciclo de Event Loop assíncrono do JavaScript',
+    introHeading: 'Por que JavaScript é a linguagem web mais cobrada em provas de TI',
+    introParagraphs: [
+      'JavaScript (ECMAScript) é o motor responsável por transformar páginas estáticas em aplicações web dinâmicas e interativas — atualizando elementos sem recarregar a página, validando formulários em tempo real, reagindo a eventos do usuário e consumindo APIs REST de forma assíncrona. Por estar presente tanto no navegador quanto no back-end (Node.js), aparece em peso nas provas do Banco do Brasil, Caixa, Serpro, Dataprev, tribunais e concursos fiscais.',
+      'As bancas (Cesgranrio, FGV e Cebraspe) dividem a cobrança em duas frentes claras: técnicas de dinamização de páginas (DOM, Eventos, Fetch API/AJAX e Web Storage) e pegadinhas clássicas da linguagem (escopo de var/let/const, hoisting, == vs ===, closures, métodos de array e a ordem de execução assíncrona no Event Loop).',
+    ],
+    sections: [
+      {
+        heading: 'Principais técnicas de dinamização de sites no navegador',
+        paragraphs: [
+          'Para tornar uma página viva sem recarregamentos completos, o JavaScript atua sobre quatro mecanismos essenciais que você precisa reconhecer imediatamente em enunciados:',
+        ],
+        bullets: [
+          {
+            label: 'Manipulação do DOM (Document Object Model)',
+            text: 'O DOM representa o HTML como uma árvore de objetos manipulável via JS. Seleciona-se elementos com document.querySelector() / querySelectorAll() (aceitam seletores CSS) ou getElementById(). Para atualizar conteúdo com segurança, prefira textContent (insere texto puro e previne ataques XSS) em vez de innerHTML (que interpreta tags HTML e abre brecha se receber dados não sanitizados). Para estilização dinâmica, usa-se element.classList.add/remove/toggle().',
+          },
+          {
+            label: 'Eventos, preventDefault() e Delegação de Eventos (Event Delegation)',
+            text: 'addEventListener("click", callback) associa múltiplos ouvintes sem sobrescrever anteriores. event.preventDefault() cancela a ação padrão do navegador (como enviar um formulário e recarregar a página), enquanto event.stopPropagation() interrompe o Event Bubbling (subida do evento do filho para os pais). Na Delegação de Eventos, aproveita-se o bubbling para registrar UM único listener no contêiner pai e capturar cliques de vários itens criados dinamicamente.',
+          },
+          {
+            label: 'Comunicação Assíncrona (Fetch API / AJAX e JSON)',
+            text: 'A Fetch API envia requisições HTTP em segundo plano (retornando uma Promise) e atualiza apenas o trecho necessário da tela usando async/await e JSON (JSON.parse transforma texto JSON em objeto JS; JSON.stringify faz o inverso). Pegadinha clássica: fetch() NÃO rejeita a Promise em status HTTP 404 ou 500 — só rejeita em erro de rede; por isso deve-se sempre verificar response.ok!',
+          },
+          {
+            label: 'Armazenamento no cliente (localStorage vs sessionStorage)',
+            text: 'A Web Storage API guarda dados no navegador em pares chave-valor (sempre convertidos para string): localStorage persiste mesmo após fechar o navegador, enquanto sessionStorage é apagado ao fechar a aba. Ambos respeitam a Política de Mesma Origem (Same-Origin Policy) e NÃO devem armazenar segredos sensíveis devido ao risco de leitura via XSS.',
+          },
+        ],
+      },
+      {
+        heading: 'Os 5 tópicos de JavaScript que mais derrubam candidatos em questões de código',
+        paragraphs: [
+          'Quando a prova apresenta um trecho de código JavaScript perguntando "qual será a saída no console?", quase sempre está testando um destes cinco comportamentos:',
+        ],
+        bullets: [
+          {
+            label: 'var vs let vs const e Hoisting',
+            text: 'var possui escopo de FUNÇÃO (vaza de blocos if/for) e sofre hoisting sendo inicializada como undefined. let e const possuem escopo de BLOCO ({}) e ficam na Temporal Dead Zone até a linha de declaração (acessar antes lança ReferenceError). Atenção: const impede REATRIBUIR a referência, mas objetos e arrays declarados com const continuam mutáveis (ex.: lista.push(10) funciona!).',
+          },
+          {
+            label: 'Igualdade == vs === e valores falsy',
+            text: 'O operador == (igualdade abstrata) realiza coerção automática de tipos ("5" == 5 resulta true; 0 == false resulta true). Já === (igualdade estrita) exige mesmo valor E mesmo tipo ("5" === 5 resulta false). Os valores falsy são apenas: false, 0, -0, "", null, undefined e NaN — pegadinha: array vazio [] e objeto vazio {} são TRUTHY!',
+          },
+          {
+            label: 'Closures e Arrow Functions (this léxico)',
+            text: 'Uma Closure ocorre quando uma função interna mantém acesso às variáveis do escopo externo mesmo após a função externa já ter finalizado — técnica fundamental para encapsular variáveis privadas. Já as Arrow Functions (x => x * 2) não criam seu próprio valor de this: elas herdam o this léxico do contexto onde foram definidas.',
+          },
+          {
+            label: 'Métodos funcionais de Array (map, filter, reduce)',
+            text: 'map() transforma cada item retornando um novo array do mesmo tamanho; filter() cria um novo array apenas com elementos que atendem a uma condição booleana; reduce() condensa todos os itens em um único resultado acumulado (soma, média, agrupamento). Nenhum dos três modifica o array original.',
+          },
+          {
+            label: 'Event Loop: Microtasks (Promises) vs Macrotasks (setTimeout)',
+            text: 'JavaScript executa em thread única (single-threaded), mas lida com operações assíncronas via Event Loop. Regra de ouro para acertar questões de ordem de impressão: 1º roda todo o código síncrono na Call Stack; 2º esvazia TODA a fila de Microtasks (Promise.then, catch, continuação de await); 3º só depois executa a próxima Macrotask (setTimeout, setInterval). Logo, Promise.resolve().then(...) SEMPRE imprime antes de setTimeout(..., 0)!',
+          },
+        ],
+      },
+    ],
+    tableTitle: 'Mapa rápido: recursos de JavaScript e as pegadinhas clássicas de certames',
+    tableHeaders: ['Recurso JS', 'Função na dinamização', 'Comportamento correto', 'Pegadinha de prova'],
+    tableRows: [
+      [
+        'textContent vs innerHTML',
+        'Atualizar conteúdo de elementos no DOM.',
+        'textContent insere texto literal; innerHTML interpreta marcação HTML.',
+        'Usar innerHTML com input do usuário sem sanitização abre vulnerabilidade XSS.',
+      ],
+      [
+        'var / let / const',
+        'Declarar variáveis e constantes com escopo controlado.',
+        'var = escopo de função; let/const = escopo de bloco.',
+        'Achar que const congela objetos/arrays: const bloqueia reatribuição, não mutação interna.',
+      ],
+      [
+        '== vs ===',
+        'Comparar dados vindos de formulários e APIs.',
+        '== faz coerção de tipo; === exige valor E tipo idênticos.',
+        'null == undefined é true, mas null === undefined é false.',
+      ],
+      [
+        'Fetch API + async/await',
+        'Consumir APIs REST sem recarregar a página (AJAX).',
+        'Retorna Promise; resposta JSON exige await resp.json().',
+        'fetch() NÃO cai no catch em erro HTTP 404/500 — só falha em erro de rede.',
+      ],
+      [
+        'Event Loop (Micro vs Macro)',
+        'Executar I/O assíncrono sem travar a interface (UI).',
+        'Call Stack (síncrono) → Microtasks (Promise) → Macrotasks (setTimeout).',
+        'Achar que setTimeout(fn, 0) roda antes de uma Promise já resolvida (FALSO!).',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo Cesgranrio / FGV · JavaScript e Event Loop',
+    questionStatement:
+      'Analise o seguinte comportamento em JavaScript moderno (ES6+) no navegador: um script executa sequencialmente (1) console.log("A"); (2) setTimeout(() => console.log("B"), 0); (3) Promise.resolve().then(() => console.log("C")); e (4) console.log("D"). Considerando o funcionamento do Event Loop e das APIs do navegador para dinamização de páginas, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'A saída no console será A, B, C, D, pois o setTimeout com atraso 0 executa imediatamente antes da Promise.',
+        correta: false,
+        explicacao:
+          'Incorreta. Tanto setTimeout quanto Promise.then são assíncronos (rodam somente após o código síncrono A e D), e Microtasks (Promise) têm prioridade sobre Macrotasks (setTimeout).',
+      },
+      {
+        letra: 'B',
+        texto:
+          'A saída no console será A, D, C, B, pois o código síncrono executa primeiro na Call Stack, seguido pela fila de Microtasks (Promise.then) e, por fim, pela fila de Macrotasks (setTimeout).',
+        correta: true,
+        explicacao:
+          'Correta! Primeiro imprimem as instruções síncronas "A" e "D"; ao esvaziar a Call Stack, o Event Loop drena a fila de Microtasks (imprimindo "C") antes de puxar a Macrotask do setTimeout (imprimindo "B").',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Ao utilizar a Fetch API para consultar uma rota inexistente que retorne status HTTP 404, a Promise retornada por fetch() é automaticamente rejeitada e capturada pelo bloco catch.',
+        correta: false,
+        explicacao:
+          'Incorreta — pegadinha clássica! A Fetch API só rejeita a Promise em falhas de rede ou bloqueio de requisição; respostas HTTP 404 ou 500 resolvem a Promise normalmente com response.ok === false.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Para inserir texto digitado pelo usuário em um elemento do DOM prevenindo ataques XSS, a propriedade innerHTML é mais segura do que textContent, pois escapa automaticamente tags <script>.',
+        correta: false,
+        explicacao:
+          'Incorreta (invertida!). innerHTML interpreta marcação HTML e favorece XSS; a propriedade segura que trata tudo como texto puro literal é textContent.',
+      },
+    ],
+    conclusionText:
+      'Fixou manipulação do DOM, Eventos, Fetch API, escopo let/const, closures e a ordem do Event Loop? Agora pratique completando códigos reais de JavaScript na Digitação e revise nos Flashcards!',
+    relatedSlugs: [
+      'html5-css3-bootstrap-estilizacao-concursos',
+      'python-list-dict-try-except',
+      'mensageria-tipos-de-exchange-filas',
+    ],
+    seo: {
+      title: 'JavaScript para Concursos de TI: DOM, Fetch, ES6 e Event Loop',
+      description:
+        'Guia completo de JavaScript para certames de TI: DOM, Eventos, Fetch API, var/let/const, == vs ===, Closures, map/filter/reduce e Event Loop com questão comentada.',
+      keywords: [
+        'javascript concursos ti',
+        'manipulacao dom eventos fetch api',
+        'var let const hoisting closure javascript',
+        'event loop microtasks macrotasks promise settimeout',
+        'javascript es6 cesgranrio fgv cebraspe',
       ],
     },
   },

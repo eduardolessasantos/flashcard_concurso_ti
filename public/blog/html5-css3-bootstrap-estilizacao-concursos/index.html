@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5, CSS3 e Bootstrap para Concursos de TI: Guia de Estilização | Blog Flash Concurso TI</title>
+  <meta name="description" content="Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada." />
+  <meta name="keywords" content="html5 css3 bootstrap concursos ti, especificidade css box model border-box, flexbox vs css grid concurso, bootstrap 12 colunas breakpoints col-md col-lg, desenvolvimento web front-end fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/html5-css3-bootstrap-estilizacao-concursos/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames" />
+  <meta property="og:description" content="Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/html5-css3-bootstrap-estilizacao-concursos/" />
+  <meta property="article:published_time" content="2026-12-06" />
+  <meta property="article:modified_time" content="2026-12-06" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames" />
+  <meta name="twitter:description" content="Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames",
+  "description": "Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Java / Python / Lógica",
+  "timeRequired": "PT7M",
+  "educationalLevel": "Básico",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "keywords": "html5 css3 bootstrap concursos ti, especificidade css box model border-box, flexbox vs css grid concurso, bootstrap 12 colunas breakpoints col-md col-lg, desenvolvimento web front-end fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/html5-css3-bootstrap-estilizacao-concursos/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/html5-css3-bootstrap-estilizacao-concursos/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.svg"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">Java / Python / Lógica</span>
+          <span class="meta-badge meta-time">7 min de leitura</span>
+          <span class="meta-badge meta-level-basico">Básico</span>
+        </div>
+        <h1>HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-06">Atualizado em 06/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">Especificidade: Inline &gt; ID (#) &gt; Classe (.) &gt; Tag · Flexbox = 1D (linha OU coluna) · Grid = 2D (linhas E colunas) · Bootstrap = grade de 12 colunas Mobile-First</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Como HTML5, CSS3 e Bootstrap aparecem nas provas de Desenvolvimento Web</h2>
+        <p>HTML5, CSS3 e Bootstrap formam o tripé de estilização e interface cobrado em quase todos os editais de Desenvolvimento Web (Banco do Brasil, Caixa, Serpro, Dataprev, TRFs, TREs e prefeituras). A cobrança segue a separação de responsabilidades da W3C: HTML define a estrutura e o significado semântico do documento, CSS controla a apresentação visual e o layout responsivo, e o Bootstrap acelera a construção de interfaces padronizadas com seu sistema de grade de 12 colunas.</p>
+        <p>Nas questões de FGV, Cebraspe, Cesgranrio e FCC, o erro mais comum não é desconhecer a sintaxe básica, mas cair em detalhes técnicos recorrentes: cálculo do Box Model com border-box vs content-box, desempate de especificidade entre seletores CSS, diferença entre Flexbox e CSS Grid e leitura correta dos breakpoints responsivos do Bootstrap.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">HTML5 Semântico, Formulários e Acessibilidade</h2>
+        <p>Antes de estilizar qualquer página, as bancas testam se você entende o papel estrutural das tags do HTML5 e como elas impactam acessibilidade (WCAG / e-MAG) e mecanismos de busca (SEO):</p>
+        <ul class="detail-list">
+          <li><strong>Tags semânticas vs genéricas:</strong> Use &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt; e &lt;footer&gt; para dar significado real ao conteúdo, em vez de empilhar &lt;div&gt; e &lt;span&gt; para tudo. Leitores de tela e buscadores dependem dessas marcas para navegar pela página.</li>
+          <li><strong>Elementos block vs inline:</strong> Elementos de bloco (&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;, &lt;section&gt;) iniciam em nova linha e ocupam 100% da largura disponível por padrão. Elementos inline (&lt;span&gt;, &lt;a&gt;, &lt;strong&gt;) fluem na mesma linha e ignoram width/height diretos (salvo se alterados para inline-block).</li>
+          <li><strong>Formulários HTML5 e acessibilidade:</strong> Atributos nativos como required, pattern, placeholder e tipos semânticos (email, date, number) validam dados já no navegador. Para acessibilidade, associe &lt;label for=&quot;campo&quot;&gt; ao id do &lt;input&gt; e preencha sempre o atributo alt nas tags &lt;img&gt;.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">Principais técnicas de estilização em CSS3 cobradas em prova</h2>
+        <p>Quatro fundamentos de CSS concentram a maior parte das questões de prova — inclusive questões práticas com trechos de código pedindo a cor final de um texto ou a largura total de uma caixa:</p>
+        <ul class="detail-list">
+          <li><strong>Box Model (Modelo de Caixa) e box-sizing:</strong> Todo elemento HTML é renderizado como uma caixa composta de dentro para fora por: content (conteúdo) → padding (espaçamento interno) → border (borda) → margin (espaçamento externo). Pegadinha clássica: no padrão content-box, width: 200px + padding: 20px + border: 5px ocupa 250px totais (200 + 40 + 10); já com box-sizing: border-box, os 200px JÁ incluem padding e border!</li>
+          <li><strong>Especificidade e Cascata (quem vence o conflito):</strong> Quando duas regras CSS disputam o mesmo elemento, vence a de maior especificidade na hierarquia: Seletor de tag (p, div) &lt; Classe / Atributo / Pseudo-classe (.card, [type=&quot;text&quot;], :hover) &lt; ID (#cabecalho) &lt; Estilo inline (style=&quot;...&quot;) &lt; !important. Em caso de empate de especificidade, vence a regra declarada POR ÚLTIMO.</li>
+          <li><strong>Posicionamento (position):</strong> static é o padrão (ignora top/left); relative desloca o elemento em relação à sua posição normal preservando seu espaço original; absolute remove o elemento do fluxo normal e o posiciona relativo ao ancestral posicionado (não-static) mais próximo; fixed trava o elemento na janela (viewport) mesmo ao rolar; sticky alterna entre relative e fixed ao atingir um limiar de rolagem.</li>
+          <li><strong>Flexbox (1D), CSS Grid (2D) e Media Queries:</strong> Flexbox (display: flex) organiza itens em UMA dimensão (linha OU coluna), usando justify-content para o eixo principal e align-items para o eixo cruzado. CSS Grid (display: grid) organiza em DUAS dimensões simultâneas (linhas E colunas, com grid-template-columns e gap). Já Media Queries (@media (min-width: 768px)) adaptam regras ao tamanho da tela — base do design Mobile-First.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">Bootstrap: sistema de grade de 12 colunas e classes utilitárias</h2>
+        <p>O Bootstrap é o framework CSS mais cobrado em concursos de TI no Brasil. As bancas focam principalmente na estrutura do Grid System responsivo e nas classes utilitárias:</p>
+        <ul class="detail-list">
+          <li><strong>Estrutura obrigatória de 12 colunas:</strong> A hierarquia padrão é .container (largura fixa responsiva) ou .container-fluid (100% da largura) → .row (linha flexível) → .col-* (colunas). Cada linha divide o espaço em 12 colunas: se uma linha tiver duas divs com col-md-6, cada uma ocupa metade (6/12 = 50%). Se a soma passar de 12, a coluna excedente quebra automaticamente para a próxima linha.</li>
+          <li><strong>Breakpoints Mobile-First do Bootstrap 5:</strong> Os prefixos são cumulativos de baixo para cima: padrão sem prefixo (xs, &lt;576px), sm (≥576px), md (≥768px), lg (≥992px), xl (≥1200px) e xxl (≥1400px). Exemplo clássico de prova: class=&quot;col-12 col-md-6 col-lg-4&quot; exibe 1 coluna no celular (12/12), 2 colunas no tablet (6/12) e 3 colunas no desktop (4/12).</li>
+          <li><strong>Utilitários e componentes prontos:</strong> Espaçamento rápido com m-* (margin) e p-* (padding) seguidos de direção (t, b, s/start, e/end, x, y — ex.: px-4, mt-3); utilitários de exibição responsiva (d-none d-md-block oculta no mobile e mostra a partir de md); botões (.btn .btn-primary), alertas (.alert .alert-warning), tabelas (.table .table-striped) e barras de navegação (.navbar).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Resumo comparativo: técnicas de HTML5, CSS3 e Bootstrap que mais caem</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Técnica / Recurso</th>
+                <th>Tecnologia</th>
+                <th>Aplicação prática</th>
+                <th>Pegadinha clássica de prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">Tags semânticas (&lt;main&gt;, &lt;article&gt;, &lt;nav&gt;)</td>
+                <td>HTML5</td>
+                <td>Estruturar o documento com significado para SEO e acessibilidade.</td>
+                <td>Afirmar que &lt;div&gt; e &lt;span&gt; possuem valor semântico equivalente a &lt;section&gt; e &lt;nav&gt; (FALSO).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Box Model (box-sizing)</td>
+                <td>CSS3</td>
+                <td>Controlar como padding e border afetam a largura/altura do elemento.</td>
+                <td>Esquecer que content-box SOMA padding e border ao width, enquanto border-box os INCLUI.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Especificidade (#id vs .classe vs tag)</td>
+                <td>CSS3</td>
+                <td>Resolver conflitos de cascata entre múltiplas regras CSS.</td>
+                <td>Achar que 2 classes vencem 1 ID: um único seletor de ID (#) tem peso superior a várias classes (.).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Flexbox vs CSS Grid</td>
+                <td>CSS3</td>
+                <td>Construir alinhamentos em 1 eixo (Flexbox) ou grades 2D (Grid).</td>
+                <td>Trocar as dimensões: Flexbox = unidimensional (1D); CSS Grid = bidimensional (2D).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Grid de 12 colunas (.col-12 .col-md-6 .col-lg-4)</td>
+                <td>Bootstrap</td>
+                <td>Criar layouts responsivos Mobile-First sem escrever Media Queries manuais.</td>
+                <td>Confundir o número da classe com quantidade de colunas: col-4 ocupa 4 de 12 (ou seja, cabem 3 blocos por linha!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV · HTML5, CSS3 e Bootstrap</span>
+          <p class="question-statement">Um desenvolvedor front-end precisa estilizar um portal governamental responsivo. No arquivo CSS, existem duas regras aplicáveis ao mesmo parágrafo &lt;p id=&quot;destaque&quot; class=&quot;aviso&quot;&gt;Texto&lt;/p&gt;: a primeira regra define #destaque { color: navy; } e a segunda regra (escrita logo abaixo) define p.aviso { color: red; }. Além disso, em um layout Bootstrap 5, um conjunto de cards usa as classes &quot;col-12 col-md-6 col-lg-3&quot; dentro de uma &quot;.row&quot;. Com base nas especificações de CSS3 e Bootstrap, assinale a alternativa correta:</p>
+
+          <ul class="options-list">
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">O parágrafo será exibido na cor red, pois a regra p.aviso foi declarada por último no CSS, e os cards serão exibidos em 3 colunas por linha em telas grandes (lg).</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta em ambos os pontos: a ordem no arquivo só desempata regras de MESMA especificidade (aqui #destaque vence p.aviso), e col-lg-3 significa 3/12 de largura, resultando em 4 cards por linha (12 ÷ 3 = 4), não 3.
+              </p>
+            </li>
+
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">O parágrafo será exibido na cor navy (pois o seletor de ID #destaque possui especificidade superior a p.aviso), e o Bootstrap exibirá 1 card por linha em telas pequenas, 2 por linha a partir de md e 4 por linha a partir de lg.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! Na especificidade CSS, #destaque (1,0,0) supera p.aviso (0,1,1) independentemente da ordem de declaração. No grid de 12 colunas do Bootstrap: col-12 = 1 por linha (12÷12), col-md-6 = 2 por linha (12÷6) e col-lg-3 = 4 por linha (12÷3).
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">Com box-sizing: border-box, o padding e a borda declarados em um card do Bootstrap são somados externamente à largura width, fazendo a soma ultrapassar 12 colunas na .row.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta! O comportamento descrito é o de content-box. Com box-sizing: border-box (padrão adotado pelo Bootstrap), padding e border ficam INCLUÍDOS dentro da largura total declarada.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">O CSS Grid é estritamente unidimensional (alinhando apenas linhas ou colunas por vez), enquanto o Flexbox é o módulo bidimensional criado para controlar linhas e colunas simultaneamente.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta — inversão clássica de prova! Flexbox é unidimensional (1D: linha OU coluna) e CSS Grid é bidimensional (2D: linhas E colunas ao mesmo tempo).
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Revisou HTML5 semântico, Box Model, especificidade CSS, Flexbox vs Grid e o sistema de 12 colunas do Bootstrap? Agora fixe tudo praticando nos Flashcards e na Digitação de Código.</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/javascript-dinamizacao-sites-concursos-ti/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">JavaScript na prática: dinamização de sites e o que cai em provas</span>
+            <p class="mini-macete">Macete: === valor E tipo / let e const = bloco / DOM + Fetch + Event Loop</p>
+          </a>
+
+          <a href="/blog/gof-3-padroes-fgv/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">GoF: Os 3 padrões que a FGV mais cobra</span>
+            <p class="mini-macete">Macete: Observer = avisa todo mundo</p>
+          </a>
+
+          <a href="/blog/mensageria-tipos-de-exchange-filas/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers</span>
+            <p class="mini-macete">Macete: Direct = exata / Fanout = broadcast / Topic = curingas (* e #)</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

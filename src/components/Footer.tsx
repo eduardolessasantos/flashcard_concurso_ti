@@ -136,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a
-                href="/blog"
+                href="/blog/"
                 onClick={(e) => {
                   if (onSelectView) {
                     e.preventDefault();
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
-                href="/guia-carreira-ti"
+                href="/guia-carreira-ti/"
                 onClick={(e) => handleNav(e, 'guia-carreira-ti')}
                 className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
               >
@@ -201,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({
           <ul className="space-y-2 text-xs">
             <li>
               <a 
-                href="/sobre"
+                href="/sobre/"
                 onClick={(e) => handleNav(e, 'sobre', onOpenAbout)}
                 className="hover:text-indigo-400 transition-colors flex items-center gap-1.5 text-left"
               >
@@ -211,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
-                href="/privacidade"
+                href="/privacidade/"
                 onClick={(e) => handleNav(e, 'privacidade', onOpenPrivacy)}
                 className="hover:text-indigo-400 transition-colors flex items-center gap-1.5 text-left"
               >
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
-                href="/termos"
+                href="/termos/"
                 onClick={(e) => handleNav(e, 'termos', onOpenTerms)}
                 className="hover:text-indigo-400 transition-colors flex items-center gap-1.5 text-left"
               >
@@ -231,7 +231,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
-                href="/contato"
+                href="/contato/"
                 onClick={(e) => handleNav(e, 'contato', onOpenContact)}
                 className="hover:text-indigo-400 transition-colors flex items-center gap-1.5 text-left"
               >

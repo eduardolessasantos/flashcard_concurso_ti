@@ -1906,31 +1906,18 @@ ${cardsHtml}
 `;
 }
 
-function renderRedirects(articles) {
-  const blogRedirects = articles
-    .map((a) => `/blog/${a.slug}   /blog/${a.slug}/   301!`)
-    .join('\n');
+function renderRedirects() {
+  return `# Aliases antigos (origem diferente do destino — sem risco de loop)
+/politica-de-privacidade   /privacidade/   301!
+/termos-de-uso             /termos/        301!
 
-  return `# Redirecionamentos 301 explícitos para garantir a versão canônica com barra (trailing slash) exigida pelo Search Console
-/guias/iso-27002-2022   /guias/iso-27002-2022/   301!
-/guias/lgpd-concursos    /guias/lgpd-concursos/    301!
-/guias/itil4-cobit2019   /guias/itil4-cobit2019/   301!
-/guias                   /guias/                  301!
-/concursos-abertos       /concursos-abertos/      301!
-/guia-carreira-ti        /guia-carreira-ti/       301!
-/sobre                   /sobre/                  301!
-/privacidade             /privacidade/            301!
-/politica-de-privacidade /privacidade/            301!
-/politica-de-privacidade/ /privacidade/           301!
-/termos                  /termos/                 301!
-/termos-de-uso           /termos/                 301!
-/termos-de-uso/          /termos/                 301!
-/contato                 /contato/                301!
-${blogRedirects}
-/blog                    /blog/                   301!
+# Nota Netlify:
+# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/)
+# possuem seus próprios arquivos index.html e são servidas nativamente com HTTP 200.
+# Regras "/rota /rota/ 301!" causam loop infinito de redirecionamento no Netlify porque a correspondência ignora a barra final.
 
-# SPA fallback para navegação React
-/*                       /index.html              200
+# SPA fallback para rotas dinâmicas do React (sem "!", preserva todos os arquivos estáticos)
+/*                         /index.html     200
 `;
 }
 

@@ -225,7 +225,7 @@ export const EducationalSection: React.FC<EducationalSectionProps> = ({
               </button>
             )}
             <a
-              href="/guias"
+              href="/guias/"
               className="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-semibold text-xs border border-slate-700 transition-all flex items-center justify-center gap-2"
             >
               <BookOpen className="w-4 h-4" />

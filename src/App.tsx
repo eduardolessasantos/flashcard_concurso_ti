@@ -152,7 +152,7 @@ export default function App() {
 
   const navigateToBlog = (slug?: string | null) => {
     const targetSlug = slug || null;
-    const url = targetSlug ? `/blog/${targetSlug}` : '/blog';
+    const url = targetSlug ? `/blog/${targetSlug}/` : '/blog/';
     window.history.pushState({}, '', url);
     setActiveBlogSlug(targetSlug);
     setCurrentView('blog');

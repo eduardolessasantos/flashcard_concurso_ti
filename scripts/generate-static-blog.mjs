@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
-const TODAY = '2026-12-06';
+const TODAY = '2026-12-07';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -123,9 +123,15 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
               )
               .join('\n')}\n        </ul>`
           : '';
+      const codeBlock = sec.codeBlock
+        ? `\n        <div class="code-diagram">
+          <div class="code-diagram-title">${escapeHtml(sec.codeBlock.title)}</div>
+          <pre><code>${escapeHtml(sec.codeBlock.content)}</code></pre>
+        </div>`
+        : '';
       return `      <section aria-labelledby="${secId}">
         <h2 id="${secId}">${escapeHtml(sec.heading)}</h2>
-${paragraphs}${bullets}
+${paragraphs}${bullets}${codeBlock}
       </section>`;
     })
     .join('\n\n');
@@ -443,6 +449,36 @@ ${JSON.stringify(ldJson, null, 2)}
 
     .detail-list strong {
       color: #0f172a;
+    }
+
+    .code-diagram {
+      margin: 18px 0 24px;
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #0f172a;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .code-diagram-title {
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .code-diagram pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #f1f5f9;
+      tab-size: 2;
     }
 
     .macete-box {

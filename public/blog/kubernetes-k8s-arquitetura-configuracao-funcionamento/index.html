@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes (K8s): Arquitetura, YAML e Funcionamento Completo | Blog Flash Concurso TI</title>
+  <meta name="description" content="Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl." />
+  <meta name="keywords" content="kubernetes arquitetura control plane worker nodes, kubernetes yaml deployment service ingress hpa, kube-apiserver etcd kube-scheduler kubelet kube-proxy, liveness probe vs readiness probe kubernetes, kubernetes concursos ti fgv cebraspe kubectl" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo" />
+  <meta property="og:description" content="Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/" />
+  <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-07" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo" />
+  <meta name="twitter:description" content="Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo",
+  "description": "Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Banco de Dados & Redes",
+  "timeRequired": "PT13M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "keywords": "kubernetes arquitetura control plane worker nodes, kubernetes yaml deployment service ingress hpa, kube-apiserver etcd kube-scheduler kubelet kube-proxy, liveness probe vs readiness probe kubernetes, kubernetes concursos ti fgv cebraspe kubectl",
+  "url": "https://flashconcursoti.com.br/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.png"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .code-diagram {
+      margin: 18px 0 24px;
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #0f172a;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .code-diagram-title {
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .code-diagram pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #f1f5f9;
+      tab-size: 2;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
+          <span class="meta-badge meta-time">13 min de leitura</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
+        </div>
+        <h1>Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-07">Atualizado em 07/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">Kubernetes = Orquestração Declarativa! Control Plane (kube-apiserver, etcd, kube-scheduler, kube-controller-manager) reconcilia o estado desejado nos Worker Nodes (kubelet, kube-proxy, Runtime). Pod é a menor unidade; Deployment mantém réplicas; Service garante IP fixo!</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Quando o Docker Compose não basta mais: o papel do Kubernetes (K8s)</h2>
+        <p>O Docker e o Docker Compose resolvem com brilhantismo a execução de containers em uma única máquina. Porém, quando um sistema crítico precisa rodar em produção com alta disponibilidade — espalhado por dezenas de servidores, escalando automaticamente em picos de acesso, substituindo containers com defeito de madrugada sem intervenção humana e atualizando versões sem tirar o site do ar —, precisamos de um orquestrador de containers distribuído.</p>
+        <p>O Kubernetes (frequentemente abreviado como K8s, pelas 8 letras entre o &quot;K&quot; e o &quot;s&quot;), originalmente projetado pelo Google e mantido pela CNCF (Cloud Native Computing Foundation), tornou-se o padrão de mercado para orquestração de clusters em nuvem e on-premises. Nos concursos de TI recentes (FGV, Cebraspe, Cesgranrio e FCC), Kubernetes deixou de ser assunto periférico e virou cobrança recorrente sobre arquitetura do Control Plane, objetos YAML (Pod, Deployment, Service, Ingress) e funcionamento da reconciliação automática.</p>
+      </section>
+
+      <section class="content-block" aria-label="Explicação direta">
+        <p>Neste artigo completo, vamos detalhar toda a arquitetura do cluster Kubernetes, os objetos fundamentais, como escrever e interpretar sua configuração declarativa em YAML, como funcionam auto-cura, probes e escalonamento automático, e os principais comandos kubectl.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">1. O Princípio Central: Modelo Declarativo e Loop de Reconciliação</h2>
+        <p>Diferente de scripts imperativos (&quot;crie 3 servidores, instale a versão 2 e reinicie se travar&quot;), o Kubernetes opera sobre um modelo declarativo orientado a estado desejado (Desired State). Você entrega ao cluster um manifesto YAML declarando: &quot;eu desejo 3 réplicas saudáveis da imagem pedidos-api:2.0 expostas na porta 80&quot;.</p>
+        <p>A partir desse instante, controladores em execução contínua executam o Loop de Reconciliação (Control Loop): observam o Estado Atual do cluster, comparam com o Estado Desejado gravado no banco etcd e tomam ações corretivas automáticas sempre que houver qualquer divergência — seja a queda de um container, o desligamento de um servidor inteiro ou um novo deploy.</p>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">2. Arquitetura do Cluster: Control Plane vs. Worker Nodes</h2>
+        <p>Um cluster Kubernetes divide-se em dois grandes planos com responsabilidades muito bem separadas — e a função exata de cada componente é o tópico número 1 em questões de prova:</p>
+        <ul class="detail-list">
+          <li><strong>kube-apiserver (Control Plane):</strong> É o ponto central e único de entrada REST do cluster. Valida autenticação, autorização (RBAC) e persiste os objetos. Pegadinha de prova: nenhum outro componente acessa o etcd diretamente — todos falam exclusivamente com o kube-apiserver!</li>
+          <li><strong>etcd (Control Plane):</strong> Banco de dados chave-valor distribuído, consistente e altamente disponível (baseado no algoritmo de consenso Raft) que armazena todo o estado e a configuração do cluster Kubernetes.</li>
+          <li><strong>kube-scheduler (Control Plane):</strong> Monitora Pods recém-criados ainda sem nó atribuído e decide em qual Worker Node cada Pod deve rodar, avaliando CPU/RAM disponíveis, afinidade (nodeAffinity), taints e tolerations.</li>
+          <li><strong>kube-controller-manager (Control Plane):</strong> Agrupa os controladores de reconciliação (Node Controller, ReplicaSet Controller, Job Controller etc.) que mantêm o estado atual igual ao estado desejado.</li>
+          <li><strong>kubelet (Worker Node):</strong> Agente executado em cada Worker Node. Recebe especificações de Pods (PodSpecs) do API Server e garante junto ao Container Runtime que os containers estejam rodando e saudáveis.</li>
+          <li><strong>kube-proxy (Worker Node):</strong> Mantém as regras de rede (iptables/IPVS) em cada nó para encaminhar tráfego destinado aos Services até os Pods corretos.</li>
+          <li><strong>Container Runtime (Worker Node):</strong> Software compatível com a interface CRI (Container Runtime Interface), como containerd ou CRI-O, responsável por baixar imagens e executar de fato os containers Linux.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Diagrama da Arquitetura de um Cluster Kubernetes (Control Plane + Worker Nodes)</div>
+          <pre><code>                     ┌──────────────────────────────────────────────────────────┐
+                     │                CONTROL PLANE (Cérebro)                   │
+  kubectl apply ───► │  [ kube-apiserver ] ◄────► [ etcd (Chave-Valor / Raft) ] │
+                     │      ▲        ▲                                          │
+                     │      │        └────────────► [ kube-scheduler ]          │
+                     │      └─────────────────────► [ kube-controller-manager ] │
+                     └────────────────────────────┬─────────────────────────────┘
+                                                  │ (Comunicação HTTPS via API Server)
+                 ┌────────────────────────────────┴────────────────────────────────┐
+                 ▼                                                                 ▼
+  ┌──────────────────────────────────────┐          ┌──────────────────────────────────────┐
+  │            WORKER NODE 1             │          │            WORKER NODE 2             │
+  │  [ kubelet ]       [ kube-proxy ]    │          │  [ kubelet ]       [ kube-proxy ]    │
+  │  ┌──────────────┐  ┌──────────────┐  │          │  ┌──────────────┐  ┌──────────────┐  │
+  │  │ Pod api-1    │  │ Pod api-2    │  │          │  │ Pod api-3    │  │ Pod worker-1 │  │
+  │  │ (Container)  │  │ (Container)  │  │          │  │ (Container)  │  │ (Container)  │  │
+  │  └──────────────┘  └──────────────┘  │          │  └──────────────┘  └──────────────┘  │
+  │   Container Runtime (containerd/CRI) │          │   Container Runtime (containerd/CRI) │
+  └──────────────────────────────────────┘          └──────────────────────────────────────┘</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">3. Objetos Fundamentais: Pod, Deployment, Service, Ingress, ConfigMap e Secret</h2>
+        <p>No Kubernetes, raramente criamos containers soltos. Trabalhamos com abstrações encadeadas que desacoplam execução, escalabilidade, rede e configuração:</p>
+        <ul class="detail-list">
+          <li><strong>Pod (A menor unidade implantável):</strong> Encapsula um ou mais containers (ex.: container principal + sidecar de logs) que compartilham o mesmo endereço IP interno, a mesma pilha de rede (comunicam-se via localhost) e volumes locais. Pods são efêmeros: se morrem, são recriados com um novo IP.</li>
+          <li><strong>ReplicaSet e Deployment:</strong> O ReplicaSet garante que um número exato de réplicas de um Pod esteja sempre ativo. Na prática, declaramos um Deployment, que gerencia ReplicaSets automaticamente para permitir atualizações graduais sem indisponibilidade (Rolling Updates) e reversão instantânea (Rollback).</li>
+          <li><strong>Service (ClusterIP, NodePort e LoadBalancer):</strong> Como Pods nascem e morrem mudando de IP, o Service fornece um IP virtual e um nome DNS estável, balanceando tráfego para os Pods filtrados por labels (selector). ClusterIP expõe apenas dentro do cluster (padrão); NodePort abre uma porta estática (30000–32767) em cada nó; LoadBalancer provisiona um balanceador externo na nuvem.</li>
+          <li><strong>Ingress:</strong> Controlador de camada 7 (HTTP/HTTPS) que centraliza o tráfego externo por domínio e caminho (ex.: api.empresa.com/pedidos → Service pedidos-svc) e realiza terminação TLS/SSL.</li>
+          <li><strong>ConfigMap vs. Secret:</strong> Desacoplam configurações da imagem do container. ConfigMap guarda parâmetros não sensíveis (URLs, feature flags); Secret guarda credenciais, tokens e certificados (atenção de prova: por padrão, Secrets são codificados em Base64 — o que NÃO é criptografia! Segurança real exige Encryption at Rest no etcd e RBAC restrito).</li>
+          <li><strong>StatefulSet e DaemonSet:</strong> StatefulSet é usado para cargas com estado (bancos de dados) que exigem identidade de rede fixa e volumes persistentes dedicados (PVC). DaemonSet garante que exatamente uma cópia de um Pod rode em TODOS os nós do cluster (ex.: agentes de log e monitoramento).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="secao-4">
+        <h2 id="secao-4">4. Configuração na Prática: Manifestos YAML (Deployment, Service e HPA)</h2>
+        <p>Todo objeto Kubernetes segue uma anatomia padronizada com quatro blocos obrigatórios no YAML: apiVersion (versão da API), kind (tipo do objeto), metadata (nome, namespace e labels) e spec (o estado desejado). Veja um exemplo integrado pronto para produção:</p>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Manifesto YAML Completo: Deployment + Probes + Service + Auto-Scaling (HPA)</div>
+          <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-api
+  namespace: producao
+spec:
+  replicas: 3                            # Estado desejado: 3 réplicas simultâneas
+  strategy:
+    type: RollingUpdate                  # Atualiza sem derrubar o serviço
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: pedidos-api
+  template:
+    metadata:
+      labels:
+        app: pedidos-api                 # Label usada pelo Deployment e pelo Service
+    spec:
+      containers:
+        - name: api
+          image: registro.org/pedidos-api:2.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: pedidos-config     # Injeta variáveis não sensíveis
+            - secretRef:
+                name: pedidos-secrets    # Injeta senhas e tokens
+          resources:
+            requests:                    # Mínimo garantido pelo Scheduler ao alocar no Node
+              cpu: &quot;250m&quot;
+              memory: &quot;256Mi&quot;
+            limits:                      # Teto máximo (evita consumo ilimitado; OOMKill na RAM)
+              cpu: &quot;500m&quot;
+              memory: &quot;512Mi&quot;
+          readinessProbe:                # Se falhar: REMOVE o Pod do Service (não recebe tráfego)
+            httpGet: { path: /health/ready, port: 8000 }
+            initialDelaySeconds: 10
+          livenessProbe:                 # Se falhar: REINICIA o container travado (deadlock)
+            httpGet: { path: /health/live, port: 8000 }
+            initialDelaySeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pedidos-svc
+  namespace: producao
+spec:
+  type: ClusterIP                        # IP e DNS fixo interno (pedidos-svc.producao.svc)
+  selector:
+    app: pedidos-api                     # Roteia tráfego para todos os Pods prontos com esta label
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-hpa
+  namespace: producao
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pedidos-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70         # Escala horizontalmente se CPU média passar de 70%</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-5">
+        <h2 id="secao-5">5. Funcionamento Operacional: Probes, Self-Healing e Comandos kubectl</h2>
+        <p>Na operação diária, o administrador interage com o kube-apiserver usando a linha de comando oficial kubectl. Além de aplicar manifestos declarativos, é fundamental saber distinguir Liveness Probe (reinicia containers em deadlock) de Readiness Probe (remove temporariamente do balanceamento um Pod que ainda está aquecendo ou sem conexão com o banco) e Startup Probe (protege aplicações lentas para inicializar).</p>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Principais Comandos kubectl na Operação e em Provas</div>
+          <pre><code>kubectl apply -f manifesto.yaml               # Cria ou atualiza recursos de forma declarativa
+kubectl get pods,svc,deploy -n producao       # Lista Pods, Services e Deployments no namespace
+kubectl describe pod pedidos-api-7f9b -n producao   # Mostra eventos detalhados (diagnóstico de falhas)
+kubectl logs -f pedidos-api-7f9b -n producao  # Acompanha os logs do container em tempo real
+kubectl exec -it pedidos-api-7f9b -- sh       # Abre terminal interativo dentro do container do Pod
+kubectl scale deployment pedidos-api --replicas=5   # Escala manualmente o número de réplicas
+kubectl rollout status deployment/pedidos-api # Monitora progresso de um Rolling Update
+kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a revisão anterior (Rollback)</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Diagrama Animado: Control Plane, Worker Nodes, YAML Declarativo e Self-Healing</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/kubernetes-arquitetura-cluster.gif"
+              alt="Animação didática do Kubernetes mostrando Control Plane, Worker Nodes com kubelet e Pods, manifesto YAML declarativo e loop de auto-cura"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Veja nas 4 etapas como o Control Plane (API Server, etcd, Scheduler e Controller Manager) coordena os Worker Nodes, como Ingress/Service/Deployment se conectam no YAML e como o cluster se auto-recupera após a falha de um Pod.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Tabela Resumo: Componentes e Objetos do Kubernetes que Mais Caem em Provas</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente / Objeto</th>
+                <th>Onde Atua</th>
+                <th>Responsabilidade Principal</th>
+                <th>Pegadinha Clássica de Banca</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">kube-apiserver</td>
+                <td>Control Plane</td>
+                <td>Gateway REST central de autenticação, validação e comunicação do cluster.</td>
+                <td>É o ÚNICO componente que lê e grava diretamente no banco etcd.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">etcd</td>
+                <td>Control Plane</td>
+                <td>Banco chave-valor distribuído (consenso Raft) com todo o estado do cluster.</td>
+                <td>Não armazena dados de negócio da aplicação; guarda o estado e metadados do K8s.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">kube-scheduler</td>
+                <td>Control Plane</td>
+                <td>Seleciona o Worker Node mais adequado para executar novos Pods.</td>
+                <td>Ele apenas decide e vincula o nó — quem realmente inicia o container é o kubelet.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">kubelet &amp; kube-proxy</td>
+                <td>Worker Node</td>
+                <td>kubelet gerencia o ciclo de vida dos Pods via CRI; kube-proxy gerencia regras de rede dos Services.</td>
+                <td>As bancas frequentemente trocam a função do kubelet pela do kube-proxy.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Pod vs. Deployment</td>
+                <td>Workload</td>
+                <td>Pod é a menor unidade executável (1+ containers); Deployment controla ReplicaSets e versões.</td>
+                <td>Containers no mesmo Pod compartilham IP e localhost; Deployment provê Rolling Update.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Service vs. Ingress</td>
+                <td>Rede</td>
+                <td>Service dá IP/DNS fixo (L4) a Pods efêmeros; Ingress roteia HTTP/HTTPS (L7) por host/path e TLS.</td>
+                <td>ClusterIP é o tipo padrão de Service (interno ao cluster, não exposto à internet).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Liveness vs. Readiness Probe</td>
+                <td>Saúde (Health)</td>
+                <td>Liveness detecta travamento e reinicia o container; Readiness define se pode receber tráfego.</td>
+                <td>Falha na Readiness Probe NÃO reinicia o Pod — apenas o retira dos endpoints do Service.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV / Cebraspe · Arquitetura e Objetos Kubernetes</span>
+          <p class="question-statement">Em um cluster Kubernetes em produção, um engenheiro aplica um manifesto declarativo contendo um Deployment com &quot;replicas: 3&quot;, um Service do tipo ClusterIP e probes de saúde configuradas nos containers. Considerando a arquitetura oficial do Kubernetes, assinale a alternativa correta:</p>
+
+          <ul class="options-list">
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">Cada componente do Control Plane e cada kubelet nos Worker Nodes conecta-se diretamente ao banco etcd via protocolo Raft para ler e atualizar o estado dos Pods sem passar pelo kube-apiserver.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta — pegadinha clássica! O kube-apiserver é o único componente autorizado a se comunicar diretamente com o etcd; todos os demais componentes (scheduler, controllers, kubelet) conversam exclusivamente com o API Server.
+              </p>
+            </li>
+
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">O Pod é a menor unidade implantável do Kubernetes (podendo conter um ou mais containers que compartilham o mesmo IP); quando a Readiness Probe falha, o Pod é removido temporariamente do balanceamento do Service sem ser reiniciado, enquanto a falha na Liveness Probe provoca o reinício do container pelo kubelet.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! A definição de Pod e a distinção precisa entre Readiness Probe (controle de entrada de tráfego no Service) e Liveness Probe (reinício do container travado pelo kubelet) estão integralmente alinhadas à documentação oficial.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">Um Service do tipo ClusterIP expõe automaticamente a aplicação diretamente para a internet pública por meio de um balanceador externo na nuvem, dispensando o uso de Ingress ou LoadBalancer.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. ClusterIP (tipo padrão) expõe o Service apenas internamente dentro do cluster. Para exposição externa utilizam-se NodePort, LoadBalancer ou um Ingress Controller.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">Os objetos do tipo Secret armazenam senhas criptografadas nativamente com AES-256 no arquivo YAML antes mesmo de serem enviados ao cluster, razão pela qual podem ser versionados abertamente em repositórios públicos.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta! Por padrão, os valores de um Secret em YAML são apenas codificados em Base64 (reversível instantaneamente, não é criptografia). Nunca devem ser versionados em texto aberto em repositórios.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Entendeu a fundo o Control Plane, os Worker Nodes, os manifestos YAML e a auto-cura do Kubernetes? Consolide esse conhecimento nos Flashcards e revise também o artigo complementar sobre Docker!</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/docker-compose-yml-containers-principais-comandos/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Docker, docker-compose.yml e os Principais Comandos na Prática e em Concursos</span>
+            <p class="mini-macete">Macete: Container compartilha o Kernel do Host (Namespaces + cgroups). No Compose, &quot;down&quot; só apaga volumes com &quot;-v&quot;!</p>
+          </a>
+
+          <a href="/blog/cloud-computing-iaas-paas-saas-modelos-servico/" class="mini-card">
+            <span class="mini-cat" style="color:#7C3AED;">ITIL / COBIT / Gestão</span>
+            <span class="mini-title">Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática</span>
+            <p class="mini-macete">Macete: IaaS = infra / PaaS = código / SaaS = pronto / FaaS = evento</p>
+          </a>
+
+          <a href="/blog/mensageria-tipos-de-exchange-filas/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers</span>
+            <p class="mini-macete">Macete: Direct = exata / Fanout = broadcast / Topic = curingas (* e #)</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

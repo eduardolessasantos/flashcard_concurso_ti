@@ -240,6 +240,16 @@ export const BlogView: React.FC<BlogViewProps> = ({
                         ))}
                       </ul>
                     )}
+                    {section.codeBlock && (
+                      <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 shadow-sm mt-3">
+                        <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-bold text-sky-300 font-mono">
+                          {section.codeBlock.title}
+                        </div>
+                        <pre className="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed text-slate-100 font-mono">
+                          <code>{section.codeBlock.content}</code>
+                        </pre>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

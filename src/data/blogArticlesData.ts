@@ -18,6 +18,11 @@ import imgBlockchainConcursos from '../assets/images/blog_blockchain_concursos_1
 import imgCloudModelosServico from '../assets/images/blog_cloud_modelos_servico_1796518052016.jpg';
 import imgHtmlCssBootstrap from '../assets/images/blog_html_css_bootstrap_1796559169021.jpg';
 import imgJavascriptDomAsync from '../assets/images/blog_javascript_dom_async_1796559170218.jpg';
+import imgJavaMavenStructure from '../assets/images/blog_java_maven_structure_1796651561697.jpg';
+import imgJavaAnnotationsCrud from '../assets/images/blog_java_annotations_crud_1796651564374.jpg';
+import imgPythonDjangoProjetos from '../assets/images/blog_python_django_projetos_1796654435317.jpg';
+import imgDockerComposeComandos from '../assets/images/blog_docker_compose_comandos_1796654437190.jpg';
+import imgKubernetesCluster from '../assets/images/blog_kubernetes_arquitetura_cluster_1796654437082.jpg';
 
 export const BLOG_AUTHOR = {
   name: 'Eduardo Lessa',
@@ -90,6 +95,10 @@ export interface BlogArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: { label?: string; text: string }[];
+  codeBlock?: {
+    title: string;
+    content: string;
+  };
 }
 
 export interface BlogArticle {
@@ -2630,6 +2639,1417 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         'var let const hoisting closure javascript',
         'event loop microtasks macrotasks promise settimeout',
         'javascript es6 cesgranrio fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'java-estrutura-projeto-maven-pom-xml-camadas',
+    category: 'code',
+    readingTime: '8 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Estrutura de projetos Java com Maven: pom.xml, pastas e camadas',
+    cardMacete: 'pom.xml = GAV + deps · src/main/java · Controller → Service → Repository',
+    articleMacete:
+      'pom.xml governa build e dependências (GAV: groupId, artifactId, version) · src/main/java (código) · src/main/resources (configs) · src/test/java (testes) · target/ (compilado, fora do Git) · Fluxo: Controller → Service → Repository → Model',
+    image: imgJavaMavenStructure,
+    imageAlt:
+      'Ilustração flat design de projeto Java Maven com arquivo pom.xml, árvore de diretórios src/main/test e blocos de arquitetura em camadas',
+    introHeading: 'Por que a estrutura Maven e o pom.xml caem tanto nos concursos de TI',
+    introParagraphs: [
+      'Quem entra em um time corporativo de Java — seja no Serpro, Dataprev, Banco do Brasil, Caixa, TRFs ou tribunais de contas — raramente precisa "adivinhar" onde fica cada classe. O ecossistema Java consolidou o princípio de Convenção sobre Configuração (Convention over Configuration) por meio do Apache Maven e da arquitetura em camadas do Spring Boot. Em provas da FGV, Cebraspe e Cesgranrio, esse assunto aparece tanto em Engenharia de Software quanto em Desenvolvimento Java: as bancas cobram a função do pom.xml, os escopos de dependência, o ciclo de vida do build e a responsabilidade de cada pasta do projeto.',
+      'Para tornar tudo concreto e impossível de esquecer na hora da prova, vamos usar como fio condutor um sistema real de vendas com três entidades clássicas: Cliente, Pedido e Item (onde 1 Cliente realiza N Pedidos, e 1 Pedido contém N Itens). Veja como cada arquivo e pacote desse projeto se encaixa no dia a dia de uma equipe Java.',
+    ],
+    sections: [
+      {
+        heading: 'O papel central do pom.xml (Project Object Model)',
+        paragraphs: [
+          'O arquivo pom.xml fica na raiz do projeto e é o "cérebro" do Maven. Em vez de baixar arquivos .jar manualmente na internet e arrastar para dentro do projeto, a equipe declara no pom.xml a identidade do sistema, suas dependências, a versão do Java e os plugins de empacotamento. O Maven resolve automaticamente inclusive as dependências transitivas (bibliotecas que suas bibliotecas precisam).',
+        ],
+        bullets: [
+          {
+            label: 'Coordenadas GAV (Identidade única do artefato)',
+            text: 'Todo projeto ou biblioteca Maven é identificado pela tríade GAV: groupId (organização em domínio reverso, ex.: br.gov.loja), artifactId (nome do módulo, ex.: loja-api) e version (versão, ex.: 1.0.0-SNAPSHOT).',
+          },
+          {
+            label: 'Bloco <parent> (Herança de configurações)',
+            text: 'Em projetos Spring Boot, o <parent> aponta para spring-boot-starter-parent. Ele padroniza versões compatíveis de dezenas de bibliotecas (Jackson, Hibernate, JUnit), evitando conflito de versões (JAR Hell).',
+          },
+          {
+            label: 'Escopos de dependência em <dependencies> (campeão de prova!)',
+            text: 'compile (padrão: disponível em compilação, testes e execução/empacotamento); test (apenas na compilação e execução dos testes em src/test/java, ex.: JUnit e Mockito — NÃO entra no .jar/.war final); provided (necessário na compilação, mas fornecido pelo servidor de aplicação em produção, ex.: Jakarta Servlet API); runtime (não usado na compilação, mas necessário na execução, ex.: driver JDBC do PostgreSQL).',
+          },
+          {
+            label: 'Ciclo de vida padrão (Default Lifecycle) e pasta target/',
+            text: 'Ao rodar comandos como mvn package ou mvn install, o Maven executa fases cumulativas em ordem fixa: validate → compile → test → package → verify → install → deploy. Todos os .class compilados, relatórios de teste e o artefato final (loja-api.jar) são gerados na pasta target/, que SEMPRE entra no .gitignore e é apagada pelo comando mvn clean.',
+          },
+        ],
+        codeBlock: {
+          title: 'pom.xml (recorte essencial do projeto loja-api)',
+          content: `<project>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.5</version>
+  </parent>
+
+  <!-- Coordenadas GAV do nosso projeto -->
+  <groupId>br.gov.loja</groupId>
+  <artifactId>loja-api</artifactId>
+  <version>1.0.0</version>
+
+  <dependencies>
+    <!-- scope padrão: compile (entra no build final) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <!-- scope runtime: driver JDBC só entra na execução -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <!-- scope test: JUnit/Mockito NÃO vão para produção -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>`,
+        },
+      },
+      {
+        heading: 'Diagrama da árvore de pastas Maven e arquitetura em camadas (Cliente, Pedido e Item)',
+        paragraphs: [
+          'Dentro do padrão Maven (Standard Directory Layout), o código de produção, os arquivos de configuração e os testes ficam rigorosamente separados. Já dentro de src/main/java/br/gov/loja/, a equipe organiza as classes por camadas de responsabilidade, garantindo baixo acoplamento, alta coesão e facilidade de manutenção.',
+        ],
+        codeBlock: {
+          title: 'Estrutura completa de diretórios · Projeto loja-api (Cliente, Pedido e Item)',
+          content: `loja-api/
+├── pom.xml                                  # Dependências, plugins e ciclo de build (Maven)
+├── .gitignore                               # Ignora target/, .idea/, *.log
+├── src/
+│   ├── main/
+│   │   ├── java/br/gov/loja/
+│   │   │   ├── LojaApplication.java         # Classe principal (@SpringBootApplication)
+│   │   │   ├── controller/                  # Camada Web / REST (recebe HTTP e retorna JSON)
+│   │   │   │   ├── ClienteController.java   # GET/POST /api/clientes
+│   │   │   │   └── PedidoController.java    # GET/POST/PUT/DELETE /api/pedidos
+│   │   │   ├── service/                     # Camada de Regras de Negócio e Transações
+│   │   │   │   ├── ClienteService.java      # Valida CPF único, regras de cadastro
+│   │   │   │   └── PedidoService.java       # Calcula total dos Itens, baixa estoque
+│   │   │   ├── repository/                  # Camada de Persistência (Spring Data JPA)
+│   │   │   │   ├── ClienteRepository.java   # extends JpaRepository<Cliente, Long>
+│   │   │   │   ├── PedidoRepository.java    # extends JpaRepository<Pedido, Long>
+│   │   │   │   └── ItemRepository.java      # extends JpaRepository<Item, Long>
+│   │   │   ├── model/                       # Entidades de Domínio (mapeadas às tabelas SQL)
+│   │   │   │   ├── Cliente.java             # tb_cliente (1:N com Pedido)
+│   │   │   │   ├── Pedido.java              # tb_pedido  (N:1 Cliente, 1:N Item)
+│   │   │   │   └── Item.java                # tb_item    (N:1 Pedido)
+│   │   │   ├── dto/                         # Contratos de entrada/saída (Data Transfer Object)
+│   │   │   │   ├── PedidoRequestDTO.java    # Payload validado de criação de pedido
+│   │   │   │   └── PedidoResponseDTO.java   # JSON limpo sem expor entidade interna
+│   │   │   ├── config/                      # Configurações (CORS, Security, OpenAPI/Swagger)
+│   │   │   └── exception/                   # Tratamento global de erros (@RestControllerAdvice)
+│   │   └── resources/                       # Arquivos NÃO-Java incluídos no classpath
+│   │       ├── application.yml              # Porta, datasource SQL, perfis dev/prod
+│   │       └── db/migration/                # Scripts SQL versionados (Flyway/Liquibase)
+│   └── test/
+│       ├── java/br/gov/loja/                # Espelha src/main/java (JUnit 5 + Mockito)
+│       │   └── service/PedidoServiceTest.java
+│       └── resources/
+│           └── application-test.yml         # Banco em memória (H2) para testes isolados
+└── target/                                  # Gerada automaticamente pelo build (NUNCA no Git!)`,
+        },
+        bullets: [
+          {
+            label: 'controller/ (Camada de Apresentação / API)',
+            text: 'Porta de entrada HTTP (PedidoController, ClienteController). Recebe requisições REST, aciona validações no DTO e delega o trabalho ao Service. Boa prática cobrada em prova: o Controller NÃO deve conter regras de negócio nem acessar o Repository diretamente.',
+          },
+          {
+            label: 'service/ (Camada de Negócio)',
+            text: 'Coração funcional do sistema. Em PedidoService, verifica se o Cliente existe, valida a quantidade de cada Item, calcula o valor total do Pedido e delimita a transação no banco. Orquestra múltiplos Repositories sem acoplar a regra ao protocolo HTTP.',
+          },
+          {
+            label: 'repository/ (Camada de Acesso a Dados / DAO)',
+            text: 'Interfaces como PedidoRepository e ClienteRepository que abstraem consultas SQL e operações CRUD via JPA/Hibernate, isolando o resto da aplicação dos detalhes do SGBD.',
+          },
+          {
+            label: 'model/ (Entidades) vs dto/ (Transferência de Dados)',
+            text: 'As entidades Cliente, Pedido e Item refletem o modelo relacional. Já os DTOs definem exatamente o que entra e sai na API, impedindo vulnerabilidades de Mass Assignment (alterar campos indevidos como status="PAGO") e evitando loops infinitos de serialização JSON entre Pedido ↔ Item.',
+          },
+          {
+            label: 'src/main/resources/ vs src/test/java/',
+            text: 'resources/ guarda arquivos estáticos, application.properties/.yml e migrations SQL que são empacotados no classpath final. Já src/test/java/ espelha os pacotes principais para executar testes unitários e de integração sem contaminar o artefato de produção.',
+          },
+        ],
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/java-estrutura-maven-camadas.gif',
+      alt: 'Diagrama animado mostrando a estrutura de pastas Maven, função do pom.xml, fluxo em camadas Controller-Service-Repository e modelo Cliente, Pedido e Item',
+      title: 'Diagrama ilustrativo: pom.xml, árvore Maven e fluxo em camadas',
+      caption:
+        'Acompanhe em 4 etapas como o pom.xml controla o build até target/, como uma requisição de Pedido percorre Controller → Service → Repository e por que model/ e dto/ ficam separados.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Resumo comparativo: arquivos, pastas e camadas de um projeto Java Maven',
+    tableHeaders: [
+      'Arquivo / Pasta / Camada',
+      'Responsabilidade principal',
+      'Exemplo prático (Cliente, Pedido, Item)',
+      'Pegadinha clássica de prova',
+    ],
+    tableRows: [
+      [
+        'pom.xml',
+        'Define GAV, dependências, escopos, herança (<parent>) e plugins de build.',
+        'Declara Spring Web, Data JPA, driver PostgreSQL (runtime) e JUnit (test).',
+        'Achar que dependência com <scope>test</scope> vai empacotada no .jar final (FALSO!).',
+      ],
+      [
+        'src/main/java/',
+        'Código-fonte Java de produção organizado por pacotes em camadas.',
+        'controller/, service/, repository/, model/ (Cliente, Pedido, Item), dto/.',
+        'Misturar arquivos .properties ou scripts SQL aqui em vez de src/main/resources/.',
+      ],
+      [
+        'src/main/resources/',
+        'Arquivos de configuração, templates e migrations SQL colocados no classpath.',
+        'application.yml (URL do banco), db/migration/V1__criar_tabelas.sql.',
+        'Afirmar que arquivos em resources não são incluídos no pacote final (FALSO: entram no classpath!).',
+      ],
+      [
+        'src/test/java/',
+        'Testes unitários e de integração espelhando a estrutura de pacotes principal.',
+        'PedidoServiceTest valida cálculo de total dos Itens com Mockito.',
+        'Achar que src/test/java é compilado para dentro do .jar/.war de produção (FALSO!).',
+      ],
+      [
+        'target/',
+        'Saída gerada pelo Maven: bytecode .class, relatórios e artefato .jar/.war.',
+        'target/loja-api-1.0.0.jar gerado após mvn package.',
+        'Versionar a pasta target/ no Git — ela é artefato derivado e deve ficar no .gitignore.',
+      ],
+      [
+        'Controller → Service → Repository',
+        'Separação em camadas: HTTP/REST → Regras de negócio → Persistência SQL.',
+        'PedidoController recebe PedidoRequestDTO → PedidoService valida → PedidoRepository salva.',
+        'Colocar regra de negócio pesada no Controller ou expor entidade JPA direto sem DTO.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Arquitetura Java & Apache Maven',
+    questionStatement:
+      'Uma equipe de desenvolvimento está estruturando a API Java com Spring Boot e Apache Maven para gerenciar Cliente, Pedido e Item. O arquivo pom.xml configura o JUnit 5 com escopo "test", a API de Servlets com escopo "provided" e o Spring Data JPA sem declaração explícita de escopo. Sobre a estrutura padrão Maven e as boas práticas de camadas adotadas no projeto, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'A pasta target/ armazena o código-fonte original das classes Cliente, Pedido e Item e deve ser obrigatoriamente versionada no repositório Git para garantir o deploy em produção.',
+        correta: false,
+        explicacao:
+          'Incorreta. O código-fonte fica em src/main/java/. A pasta target/ armazena apenas artefatos gerados pelo build (.class e .jar/.war), é limpa por mvn clean e NÃO deve ser versionada no Git.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'A dependência sem escopo explícito assume o escopo padrão "compile" (disponível em compilação, testes e empacotamento), enquanto a biblioteca com escopo "test" (JUnit 5) não é empacotada no artefato final e a pasta src/main/resources/ concentra arquivos de configuração como application.yml no classpath.',
+        correta: true,
+        explicacao:
+          'Correta! No Maven, o escopo padrão é "compile"; "test" vale apenas para compilação e execução dos testes em src/test/java (não entra no .jar final); "provided" é provido pelo container em tempo de execução; e src/main/resources/ guarda configurações e migrations incorporadas ao classpath.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Ao executar o comando mvn package, o Maven pula automaticamente a fase de testes unitários (test) para acelerar a geração do arquivo .jar dentro de src/main/resources/.',
+        correta: false,
+        explicacao:
+          'Incorreta em dois pontos: no ciclo padrão do Maven (validate → compile → test → package), rodar mvn package EXECUTA todas as fases anteriores (incluindo test, salvo se passar -DskipTests), e o .jar é gerado em target/, não em src/main/resources/.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Na arquitetura em camadas Java, recomenda-se eliminar o pacote dto/ e retornar diretamente a entidade JPA Pedido no PedidoController, acessando PedidoRepository sem passar pela camada service/, para reduzir o acoplamento.',
+        correta: false,
+        explicacao:
+          'Incorreta — é justamente o oposto! Expor entidades JPA diretamente aumenta o acoplamento com o banco, abre brecha de Mass Assignment e causa loops de serialização JSON; regras de negócio devem ficar centralizadas na camada service/.',
+      },
+    ],
+    conclusionText:
+      'Dominou o pom.xml, os escopos do Maven, a árvore de diretórios e o fluxo Controller → Service → Repository para Cliente, Pedido e Item? Agora fixe o tema nos Flashcards e na Digitação de Código!',
+    relatedSlugs: [
+      'java-annotations-crud-jpa-spring-concursos',
+      'list-vs-set-vs-map-java',
+      'gof-3-padroes-fgv',
+    ],
+    seo: {
+      title: 'Estrutura de Projetos Java Maven: pom.xml, Pastas e Camadas',
+      description:
+        'Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido.',
+      keywords: [
+        'estrutura projeto java maven pom.xml',
+        'escopos dependencias maven compile test provided',
+        'arquitetura em camadas java controller service repository',
+        'pastas projeto spring boot concursos ti',
+        'ciclo de vida maven fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'java-annotations-crud-jpa-spring-concursos',
+    category: 'code',
+    readingTime: '8 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Annotations em Java: como JPA e Spring impactam o CRUD na prática',
+    cardMacete: '@Entity/@Id = tabela · *ToOne = EAGER · *ToMany = LAZY · @Transactional = ACID',
+    articleMacete:
+      'JPA: @Entity/@Id/@GeneratedValue · Padrão Fetch: *ToOne = EAGER, *ToMany = LAZY · cascade + orphanRemoval controlam filhos no CRUD · @Transactional faz rollback automático só em Unchecked (RuntimeException)!',
+    image: imgJavaAnnotationsCrud,
+    imageAlt:
+      'Ilustração flat design de símbolo @ de Annotations Java conectado a entidades de banco de dados e ciclo CRUD (Create, Read, Update, Delete)',
+    introHeading: 'Por que as Annotations de JPA e Spring dominam as provas práticas de Java',
+    introParagraphs: [
+      'As Annotations (anotações iniciadas por @) são metadados anexados a classes, atributos, métodos ou parâmetros em Java. Processadas pelo compilador ou em tempo de execução via Reflection e Proxies dinâmicos (como faz o Spring e o Hibernate/JPA), elas substituíram centenas de linhas de configuração XML e passaram a governar o comportamento real da aplicação: desde o mapeamento de tabelas e validação de entrada até o controle transacional ACID no banco de dados.',
+      'Em concursos públicos de TI (FGV, Cebraspe, Cesgranrio e FCC), as bancas não perguntam apenas "para que serve @Entity": elas mostram um trecho de código com Cliente, Pedido e Item e perguntam qual SQL é disparado no CRUD, se um registro filho será apagado automaticamente, quando ocorre LazyInitializationException ou se uma exceção dispara ROLLBACK na transação.',
+    ],
+    sections: [
+      {
+        heading: 'Annotations de Persistência (JPA/Hibernate) nas entidades Cliente, Pedido e Item',
+        paragraphs: [
+          'Na camada model/, as annotations da especificação Jakarta Persistence (JPA) definem como os objetos Java conversam com as tabelas relacionais e alteram diretamente o comportamento de INSERT, SELECT, UPDATE e DELETE:',
+        ],
+        bullets: [
+          {
+            label: '@Entity, @Table, @Id e @GeneratedValue (Impacto no CREATE)',
+            text: '@Entity transforma a classe Java (Cliente, Pedido, Item) em entidade gerenciada pelo EntityManager. @Table(name = "tb_pedido") define o nome da tabela. @Id marca a chave primária e @GeneratedValue(strategy = GenerationType.IDENTITY) delega ao banco o autoincremento no INSERT (ou SEQUENCE, preferida em PostgreSQL/Oracle para inserções em lote).',
+          },
+          {
+            label: '@Column(nullable = false, unique = true) (Integridade no CREATE e UPDATE)',
+            text: 'Controla restrições da coluna (ex.: CPF único e obrigatório em Cliente). Tentar inserir ou atualizar um Cliente com CPF duplicado gera violação de constraint no banco, traduzida pelo Spring em DataIntegrityViolationException.',
+          },
+          {
+            label: '@ManyToOne e @JoinColumn (Lado dono da chave estrangeira + Fetch EAGER)',
+            text: 'Em Pedido, @ManyToOne @JoinColumn(name = "cliente_id", nullable = false) cria a FK apontando para Cliente. PEGADINHA CLÁSSICA: no JPA, o FetchType padrão de @ManyToOne e @OneToOne (*ToOne) é EAGER — ao buscar um Pedido (READ), o Hibernate já traz o Cliente imediatamente! Em sistemas grandes, costuma-se alterar explicitamente para FetchType.LAZY.',
+          },
+          {
+            label: '@OneToMany(mappedBy, cascade, orphanRemoval) (Impacto total no CRUD de Pedido → Item)',
+            text: 'Em Pedido, a lista de Itens usa @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true). Três efeitos cruciais em prova: (1) mappedBy indica que a FK fica na tabela tb_item (evita criar uma tabela intermediária desnecessária!); (2) o FetchType padrão de *ToMany é LAZY — os Itens só são consultados no banco se forem acessados com a sessão aberta (fora dela, ocorre LazyInitializationException!); (3) cascade = ALL propaga persist/merge/remove do Pedido para seus Itens, e orphanRemoval = true executa DELETE automático em tb_item sempre que um Item é removido da lista pedido.getItens() durante um UPDATE!',
+          },
+        ],
+        codeBlock: {
+          title: 'Entidade Pedido.java — Annotations JPA e efeitos no CRUD',
+          content: `@Entity
+@Table(name = "tb_pedido")
+public class Pedido {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private LocalDateTime criadoEm = LocalDateTime.now();
+
+    // Padrão JPA de @ManyToOne é EAGER -> boa prática: mudar para LAZY
+    // NUNCA colocar CascadeType.REMOVE aqui (apagaria o Cliente!)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
+
+    // Padrão JPA de @OneToMany é LAZY
+    // cascade = ALL -> salvar/deletar Pedido salva/deleta os Itens
+    // orphanRemoval = true -> remover Item da lista gera DELETE no banco!
+    @OneToMany(
+        mappedBy = "pedido",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private List<Item> itens = new ArrayList<>();
+}`,
+        },
+      },
+      {
+        heading: 'Annotations do Spring Boot nas camadas Web, Validação e Transações (CRUD completo)',
+        paragraphs: [
+          'Enquanto o JPA atua na persistência, as annotations do Spring Web, Bean Validation e Spring Transaction controlam o ciclo completo de uma requisição CRUD desde a chegada do JSON até o commit ou rollback no banco:',
+        ],
+        bullets: [
+          {
+            label: '@RestController, @RequestMapping e verbos HTTP (@PostMapping, @GetMapping, @PutMapping, @DeleteMapping)',
+            text: '@RestController combina @Controller + @ResponseBody, serializando automaticamente objetos Java (PedidoResponseDTO) em JSON. Cada verbo mapeia uma operação do CRUD: @PostMapping (Create), @GetMapping("/{id}") (Read), @PutMapping("/{id}") (Update) e @DeleteMapping("/{id}") (Delete). @PathVariable extrai o {id} da URL, @RequestParam lê query strings (?status=PAGO) e @RequestBody desserializa o JSON do corpo da requisição.',
+          },
+          {
+            label: '@Valid + Bean Validation (@NotNull, @NotBlank, @Positive, @Size)',
+            text: 'Colocada ao lado de @RequestBody no PedidoController, a annotation @Valid aciona as restrições declaradas no DTO (ex.: quantidade do Item com @Positive, lista de itens com @NotEmpty). Impacto no CREATE e UPDATE: se os dados violarem a regra, o Spring rejeita a requisição com HTTP 400 Bad Request ANTES mesmo de executar PedidoService ou tocar no banco.',
+          },
+          {
+            label: '@Service, @Repository e Injeção de Dependência (@Autowired / Construtor)',
+            text: 'São especializações de @Component registradas no container IoC do Spring. @Service marca a camada de regras de negócio (PedidoService). @Repository marca a camada de acesso a dados e ativa automaticamente a tradução de exceções específicas do SGBD para a hierarquia unificada DataAccessException do Spring.',
+          },
+          {
+            label: '@Transactional e @Transactional(readOnly = true) (Atomicidade ACID no CRUD)',
+            text: 'Cria um proxy em torno do método do PedidoService que abre uma transação no banco antes da execução e faz COMMIT ao final. No CREATE/UPDATE, se salvar o Pedido funcionar mas um Item lançar exceção de estoque, o banco executa ROLLBACK de tudo. PEGADINHA FAVORITA DA FGV E CEBRASPE: por padrão, @Transactional só faz rollback automático para Unchecked Exceptions (RuntimeException e Error); Checked Exceptions (como IOException) NÃO disparam rollback a menos que se declare @Transactional(rollbackFor = Exception.class)! Já em consultas (READ), usar @Transactional(readOnly = true) desativa o dirty checking do Hibernate e otimiza a performance.',
+          },
+        ],
+        codeBlock: {
+          title: 'PedidoController.java e PedidoService.java — CRUD com Spring Annotations',
+          content: `@RestController
+@RequestMapping("/api/pedidos")
+public class PedidoController {
+
+    private final PedidoService pedidoService; // Injeção via construtor (recomendada)
+
+    @PostMapping
+    public ResponseEntity<PedidoResponseDTO> criar(@Valid @RequestBody PedidoRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(pedidoService.criar(dto));
+    }
+
+    @GetMapping("/{id}")
+    public PedidoResponseDTO buscar(@PathVariable Long id) {
+        return pedidoService.buscarPorId(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) {
+        pedidoService.excluir(id);
+    }
+}
+
+@Service
+public class PedidoService {
+
+    @Transactional // Commit se OK; Rollback automático em RuntimeException
+    public PedidoResponseDTO criar(PedidoRequestDTO dto) { /* salva Pedido + Itens */ }
+
+    @Transactional(readOnly = true) // Otimiza READ desativando dirty checking
+    public PedidoResponseDTO buscarPorId(Long id) { /* busca Pedido com JOIN FETCH */ }
+}`,
+        },
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/java-annotations-crud-impacto.gif',
+      alt: 'Diagrama animado mostrando o impacto das Annotations Java (Spring e JPA) em cada operação do CRUD (Create, Read, Update, Delete) sobre Cliente, Pedido e Item',
+      title: 'Diagrama ilustrativo: impacto das Annotations no CRUD (Create, Read, Update, Delete)',
+      caption:
+        'Veja na prática quais comandos SQL e validações cada annotation dispara nas 4 operações do CRUD sobre Cliente, Pedido e Item — incluindo EAGER vs LAZY, orphanRemoval e rollback transacional.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Mapa de prova: Annotations Java (JPA + Spring) e seus impactos no CRUD',
+    tableHeaders: [
+      'Annotation',
+      'Camada / Spec',
+      'Impacto direto no CRUD (Cliente, Pedido, Item)',
+      'Pegadinha clássica de prova',
+    ],
+    tableRows: [
+      [
+        '@Entity / @Id / @GeneratedValue',
+        'Model (JPA)',
+        'Mapeia classe à tabela e gera chave primária automaticamente no CREATE (INSERT).',
+        'Esquecer que toda @Entity exige um construtor padrão sem argumentos (public ou protected).',
+      ],
+      [
+        '@ManyToOne / @JoinColumn',
+        'Model (JPA)',
+        'Define a chave estrangeira cliente_id em tb_pedido e carrega Cliente no READ.',
+        'Padrão FetchType é EAGER! E nunca usar CascadeType.REMOVE aqui para não apagar o Cliente.',
+      ],
+      [
+        '@OneToMany(mappedBy, cascade, orphanRemoval)',
+        'Model (JPA)',
+        'Carrega Itens sob demanda (LAZY), salva/remove em cascata e apaga órfãos no UPDATE.',
+        'Padrão FetchType é LAZY (gera LazyInitializationException fora da sessão e risco de N+1).',
+      ],
+      [
+        '@RestController + @Valid + @RequestBody',
+        'Controller (Spring Web)',
+        'Desserializa JSON, valida DTO antes do banco (HTTP 400) e serializa resposta em JSON.',
+        'Confundir @Controller (retorna view/template) com @RestController (@Controller + @ResponseBody).',
+      ],
+      [
+        '@Transactional',
+        'Service (Spring TX)',
+        'Garante atomicidade ACID no CREATE/UPDATE/DELETE; readOnly=true otimiza o READ.',
+        'Faz rollback automático só para RuntimeException (unchecked) — Checked exige rollbackFor!',
+      ],
+      [
+        '@Repository',
+        'Repository (Spring Data)',
+        'Habilita persistência CRUD e traduz exceções SQL nativas em DataAccessException.',
+        'Achar que @Repository e @Service são apenas comentários sem efeito técnico no Spring.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Java Annotations, JPA e Spring Boot',
+    questionStatement:
+      'Em uma aplicação Java com Spring Boot e JPA que gerencia Cliente, Pedido e Item, a classe Pedido possui @ManyToOne para Cliente (sem declarar o atributo fetch) e @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true) para a lista de itens (também sem declarar fetch). O método criarPedido() em PedidoService está anotado apenas com @Transactional. Com base nas especificações JPA e Spring, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Por padrão do JPA, o atributo cliente (@ManyToOne) utiliza carregamento LAZY e a coleção itens (@OneToMany) utiliza carregamento EAGER, carregando todos os itens automaticamente em qualquer consulta de Pedido.',
+        correta: false,
+        explicacao:
+          'Incorreta — inversão clássica de prova! No JPA, o padrão de *ToOne (@ManyToOne, @OneToOne) é EAGER, enquanto o padrão de *ToMany (@OneToMany, @ManyToMany) é LAZY.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Ao remover um Item da coleção pedido.getItens() dentro de uma transação de atualização, a configuração orphanRemoval = true faz o provedor JPA disparar um DELETE para esse registro na tabela de itens; além disso, em criarPedido(), o @Transactional padrão realiza rollback automático caso seja lançada uma RuntimeException, mas não para Checked Exceptions não declaradas em rollbackFor.',
+        correta: true,
+        explicacao:
+          'Correta! orphanRemoval = true remove fisicamente do banco o filho desvinculado da coleção pai durante o UPDATE; e o @Transactional do Spring reverte automaticamente apenas Unchecked Exceptions (RuntimeException e Error), exigindo rollbackFor para Checked Exceptions.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'A anotação @RestController no PedidoController obriga que cada método de consulta retorne o nome de uma página HTML/JSP, sendo necessário adicionar @ResponseBody manualmente em cada endpoint para retornar JSON.',
+        correta: false,
+        explicacao:
+          'Incorreta. Esse é o comportamento de @Controller; a anotação @RestController já é a composição de @Controller + @ResponseBody, serializando respostas diretamente no corpo HTTP (como JSON).',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Para garantir integridade ao excluir um Pedido via DELETE, deve-se configurar CascadeType.REMOVE no atributo @ManyToOne cliente da classe Pedido, garantindo que apenas os itens do pedido sejam removidos.',
+        correta: false,
+        explicacao:
+          'Incorreta e perigosa! Configurar CascadeType.REMOVE em @ManyToOne cliente tentaria apagar o próprio registro do Cliente ao deletar um único Pedido. A cascata de remoção deve ficar no @OneToMany de Pedido para Item.',
+      },
+    ],
+    conclusionText:
+      'Fixou como @Entity, @ManyToOne, @OneToMany, cascade, orphanRemoval, @Valid e @Transactional impactam cada operação do CRUD? Agora consolide tudo nos Flashcards e na Digitação de Código!',
+    relatedSlugs: [
+      'java-estrutura-projeto-maven-pom-xml-camadas',
+      'propriedades-acid-niveis-isolamento-sql',
+      'list-vs-set-vs-map-java',
+    ],
+    seo: {
+      title: 'Annotations em Java (JPA e Spring): Impactos no CRUD',
+      description:
+        'Domine Annotations Java em concursos de TI: @Entity, @ManyToOne, @OneToMany, Fetch LAZY/EAGER, orphanRemoval, @Valid e @Transactional no CRUD com Cliente, Item e Pedido.',
+      keywords: [
+        'annotations java concursos ti',
+        'jpa onetomany manytoone lazy eager cascade',
+        'transactional rollback runtimeexception spring boot',
+        'orphanremoval jpa crud pedido item cliente',
+        'spring boot restcontroller valid fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'python-django-framework-arquitetura-tipos-de-projetos',
+    category: 'code',
+    readingTime: '11 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Python com Django: Arquitetura MVT, Estrutura e Tipos de Projetos na Prática',
+    cardMacete: 'Django = MVT + Batteries-Included: View é a lógica (Controller do MVC) e Template é a apresentação HTML.',
+    articleMacete:
+      'Django = "Batteries-Included" + MVT (Model = ORM/Banco · View = Lógica HTTP · Template = Apresentação HTML). Um Projeto agrupa vários Apps desacoplados e suporta de portais CMS a APIs REST, SaaS e plataformas de IA!',
+    image: imgPythonDjangoProjetos,
+    imageAlt: 'Ilustração sobre o framework Python Django, arquitetura MVT e tipos de projetos web',
+    introHeading: 'Por que o Django virou referência para criar quase todo tipo de projeto em Python?',
+    introParagraphs: [
+      'No ecossistema Python, o Django ocupa um espaço singular: nascido em redações de jornalismo sob prazos apertados, ele adota a filosofia "batteries-included" (baterias inclusas). Em vez de obrigar o desenvolvedor a montar do zero ORM, painel administrativo, autenticação, migrações de banco, sistema de templates e proteções contra ataques web, o framework entrega toda essa fundação integrada e pronta para produção.',
+      'Essa combinação de produtividade com rigor arquitetural faz com que o Django seja usado em projetos radicalmente diferentes entre si — desde portais públicos e intranets corporativas até APIs REST de alto tráfego (Instagram, Disqus, Pinterest), lojas virtuais, ERPs e plataformas de análise de dados e Inteligência Artificial. Em concursos públicos de TI (FGV, Cebraspe e Cesgranrio), o framework aparece cada vez mais em questões sobre arquitetura MVT, ORM, segurança web e organização de projetos Python.',
+    ],
+    explanationParagraphs: [
+      'Neste guia completo, vamos destrinchar como o Django funciona por dentro (arquitetura MVT, diferença entre Projeto e App, ORM e Migrations), mapear os principais tipos de projetos que ele permite construir com seu ecossistema e destacar as pegadinhas mais cobradas em provas de TI.',
+    ],
+    sections: [
+      {
+        heading: '1. Arquitetura MVT vs. MVC: a pegadinha clássica das bancas',
+        paragraphs: [
+          'Enquanto frameworks tradicionais como Spring MVC ou Ruby on Rails falam em MVC (Model-View-Controller), o Django utiliza a nomenclatura MVT (Model-View-Template). A confusão entre os dois nomes é uma das armadilhas favoritas em concursos públicos.',
+          'No Django, o próprio framework — por meio do seu roteador de URLs (URL Dispatcher em urls.py) e dos middlewares — desempenha o papel do Controller tradicional. Por isso, a camada chamada de View no Django NÃO é a tela HTML: ela é a função ou classe Python que recebe a requisição HTTP, aplica a regra de negócio, consulta o Model e devolve a resposta.',
+        ],
+        bullets: [
+          {
+            label: 'Model (models.py)',
+            text: 'Camada de dados e domínio. Define as tabelas do banco de dados como classes Python e disponibiliza o ORM para consultas sem escrever SQL manual na maioria dos casos.',
+          },
+          {
+            label: 'View (views.py)',
+            text: 'Camada de lógica e controle de fluxo (equivale ao Controller do MVC clássico). Pode ser escrita como Function-Based View (FBV) ou Class-Based View (CBV) e retorna HTML renderizado ou JSON.',
+          },
+          {
+            label: 'Template (templates/*.html)',
+            text: 'Camada de apresentação (equivale à View do MVC clássico). Usa a Django Template Language (DTL) com herança de layouts ({% extends %}, {% block %}) e escape automático contra XSS.',
+          },
+          {
+            label: 'URL Dispatcher (urls.py)',
+            text: 'Mapeia padrões de URL (path/re_path) para a View correspondente, mantendo rotas limpas, legíveis e desacopladas por módulo.',
+          },
+        ],
+      },
+      {
+        heading: '2. Estrutura de Pastas: a diferença entre Projeto e App',
+        paragraphs: [
+          'Uma decisão arquitetural marcante do Django é separar o conceito de Projeto (o sistema inteiro e suas configurações globais) do conceito de App (um módulo funcional coeso e reutilizável, como "contas", "catalogo", "pedidos" ou "pagamentos").',
+          'Um único Projeto Django pode conter dezenas de Apps independentes — e um mesmo App bem desenhado pode até ser empacotado e reutilizado em outros projetos, bastando registrá-lo na lista INSTALLED_APPS do arquivo settings.py.',
+        ],
+        codeBlock: {
+          title: 'Estrutura Padrão de um Projeto Django (startproject + startapp)',
+          content: `portal_corporativo/                  # Diretório raiz do repositório
+├── manage.py                        # CLI do projeto (runserver, makemigrations, migrate, test)
+├── requirements.txt                 # Dependências Python (django, djangorestframework, celery...)
+│
+├── config/                          # Pacote principal do PROJETO (django-admin startproject config .)
+│   ├── __init__.py
+│   ├── settings.py                  # Configuração global: DATABASES, INSTALLED_APPS, MIDDLEWARE, SECRET_KEY
+│   ├── urls.py                      # Roteamento raiz (delega rotas via include('pedidos.urls'))
+│   ├── wsgi.py                      # Porta de entrada síncrona para produção (Gunicorn / uWSGI)
+│   └── asgi.py                      # Porta de entrada assíncrona (Uvicorn / Daphne / WebSockets)
+│
+├── clientes/                        # APP 1: gestão de cadastros e perfis
+│   ├── migrations/                  # Histórico versionado de alterações de schema no banco
+│   ├── admin.py                     # Registro no painel /admin/ automático
+│   ├── models.py                    # Classe Cliente(models.Model)
+│   ├── urls.py                      # Rotas específicas de clientes
+│   ├── views.py                     # Lógica das requisições de clientes
+│   └── tests.py                     # Testes automatizados unitários e de integração
+│
+├── pedidos/                         # APP 2: regras de pedidos e faturamento
+│   ├── migrations/
+│   ├── models.py                    # Classes Pedido e ItemPedido (ForeignKey -> Cliente)
+│   ├── serializers.py               # Serializadores JSON (quando usa Django REST Framework)
+│   ├── services.py                  # Regras de negócio complexas desacopladas das views
+│   └── views.py
+│
+├── templates/                       # Templates HTML globais (base.html, partials)
+└── static/                          # Arquivos estáticos (CSS, JS, imagens -> collectstatic)`,
+        },
+      },
+      {
+        heading: '3. Tipos de Projetos que o Django possibilita construir',
+        paragraphs: [
+          'Muita gente associa o Django apenas a sites tradicionais com páginas HTML renderizadas no servidor. Na prática, sua arquitetura modular e o ecossistema Python permitem construir arquiteturas completamente distintas sobre a mesma base confiável:',
+        ],
+        bullets: [
+          {
+            label: '1. Portais Web, Intranets e CMS (Content Management Systems)',
+            text: 'Combinação clássica de Django Templates + ORM + Django Admin (ou o CMS Wagtail construído sobre Django). Ideal para portais governamentais, jornais digitais, transparência pública e intranets editoriais com alto rigor de SEO e permissões por grupo.',
+          },
+          {
+            label: '2. APIs REST, Backends Mobile e Microsserviços (com DRF)',
+            text: 'Com o Django REST Framework (DRF) ou Django Ninja, o projeto deixa de renderizar HTML e passa a expor endpoints JSON tipados com Serializers, ViewSets, paginação, throttling (rate limiting), autenticação JWT/OAuth2 e documentação OpenAPI/Swagger para frontends React, Angular, Vue ou apps Flutter/Mobile.',
+          },
+          {
+            label: '3. E-commerces, ERPs e Sistemas SaaS Multi-tenant',
+            text: 'Sistemas de gestão empresarial, plataformas de assinatura e lojas virtuais (como Saleor e Django Oscar) aproveitam transações ACID (@transaction.atomic), controle granular de permissões/papéis e integração com Celery + RabbitMQ/Redis para tarefas pesadas em segundo plano (emissão de notas fiscais, boletos e e-mails).',
+          },
+          {
+            label: '4. Plataformas de Ciência de Dados, Dashboards e IA',
+            text: 'Como o Django é escrito em Python puro, a aplicação web conversa nativamente com Pandas, NumPy, Scikit-Learn, PyTorch e SDKs de Inteligência Artificial no mesmo processo ou em workers dedicados — sem precisar criar pontes complexas entre linguagens diferentes.',
+          },
+          {
+            label: '5. Aplicações em Tempo Real (Django Channels + ASGI)',
+            text: 'Graças ao suporte nativo a ASGI (Asynchronous Server Gateway Interface) e à extensão Django Channels, é possível construir chats corporativos, painéis de monitoramento ao vivo, leilões eletrônicos e sistemas de notificações via WebSockets.',
+          },
+        ],
+      },
+      {
+        heading: '4. ORM, Migrations, Admin e Segurança Nativa na prática',
+        paragraphs: [
+          'O ORM do Django traduz operações orientadas a objetos em SQL parametrizado de forma preguiçosa (Lazy Evaluation): um QuerySet só executa a consulta no banco quando seus dados são efetivamente iterados ou avaliados. Para evitar o clássico problema de consultas N+1 em relacionamentos, utilizam-se select_related() (SQL JOIN para ForeignKey/OneToOne) e prefetch_related() (consulta separada otimizada para ManyToMany/relações reversas).',
+          'Além disso, o Django já nasce blindado contra vulnerabilidades clássicas do OWASP Top 10: queries parametrizadas impedem SQL Injection, o middleware CsrfViewMiddleware exige tokens contra CSRF em requisições mutáveis, os templates escapam caracteres HTML por padrão bloqueando XSS, e o módulo django.contrib.auth armazena senhas com algoritmos fortes (PBKDF2-SHA256 ou Argon2) com salt automático.',
+        ],
+        codeBlock: {
+          title: 'Exemplo Prático: models.py, ORM otimizado e fluxo de Migrations',
+          content: `# pedidos/models.py
+from django.db import models
+
+class Cliente(models.Model):
+    nome = models.CharField(max_length=120)
+    email = models.EmailField(unique=True)
+
+    def __str__(self):
+        return self.nome
+
+class Pedido(models.Model):
+    cliente = models.ForeignKey(Cliente, on_delete=models.PROTECT, related_name="pedidos")
+    criado_em = models.DateTimeField(auto_now_add=True)
+    valor_total = models.DecimalField(max_digits=10, decimal_places=2)
+
+# Consulta ORM otimizada (evita N+1 com JOIN em 1 única query SQL):
+pedidos_recentes = Pedido.objects.select_related("cliente").filter(valor_total__gt=100)
+
+# Fluxo oficial de evolução do banco de dados via CLI:
+# 1) python manage.py makemigrations   -> cria arquivo Python descrevendo a mudança no schema
+# 2) python manage.py migrate          -> aplica o DDL (CREATE/ALTER TABLE) no banco real
+# 3) python manage.py createsuperuser  -> cria administrador para acessar /admin/`,
+        },
+      },
+      {
+        heading: '5. Django vs. Flask vs. FastAPI: quando usar cada um',
+        paragraphs: [
+          'Em provas discursivas e questões de arquitetura de software, as bancas costumam comparar os três principais frameworks web de Python para testar se o candidato sabe escolher a ferramenta adequada ao contexto organizacional.',
+        ],
+        bullets: [
+          {
+            label: 'Django (Full-Stack / Batteries-Included)',
+            text: 'Melhor escolha quando o sistema exige rapidez com estrutura padronizada: ORM maduro, migrações, painel administrativo, autenticação, permissões e forte segurança já integrados.',
+          },
+          {
+            label: 'Flask (Microframework WSGI)',
+            text: 'Minimalista e flexível: entrega apenas roteamento e templates (Jinja2), deixando o time livre para escolher SQLAlchemy, autenticação e estrutura de pastas. Ótimo para serviços pequenos ou protótipos sob medida.',
+          },
+          {
+            label: 'FastAPI (APIs Assíncronas ASGI)',
+            text: 'Focado em altíssima performance para APIs REST modernas, validação automática via Python Type Hints + Pydantic e geração nativa de OpenAPI/Swagger, sem ORM ou painel Admin embutidos.',
+          },
+        ],
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/python-django-mvt-projetos.gif',
+      alt: 'Animação didática do framework Python Django mostrando fluxo MVT, estrutura de projeto e apps, ORM com migrations e os quatro principais tipos de projetos',
+      title: 'Diagrama Animado: Fluxo MVT, Estrutura de Apps, ORM e Tipos de Projetos no Django',
+      caption:
+        'Acompanhe nos 4 quadros como uma requisição percorre o MVT (urls → views → models/templates), como Projeto e Apps se organizam, o ciclo de Migrations/Segurança e os diferentes tipos de sistemas construídos com Django.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Tabela Comparativa: Tipos de Projetos Possíveis com Python & Django',
+    tableHeaders: ['Tipo de Projeto', 'Recursos / Extensões Django', 'Cenário Real de Uso', 'Diferencial Competitivo'],
+    tableRows: [
+      [
+        'Portais Web, CMS e Intranets',
+        'Django Templates (DTL), Django Admin, Wagtail CMS, Cache',
+        'Portais públicos, jornais digitais, sistemas de transparência e blogs editoriais',
+        'Renderização server-side com ótimo SEO, gestão editorial pronta e permissões granulares.',
+      ],
+      [
+        'APIs REST e Backends Mobile',
+        'Django REST Framework (DRF) ou Django Ninja, SimpleJWT, Swagger',
+        'Backends para aplicativos móveis (iOS/Android) e SPAs (React, Angular, Vue)',
+        'Serialização estruturada, validação robusta, throttling e versionamento de API.',
+      ],
+      [
+        'E-commerce, ERP e SaaS',
+        'ORM ACID (@transaction.atomic), Celery + Redis/RabbitMQ, django-tenants',
+        'Lojas virtuais, faturamento, sistemas fiscais e plataformas B2B por assinatura',
+        'Alta confiabilidade transacional e filas assíncronas para processos demorados.',
+      ],
+      [
+        'Plataformas de Dados e IA',
+        'Integração direta com Pandas, NumPy, Scikit-Learn e modelos de ML/LLM',
+        'Dashboards analíticos, sistemas de recomendação e automação inteligente',
+        'Todo o backend e o pipeline de dados compartilham a mesma linguagem (Python).',
+      ],
+      [
+        'Sistemas em Tempo Real',
+        'ASGI (asgi.py), Django Channels, Redis Channel Layer, WebSockets',
+        'Chats corporativos, notificações instantâneas e painéis de telemetria ao vivo',
+        'Comunicação bidirecional persistente aproveitando a autenticação nativa do Django.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV · Python e Framework Django',
+    questionStatement:
+      'Uma equipe de desenvolvimento governamental optou pelo framework Django (Python) para construir um sistema modular que combina portal institucional, painel administrativo interno e API REST para aplicativo móvel. Com base na arquitetura e no funcionamento oficial do Django, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'O Django segue o padrão arquitetural MVT, no qual a camada View corresponde estritamente aos arquivos HTML de interface visual, enquanto o Template concentra as regras de negócio e o acesso ao banco de dados.',
+        correta: false,
+        explicacao:
+          'Incorreta — inversão clássica de prova! No MVT do Django, a View executa a lógica de negócio (papel equivalente ao Controller no MVC), enquanto o Template é a camada de apresentação HTML.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Um Projeto Django organiza o sistema em Apps reutilizáveis registrados em settings.py (INSTALLED_APPS); o gerenciamento de alterações no esquema do banco via ORM envolve makemigrations (geração do plano versionado) e migrate (aplicação no SGBD), além de o framework oferecer proteções nativas contra SQL Injection, XSS e CSRF.',
+        correta: true,
+        explicacao:
+          'Correta! A separação entre Projeto e Apps modulares, o fluxo de migrações em duas etapas (makemigrations + migrate) e a segurança embutida ("batteries-included") contra SQLi, XSS e CSRF são pilares oficiais do Django.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Por ser baseado exclusivamente na interface WSGI, o Django impede a construção de APIs REST para aplicativos móveis ou aplicações assíncronas com WebSockets, limitando-se a páginas HTML estáticas.',
+        correta: false,
+        explicacao:
+          'Incorreta. Além de suportar APIs REST amplamente via Django REST Framework (DRF) ou Django Ninja, o Django oferece suporte oficial a ASGI (asgi.py) e WebSockets (via Django Channels).',
+      },
+      {
+        letra: 'D',
+        texto:
+          'No ORM do Django, os QuerySets executam consultas SQL imediatamente no momento da sua definição em memória (Eager Evaluation), dispensando recursos como select_related() para evitar o problema de consultas N+1.',
+        correta: false,
+        explicacao:
+          'Incorreta. QuerySets no Django são preguiçosos (Lazy Evaluation) e, em relações ForeignKey/OneToOne, o método select_related() (JOIN) é justamente a técnica padrão para evitar o problema N+1.',
+      },
+    ],
+    conclusionText:
+      'Entendeu a arquitetura MVT, a organização em Apps e a versatilidade do Django para criar portais, APIs REST, SaaS e plataformas de IA? Pratique Python na Digitação de Código e revise as pegadinhas nos Flashcards!',
+    relatedSlugs: [
+      'python-try-except-else-finally',
+      'java-estrutura-projeto-maven-pom-xml-camadas',
+      'docker-compose-yml-containers-principais-comandos',
+    ],
+    seo: {
+      title: 'Python com Django: Arquitetura MVT e Tipos de Projetos',
+      description:
+        'Entenda o framework Django em Python: arquitetura MVT vs MVC, estrutura de Projeto e Apps, ORM, Migrations, segurança nativa e tipos de projetos (APIs, CMS, SaaS e IA).',
+      keywords: [
+        'python django concursos ti',
+        'arquitetura mvt vs mvc django',
+        'tipos de projetos com django python',
+        'django orm makemigrations migrate select_related',
+        'django rest framework fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'docker-compose-yml-containers-principais-comandos',
+    category: 'bd',
+    readingTime: '12 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Docker, docker-compose.yml e os Principais Comandos na Prática e em Concursos',
+    cardMacete: 'Container compartilha o Kernel do Host (Namespaces + cgroups). No Compose, "down" só apaga volumes com "-v"!',
+    articleMacete:
+      'Docker = Imagens imutáveis em camadas + Containers isolados no Kernel do Host (Namespaces/cgroups). No docker-compose.yml, services sobem juntos em rede DNS interna, volumes persistem dados e "docker compose down" preserva volumes sem "-v"!',
+    image: imgDockerComposeComandos,
+    imageAlt: 'Ilustração sobre containers Docker, arquivo docker-compose.yml e comandos CLI',
+    introHeading: 'Por que o Docker eliminou o "na minha máquina funciona" e virou tema fixo de concursos?',
+    introParagraphs: [
+      'Antes da popularização dos containers, implantar uma aplicação web exigia configurar manualmente versões de Python, Java, bibliotecas do sistema operacional, banco de dados e variáveis de ambiente em cada servidor. Pequenas divergências entre desenvolvimento, homologação e produção geravam falhas difíceis de rastrear.',
+      'O Docker resolveu esse problema empacotando a aplicação e todas as suas dependências em uma unidade portável e imutável chamada Imagem, que roda de maneira isolada como um Container. Quando um projeto envolve múltiplos serviços — como uma API web, um banco PostgreSQL e um cache Redis — entra em cena o arquivo docker-compose.yml para descrever e subir toda a infraestrutura com um único comando. Tanto no dia a dia de engenharia quanto em provas de TI (FGV, Cebraspe e Cesgranrio), dominar a arquitetura Docker, o arquivo YAML do Compose e os comandos CLI é indispensável.',
+    ],
+    explanationParagraphs: [
+      'Abaixo, você vai entender a diferença técnica entre containers e máquinas virtuais, a estrutura do Dockerfile e do docker-compose.yml passo a passo, além de um guia direto dos principais comandos executados na rotina DevOps e suas pegadinhas em provas.',
+    ],
+    sections: [
+      {
+        heading: '1. Como o Docker funciona: Containers vs. Máquinas Virtuais',
+        paragraphs: [
+          'A pergunta mais recorrente em concursos públicos sobre virtualização é a diferença entre uma Máquina Virtual (VM) tradicional e um Container Docker. Enquanto cada VM exige um Hypervisor e executa um Sistema Operacional Convidado (Guest OS) completo com seu próprio kernel — consumindo gigabytes de RAM e minutos para iniciar —, os containers compartilham diretamente o Kernel do sistema operacional hospedeiro (Host OS).',
+          'O isolamento seguro no Linux é garantido nativamente por dois recursos do kernel, e não por emulação de hardware:',
+        ],
+        bullets: [
+          {
+            label: 'Linux Namespaces (Isolamento)',
+            text: 'Isolam o que um processo consegue enxergar: árvore de processos (PID), interfaces e portas de rede (NET), pontos de montagem de disco (MNT), hostname (UTS) e usuários (USER). Cada container acredita estar rodando sozinho na máquina.',
+          },
+          {
+            label: 'cgroups — Control Groups (Limites de Recursos)',
+            text: 'Controlam e limitam quanto de CPU, memória RAM, I/O de disco e largura de banda cada container pode consumir, evitando que um serviço sobrecarregado derrube o servidor inteiro.',
+          },
+          {
+            label: 'Imagem (Read-Only) vs. Container (Camada R/W Efêmera)',
+            text: 'Uma imagem Docker é um molde imutável composto por camadas empilhadas em cache (UnionFS/OverlayFS). Quando você executa um container, o Docker apenas adiciona uma fina camada de leitura e escrita (R/W) no topo. Se o container for removido, tudo gravado fora de um Volume é perdido!',
+          },
+        ],
+      },
+      {
+        heading: '2. Do Dockerfile à Imagem: instruções e pegadinhas clássicas',
+        paragraphs: [
+          'O Dockerfile é a receita declarativa que instrui o Docker Engine a construir uma imagem personalizada camada por camada. A ordem das instruções importa diretamente para a velocidade do build: instruções que mudam pouco (como instalar dependências) devem vir antes da cópia do código-fonte para maximizar o reaproveitamento de cache.',
+        ],
+        codeBlock: {
+          title: 'Exemplo de Dockerfile otimizado para cache de camadas',
+          content: `# 1. Imagem base oficial e enxuta (menor superfície de ataque e tamanho)
+FROM python:3.12-slim
+
+# 2. Define o diretório de trabalho interno do container
+WORKDIR /app
+
+# 3. Copia primeiro as dependências para aproveitar o cache de camadas do build
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 4. Copia o código-fonte da aplicação (altera com mais frequência)
+COPY . .
+
+# 5. Documenta a porta interna usada pela aplicação (NÃO publica no host sozinho!)
+EXPOSE 8000
+
+# 6. Comando padrão ao iniciar o container (pode ser sobrescrito no docker run)
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]`,
+        },
+        bullets: [
+          {
+            label: 'RUN vs. CMD vs. ENTRYPOINT',
+            text: 'RUN executa durante o BUILD da imagem (cria nova camada). CMD e ENTRYPOINT executam quando o CONTAINER inicia: o CMD define argumentos/comando padrão facilmente sobrescritos no "docker run", enquanto o ENTRYPOINT fixa o executável principal (e eventuais argumentos do CMD passam a ser parâmetros dele).',
+          },
+          {
+            label: 'COPY vs. ADD',
+            text: 'COPY copia arquivos/diretórios locais de forma transparente e recomendada. ADD faz o mesmo, mas também extrai arquivos .tar locais automaticamente e baixa URLs remotas (por segurança e clareza, as boas práticas preferem COPY).',
+          },
+          {
+            label: 'EXPOSE não abre porta no Host',
+            text: 'Pegadinha clássica: EXPOSE apenas documenta qual porta o processo escuta dentro do container. Quem realmente mapeia a porta do servidor hospedeiro é a flag "-p HOST:CONTAINER" no docker run ou a seção "ports:" no docker-compose.yml.',
+          },
+        ],
+      },
+      {
+        heading: '3. Anatomia completa do arquivo docker-compose.yml',
+        paragraphs: [
+          'Quando uma aplicação precisa rodar vários containers coordenados em um mesmo host (ex.: backend web + PostgreSQL + cache Redis), gerenciar dezenas de flags no terminal torna-se inviável. O Docker Compose resolve isso por meio de um arquivo declarativo YAML (docker-compose.yml ou compose.yaml), onde cada bloco define serviços, redes isoladas, volumes persistentes e políticas de inicialização.',
+        ],
+        codeBlock: {
+          title: 'docker-compose.yml completo (Web + PostgreSQL + Redis + Volumes + Rede)',
+          content: `services:
+  web:
+    build: .                           # Constrói a imagem usando o Dockerfile local
+    container_name: portal_web
+    restart: unless-stopped            # Reinicia em falhas, salvo se parado manualmente
+    ports:
+      - "8080:8000"                    # Porta 8080 do HOST -> Porta 8000 do CONTAINER
+    env_file:
+      - .env                           # Carrega variáveis sensíveis fora do YAML versionado
+    environment:
+      DATABASE_HOST: db                # Resolve pelo nome do serviço na rede interna!
+      REDIS_URL: redis://cache:6379/0
+    depends_on:
+      db:
+        condition: service_healthy     # Aguarda o healthcheck do PostgreSQL ficar saudável
+      cache:
+        condition: service_started
+    volumes:
+      - ./src:/app/src                 # Bind mount (útil em dev para live reload)
+    networks:
+      - app_network
+
+  db:
+    image: postgres:16-alpine          # Usa imagem pronta do Docker Hub
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pedidos_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: \${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d pedidos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - pg_data:/var/lib/postgresql/data   # Volume nomeado: persiste dados do banco!
+    networks:
+      - app_network
+
+  cache:
+    image: redis:7-alpine
+    networks:
+      - app_network
+
+volumes:
+  pg_data:                             # Declarado no nível raiz (gerenciado pelo Docker)
+
+networks:
+  app_network:
+    driver: bridge                     # Rede bridge dedicada com DNS automático entre serviços`,
+        },
+        bullets: [
+          {
+            label: 'services:',
+            text: 'Bloco principal onde cada chave (web, db, cache) representa um serviço/container. O próprio nome da chave vira hostname automático no DNS interno da rede Compose (por isso "web" acessa o banco em "db:5432", e não em localhost!).',
+          },
+          {
+            label: 'volumes: (Named Volume vs. Bind Mount)',
+            text: 'Volumes nomeados (pg_data:/var/lib/...) são gerenciados pelo Docker e são o padrão para bancos de dados em produção. Bind mounts (./src:/app/src) vinculam uma pasta real do host diretamente ao container, muito usados em desenvolvimento.',
+          },
+          {
+            label: 'depends_on + healthcheck',
+            text: 'Pegadinha frequente: colocar apenas "depends_on: [db]" garante a ordem de partida dos containers, mas NÃO espera o PostgreSQL terminar de aceitar conexões! Para esperar a prontidão real, combina-se "healthcheck" no banco com "condition: service_healthy".',
+          },
+          {
+            label: 'Campo "version:" no Compose v2',
+            text: 'No Docker Compose v2 (plugin oficial "docker compose" sem hífen), o campo "version: \'3.8\'" no topo do arquivo tornou-se obsoleto e opcional conforme a Compose Specification moderna.',
+          },
+        ],
+      },
+      {
+        heading: '4. Principais Comandos do Docker CLI e do Docker Compose',
+        paragraphs: [
+          'Tanto na administração diária de ambientes quanto nas questões práticas de concurso, os comandos dividem-se em quatro grupos claros: gestão de imagens, ciclo de vida de containers, diagnóstico/depuração e orquestração com Compose.',
+        ],
+        codeBlock: {
+          title: 'Guia Rápido dos Principais Comandos Docker & Docker Compose',
+          content: `# --- 1. IMAGENS ---
+docker build -t portal-web:1.0 .       # Constrói imagem com tag a partir do Dockerfile no diretório "."
+docker pull postgres:16-alpine         # Baixa imagem do registry (Docker Hub)
+docker images                          # Lista imagens armazenadas localmente
+docker rmi portal-web:1.0              # Remove uma imagem local
+
+# --- 2. CONTAINERS (CICLO DE VIDA) ---
+docker run -d --name api -p 8080:8000 portal-web:1.0   # Cria e inicia em segundo plano (-d = detached)
+docker ps                              # Lista apenas containers EM EXECUÇÃO
+docker ps -a                           # Lista TODOS os containers (ativos e parados)
+docker stop api                        # Encerra graciosamente (envia SIGTERM e depois SIGKILL)
+docker start api                       # Reinicia um container já criado que estava parado
+docker rm -f api                       # Remove o container (-f força remoção se estiver ativo)
+
+# --- 3. DIAGNÓSTICO & INSPEÇÃO ---
+docker logs -f --tail 100 api          # Acompanha logs em tempo real (-f) das últimas 100 linhas
+docker exec -it api bash               # Abre shell interativo (-i -t) dentro de um container ATIVO
+docker inspect api                     # Exibe metadados completos em JSON (IP, volumes, env, rede)
+docker stats                           # Monitora uso de CPU, RAM e rede em tempo real
+
+# --- 4. DOCKER COMPOSE (STACK MULTI-CONTAINER) ---
+docker compose up -d --build           # Reconstrói imagens e sobe todos os serviços em background
+docker compose ps                      # Mostra status e portas dos serviços do arquivo .yml
+docker compose logs -f web             # Acompanha os logs apenas do serviço "web"
+docker compose exec web python manage.py migrate   # Executa comando dentro de um serviço ativo
+docker compose stop                    # Apenas pausa/para os containers sem removê-los
+docker compose down                    # Para e REMOVE containers e redes (PRESERVA volumes nomeados!)
+docker compose down -v                 # Para e remove containers, redes E VOLUMES (-v apaga os dados!)`,
+        },
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/docker-compose-comandos-fluxo.gif',
+      alt: 'Animação didática de Docker mostrando build de Dockerfile em camadas, isolamento via Namespaces e cgroups, anatomia do docker-compose.yml e principais comandos CLI',
+      title: 'Diagrama Animado: Do Dockerfile ao docker-compose.yml e Comandos Essenciais',
+      caption:
+        'Visualize nas 4 etapas como o Dockerfile gera camadas em cache, como o container compartilha o Kernel do host com camada R/W + Volumes, a rede DNS interna do docker-compose.yml e os comandos mais cobrados.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Tabela de Consulta Rápida: Principais Comandos Docker e Docker Compose',
+    tableHeaders: ['Comando', 'Escopo', 'Função Prática', 'Pegadinha / Atenção em Prova'],
+    tableRows: [
+      [
+        'docker build -t app:1.0 .',
+        'Imagem',
+        'Lê o Dockerfile no contexto (.) e constrói uma imagem versionada em camadas.',
+        'Não esqueça o ponto final (.): ele define o build context enviado ao daemon.',
+      ],
+      [
+        'docker run -d -p 8080:8000',
+        'Container',
+        'Cria e inicia um novo container em background (-d) publicando porta do host.',
+        'Ordem das portas é sempre HOST:CONTAINER; sem -d o terminal fica preso ao processo.',
+      ],
+      [
+        'docker ps vs. docker ps -a',
+        'Container',
+        'Lista containers ativos; com -a exibe também containers parados/encerrados.',
+        'Um container encerrado continua ocupando espaço até ser removido com docker rm.',
+      ],
+      [
+        'docker exec -it <nome> bash',
+        'Depuração',
+        'Executa um processo adicional (ex.: terminal interativo) em um container em execução.',
+        'Não cria novo container; exige que o container alvo já esteja com status Up.',
+      ],
+      [
+        'docker compose up -d --build',
+        'Compose',
+        'Reconstrói imagens alteradas e sobe toda a stack declarada no docker-compose.yml.',
+        'Cria automaticamente rede bridge dedicada onde os serviços se resolvem pelo nome.',
+      ],
+      [
+        'docker compose down vs. down -v',
+        'Compose',
+        'Para e remove containers e redes criados pelo Compose.',
+        'Sem "-v", volumes nomeados são preservados! Usar "-v" apaga volumes (ex.: dados do banco).',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo Cebraspe / FGV · Docker e Docker Compose',
+    questionStatement:
+      'Uma equipe utiliza um arquivo docker-compose.yml para subir em conjunto um serviço "web" (Django) e um serviço "db" (PostgreSQL) conectados à mesma rede bridge customizada e com um volume nomeado "pg_data" montado no diretório de dados do banco. Acerca do funcionamento do Docker e dos comandos do Docker Compose, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Cada container Docker inicializa seu próprio kernel de sistema operacional convidado (Guest OS) sobre um Hypervisor tipo 2, o que garante isolamento completo sem utilizar recursos do kernel do host.',
+        correta: false,
+        explicacao:
+          'Incorreta. Essa descrição é de Máquinas Virtuais (VMs). Containers Docker compartilham o kernel do sistema operacional hospedeiro (Host OS), usando Namespaces para isolamento e cgroups para limitação de recursos.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Ao executar "docker compose down" (sem a flag -v), os containers e a rede criada pelo Compose são parados e removidos, porém o volume nomeado "pg_data" é preservado; além disso, na rede bridge interna, o serviço "web" pode alcançar o PostgreSQL usando o hostname "db".',
+        correta: true,
+        explicacao:
+          'Correta! Por padrão, "docker compose down" mantém volumes nomeados para evitar perda acidental de dados (só removendo com "-v"), e o DNS embutido da rede Compose resolve cada serviço diretamente pelo seu nome definido em services.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Declarar a instrução "EXPOSE 8000" no Dockerfile publica automaticamente a porta 8000 na interface externa do servidor hospedeiro, tornando desnecessária a diretiva "ports:" no docker-compose.yml ou a flag "-p" no docker run.',
+        correta: false,
+        explicacao:
+          'Incorreta — pegadinha clássica! EXPOSE atua apenas como metadado/documentação da porta interna do container. Para publicar a porta no host, é obrigatório usar "-p HOST:CONTAINER" ou "ports:".',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Para executar um comando de migração dentro do serviço "web" que já está em execução, deve-se utilizar "docker build -it web", pois o comando "docker exec" serve exclusivamente para encerrar containers travados.',
+        correta: false,
+        explicacao:
+          'Incorreta. "docker build" constrói imagens a partir do Dockerfile. Para rodar comandos dentro de um container ativo usa-se "docker exec -it" (ou "docker compose exec"), enquanto "docker stop/kill" encerra containers.',
+      },
+    ],
+    conclusionText:
+      'Dominou o isolamento de containers, a estrutura do docker-compose.yml e os comandos essenciais do Docker? Agora avance para a orquestração em cluster com Kubernetes e fixe tudo nos Flashcards!',
+    relatedSlugs: [
+      'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+      'python-django-framework-arquitetura-tipos-de-projetos',
+      'cloud-computing-iaas-paas-saas-modelos-servico',
+    ],
+    seo: {
+      title: 'Docker, docker-compose.yml e Principais Comandos: Guia Completo',
+      description:
+        'Aprenda Docker para a prática e concursos de TI: Namespaces e cgroups, Dockerfile, anatomia completa do docker-compose.yml (services, volumes, networks) e comandos CLI.',
+      keywords: [
+        'docker compose yml concursos ti',
+        'principais comandos docker run build exec ps logs',
+        'docker compose down vs down -v volumes',
+        'namespaces cgroups containers vs maquinas virtuais',
+        'dockerfile cmd entrypoint expose fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+    category: 'bd',
+    readingTime: '13 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo',
+    cardMacete: 'Control Plane (API Server + etcd + Scheduler + Controller) orquestra Worker Nodes (kubelet + kube-proxy + Pods).',
+    articleMacete:
+      'Kubernetes = Orquestração Declarativa! Control Plane (kube-apiserver, etcd, kube-scheduler, kube-controller-manager) reconcilia o estado desejado nos Worker Nodes (kubelet, kube-proxy, Runtime). Pod é a menor unidade; Deployment mantém réplicas; Service garante IP fixo!',
+    image: imgKubernetesCluster,
+    imageAlt: 'Ilustração sobre arquitetura do cluster Kubernetes, Control Plane, Worker Nodes e Pods',
+    introHeading: 'Quando o Docker Compose não basta mais: o papel do Kubernetes (K8s)',
+    introParagraphs: [
+      'O Docker e o Docker Compose resolvem com brilhantismo a execução de containers em uma única máquina. Porém, quando um sistema crítico precisa rodar em produção com alta disponibilidade — espalhado por dezenas de servidores, escalando automaticamente em picos de acesso, substituindo containers com defeito de madrugada sem intervenção humana e atualizando versões sem tirar o site do ar —, precisamos de um orquestrador de containers distribuído.',
+      'O Kubernetes (frequentemente abreviado como K8s, pelas 8 letras entre o "K" e o "s"), originalmente projetado pelo Google e mantido pela CNCF (Cloud Native Computing Foundation), tornou-se o padrão de mercado para orquestração de clusters em nuvem e on-premises. Nos concursos de TI recentes (FGV, Cebraspe, Cesgranrio e FCC), Kubernetes deixou de ser assunto periférico e virou cobrança recorrente sobre arquitetura do Control Plane, objetos YAML (Pod, Deployment, Service, Ingress) e funcionamento da reconciliação automática.',
+    ],
+    explanationParagraphs: [
+      'Neste artigo completo, vamos detalhar toda a arquitetura do cluster Kubernetes, os objetos fundamentais, como escrever e interpretar sua configuração declarativa em YAML, como funcionam auto-cura, probes e escalonamento automático, e os principais comandos kubectl.',
+    ],
+    sections: [
+      {
+        heading: '1. O Princípio Central: Modelo Declarativo e Loop de Reconciliação',
+        paragraphs: [
+          'Diferente de scripts imperativos ("crie 3 servidores, instale a versão 2 e reinicie se travar"), o Kubernetes opera sobre um modelo declarativo orientado a estado desejado (Desired State). Você entrega ao cluster um manifesto YAML declarando: "eu desejo 3 réplicas saudáveis da imagem pedidos-api:2.0 expostas na porta 80".',
+          'A partir desse instante, controladores em execução contínua executam o Loop de Reconciliação (Control Loop): observam o Estado Atual do cluster, comparam com o Estado Desejado gravado no banco etcd e tomam ações corretivas automáticas sempre que houver qualquer divergência — seja a queda de um container, o desligamento de um servidor inteiro ou um novo deploy.',
+        ],
+      },
+      {
+        heading: '2. Arquitetura do Cluster: Control Plane vs. Worker Nodes',
+        paragraphs: [
+          'Um cluster Kubernetes divide-se em dois grandes planos com responsabilidades muito bem separadas — e a função exata de cada componente é o tópico número 1 em questões de prova:',
+        ],
+        codeBlock: {
+          title: 'Diagrama da Arquitetura de um Cluster Kubernetes (Control Plane + Worker Nodes)',
+          content: `                     ┌──────────────────────────────────────────────────────────┐
+                     │                CONTROL PLANE (Cérebro)                   │
+  kubectl apply ───► │  [ kube-apiserver ] ◄────► [ etcd (Chave-Valor / Raft) ] │
+                     │      ▲        ▲                                          │
+                     │      │        └────────────► [ kube-scheduler ]          │
+                     │      └─────────────────────► [ kube-controller-manager ] │
+                     └────────────────────────────┬─────────────────────────────┘
+                                                  │ (Comunicação HTTPS via API Server)
+                 ┌────────────────────────────────┴────────────────────────────────┐
+                 ▼                                                                 ▼
+  ┌──────────────────────────────────────┐          ┌──────────────────────────────────────┐
+  │            WORKER NODE 1             │          │            WORKER NODE 2             │
+  │  [ kubelet ]       [ kube-proxy ]    │          │  [ kubelet ]       [ kube-proxy ]    │
+  │  ┌──────────────┐  ┌──────────────┐  │          │  ┌──────────────┐  ┌──────────────┐  │
+  │  │ Pod api-1    │  │ Pod api-2    │  │          │  │ Pod api-3    │  │ Pod worker-1 │  │
+  │  │ (Container)  │  │ (Container)  │  │          │  │ (Container)  │  │ (Container)  │  │
+  │  └──────────────┘  └──────────────┘  │          │  └──────────────┘  └──────────────┘  │
+  │   Container Runtime (containerd/CRI) │          │   Container Runtime (containerd/CRI) │
+  └──────────────────────────────────────┘          └──────────────────────────────────────┘`,
+        },
+        bullets: [
+          {
+            label: 'kube-apiserver (Control Plane)',
+            text: 'É o ponto central e único de entrada REST do cluster. Valida autenticação, autorização (RBAC) e persiste os objetos. Pegadinha de prova: nenhum outro componente acessa o etcd diretamente — todos falam exclusivamente com o kube-apiserver!',
+          },
+          {
+            label: 'etcd (Control Plane)',
+            text: 'Banco de dados chave-valor distribuído, consistente e altamente disponível (baseado no algoritmo de consenso Raft) que armazena todo o estado e a configuração do cluster Kubernetes.',
+          },
+          {
+            label: 'kube-scheduler (Control Plane)',
+            text: 'Monitora Pods recém-criados ainda sem nó atribuído e decide em qual Worker Node cada Pod deve rodar, avaliando CPU/RAM disponíveis, afinidade (nodeAffinity), taints e tolerations.',
+          },
+          {
+            label: 'kube-controller-manager (Control Plane)',
+            text: 'Agrupa os controladores de reconciliação (Node Controller, ReplicaSet Controller, Job Controller etc.) que mantêm o estado atual igual ao estado desejado.',
+          },
+          {
+            label: 'kubelet (Worker Node)',
+            text: 'Agente executado em cada Worker Node. Recebe especificações de Pods (PodSpecs) do API Server e garante junto ao Container Runtime que os containers estejam rodando e saudáveis.',
+          },
+          {
+            label: 'kube-proxy (Worker Node)',
+            text: 'Mantém as regras de rede (iptables/IPVS) em cada nó para encaminhar tráfego destinado aos Services até os Pods corretos.',
+          },
+          {
+            label: 'Container Runtime (Worker Node)',
+            text: 'Software compatível com a interface CRI (Container Runtime Interface), como containerd ou CRI-O, responsável por baixar imagens e executar de fato os containers Linux.',
+          },
+        ],
+      },
+      {
+        heading: '3. Objetos Fundamentais: Pod, Deployment, Service, Ingress, ConfigMap e Secret',
+        paragraphs: [
+          'No Kubernetes, raramente criamos containers soltos. Trabalhamos com abstrações encadeadas que desacoplam execução, escalabilidade, rede e configuração:',
+        ],
+        bullets: [
+          {
+            label: 'Pod (A menor unidade implantável)',
+            text: 'Encapsula um ou mais containers (ex.: container principal + sidecar de logs) que compartilham o mesmo endereço IP interno, a mesma pilha de rede (comunicam-se via localhost) e volumes locais. Pods são efêmeros: se morrem, são recriados com um novo IP.',
+          },
+          {
+            label: 'ReplicaSet e Deployment',
+            text: 'O ReplicaSet garante que um número exato de réplicas de um Pod esteja sempre ativo. Na prática, declaramos um Deployment, que gerencia ReplicaSets automaticamente para permitir atualizações graduais sem indisponibilidade (Rolling Updates) e reversão instantânea (Rollback).',
+          },
+          {
+            label: 'Service (ClusterIP, NodePort e LoadBalancer)',
+            text: 'Como Pods nascem e morrem mudando de IP, o Service fornece um IP virtual e um nome DNS estável, balanceando tráfego para os Pods filtrados por labels (selector). ClusterIP expõe apenas dentro do cluster (padrão); NodePort abre uma porta estática (30000–32767) em cada nó; LoadBalancer provisiona um balanceador externo na nuvem.',
+          },
+          {
+            label: 'Ingress',
+            text: 'Controlador de camada 7 (HTTP/HTTPS) que centraliza o tráfego externo por domínio e caminho (ex.: api.empresa.com/pedidos → Service pedidos-svc) e realiza terminação TLS/SSL.',
+          },
+          {
+            label: 'ConfigMap vs. Secret',
+            text: 'Desacoplam configurações da imagem do container. ConfigMap guarda parâmetros não sensíveis (URLs, feature flags); Secret guarda credenciais, tokens e certificados (atenção de prova: por padrão, Secrets são codificados em Base64 — o que NÃO é criptografia! Segurança real exige Encryption at Rest no etcd e RBAC restrito).',
+          },
+          {
+            label: 'StatefulSet e DaemonSet',
+            text: 'StatefulSet é usado para cargas com estado (bancos de dados) que exigem identidade de rede fixa e volumes persistentes dedicados (PVC). DaemonSet garante que exatamente uma cópia de um Pod rode em TODOS os nós do cluster (ex.: agentes de log e monitoramento).',
+          },
+        ],
+      },
+      {
+        heading: '4. Configuração na Prática: Manifestos YAML (Deployment, Service e HPA)',
+        paragraphs: [
+          'Todo objeto Kubernetes segue uma anatomia padronizada com quatro blocos obrigatórios no YAML: apiVersion (versão da API), kind (tipo do objeto), metadata (nome, namespace e labels) e spec (o estado desejado). Veja um exemplo integrado pronto para produção:',
+        ],
+        codeBlock: {
+          title: 'Manifesto YAML Completo: Deployment + Probes + Service + Auto-Scaling (HPA)',
+          content: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-api
+  namespace: producao
+spec:
+  replicas: 3                            # Estado desejado: 3 réplicas simultâneas
+  strategy:
+    type: RollingUpdate                  # Atualiza sem derrubar o serviço
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: pedidos-api
+  template:
+    metadata:
+      labels:
+        app: pedidos-api                 # Label usada pelo Deployment e pelo Service
+    spec:
+      containers:
+        - name: api
+          image: registro.org/pedidos-api:2.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: pedidos-config     # Injeta variáveis não sensíveis
+            - secretRef:
+                name: pedidos-secrets    # Injeta senhas e tokens
+          resources:
+            requests:                    # Mínimo garantido pelo Scheduler ao alocar no Node
+              cpu: "250m"
+              memory: "256Mi"
+            limits:                      # Teto máximo (evita consumo ilimitado; OOMKill na RAM)
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:                # Se falhar: REMOVE o Pod do Service (não recebe tráfego)
+            httpGet: { path: /health/ready, port: 8000 }
+            initialDelaySeconds: 10
+          livenessProbe:                 # Se falhar: REINICIA o container travado (deadlock)
+            httpGet: { path: /health/live, port: 8000 }
+            initialDelaySeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pedidos-svc
+  namespace: producao
+spec:
+  type: ClusterIP                        # IP e DNS fixo interno (pedidos-svc.producao.svc)
+  selector:
+    app: pedidos-api                     # Roteia tráfego para todos os Pods prontos com esta label
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-hpa
+  namespace: producao
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pedidos-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70         # Escala horizontalmente se CPU média passar de 70%`,
+        },
+      },
+      {
+        heading: '5. Funcionamento Operacional: Probes, Self-Healing e Comandos kubectl',
+        paragraphs: [
+          'Na operação diária, o administrador interage com o kube-apiserver usando a linha de comando oficial kubectl. Além de aplicar manifestos declarativos, é fundamental saber distinguir Liveness Probe (reinicia containers em deadlock) de Readiness Probe (remove temporariamente do balanceamento um Pod que ainda está aquecendo ou sem conexão com o banco) e Startup Probe (protege aplicações lentas para inicializar).',
+        ],
+        codeBlock: {
+          title: 'Principais Comandos kubectl na Operação e em Provas',
+          content: `kubectl apply -f manifesto.yaml               # Cria ou atualiza recursos de forma declarativa
+kubectl get pods,svc,deploy -n producao       # Lista Pods, Services e Deployments no namespace
+kubectl describe pod pedidos-api-7f9b -n producao   # Mostra eventos detalhados (diagnóstico de falhas)
+kubectl logs -f pedidos-api-7f9b -n producao  # Acompanha os logs do container em tempo real
+kubectl exec -it pedidos-api-7f9b -- sh       # Abre terminal interativo dentro do container do Pod
+kubectl scale deployment pedidos-api --replicas=5   # Escala manualmente o número de réplicas
+kubectl rollout status deployment/pedidos-api # Monitora progresso de um Rolling Update
+kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a revisão anterior (Rollback)`,
+        },
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/kubernetes-arquitetura-cluster.gif',
+      alt: 'Animação didática do Kubernetes mostrando Control Plane, Worker Nodes com kubelet e Pods, manifesto YAML declarativo e loop de auto-cura',
+      title: 'Diagrama Animado: Control Plane, Worker Nodes, YAML Declarativo e Self-Healing',
+      caption:
+        'Veja nas 4 etapas como o Control Plane (API Server, etcd, Scheduler e Controller Manager) coordena os Worker Nodes, como Ingress/Service/Deployment se conectam no YAML e como o cluster se auto-recupera após a falha de um Pod.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Tabela Resumo: Componentes e Objetos do Kubernetes que Mais Caem em Provas',
+    tableHeaders: ['Componente / Objeto', 'Onde Atua', 'Responsabilidade Principal', 'Pegadinha Clássica de Banca'],
+    tableRows: [
+      [
+        'kube-apiserver',
+        'Control Plane',
+        'Gateway REST central de autenticação, validação e comunicação do cluster.',
+        'É o ÚNICO componente que lê e grava diretamente no banco etcd.',
+      ],
+      [
+        'etcd',
+        'Control Plane',
+        'Banco chave-valor distribuído (consenso Raft) com todo o estado do cluster.',
+        'Não armazena dados de negócio da aplicação; guarda o estado e metadados do K8s.',
+      ],
+      [
+        'kube-scheduler',
+        'Control Plane',
+        'Seleciona o Worker Node mais adequado para executar novos Pods.',
+        'Ele apenas decide e vincula o nó — quem realmente inicia o container é o kubelet.',
+      ],
+      [
+        'kubelet & kube-proxy',
+        'Worker Node',
+        'kubelet gerencia o ciclo de vida dos Pods via CRI; kube-proxy gerencia regras de rede dos Services.',
+        'As bancas frequentemente trocam a função do kubelet pela do kube-proxy.',
+      ],
+      [
+        'Pod vs. Deployment',
+        'Workload',
+        'Pod é a menor unidade executável (1+ containers); Deployment controla ReplicaSets e versões.',
+        'Containers no mesmo Pod compartilham IP e localhost; Deployment provê Rolling Update.',
+      ],
+      [
+        'Service vs. Ingress',
+        'Rede',
+        'Service dá IP/DNS fixo (L4) a Pods efêmeros; Ingress roteia HTTP/HTTPS (L7) por host/path e TLS.',
+        'ClusterIP é o tipo padrão de Service (interno ao cluster, não exposto à internet).',
+      ],
+      [
+        'Liveness vs. Readiness Probe',
+        'Saúde (Health)',
+        'Liveness detecta travamento e reinicia o container; Readiness define se pode receber tráfego.',
+        'Falha na Readiness Probe NÃO reinicia o Pod — apenas o retira dos endpoints do Service.',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV / Cebraspe · Arquitetura e Objetos Kubernetes',
+    questionStatement:
+      'Em um cluster Kubernetes em produção, um engenheiro aplica um manifesto declarativo contendo um Deployment com "replicas: 3", um Service do tipo ClusterIP e probes de saúde configuradas nos containers. Considerando a arquitetura oficial do Kubernetes, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Cada componente do Control Plane e cada kubelet nos Worker Nodes conecta-se diretamente ao banco etcd via protocolo Raft para ler e atualizar o estado dos Pods sem passar pelo kube-apiserver.',
+        correta: false,
+        explicacao:
+          'Incorreta — pegadinha clássica! O kube-apiserver é o único componente autorizado a se comunicar diretamente com o etcd; todos os demais componentes (scheduler, controllers, kubelet) conversam exclusivamente com o API Server.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'O Pod é a menor unidade implantável do Kubernetes (podendo conter um ou mais containers que compartilham o mesmo IP); quando a Readiness Probe falha, o Pod é removido temporariamente do balanceamento do Service sem ser reiniciado, enquanto a falha na Liveness Probe provoca o reinício do container pelo kubelet.',
+        correta: true,
+        explicacao:
+          'Correta! A definição de Pod e a distinção precisa entre Readiness Probe (controle de entrada de tráfego no Service) e Liveness Probe (reinício do container travado pelo kubelet) estão integralmente alinhadas à documentação oficial.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'Um Service do tipo ClusterIP expõe automaticamente a aplicação diretamente para a internet pública por meio de um balanceador externo na nuvem, dispensando o uso de Ingress ou LoadBalancer.',
+        correta: false,
+        explicacao:
+          'Incorreta. ClusterIP (tipo padrão) expõe o Service apenas internamente dentro do cluster. Para exposição externa utilizam-se NodePort, LoadBalancer ou um Ingress Controller.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'Os objetos do tipo Secret armazenam senhas criptografadas nativamente com AES-256 no arquivo YAML antes mesmo de serem enviados ao cluster, razão pela qual podem ser versionados abertamente em repositórios públicos.',
+        correta: false,
+        explicacao:
+          'Incorreta! Por padrão, os valores de um Secret em YAML são apenas codificados em Base64 (reversível instantaneamente, não é criptografia). Nunca devem ser versionados em texto aberto em repositórios.',
+      },
+    ],
+    conclusionText:
+      'Entendeu a fundo o Control Plane, os Worker Nodes, os manifestos YAML e a auto-cura do Kubernetes? Consolide esse conhecimento nos Flashcards e revise também o artigo complementar sobre Docker!',
+    relatedSlugs: [
+      'docker-compose-yml-containers-principais-comandos',
+      'cloud-computing-iaas-paas-saas-modelos-servico',
+      'mensageria-tipos-de-exchange-filas',
+    ],
+    seo: {
+      title: 'Kubernetes (K8s): Arquitetura, YAML e Funcionamento Completo',
+      description:
+        'Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl.',
+      keywords: [
+        'kubernetes arquitetura control plane worker nodes',
+        'kubernetes yaml deployment service ingress hpa',
+        'kube-apiserver etcd kube-scheduler kubelet kube-proxy',
+        'liveness probe vs readiness probe kubernetes',
+        'kubernetes concursos ti fgv cebraspe kubectl',
       ],
     },
   },

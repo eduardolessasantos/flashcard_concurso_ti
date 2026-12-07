@@ -90,7 +90,7 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
       url: 'https://flashconcursoti.com.br/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://flashconcursoti.com.br/favicon.svg',
+        url: 'https://flashconcursoti.com.br/favicon.png',
       },
     },
   };
@@ -206,7 +206,10 @@ ${paragraphs}${bullets}
   <meta name="author" content="${escapeHtml(author.name)}" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#FFFFFF" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="canonical" href="${canonicalUrl}" />
 
   <!-- OpenGraph -->
@@ -985,7 +988,7 @@ function renderBlogIndexHtml(articles, categories, author) {
       url: 'https://flashconcursoti.com.br/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://flashconcursoti.com.br/favicon.svg',
+        url: 'https://flashconcursoti.com.br/favicon.png',
       },
     },
     blogPost: articles.map((a) => ({
@@ -1041,7 +1044,10 @@ function renderBlogIndexHtml(articles, categories, author) {
   />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#FFFFFF" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="canonical" href="https://flashconcursoti.com.br/blog/" />
 
   <!-- OpenGraph -->

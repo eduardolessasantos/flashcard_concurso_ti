@@ -616,13 +616,19 @@ export default function App() {
             onClick={navigateHome}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
-            <div className="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition-transform">
-              <span className="font-black text-white text-sm">FC</span>
+            <div className="w-9 h-10 p-[1.5px] shield-clip bg-gradient-to-b from-sky-300 via-cyan-400 to-blue-600 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)] group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-full h-full shield-clip bg-[#0A2F5F] overflow-hidden">
+                <img
+                  src="/assets/aistudio/IMG_20261206_212640_055_7c060f16.jpg"
+                  alt="Escudo Flash Concurso TI"
+                  className="w-full h-full object-cover object-top scale-[1.28] translate-y-[7%]"
+                />
+              </div>
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+              <span className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
                 Flash Concurso TI
-              </h1>
+              </span>
             </div>
           </div>
 

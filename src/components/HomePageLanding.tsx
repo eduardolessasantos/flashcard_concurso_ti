@@ -162,17 +162,56 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
         />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-5">
-            <p className="text-xs sm:text-sm font-semibold text-indigo-300 tracking-wide">
-              Ferramenta gratuita de revisão ativa para concursos de TI
-            </p>
+          <div className="text-center max-w-3xl mx-auto space-y-6">
+            {/* Escudo Reluzente + Título Oficial do Site ao Lado */}
+            <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 px-2">
+              <div className="relative shield-glow-wrap shrink-0 group">
+                {/* Aura radial sutil atrás do escudo */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-3 rounded-full bg-sky-400/20 blur-xl group-hover:bg-sky-400/30 transition-colors pointer-events-none"
+                />
+                {/* Moldura metálica reluzente em formato de escudo */}
+                <div className="relative w-[88px] h-[100px] sm:w-[104px] sm:h-[118px] p-[2.5px] shield-clip bg-gradient-to-b from-sky-200 via-cyan-400 to-blue-600 shadow-2xl transition-transform duration-300 group-hover:scale-[1.04]">
+                  <div className="relative w-full h-full shield-clip bg-[#0A2F5F] overflow-hidden">
+                    <img
+                      src="/assets/aistudio/IMG_20261206_212640_055_7c060f16.jpg"
+                      alt="Escudo oficial Flash Concurso TI"
+                      className="w-full h-full object-cover object-top scale-[1.28] translate-y-[7%] select-none"
+                    />
+                    {/* Reflexo vítreo superior sutil */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-sky-400/15 pointer-events-none"
+                    />
+                    {/* Feixe diagonal reluzente animado */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-y-0 -left-1/2 w-1/2 shield-sheen-beam pointer-events-none"
+                    />
+                  </div>
+                </div>
+              </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] text-balance">
+              <div className="text-center sm:text-left space-y-1.5">
+                <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-white tracking-tight leading-none">
+                  Flash Concurso{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400">
+                    TI
+                  </span>
+                </h1>
+                <p className="text-xs sm:text-sm font-semibold text-sky-300/90 tracking-wide">
+                  Plataforma gratuita de revisão ativa para concursos públicos de TI
+                </p>
+              </div>
+            </div>
+
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.14] text-balance">
               Revise editais de TI com{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400">
                 Flashcards, Código e Macetes
               </span>
-            </h1>
+            </h2>
 
             <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
               Estude 20 minutos por dia com repetição espaçada, treino de digitação de código e artigos curtos feitos para fixar o que FGV, Cebraspe e Cesgranrio mais cobram.

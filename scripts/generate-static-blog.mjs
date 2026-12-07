@@ -1970,12 +1970,22 @@ function renderSitemap(articles) {
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://flashconcursoti.com.br/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/PxpO3M3OknQ/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Apresentação do Flash Concurso TI – Como Estudar para Concursos Públicos de TI</video:title>
+      <video:description>Tour explicativo pela plataforma gratuita Flash Concurso TI: flashcards com repetição espaçada (SRS), treino de digitação de código e conceitos, blog técnico com macetes e cadernos teóricos para FGV, Cebraspe e Cesgranrio.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/PxpO3M3OknQ</video:player_loc>
+      <video:publication_date>2026-12-07T10:00:00-03:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos-abertos/</loc>

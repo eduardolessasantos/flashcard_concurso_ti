@@ -54,7 +54,8 @@ import {
   ChevronRight,
   Zap,
   Home,
-  Keyboard
+  Keyboard,
+Rss
 } from 'lucide-react';
 
 const STORAGE_KEY_CARDS = 'flashcards_ti_cards_v2';
@@ -707,9 +708,6 @@ export default function App() {
             >
               <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
               <span>Digitação Guiada</span>
-              <span className="text-[9px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded-full border border-emerald-500/30">
-                Novo
-              </span>
             </button>
 
             <button
@@ -720,6 +718,7 @@ export default function App() {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
+              <Rss className="w-3.5 h-3.5 text-orange-400"/>
               <span>Blog</span>
             </button>
           </nav>

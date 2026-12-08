@@ -576,12 +576,12 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
+                'ipv4-ipv6-calculo-mascara-subredes-concursos',
                 'python-django-framework-arquitetura-tipos-de-projetos',
                 'docker-compose-yml-containers-principais-comandos',
                 'kubernetes-k8s-arquitetura-configuracao-funcionamento',
                 'java-estrutura-projeto-maven-pom-xml-camadas',
                 'java-annotations-crud-jpa-spring-concursos',
-                'cloud-computing-iaas-paas-saas-modelos-servico',
               ]
                 .map((slug) => BLOG_ARTICLES.find((a) => a.slug === slug))
                 .filter((a): a is NonNullable<typeof a> => Boolean(a))

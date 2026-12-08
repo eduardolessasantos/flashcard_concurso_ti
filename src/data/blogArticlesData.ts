@@ -23,6 +23,7 @@ import imgJavaAnnotationsCrud from '../assets/images/blog_java_annotations_crud_
 import imgPythonDjangoProjetos from '../assets/images/blog_python_django_projetos_1796654435317.jpg';
 import imgDockerComposeComandos from '../assets/images/blog_docker_compose_comandos_1796654437190.jpg';
 import imgKubernetesCluster from '../assets/images/blog_kubernetes_arquitetura_cluster_1796654437082.jpg';
+import imgIpv4Ipv6Subredes from '../assets/images/blog_ipv4_ipv6_mascara_subredes_1796733238533.jpg';
 
 export const BLOG_AUTHOR = {
   name: 'Eduardo Lessa',
@@ -4050,6 +4051,257 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
         'kube-apiserver etcd kube-scheduler kubelet kube-proxy',
         'liveness probe vs readiness probe kubernetes',
         'kubernetes concursos ti fgv cebraspe kubectl',
+      ],
+    },
+  },
+  {
+    slug: 'ipv4-ipv6-calculo-mascara-subredes-concursos',
+    category: 'bd',
+    readingTime: '13 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    title: 'Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo',
+    cardMacete: 'IPv4 = 4 octetos (Salto = 256 − máscara; hosts = 2^h − 2). IPv6 = 32 algarismos hex (1 hex = 4 bits; sem Broadcast!).',
+    articleMacete:
+      'IPv4 (32 bits) usa 4 octetos decimais com pesos 128-64-32-16-8-4-2-1 e cálculo relâmpago pelo Salto (256 − octeto da máscara). IPv6 (128 bits) usa 8 hextetos de 4 algarismos hexadecimais (cada dígito = 4 bits), "::" só entra 1 vez e NÃO existe Broadcast!',
+    image: imgIpv4Ipv6Subredes,
+    imageAlt: 'Ilustração sobre endereçamento IPv4 em octetos binários, IPv6 em hextetos hexadecimais e cálculo de máscaras de sub-rede',
+    introHeading: 'Por que cálculo de máscara IPv4 e leitura de IPv6 decidem vagas em provas de TI?',
+    introParagraphs: [
+      'Cálculo de sub-redes IPv4 (CIDR e VLSM) e interpretação de endereços IPv6 estão entre os temas mais rentáveis de Redes de Computadores em concursos públicos (FGV, Cebraspe, Cesgranrio e FCC). A razão é simples: quem tenta decorar tabelas prontas erra diante de qualquer prefixo diferente, mas quem entende o que cada algarismo realmente representa em bits resolve qualquer questão em menos de um minuto.',
+      'Neste guia prático, você vai compreender a anatomia exata de cada número no IPv4 (octetos decimais e pesos binários) e no IPv6 (algarismos hexadecimais de 4 bits e hextetos), aprender o método do Salto (Bloco Mágico) para calcular máscaras, endereço de rede, broadcast e hosts válidos sem sofrimento, e dominar todas as regras e pegadinhas cobradas nas provas.',
+    ],
+    explanationParagraphs: [
+      'Antes de sair fazendo contas, vale gravar a regra de ouro: computadores não enxergam pontos (.) nem dois-pontos (:) — enxergam apenas sequências contínuas de bits (32 bits no IPv4 e 128 bits no IPv6). A notação decimal no IPv4 e a hexadecimal no IPv6 são apenas formas humanas mais legíveis de representar esses bits.',
+    ],
+    sections: [
+      {
+        heading: '1. IPv4: o que cada algarismo e cada octeto representam',
+        paragraphs: [
+          'Um endereço IPv4 tem exatamente 32 bits, divididos em 4 grupos de 8 bits chamados octetos, separados por pontos. Cada octeto é convertido de binário para um número decimal entre 0 (00000000) e 255 (11111111).',
+          'Dentro de cada octeto, os 8 bits possuem pesos posicionais fixos em potências de 2, da esquerda para a direita: 128, 64, 32, 16, 8, 4, 2 e 1. Quando um bit está ligado (1), somamos o seu peso; quando está desligado (0), ignoramos. Veja a decomposição real de 192.168.10.75/26:',
+        ],
+        codeBlock: {
+          title: 'Anatomia Bit-a-Bit do Endereço IPv4 (192.168.10.75 /26)',
+          content: `Endereço IPv4:   192      .   168      .    10      .    75         (Notação decimal pontuada)
+Binário (32b): 11000000   . 10101000   . 00001010   . 01 | 001011
+               └────────────── 26 bits de REDE ─────────┘ └─ 6 bits HOST ─┘
+
+Decomposição do 4º octeto (valor decimal 75):
+  Peso do bit:   128    64    32    16     8     4     2     1
+  Bit ligado:     0      1     0     0     1     0     1     1   => 64 + 8 + 2 + 1 = 75
+                 └── REDE ─┘ └────────────── HOST ────────────┘
+
+Máscara /26:   11111111   . 11111111   . 11111111   . 11000000
+Decimal:         255      .   255      .   255      .   192        (128 + 64 = 192)`,
+        },
+        bullets: [
+          {
+            label: 'Porção de Rede (Bits "1" na máscara)',
+            text: 'Identifica a qual rede ou sub-rede o equipamento pertence. Todos os dispositivos na mesma sub-rede possuem exatamente os mesmos bits na porção de rede.',
+          },
+          {
+            label: 'Porção de Host (Bits "0" na máscara)',
+            text: 'Identifica individualmente cada interface (computador, impressora, roteador) dentro daquela sub-rede. Com "h" bits de host, existem 2^h endereços totais e 2^h − 2 hosts utilizáveis (descontando 1 para Rede e 1 para Broadcast).',
+          },
+          {
+            label: 'O que cada número da Máscara Decimal significa',
+            text: 'Como os bits "1" da máscara são sempre contíguos à esquerda, um octeto de máscara só pode assumir 9 valores possíveis: 0 (0 bits), 128 (1 bit), 192 (2 bits), 224 (3 bits), 240 (4 bits), 248 (5 bits), 252 (6 bits), 254 (7 bits) e 255 (8 bits).',
+          },
+          {
+            label: 'Faixas Privadas (RFC 1918) e Especiais que caem direto',
+            text: 'Privados (não roteáveis na Internet pública, exigem NAT): 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x até 172.31.x.x) e 192.168.0.0/16. Especiais: 127.0.0.0/8 (Loopback/localhost) e 169.254.0.0/16 (APIPA — autoconfiguração quando o DHCP falha).',
+          },
+        ],
+      },
+      {
+        heading: '2. Técnicas de Cálculo da Máscara IP e Sub-redes (CIDR na Prática)',
+        paragraphs: [
+          'Existem duas técnicas principais para resolver qualquer questão de endereçamento IPv4: a operação lógica AND (rigorosa em binário) e o Método do Salto / Bloco Mágico (velocidade máxima para provas cronometradas).',
+          'Na operação AND bit-a-bit entre o endereço IP e a máscara de sub-rede, o resultado gera sempre o Endereço de Rede (1 AND 1 = 1; qualquer outro caso = 0). Porém, no dia da prova, o Método do Salto entrega Rede, Broadcast, Primeiro Host, Último Host e quantidade de sub-redes em 4 passos rápidos:',
+        ],
+        codeBlock: {
+          title: 'Método do Salto (Bloco Mágico) — 2 Exemplos Resolvidos Passo a Passo',
+          content: `EXEMPLO A: Dado o host 192.168.10.75/26, ache Máscara, Rede, Broadcast e Hosts válidos.
+  Passo 1 (Máscara): /26 = 8 + 8 + 8 + 2 bits em "1" no 4º octeto -> 128 + 64 = 192.
+                     Máscara decimal = 255.255.255.192
+  Passo 2 (Salto):   Salto = 256 - 192 = 64  (os blocos avançam de 64 em 64 no 4º octeto)
+                     Inícios de sub-rede: .0 | .64 | .128 | .192
+  Passo 3 (Bloco):   O número 75 está entre 64 e 127 (bloco que começa em .64 e antecede .128).
+  Passo 4 (Resumo):  • Endereço de Rede:      192.168.10.64   (início do bloco)
+                     • Endereço de Broadcast: 192.168.10.127  (próxima sub-rede 128 - 1)
+                     • Faixa de Hosts:        192.168.10.65 até 192.168.10.126
+                     • Total de Hosts válidos: 2^(32-26) - 2 = 2^6 - 2 = 62 hosts
+
+EXEMPLO B: E quando o prefixo quebra no 3º octeto? Ex.: 172.16.45.200/20
+  Passo 1 (Máscara): /20 = 8 + 8 + 4 bits no 3º octeto -> 128+64+32+16 = 240.
+                     Máscara decimal = 255.255.240.0
+  Passo 2 (Salto):   Salto no 3º octeto = 256 - 240 = 16 -> blocos: 0, 16, 32, 48, 64...
+  Passo 3 (Bloco):   O 3º octeto (45) cai no bloco 32 (entre 32 e 47)!
+  Passo 4 (Resumo):  • Endereço de Rede:      172.16.32.0     (4º octeto zera!)
+                     • Endereço de Broadcast: 172.16.47.255   (3º octeto = 48-1; 4º = 255)
+                     • Faixa de Hosts:        172.16.32.1 até 172.16.47.254
+                     • Total de Hosts válidos: 2^(32-20) - 2 = 2^12 - 2 = 4.094 hosts`,
+        },
+        bullets: [
+          {
+            label: 'Cálculo reverso (quantos bits reservar para N hosts?)',
+            text: 'Encontre a menor potência de 2 tal que 2^h − 2 ≥ N. Exemplo: para 50 hosts, 2^5 − 2 = 30 (não cabe), 2^6 − 2 = 62 (cabe!). Logo, reserve h = 6 bits de host → prefixo = 32 − 6 = /26.',
+          },
+          {
+            label: 'VLSM (Variable Length Subnet Mask)',
+            text: 'Permite usar máscaras diferentes dentro de uma mesma rede para evitar desperdício de IPs. Regra obrigatória de prova: sempre aloque primeiro a sub-rede com a MAIOR demanda de hosts, depois a segunda maior, e assim por diante, mantendo o alinhamento múltiplo do salto.',
+          },
+          {
+            label: 'Exceções de prova: /31 e /32',
+            text: 'Em enlaces ponto-a-ponto entre dois roteadores, o prefixo tradicional é /30 (2^2 − 2 = 2 hosts válidos), mas a RFC 3021 permite usar /31 (2 endereços utilizáveis sem rede/broadcast). Já /32 representa uma rota para um único host específico.',
+          },
+        ],
+      },
+      {
+        heading: '3. IPv6: o que cada algarismo hexadecimal representa nos 128 bits',
+        paragraphs: [
+          'Com o esgotamento dos cerca de 4,3 bilhões de endereços do IPv4 (2^32), o IPv6 expandiu o espaço de endereçamento para 128 bits (2^128 ≈ 3,4 × 10^38 endereços). Escrever 128 bits em decimal seria impraticável; por isso, o IPv6 utiliza a base hexadecimal (algarismos 0 a 9 e letras A a F, equivalentes a 10 a 15).',
+          'O ponto mais importante para entender o IPv6 de vez é a relação exata entre cada algarismo e os bits: cada único algarismo hexadecimal representa exatamente 4 bits (chamado de nibble). Como cada grupo (hexteto) reúne 4 algarismos hexadecimais, cada hexteto vale 4 × 4 = 16 bits, e os 8 hextetos totalizam 8 × 16 = 128 bits.',
+        ],
+        codeBlock: {
+          title: 'Anatomia de Cada Algarismo e Bloco em um Endereço IPv6 (/64)',
+          content: `IPv6 Completo:  2001 : 0db8 : 85a3 : 0010 : 0000 : 0000 : 0000 : 0001 /64
+                ├──────────────────┤ ├────┤ ├─────────────────────────┤
+                 Prefixo Global /48  Subnet      Interface ID (64 bits)
+                    (3 hextetos)     (16 b)         (4 hextetos)
+
+O que cada algarismo hexadecimal vale em binário (1 algarismo = 4 bits = 1 nibble):
+  0 = 0000   4 = 0100   8 = 1000   c (12) = 1100
+  1 = 0001   5 = 0101   9 = 1001   d (13) = 1101
+  2 = 0010   6 = 0110   a (10)=1010 e (14) = 1110
+  3 = 0011   7 = 0111   b (11)=1011 f (15) = 1111
+
+Exemplo do 2º hexteto "0db8" (16 bits):
+   0      d      b      8
+  0000   1101   1011   1000   -> 4 algarismos x 4 bits = 16 bits exatos!
+
+Cálculo de Sub-redes no IPv6 (fronteira de nibble — de 4 em 4 bits):
+  • Organização recebe /48 -> restam 16 bits de Subnet ID até o padrão /64
+  • Total de sub-redes /64 possíveis = 2^16 = 65.536 sub-redes (de :0000: até :ffff:)
+  • Organização recebe /56 -> restam 8 bits (2 dígitos hex) -> 2^8 = 256 sub-redes /64!`,
+        },
+        bullets: [
+          {
+            label: 'Prefixo de Roteamento Global (48 bits iniciais / 3 hextetos)',
+            text: 'Identifica a organização/site na Internet global (alocado por IANA → LACNIC/NIC.br → Provedores ISP).',
+          },
+          {
+            label: 'Subnet ID (16 bits do 4º hexteto)',
+            text: 'Usado internamente pela organização para criar até 65.536 sub-redes /64 sem jamais tocar nos 64 bits de host.',
+          },
+          {
+            label: 'Interface ID (64 bits finais / 4 hextetos)',
+            text: 'Identifica a interface de rede do dispositivo dentro da sub-rede /64. Pode ser configurado manualmente, via DHCPv6 ou automaticamente via SLAAC (Stateless Address Autoconfiguration, incluindo EUI-64 ou privacidade RFC 4941).',
+          },
+        ],
+      },
+      {
+        heading: '4. Regras de Abreviação IPv6 (RFC 5952), Tipos de Endereço e Pegadinhas',
+        paragraphs: [
+          'As bancas adoram apresentar endereços IPv6 abreviados e perguntar qual representação está correta ou qual endereço é equivalente após expansão. Basta aplicar rigorosamente duas regras oficiais:',
+        ],
+        bullets: [
+          {
+            label: 'Regra 1 — Omitir zeros à esquerda em cada hexteto',
+            text: 'Zeros iniciais de um bloco de 4 dígitos podem ser suprimidos (0db8 → db8; 0010 → 10; 0000 → 0). Atenção: NUNCA elimine zeros à direita (0010 vira 10, jamais 1!).',
+          },
+          {
+            label: 'Regra 2 — Compressão com "::" (NO MÁXIMO UMA ÚNICA VEZ)',
+            text: 'Uma sequência contígua de um ou mais hextetos compostos inteiramente por zeros pode ser substituída por "::". Usar "::" duas vezes no mesmo endereço torna-o INVÁLIDO por ambiguidade (não seria possível saber quantos blocos de zero existem em cada lado). Pela RFC 5952, comprime-se a maior sequência de zeros (e, em caso de empate, a primeira à esquerda) e prefere-se letras minúsculas.',
+          },
+          {
+            label: 'Tipos de Endereço IPv6 que caem em toda prova',
+            text: 'Global Unicast (2000::/3 — público na Internet); Link-Local (fe80::/10 — obrigatório em toda interface IPv6, válido só no enlace local e não roteável); Unique Local / ULA (fc00::/7, na prática fd00::/8 — equivalente corporativo privado); Multicast (ff00::/8 — envia para um grupo); Loopback (::1/128); Não especificado (::/128); Anycast (compartilha a faixa Unicast e entrega ao nó topologicamente mais próximo).',
+          },
+          {
+            label: 'Ausência de Broadcast no IPv6',
+            text: 'Pegadinha clássica: o IPv6 ELIMINOU o conceito de endereço de Broadcast! Funções antes feitas por broadcast e ARP (como descoberta de vizinhos e roteadores) passam a usar Multicast (ex.: ff02::1 para todos os nós do enlace) por meio do protocolo NDP (Neighbor Discovery Protocol sobre ICMPv6).',
+          },
+        ],
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/ipv4-ipv6-mascara-subredes.gif',
+      alt: 'Animação didática sobre endereçamento IPv4 em octetos binários, método do salto para cálculo de máscaras de sub-rede, hextetos hexadecimais do IPv6 e regras de abreviação',
+      title: 'Diagrama Animado: Octetos IPv4, Método do Salto, Hextetos IPv6 e Abreviação',
+      caption:
+        'Acompanhe nos 4 quadros o valor binário de cada bit no IPv4, o cálculo instantâneo de sub-redes pelo Salto (256 − máscara), a anatomia de 4 bits por algarismo hexadecimal no IPv6 e as regras de compressão com "::".',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Tabela de Referência Rápida: Máscaras CIDR IPv4 Mais Cobradas em Provas',
+    tableHeaders: ['Prefixo CIDR', 'Máscara Decimal', 'Bits de Host (h)', 'Salto no Octeto', 'Hosts Válidos (2^h − 2)'],
+    tableRows: [
+      ['/24', '255.255.255.0', '8 bits', '256 (1 rede)', '254 hosts'],
+      ['/25', '255.255.255.128', '7 bits', '128 (2 sub-redes)', '126 hosts'],
+      ['/26', '255.255.255.192', '6 bits', '64 (4 sub-redes)', '62 hosts'],
+      ['/27', '255.255.255.224', '5 bits', '32 (8 sub-redes)', '30 hosts'],
+      ['/28', '255.255.255.240', '4 bits', '16 (16 sub-redes)', '14 hosts'],
+      ['/29', '255.255.255.248', '3 bits', '8 (32 sub-redes)', '6 hosts'],
+      ['/30', '255.255.255.252', '2 bits', '4 (64 sub-redes)', '2 hosts (enlaces ponto-a-ponto)'],
+      ['/31 (RFC 3021) · /32', '255.255.255.254 · .255', '1 bit · 0 bits', '2 · 1', '2 hosts (p2p) · 1 rota de host'],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV / Cebraspe · Endereçamento IPv4, Máscaras e IPv6',
+    questionStatement:
+      'Um analista de redes configurou uma estação de trabalho com o endereço IPv4 192.168.50.140/26 e também habilitou pilha dupla (dual-stack) com o endereço IPv6 2001:0db8:0000:0000:0010:0000:0000:0005/64. Com base nas regras oficiais de endereçamento IPv4 (CIDR) e IPv6 (RFC 5952), assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'No IPv4, a máscara correspondente a /26 é 255.255.255.192 (salto 64), o que posiciona o host 192.168.50.140 na sub-rede 192.168.50.128 com broadcast 192.168.50.191 e 62 hosts válidos; já no IPv6, cada algarismo hexadecimal equivale a 4 bits e uma abreviação válida do endereço é 2001:db8::10:0:0:5/64.',
+        correta: true,
+        explicacao:
+          'Correta! Em /26 o salto é 256 − 192 = 64 (sub-redes .0, .64, .128, .192); o IP .140 cai no bloco .128–.191 (62 hosts válidos: 2^6 − 2). No IPv6, 1 dígito hex = 4 bits (nibble), os zeros à esquerda são removidos e "::" é usado uma única vez na primeira sequência empatada de dois blocos zero.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'No IPv4, o endereço 192.168.50.140/26 pertence à sub-rede 192.168.50.128, possui endereço de broadcast 192.168.50.255 e permite alocar até 126 hosts válidos na sub-rede.',
+        correta: false,
+        explicacao:
+          'Incorreta. 126 hosts válidos correspondem ao prefixo /25 (máscara .128, salto 128). No prefixo /26 (salto 64), a próxima sub-rede começa em .192, logo o broadcast é .191 e cabem 62 hosts válidos.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'A abreviação canônica correta do endereço IPv6 informado é 2001:db8::10::5/64, substituindo ambas as sequências de zeros consecutivos por "::" para máxima compactação.',
+        correta: false,
+        explicacao:
+          'Incorreta — pegadinha clássica! O operador "::" só pode ser utilizado NO MÁXIMO UMA VEZ em um endereço IPv6; usá-lo duas vezes torna impossível determinar quantos hextetos zero existem em cada lacuna.',
+      },
+      {
+        letra: 'D',
+        texto:
+          'No IPv6, cada algarismo hexadecimal representa 8 bits (1 byte) e o endereço reservado ff00::/8 é utilizado exclusivamente para mensagens de Broadcast na rede local.',
+        correta: false,
+        explicacao:
+          'Incorreta por dois erros: cada algarismo hexadecimal representa 4 bits (nibble), não 8; e o IPv6 não possui Broadcast — o prefixo ff00::/8 é dedicado a endereços Multicast.',
+      },
+    ],
+    conclusionText:
+      'Aprendeu o que cada bit e algarismo representa no IPv4 e no IPv6 e como calcular qualquer máscara pelo método do salto? Fixe essas regras agora nos Flashcards de Redes de Computadores!',
+    relatedSlugs: [
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
+      'docker-compose-yml-containers-principais-comandos',
+      'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+    ],
+    seo: {
+      title: 'IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e Cada Algarismo',
+      description:
+        'Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6.',
+      keywords: [
+        'calculo mascara ip ipv4 subredes cidr vlsm',
+        'enderecamento ipv4 e ipv6 concursos ti',
+        'metodo do salto subredes mascara 255 255 255 192',
+        'o que cada algarismo representa ipv4 octeto ipv6 hexadecimal',
+        'regras abreviacao ipv6 rfc 5952 multicast fe80 fgv cebraspe',
       ],
     },
   },

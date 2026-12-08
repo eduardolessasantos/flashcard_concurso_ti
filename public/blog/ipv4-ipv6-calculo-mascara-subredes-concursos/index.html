@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e Cada Algarismo | Blog Flash Concurso TI</title>
+  <meta name="description" content="Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6." />
+  <meta name="keywords" content="calculo mascara ip ipv4 subredes cidr vlsm, enderecamento ipv4 e ipv6 concursos ti, metodo do salto subredes mascara 255 255 255 192, o que cada algarismo representa ipv4 octeto ipv6 hexadecimal, regras abreviacao ipv6 rfc 5952 multicast fe80 fgv cebraspe" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo" />
+  <meta property="og:description" content="Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/" />
+  <meta property="article:published_time" content="2026-12-08" />
+  <meta property="article:modified_time" content="2026-12-08" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo" />
+  <meta name="twitter:description" content="Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo",
+  "description": "Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Banco de Dados & Redes",
+  "timeRequired": "PT13M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "keywords": "calculo mascara ip ipv4 subredes cidr vlsm, enderecamento ipv4 e ipv6 concursos ti, metodo do salto subredes mascara 255 255 255 192, o que cada algarismo representa ipv4 octeto ipv6 hexadecimal, regras abreviacao ipv6 rfc 5952 multicast fe80 fgv cebraspe",
+  "url": "https://flashconcursoti.com.br/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.png"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .code-diagram {
+      margin: 18px 0 24px;
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #0f172a;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .code-diagram-title {
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .code-diagram pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #f1f5f9;
+      tab-size: 2;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
+          <span class="meta-badge meta-time">13 min de leitura</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
+        </div>
+        <h1>Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-08">Atualizado em 08/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">IPv4 (32 bits) usa 4 octetos decimais com pesos 128-64-32-16-8-4-2-1 e cálculo relâmpago pelo Salto (256 − octeto da máscara). IPv6 (128 bits) usa 8 hextetos de 4 algarismos hexadecimais (cada dígito = 4 bits), &quot;::&quot; só entra 1 vez e NÃO existe Broadcast!</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Por que cálculo de máscara IPv4 e leitura de IPv6 decidem vagas em provas de TI?</h2>
+        <p>Cálculo de sub-redes IPv4 (CIDR e VLSM) e interpretação de endereços IPv6 estão entre os temas mais rentáveis de Redes de Computadores em concursos públicos (FGV, Cebraspe, Cesgranrio e FCC). A razão é simples: quem tenta decorar tabelas prontas erra diante de qualquer prefixo diferente, mas quem entende o que cada algarismo realmente representa em bits resolve qualquer questão em menos de um minuto.</p>
+        <p>Neste guia prático, você vai compreender a anatomia exata de cada número no IPv4 (octetos decimais e pesos binários) e no IPv6 (algarismos hexadecimais de 4 bits e hextetos), aprender o método do Salto (Bloco Mágico) para calcular máscaras, endereço de rede, broadcast e hosts válidos sem sofrimento, e dominar todas as regras e pegadinhas cobradas nas provas.</p>
+      </section>
+
+      <section class="content-block" aria-label="Explicação direta">
+        <p>Antes de sair fazendo contas, vale gravar a regra de ouro: computadores não enxergam pontos (.) nem dois-pontos (:) — enxergam apenas sequências contínuas de bits (32 bits no IPv4 e 128 bits no IPv6). A notação decimal no IPv4 e a hexadecimal no IPv6 são apenas formas humanas mais legíveis de representar esses bits.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">1. IPv4: o que cada algarismo e cada octeto representam</h2>
+        <p>Um endereço IPv4 tem exatamente 32 bits, divididos em 4 grupos de 8 bits chamados octetos, separados por pontos. Cada octeto é convertido de binário para um número decimal entre 0 (00000000) e 255 (11111111).</p>
+        <p>Dentro de cada octeto, os 8 bits possuem pesos posicionais fixos em potências de 2, da esquerda para a direita: 128, 64, 32, 16, 8, 4, 2 e 1. Quando um bit está ligado (1), somamos o seu peso; quando está desligado (0), ignoramos. Veja a decomposição real de 192.168.10.75/26:</p>
+        <ul class="detail-list">
+          <li><strong>Porção de Rede (Bits &quot;1&quot; na máscara):</strong> Identifica a qual rede ou sub-rede o equipamento pertence. Todos os dispositivos na mesma sub-rede possuem exatamente os mesmos bits na porção de rede.</li>
+          <li><strong>Porção de Host (Bits &quot;0&quot; na máscara):</strong> Identifica individualmente cada interface (computador, impressora, roteador) dentro daquela sub-rede. Com &quot;h&quot; bits de host, existem 2^h endereços totais e 2^h − 2 hosts utilizáveis (descontando 1 para Rede e 1 para Broadcast).</li>
+          <li><strong>O que cada número da Máscara Decimal significa:</strong> Como os bits &quot;1&quot; da máscara são sempre contíguos à esquerda, um octeto de máscara só pode assumir 9 valores possíveis: 0 (0 bits), 128 (1 bit), 192 (2 bits), 224 (3 bits), 240 (4 bits), 248 (5 bits), 252 (6 bits), 254 (7 bits) e 255 (8 bits).</li>
+          <li><strong>Faixas Privadas (RFC 1918) e Especiais que caem direto:</strong> Privados (não roteáveis na Internet pública, exigem NAT): 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x até 172.31.x.x) e 192.168.0.0/16. Especiais: 127.0.0.0/8 (Loopback/localhost) e 169.254.0.0/16 (APIPA — autoconfiguração quando o DHCP falha).</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Anatomia Bit-a-Bit do Endereço IPv4 (192.168.10.75 /26)</div>
+          <pre><code>Endereço IPv4:   192      .   168      .    10      .    75         (Notação decimal pontuada)
+Binário (32b): 11000000   . 10101000   . 00001010   . 01 | 001011
+               └────────────── 26 bits de REDE ─────────┘ └─ 6 bits HOST ─┘
+
+Decomposição do 4º octeto (valor decimal 75):
+  Peso do bit:   128    64    32    16     8     4     2     1
+  Bit ligado:     0      1     0     0     1     0     1     1   =&gt; 64 + 8 + 2 + 1 = 75
+                 └── REDE ─┘ └────────────── HOST ────────────┘
+
+Máscara /26:   11111111   . 11111111   . 11111111   . 11000000
+Decimal:         255      .   255      .   255      .   192        (128 + 64 = 192)</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">2. Técnicas de Cálculo da Máscara IP e Sub-redes (CIDR na Prática)</h2>
+        <p>Existem duas técnicas principais para resolver qualquer questão de endereçamento IPv4: a operação lógica AND (rigorosa em binário) e o Método do Salto / Bloco Mágico (velocidade máxima para provas cronometradas).</p>
+        <p>Na operação AND bit-a-bit entre o endereço IP e a máscara de sub-rede, o resultado gera sempre o Endereço de Rede (1 AND 1 = 1; qualquer outro caso = 0). Porém, no dia da prova, o Método do Salto entrega Rede, Broadcast, Primeiro Host, Último Host e quantidade de sub-redes em 4 passos rápidos:</p>
+        <ul class="detail-list">
+          <li><strong>Cálculo reverso (quantos bits reservar para N hosts?):</strong> Encontre a menor potência de 2 tal que 2^h − 2 ≥ N. Exemplo: para 50 hosts, 2^5 − 2 = 30 (não cabe), 2^6 − 2 = 62 (cabe!). Logo, reserve h = 6 bits de host → prefixo = 32 − 6 = /26.</li>
+          <li><strong>VLSM (Variable Length Subnet Mask):</strong> Permite usar máscaras diferentes dentro de uma mesma rede para evitar desperdício de IPs. Regra obrigatória de prova: sempre aloque primeiro a sub-rede com a MAIOR demanda de hosts, depois a segunda maior, e assim por diante, mantendo o alinhamento múltiplo do salto.</li>
+          <li><strong>Exceções de prova: /31 e /32:</strong> Em enlaces ponto-a-ponto entre dois roteadores, o prefixo tradicional é /30 (2^2 − 2 = 2 hosts válidos), mas a RFC 3021 permite usar /31 (2 endereços utilizáveis sem rede/broadcast). Já /32 representa uma rota para um único host específico.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Método do Salto (Bloco Mágico) — 2 Exemplos Resolvidos Passo a Passo</div>
+          <pre><code>EXEMPLO A: Dado o host 192.168.10.75/26, ache Máscara, Rede, Broadcast e Hosts válidos.
+  Passo 1 (Máscara): /26 = 8 + 8 + 8 + 2 bits em &quot;1&quot; no 4º octeto -&gt; 128 + 64 = 192.
+                     Máscara decimal = 255.255.255.192
+  Passo 2 (Salto):   Salto = 256 - 192 = 64  (os blocos avançam de 64 em 64 no 4º octeto)
+                     Inícios de sub-rede: .0 | .64 | .128 | .192
+  Passo 3 (Bloco):   O número 75 está entre 64 e 127 (bloco que começa em .64 e antecede .128).
+  Passo 4 (Resumo):  • Endereço de Rede:      192.168.10.64   (início do bloco)
+                     • Endereço de Broadcast: 192.168.10.127  (próxima sub-rede 128 - 1)
+                     • Faixa de Hosts:        192.168.10.65 até 192.168.10.126
+                     • Total de Hosts válidos: 2^(32-26) - 2 = 2^6 - 2 = 62 hosts
+
+EXEMPLO B: E quando o prefixo quebra no 3º octeto? Ex.: 172.16.45.200/20
+  Passo 1 (Máscara): /20 = 8 + 8 + 4 bits no 3º octeto -&gt; 128+64+32+16 = 240.
+                     Máscara decimal = 255.255.240.0
+  Passo 2 (Salto):   Salto no 3º octeto = 256 - 240 = 16 -&gt; blocos: 0, 16, 32, 48, 64...
+  Passo 3 (Bloco):   O 3º octeto (45) cai no bloco 32 (entre 32 e 47)!
+  Passo 4 (Resumo):  • Endereço de Rede:      172.16.32.0     (4º octeto zera!)
+                     • Endereço de Broadcast: 172.16.47.255   (3º octeto = 48-1; 4º = 255)
+                     • Faixa de Hosts:        172.16.32.1 até 172.16.47.254
+                     • Total de Hosts válidos: 2^(32-20) - 2 = 2^12 - 2 = 4.094 hosts</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">3. IPv6: o que cada algarismo hexadecimal representa nos 128 bits</h2>
+        <p>Com o esgotamento dos cerca de 4,3 bilhões de endereços do IPv4 (2^32), o IPv6 expandiu o espaço de endereçamento para 128 bits (2^128 ≈ 3,4 × 10^38 endereços). Escrever 128 bits em decimal seria impraticável; por isso, o IPv6 utiliza a base hexadecimal (algarismos 0 a 9 e letras A a F, equivalentes a 10 a 15).</p>
+        <p>O ponto mais importante para entender o IPv6 de vez é a relação exata entre cada algarismo e os bits: cada único algarismo hexadecimal representa exatamente 4 bits (chamado de nibble). Como cada grupo (hexteto) reúne 4 algarismos hexadecimais, cada hexteto vale 4 × 4 = 16 bits, e os 8 hextetos totalizam 8 × 16 = 128 bits.</p>
+        <ul class="detail-list">
+          <li><strong>Prefixo de Roteamento Global (48 bits iniciais / 3 hextetos):</strong> Identifica a organização/site na Internet global (alocado por IANA → LACNIC/NIC.br → Provedores ISP).</li>
+          <li><strong>Subnet ID (16 bits do 4º hexteto):</strong> Usado internamente pela organização para criar até 65.536 sub-redes /64 sem jamais tocar nos 64 bits de host.</li>
+          <li><strong>Interface ID (64 bits finais / 4 hextetos):</strong> Identifica a interface de rede do dispositivo dentro da sub-rede /64. Pode ser configurado manualmente, via DHCPv6 ou automaticamente via SLAAC (Stateless Address Autoconfiguration, incluindo EUI-64 ou privacidade RFC 4941).</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Anatomia de Cada Algarismo e Bloco em um Endereço IPv6 (/64)</div>
+          <pre><code>IPv6 Completo:  2001 : 0db8 : 85a3 : 0010 : 0000 : 0000 : 0000 : 0001 /64
+                ├──────────────────┤ ├────┤ ├─────────────────────────┤
+                 Prefixo Global /48  Subnet      Interface ID (64 bits)
+                    (3 hextetos)     (16 b)         (4 hextetos)
+
+O que cada algarismo hexadecimal vale em binário (1 algarismo = 4 bits = 1 nibble):
+  0 = 0000   4 = 0100   8 = 1000   c (12) = 1100
+  1 = 0001   5 = 0101   9 = 1001   d (13) = 1101
+  2 = 0010   6 = 0110   a (10)=1010 e (14) = 1110
+  3 = 0011   7 = 0111   b (11)=1011 f (15) = 1111
+
+Exemplo do 2º hexteto &quot;0db8&quot; (16 bits):
+   0      d      b      8
+  0000   1101   1011   1000   -&gt; 4 algarismos x 4 bits = 16 bits exatos!
+
+Cálculo de Sub-redes no IPv6 (fronteira de nibble — de 4 em 4 bits):
+  • Organização recebe /48 -&gt; restam 16 bits de Subnet ID até o padrão /64
+  • Total de sub-redes /64 possíveis = 2^16 = 65.536 sub-redes (de :0000: até :ffff:)
+  • Organização recebe /56 -&gt; restam 8 bits (2 dígitos hex) -&gt; 2^8 = 256 sub-redes /64!</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-4">
+        <h2 id="secao-4">4. Regras de Abreviação IPv6 (RFC 5952), Tipos de Endereço e Pegadinhas</h2>
+        <p>As bancas adoram apresentar endereços IPv6 abreviados e perguntar qual representação está correta ou qual endereço é equivalente após expansão. Basta aplicar rigorosamente duas regras oficiais:</p>
+        <ul class="detail-list">
+          <li><strong>Regra 1 — Omitir zeros à esquerda em cada hexteto:</strong> Zeros iniciais de um bloco de 4 dígitos podem ser suprimidos (0db8 → db8; 0010 → 10; 0000 → 0). Atenção: NUNCA elimine zeros à direita (0010 vira 10, jamais 1!).</li>
+          <li><strong>Regra 2 — Compressão com &quot;::&quot; (NO MÁXIMO UMA ÚNICA VEZ):</strong> Uma sequência contígua de um ou mais hextetos compostos inteiramente por zeros pode ser substituída por &quot;::&quot;. Usar &quot;::&quot; duas vezes no mesmo endereço torna-o INVÁLIDO por ambiguidade (não seria possível saber quantos blocos de zero existem em cada lado). Pela RFC 5952, comprime-se a maior sequência de zeros (e, em caso de empate, a primeira à esquerda) e prefere-se letras minúsculas.</li>
+          <li><strong>Tipos de Endereço IPv6 que caem em toda prova:</strong> Global Unicast (2000::/3 — público na Internet); Link-Local (fe80::/10 — obrigatório em toda interface IPv6, válido só no enlace local e não roteável); Unique Local / ULA (fc00::/7, na prática fd00::/8 — equivalente corporativo privado); Multicast (ff00::/8 — envia para um grupo); Loopback (::1/128); Não especificado (::/128); Anycast (compartilha a faixa Unicast e entrega ao nó topologicamente mais próximo).</li>
+          <li><strong>Ausência de Broadcast no IPv6:</strong> Pegadinha clássica: o IPv6 ELIMINOU o conceito de endereço de Broadcast! Funções antes feitas por broadcast e ARP (como descoberta de vizinhos e roteadores) passam a usar Multicast (ex.: ff02::1 para todos os nós do enlace) por meio do protocolo NDP (Neighbor Discovery Protocol sobre ICMPv6).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Diagrama Animado: Octetos IPv4, Método do Salto, Hextetos IPv6 e Abreviação</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/ipv4-ipv6-mascara-subredes.gif"
+              alt="Animação didática sobre endereçamento IPv4 em octetos binários, método do salto para cálculo de máscaras de sub-rede, hextetos hexadecimais do IPv6 e regras de abreviação"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Acompanhe nos 4 quadros o valor binário de cada bit no IPv4, o cálculo instantâneo de sub-redes pelo Salto (256 − máscara), a anatomia de 4 bits por algarismo hexadecimal no IPv6 e as regras de compressão com &quot;::&quot;.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Tabela de Referência Rápida: Máscaras CIDR IPv4 Mais Cobradas em Provas</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Prefixo CIDR</th>
+                <th>Máscara Decimal</th>
+                <th>Bits de Host (h)</th>
+                <th>Salto no Octeto</th>
+                <th>Hosts Válidos (2^h − 2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">/24</td>
+                <td>255.255.255.0</td>
+                <td>8 bits</td>
+                <td>256 (1 rede)</td>
+                <td>254 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/25</td>
+                <td>255.255.255.128</td>
+                <td>7 bits</td>
+                <td>128 (2 sub-redes)</td>
+                <td>126 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/26</td>
+                <td>255.255.255.192</td>
+                <td>6 bits</td>
+                <td>64 (4 sub-redes)</td>
+                <td>62 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/27</td>
+                <td>255.255.255.224</td>
+                <td>5 bits</td>
+                <td>32 (8 sub-redes)</td>
+                <td>30 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/28</td>
+                <td>255.255.255.240</td>
+                <td>4 bits</td>
+                <td>16 (16 sub-redes)</td>
+                <td>14 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/29</td>
+                <td>255.255.255.248</td>
+                <td>3 bits</td>
+                <td>8 (32 sub-redes)</td>
+                <td>6 hosts</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/30</td>
+                <td>255.255.255.252</td>
+                <td>2 bits</td>
+                <td>4 (64 sub-redes)</td>
+                <td>2 hosts (enlaces ponto-a-ponto)</td>
+              </tr>
+              <tr>
+                <td class="col-structure">/31 (RFC 3021) · /32</td>
+                <td>255.255.255.254 · .255</td>
+                <td>1 bit · 0 bits</td>
+                <td>2 · 1</td>
+                <td>2 hosts (p2p) · 1 rota de host</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV / Cebraspe · Endereçamento IPv4, Máscaras e IPv6</span>
+          <p class="question-statement">Um analista de redes configurou uma estação de trabalho com o endereço IPv4 192.168.50.140/26 e também habilitou pilha dupla (dual-stack) com o endereço IPv6 2001:0db8:0000:0000:0010:0000:0000:0005/64. Com base nas regras oficiais de endereçamento IPv4 (CIDR) e IPv6 (RFC 5952), assinale a alternativa correta:</p>
+
+          <ul class="options-list">
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">No IPv4, a máscara correspondente a /26 é 255.255.255.192 (salto 64), o que posiciona o host 192.168.50.140 na sub-rede 192.168.50.128 com broadcast 192.168.50.191 e 62 hosts válidos; já no IPv6, cada algarismo hexadecimal equivale a 4 bits e uma abreviação válida do endereço é 2001:db8::10:0:0:5/64.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! Em /26 o salto é 256 − 192 = 64 (sub-redes .0, .64, .128, .192); o IP .140 cai no bloco .128–.191 (62 hosts válidos: 2^6 − 2). No IPv6, 1 dígito hex = 4 bits (nibble), os zeros à esquerda são removidos e &quot;::&quot; é usado uma única vez na primeira sequência empatada de dois blocos zero.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">No IPv4, o endereço 192.168.50.140/26 pertence à sub-rede 192.168.50.128, possui endereço de broadcast 192.168.50.255 e permite alocar até 126 hosts válidos na sub-rede.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta. 126 hosts válidos correspondem ao prefixo /25 (máscara .128, salto 128). No prefixo /26 (salto 64), a próxima sub-rede começa em .192, logo o broadcast é .191 e cabem 62 hosts válidos.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">A abreviação canônica correta do endereço IPv6 informado é 2001:db8::10::5/64, substituindo ambas as sequências de zeros consecutivos por &quot;::&quot; para máxima compactação.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta — pegadinha clássica! O operador &quot;::&quot; só pode ser utilizado NO MÁXIMO UMA VEZ em um endereço IPv6; usá-lo duas vezes torna impossível determinar quantos hextetos zero existem em cada lacuna.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">No IPv6, cada algarismo hexadecimal representa 8 bits (1 byte) e o endereço reservado ff00::/8 é utilizado exclusivamente para mensagens de Broadcast na rede local.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta por dois erros: cada algarismo hexadecimal representa 4 bits (nibble), não 8; e o IPv6 não possui Broadcast — o prefixo ff00::/8 é dedicado a endereços Multicast.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Aprendeu o que cada bit e algarismo representa no IPv4 e no IPv6 e como calcular qualquer máscara pelo método do salto? Fixe essas regras agora nos Flashcards de Redes de Computadores!</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</span>
+            <p class="mini-macete">Macete: HTTP 80 · HTTPS 443 · DNS 53 · SSH 22</p>
+          </a>
+
+          <a href="/blog/docker-compose-yml-containers-principais-comandos/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Docker, docker-compose.yml e os Principais Comandos na Prática e em Concursos</span>
+            <p class="mini-macete">Macete: Container compartilha o Kernel do Host (Namespaces + cgroups). No Compose, &quot;down&quot; só apaga volumes com &quot;-v&quot;!</p>
+          </a>
+
+          <a href="/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/" class="mini-card">
+            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
+            <span class="mini-title">Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo</span>
+            <p class="mini-macete">Macete: Control Plane (API Server + etcd + Scheduler + Controller) orquestra Worker Nodes (kubelet + kube-proxy + Pods).</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -17,7 +17,8 @@ import {
 } from '../config/affiliates';
 
 interface MercadoLivreShowcaseProps {
-  variant?: 'section' | 'compact' | 'banner' | 'blog-light';
+  variant?: 'section' | 'compact' | 'banner' | 'blog-light' | 'vertical';
+  context?: 'digitacao' | 'cadernos' | 'flashcards';
 }
 
 const CATEGORY_TABS: { id: AffiliateCategory; label: string }[] = [
@@ -66,8 +67,116 @@ const SlotVisual: React.FC<{
 
 export const MercadoLivreShowcase: React.FC<MercadoLivreShowcaseProps> = ({
   variant = 'section',
+  context,
 }) => {
   const [activeCategory, setActiveCategory] = useState<AffiliateCategory>('todos');
+
+  if (variant === 'vertical') {
+    const directOffers = MERCADO_LIVRE_SLOTS.filter((slot) => slot.directOffer);
+    const preferredOrderByContext: Record<
+      NonNullable<MercadoLivreShowcaseProps['context']>,
+      string[]
+    > = {
+      digitacao: ['ml-slot-teclado-gamer', 'ml-slot-foco-audio', 'ml-slot-destaque-setup'],
+      flashcards: ['ml-slot-foco-audio', 'ml-slot-teclado-gamer', 'ml-slot-destaque-setup'],
+      cadernos: ['ml-slot-destaque-setup', 'ml-slot-foco-audio', 'ml-slot-teclado-gamer'],
+    };
+
+    const orderedOffers = context
+      ? [...directOffers].sort((a, b) => {
+          const order = preferredOrderByContext[context];
+          const idxA = order.indexOf(a.id);
+          const idxB = order.indexOf(b.id);
+          return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+        })
+      : directOffers;
+
+    return (
+      <aside
+        aria-label="Ofertas Parceiras Mercado Livre"
+        className={`w-full xl:w-[272px] shrink-0 xl:sticky xl:self-start ${
+          context === 'cadernos' ? 'xl:top-4' : 'xl:top-20'
+        }`}
+      >
+        <div className="rounded-2xl bg-slate-900/90 border border-amber-400/25 p-3.5 space-y-3.5 shadow-xl">
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-amber-300 leading-tight truncate">
+                Parceiro Mercado Livre
+              </p>
+              <p className="text-[10px] text-slate-400 leading-tight mt-0.5">
+                Ofertas para seu setup de estudos
+              </p>
+            </div>
+            <span className="text-[10px] font-medium text-slate-500 shrink-0">
+              Publicidade
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-3">
+            {orderedOffers.map((slot) => (
+              <article
+                key={slot.id}
+                className="group rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/45 overflow-hidden transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <a
+                    href={slot.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    aria-label={slot.title}
+                    className="block relative aspect-[16/10] w-full overflow-hidden bg-slate-950 border-b border-slate-800/80"
+                  >
+                    <SlotVisual slot={slot} />
+                  </a>
+
+                  <div className="p-3 space-y-1">
+                    <p className="text-[10px] font-semibold text-amber-300/90">
+                      {slot.categoryLabel}
+                    </p>
+                    <h3 className="text-xs font-bold text-white leading-snug">
+                      {slot.shortTitle}
+                    </h3>
+                    <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                      {slot.shortDescription}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-3 pb-3 pt-1">
+                  <a
+                    href={slot.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="w-full min-h-[36px] px-3 py-2 rounded-lg bg-[#FFE600] hover:bg-[#f2da00] text-slate-950 font-bold text-[11px] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                    <span>{slot.shortCtaLabel}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="pt-2.5 border-t border-slate-800/80 space-y-2">
+            <a
+              href={MERCADO_LIVRE_AFFILIATE.url}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap"
+            >
+              <span>Ver mais ofertas no Mercado Livre</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <p className="text-[10px] text-slate-500 leading-snug">
+              Links de afiliado sem custo extra. Suas compras apoiam o projeto gratuito.
+            </p>
+          </div>
+        </div>
+      </aside>
+    );
+  }
 
   if (variant === 'blog-light') {
     const filteredLightSlots =
@@ -125,7 +234,15 @@ export const MercadoLivreShowcase: React.FC<MercadoLivreShowcaseProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div
+            className={`grid grid-cols-1 gap-5 ${
+              filteredLightSlots.length >= 4
+                ? 'sm:grid-cols-2 lg:grid-cols-4'
+                : filteredLightSlots.length === 2
+                ? 'md:grid-cols-2'
+                : 'md:grid-cols-3'
+            }`}
+          >
             {filteredLightSlots.map((slot) => (
               <article
                 key={slot.id}

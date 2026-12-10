@@ -3,6 +3,7 @@ import { STUDY_GUIDE_TOPICS } from '../data/studyGuides';
 import { Topico, StudyGuideLesson, UsefulLink } from '../types';
 import { HandwrittenNoteView } from './HandwrittenNoteView';
 import { SectionBackdrop } from './SectionBackdrop';
+import { MercadoLivreShowcase } from './MercadoLivreShowcase';
 import bgStudyGuidesNotebook from '../assets/images/bg_study_guides_notebook_1795821323341.jpg';
 import { useAuth } from '../context/AuthContext';
 import { 
@@ -208,7 +209,7 @@ export const StudyGuidesView: React.FC<StudyGuidesViewProps> = ({ onStartFlashca
   return (
     <div className="w-full h-full flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-950">
       {/* ================= LEFT TOPIC & LESSON BROWSER ================= */}
-      <div className="w-full md:w-80 lg:w-96 border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/80 flex flex-col shrink-0 overflow-hidden">
+      <div className="w-full md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/80 flex flex-col shrink-0 overflow-hidden">
         {/* Search Header & Category Filters */}
         <div className="p-4 border-b border-slate-800 space-y-3">
           <div className="flex items-center gap-2">
@@ -367,8 +368,9 @@ export const StudyGuidesView: React.FC<StudyGuidesViewProps> = ({ onStartFlashca
           position="top"
           priority
         />
-        <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 lg:p-10">
-        <div className="max-w-4xl w-full mx-auto space-y-6">
+        <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <div className="max-w-[1180px] w-full mx-auto flex flex-col xl:flex-row xl:items-start gap-6 lg:gap-8">
+        <div className="flex-1 min-w-0 w-full space-y-6">
           
           {/* Breadcrumb & Action Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
@@ -644,6 +646,8 @@ export const StudyGuidesView: React.FC<StudyGuidesViewProps> = ({ onStartFlashca
             </div>
           </div>
 
+        </div>
+        <MercadoLivreShowcase variant="vertical" context="cadernos" />
         </div>
         </div>
       </div>

@@ -23,6 +23,7 @@ import { TYPING_LESSONS } from '../data/typingLessonsData';
 import { CODE_TYPING_LESSONS } from '../data/codeTypingLessonsData';
 import { CodeTypingArena } from './CodeTypingArena';
 import { SectionBackdrop } from './SectionBackdrop';
+import { MercadoLivreShowcase } from './MercadoLivreShowcase';
 import bgTypingPractice from '../assets/images/bg_typing_practice_1795821324122.jpg';
 
 interface TypingPracticeViewProps {
@@ -237,7 +238,7 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
   const isInsideAnyLesson = Boolean(selectedLesson || selectedCodeLesson);
 
   return (
-    <div className="relative min-h-screen bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
+    <div className="relative min-h-screen bg-slate-950 text-slate-100 flex flex-col overflow-x-clip">
       <SectionBackdrop
         imageSrc={bgTypingPractice}
         alt="Mãos digitando texto em teclado mecânico durante estudo de tecnologia"
@@ -310,7 +311,8 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col xl:flex-row xl:items-start gap-6 lg:gap-8">
+        <div className="flex-1 min-w-0 w-full flex flex-col justify-center">
         {selectedCodeLesson ? (
           <CodeTypingArena
             lesson={selectedCodeLesson}
@@ -812,6 +814,8 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
             </div>
           </div>
         )}
+        </div>
+        <MercadoLivreShowcase variant="vertical" context="digitacao" />
       </main>
     </div>
   );

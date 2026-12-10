@@ -21,6 +21,7 @@ import { GuiaCarreiraView } from './components/GuiaCarreiraView';
 import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
 import { BlogView } from './components/BlogView';
+import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
@@ -901,7 +902,7 @@ export default function App() {
         /* ================= FLASHCARD WORKSPACE ================= */
         <div className="flex-1 flex flex-col lg:flex-row min-h-[680px]">
           {/* Sidebar */}
-          <aside className="w-full lg:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col p-5 sm:p-6 shadow-2xl shrink-0 overflow-y-auto">
+          <aside className="w-full lg:w-72 xl:w-80 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col p-5 sm:p-6 shadow-2xl shrink-0 overflow-y-auto">
             <div className="space-y-6 flex-1">
               
               {/* Section: Seu Desempenho */}
@@ -1146,8 +1147,9 @@ export default function App() {
             </div>
           </aside>
 
-          {/* Main Flashcard Arena */}
-          <main className="flex-1 flex flex-col justify-center items-center p-4 sm:p-8 lg:p-12 overflow-y-auto bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-950/20 via-slate-950 to-slate-950">
+          {/* Main Flashcard Arena + Vertical Mercado Livre Banner */}
+          <div className="flex-1 min-w-0 flex flex-col xl:flex-row">
+            <main className="flex-1 min-w-0 flex flex-col justify-center items-center p-4 sm:p-8 lg:p-10 overflow-y-auto bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-950/20 via-slate-950 to-slate-950">
             {activeQueue.length > 0 && currentCard ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
                 {/* SRS Queue Indicator & Breadcrumb */}
@@ -1210,7 +1212,11 @@ export default function App() {
                 </div>
               </div>
             )}
-          </main>
+            </main>
+            <div className="w-full xl:w-[304px] shrink-0 p-4 sm:p-6 xl:py-8 xl:px-4 border-t xl:border-t-0 xl:border-l border-slate-800/80 bg-slate-950/70">
+              <MercadoLivreShowcase variant="vertical" context="flashcards" />
+            </div>
+          </div>
         </div>
       )}
 

@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
-const TODAY = '2026-12-08';
+const TODAY = '2026-12-10';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -2058,6 +2058,29 @@ ${blogEntries}
 `;
 }
 
+function syncHomeIndexBlogLinks(articles) {
+  const indexPath = path.join(ROOT, 'index.html');
+  if (!fs.existsSync(indexPath)) return false;
+  const html = fs.readFileSync(indexPath, 'utf8');
+  const startMarker = '<!-- BLOG_LINKS_START -->';
+  const endMarker = '<!-- BLOG_LINKS_END -->';
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return false;
+
+  const listItems = articles
+    .map(
+      (a) =>
+        `            <li><a href="/blog/${escapeHtml(a.slug)}/" class="text-indigo-400 hover:text-indigo-300 underline-offset-2 hover:underline">${escapeHtml(a.title)}</a></li>`
+    )
+    .join('\n');
+
+  const replacement = `${startMarker}\n          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-300 list-disc pl-5">\n${listItems}\n          </ul>\n          ${endMarker}`;
+  const updated = html.slice(0, startIdx) + replacement + html.slice(endIdx + endMarker.length);
+  fs.writeFileSync(indexPath, updated, 'utf8');
+  return true;
+}
+
 async function main() {
   const { BLOG_ARTICLES, BLOG_CATEGORIES, BLOG_AUTHOR, formatBlogDateBR } = await loadBlogModule();
   const articlesMap = new Map(BLOG_ARTICLES.map((a) => [a.slug, a]));
@@ -2078,8 +2101,13 @@ async function main() {
   );
   fs.writeFileSync(path.join(PUBLIC_DIR, '_redirects'), renderRedirects(BLOG_ARTICLES), 'utf8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemap(BLOG_ARTICLES), 'utf8');
+  const syncedHome = syncHomeIndexBlogLinks(BLOG_ARTICLES);
 
-  console.log(`Generated ${BLOG_ARTICLES.length} static blog article pages + blog index + _redirects + sitemap.xml`);
+  console.log(
+    `Generated ${BLOG_ARTICLES.length} static blog article pages + blog index + _redirects + sitemap.xml${
+      syncedHome ? ' + index.html blog links synced' : ''
+    }`
+  );
 }
 
 main().catch((err) => {

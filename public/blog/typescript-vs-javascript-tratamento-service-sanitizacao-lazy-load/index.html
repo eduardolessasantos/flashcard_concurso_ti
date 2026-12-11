@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeScript vs JavaScript: Service, Sanitização, Lazy Load e UX | Blog Flash Concurso TI</title>
+  <meta name="description" content="Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável." />
+  <meta name="keywords" content="typescript vs javascript diferencas type erasure, tratamento de dados retorno service typescript dto mapper, sanitizacao xss typescript dompurify domsanitizer, lazy load code splitting react suspense angular loadcomponent, debounce skeleton screen ux amigavel typescript concursos ti" />
+  <meta name="author" content="Eduardo Lessa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://flashconcursoti.com.br/blog/typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Flash Concurso TI" />
+  <meta property="og:title" content="TypeScript vs JavaScript: Retorno de Services, Sanitização, Lazy Load e UX Amigável" />
+  <meta property="og:description" content="Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável." />
+  <meta property="og:url" content="https://flashconcursoti.com.br/blog/typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load/" />
+  <meta property="article:published_time" content="2026-12-11" />
+  <meta property="article:modified_time" content="2026-12-11" />
+  <meta property="article:author" content="Eduardo Lessa" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TypeScript vs JavaScript: Retorno de Services, Sanitização, Lazy Load e UX Amigável" />
+  <meta name="twitter:description" content="Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+    var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+    var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: adsState,
+      ad_user_data: adsState,
+      ad_personalization: adsState,
+      analytics_storage: analyticsState
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-B91XT5E6VF');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Schema.org BlogPosting -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "TypeScript vs JavaScript: Retorno de Services, Sanitização, Lazy Load e UX Amigável",
+  "description": "Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável.",
+  "inLanguage": "pt-BR",
+  "articleSection": "Java / Python / Lógica",
+  "timeRequired": "PT14M",
+  "educationalLevel": "Intermediário",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "keywords": "typescript vs javascript diferencas type erasure, tratamento de dados retorno service typescript dto mapper, sanitizacao xss typescript dompurify domsanitizer, lazy load code splitting react suspense angular loadcomponent, debounce skeleton screen ux amigavel typescript concursos ti",
+  "url": "https://flashconcursoti.com.br/blog/typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flashconcursoti.com.br/blog/typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Eduardo Lessa",
+    "jobTitle": "Engenheiro de Software & Especialista em Concursos de TI",
+    "url": "https://flashconcursoti.com.br/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flash Concurso TI",
+    "url": "https://flashconcursoti.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flashconcursoti.com.br/favicon.png"
+    }
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --heading-blue: #1e3a8a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-box: 12px;
+      --macete-bg: #fef9c3;
+      --macete-border: #facc15;
+      --macete-text: #713f12;
+      --cta-bg: #ecfdf5;
+      --cta-border: #86efac;
+      --cta-btn: #16a34a;
+      --cta-btn-hover: #15803d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--heading-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .article-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-cat {
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FED7AA;
+    }
+
+    .meta-time {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .meta-level-basico {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .meta-level-intermediario {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .author-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .author-byline strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .author-sep {
+      color: #cbd5e1;
+    }
+
+    h2 {
+      font-size: clamp(1.22rem, 3vw, 1.52rem);
+      font-weight: 800;
+      color: var(--heading-blue);
+      letter-spacing: -0.015em;
+      margin-top: 38px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .detail-list {
+      margin: 12px 0 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .detail-list strong {
+      color: #0f172a;
+    }
+
+    .code-diagram {
+      margin: 18px 0 24px;
+      border-radius: var(--radius-box);
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #0f172a;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .code-diagram-title {
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .code-diagram pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: #f1f5f9;
+      tab-size: 2;
+    }
+
+    .macete-box {
+      background: var(--macete-bg);
+      border: 2px solid var(--macete-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+    }
+
+    .macete-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .macete-text {
+      font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+      font-weight: 800;
+      color: var(--macete-text);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .doubt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .doubt-box h2 {
+      margin-top: 0;
+    }
+
+    .doubt-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gif-figure {
+      margin: 16px 0 32px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+    }
+
+    .gif-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .gif-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gif-figure figcaption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      margin: 18px 0 32px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid #172554;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-structure {
+      font-weight: 800;
+      color: var(--heading-blue);
+    }
+
+    .question-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 24px;
+      background: #ffffff;
+      margin-top: 16px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .question-statement {
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-box);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .option-card.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-card.is-correct .option-letter {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .option-comment {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0 38px;
+      line-height: 1.55;
+    }
+
+    .option-card.is-correct .option-comment {
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .cta-green-box {
+      background: var(--cta-bg);
+      border: 2px solid var(--cta-border);
+      border-radius: var(--radius-box);
+      padding: 28px 24px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .cta-green-box h2 {
+      margin-top: 0;
+      color: #14532d;
+      margin-bottom: 8px;
+    }
+
+    .cta-green-box p {
+      color: #166534;
+      max-width: 580px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-green-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 380px;
+      min-height: 54px;
+      padding: 14px 24px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.01rem;
+      border-radius: var(--radius-box);
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .cta-green-btn:hover {
+      background: var(--cta-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .author-card {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--heading-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--heading-blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .author-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.58;
+    }
+
+    .related-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .related-section h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-box);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .mini-card:hover {
+      border-color: var(--heading-blue);
+      box-shadow: 0 8px 20px -8px rgba(30, 58, 138, 0.16);
+    }
+
+    .mini-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      line-height: 1.35;
+    }
+
+    .mini-macete {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    .article-footer a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .article-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 680px) {
+      .related-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/blog/" class="back-link">← Voltar ao Blog</a>
+      <a href="/" class="brand-tag">Flash Concurso TI</a>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article>
+      <header>
+        <div class="article-meta">
+          <span class="meta-badge meta-cat">Java / Python / Lógica</span>
+          <span class="meta-badge meta-time">14 min de leitura</span>
+          <span class="meta-badge meta-level-intermediario">Intermediário</span>
+        </div>
+        <h1>TypeScript vs JavaScript: Retorno de Services, Sanitização, Lazy Load e UX Amigável</h1>
+        <div class="author-byline">
+          <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
+          <span class="author-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-11">Atualizado em 11/12/2026</time>
+        </div>
+      </header>
+
+      <aside class="macete-box" aria-label="Macete de prova">
+        <span class="macete-label">Macete pra não errar na prova</span>
+        <p class="macete-text">TypeScript protege no compile-time (os tipos somem no JS gerado — Type Erasure!). Por isso, no retorno do Service valide payloads externos, sanitize HTML/URLs contra XSS e use Lazy Load + Skeleton + Debounce para uma interface rápida e amigável.</p>
+      </aside>
+
+      <section class="doubt-box" aria-labelledby="intro-artigo">
+        <h2 id="intro-artigo">Por que TypeScript domina o front-end corporativo e os editais modernos de TI?</h2>
+        <p>Quem desenvolve aplicações web modernas (Angular, React, Next.js, Vue ou Node.js) ou estuda para concursos públicos de TI (FGV, Cebraspe, Cesgranrio e FCC) percebe rapidamente que JavaScript puro deixou de ser suficiente em projetos de médio e grande porte. À medida que a aplicação cresce, erros silenciosos de tipo — como acessar propriedades de undefined no retorno de uma API — transformam pequenas alterações em bugs críticos em produção.</p>
+        <p>Neste guia completo, você vai entender as diferenças arquiteturais reais entre TypeScript e JavaScript, dominar os principais tratamentos de dados no retorno da camada de Service (DTOs, Mappers, Type Guards, tratamento de erros HTTP e cancelamento de requisições), aprender como aplicar sanitização contra ataques XSS e implementar Lazy Load e recursos essenciais de UX amigável.</p>
+      </section>
+
+      <section class="content-block" aria-label="Explicação direta">
+        <p>O segredo que separa quem só escreve anotações de tipo de quem projeta front-end robusto é compreender o limite entre tempo de compilação e tempo de execução: o compilador TypeScript (tsc) elimina bugs internos antes do deploy, mas dados vindos de APIs e formulários chegam em runtime — exigindo validação, normalização, sanitização e estados de interface bem pensados.</p>
+      </section>
+
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">1. TypeScript vs JavaScript: o que realmente muda na arquitetura e na prova</h2>
+        <p>TypeScript é um superset (superconjunto) sintático e tipado estaticamente do JavaScript desenvolvido pela Microsoft. Isso significa que todo código JavaScript válido também é TypeScript válido, mas o TypeScript adiciona um sistema avançado de tipos verificado em tempo de compilação antes de ser transpilado para JavaScript padrão executável por navegadores e Node.js.</p>
+        <p>Diferente de Java ou C#, onde os tipos existem em tempo de execução (reflexão/JVM), o TypeScript aplica Type Erasure (apagamento de tipos): todas as interfaces, types, generics e modificadores de acesso (private, readonly) são removidos na transpilação e não geram sobrecarga no bundle final. Além disso, sua tipagem é estrutural (duck typing): dois objetos com a mesma estrutura de propriedades são compatíveis mesmo sem herança explícita.</p>
+        <ul class="detail-list">
+          <li><strong>Superset com Type Erasure (pegadinha clássica):</strong> Bancas adoram afirmar que &quot;o navegador executa TypeScript nativamente&quot; ou que &quot;interfaces TypeScript validam automaticamente o JSON vindo do backend em runtime&quot;. Ambos são FALSOS: o código é transpilado para JS e as interfaces deixam de existir na execução.</li>
+          <li><strong>Tipagem Estrutural vs Nominal:</strong> No TypeScript, compatibilidade depende da forma (estrutura) do objeto, não do nome da classe/interface. Se um objeto possui todos os campos exigidos por interface Usuario, ele é aceito automaticamente.</li>
+          <li><strong>any vs unknown vs never:</strong> any desativa o verificador de tipos (perigoso). unknown aceita qualquer valor, mas proíbe operações até você validar o tipo (type narrowing). never representa valores impossíveis (ex.: função que sempre lança exceção ou checagem exaustiva de switch).</li>
+          <li><strong>strictNullChecks e operadores ?. / ??:</strong> Com strict: true no tsconfig.json, null e undefined não são atribuíveis a outros tipos por padrão. Combine optional chaining (?.) para navegar propriedades aninhadas sem lançar TypeError e nullish coalescing (??) para fallbacks que preservam 0, false e &quot;&quot;.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Diferenças Práticas: Tipagem Estática, unknown vs any e Null Safety</div>
+          <pre><code>// 1) JavaScript permite coerção silenciosa e erros só em runtime:
+// function calcularTotal(preco, qtd) { return preco * qtd; }
+// calcularTotal(&quot;100 reais&quot;, 2) -&gt; NaN (quebra a tela sem aviso!)
+
+// 2) TypeScript: contratos claros, Generics e Utility Types
+export interface ProdutoDTO {
+  readonly id: string;
+  nome: string;
+  precoCentavos: number | null;
+  categoria?: &#39;curso&#39; | &#39;livro&#39; | &#39;assinatura&#39;;
+}
+
+// Utility Types muito cobrados: Partial, Pick, Omit, Readonly, Record
+export type AtualizarProdutoPayload = Partial&lt;Omit&lt;ProdutoDTO, &#39;id&#39;&gt;&gt;;
+
+// 3) unknown (SEGURO) vs any (DESLIGA A CHECAGEM!)
+function lerMensagem(payload: unknown): string {
+  // payload.toUpperCase(); -&gt; ERRO de compilação! Exige narrowing:
+  if (typeof payload === &#39;string&#39;) {
+    return payload.trim().toUpperCase();
+  }
+  return &#39;Sem mensagem&#39;;
+}
+
+// 4) Optional Chaining (?.) + Nullish Coalescing (?? vs ||)
+const desconto = 0;
+const comOuLogico = desconto || 10;  // 10 (BUG! 0 é falsy em JS)
+const comNullish  = desconto ?? 10;  // 0  (CORRETO! só troca null/undefined)</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">2. Principais tratamentos de dados no retorno do Service (API → UI)</h2>
+        <p>A camada de Service é a fronteira entre o backend (API REST/GraphQL) e os componentes visuais. Um erro comum em aplicações iniciantes é passar o JSON bruto da resposta diretamente para a tela. Quando o backend muda um nome de campo, envia null em vez de lista vazia ou retorna um erro HTTP 422/500, a interface inteira quebra ou exibe mensagens técnicas como &quot;TypeError: Cannot read properties of null&quot;.</p>
+        <p>Em TypeScript profissional, o retorno do Service passa por um pipeline previsível de 4 etapas: (1) validação em runtime com Type Guard ou biblioteca de schema (como Zod); (2) normalização e mapeamento DTO → ViewModel (Adapter); (3) formatação localizada (datas e moedas com Intl); e (4) encapsulamento em Discriminated Unions (loading | success | error) com tratamento amigável de erros HTTP e suporte a cancelamento via AbortController (fetch) ou RxJS (Angular).</p>
+        <ul class="detail-list">
+          <li><strong>Separação DTO vs ViewModel (Mapper / Adapter):</strong> Isola os componentes visuais de nomes em snake_case, campos nulos ou formatos de data ISO do backend. Se a API mudar &quot;valor_centavos&quot; para &quot;amount_cents&quot;, você ajusta apenas 1 linha no Mapper, sem quebrar 20 telas.</li>
+          <li><strong>Operadores RxJS em Services Angular:</strong> Em Angular com HttpClient, o mesmo tratamento é feito de forma declarativa no pipe(): map() para transformar DTO em ViewModel, catchError() para traduzir HttpErrorResponse em mensagem amigável, retry() com backoff para falhas transitórias, finalize() para desligar o spinner e switchMap() para cancelar requisições antigas.</li>
+          <li><strong>Proteção contra Race Conditions:</strong> Sem AbortController (ou switchMap), uma busca lenta digitada antes (&quot;java&quot;) pode chegar depois de uma busca rápida (&quot;javascript&quot;) e sobrescrever a tela com resultados desatualizados.</li>
+          <li><strong>Mensagens de Erro Humanizadas:</strong> Nunca exiba stack traces, SQL errors ou códigos internos crus ao usuário final. Mapeie status HTTP (400, 401, 403, 404, 429, 500) para orientações claras e acionáveis.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Service Tipado: Type Guard, Adapter (DTO -&gt; ViewModel), Intl e AbortController</div>
+          <pre><code>// Contrato bruto que vem do backend (DTO)
+interface PedidoApiDTO {
+  id: string;
+  valor_centavos?: number | null;
+  criado_em?: string | null;
+  status?: &#39;PAID&#39; | &#39;PENDING&#39; | &#39;CANCELED&#39; | string;
+  itens?: Array&lt;{ nome?: string; qtd?: number }&gt; | null;
+}
+
+// Modelo limpo pronto para exibição na tela (ViewModel)
+export interface PedidoViewModel {
+  id: string;
+  valorFormatado: string;
+  dataFormatada: string;
+  statusLabel: string;
+  totalItens: number;
+}
+
+// 1) Type Guard em runtime (protege contra mudanças inesperadas da API)
+function isPedidoApiDTO(raw: unknown): raw is PedidoApiDTO {
+  return typeof raw === &#39;object&#39; &amp;&amp; raw !== null &amp;&amp; typeof (raw as PedidoApiDTO).id === &#39;string&#39;;
+}
+
+// 2) Adapter / Mapper: normaliza nulos, datas ISO e moeda em pt-BR
+const brlFormatter = new Intl.NumberFormat(&#39;pt-BR&#39;, { style: &#39;currency&#39;, currency: &#39;BRL&#39; });
+const dateFormatter = new Intl.DateTimeFormat(&#39;pt-BR&#39;, { dateStyle: &#39;short&#39;, timeStyle: &#39;short&#39; });
+
+const STATUS_LABELS: Record&lt;string, string&gt; = {
+  PAID: &#39;Pagamento aprovado&#39;,
+  PENDING: &#39;Aguardando confirmação&#39;,
+  CANCELED: &#39;Cancelado&#39;,
+};
+
+function mapPedidoToViewModel(dto: PedidoApiDTO): PedidoViewModel {
+  const valor = (dto.valor_centavos ?? 0) / 100;
+  const dataValida = dto.criado_em ? new Date(dto.criado_em) : null;
+  const itens = Array.isArray(dto.itens) ? dto.itens : [];
+
+  return {
+    id: dto.id,
+    valorFormatado: brlFormatter.format(valor),
+    dataFormatada:
+      dataValida &amp;&amp; !Number.isNaN(dataValida.getTime())
+        ? dateFormatter.format(dataValida)
+        : &#39;Data indisponível&#39;,
+    statusLabel: STATUS_LABELS[dto.status ?? &#39;&#39;] ?? &#39;Em processamento&#39;,
+    totalItens: itens.reduce((acc, item) =&gt; acc + (item.qtd ?? 0), 0),
+  };
+}
+
+// 3) Discriminated Union para resposta segura do Service
+export type ServiceResult&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; statusCode: number; userMessage: string };
+
+export async function buscarPedido(
+  id: string,
+  signal?: AbortSignal
+): Promise&lt;ServiceResult&lt;PedidoViewModel&gt;&gt; {
+  try {
+    const res = await fetch(`/api/pedidos/${encodeURIComponent(id)}`, { signal });
+
+    if (!res.ok) {
+      const mensagensPorStatus: Record&lt;number, string&gt; = {
+        401: &#39;Sua sessão expirou. Faça login novamente.&#39;,
+        403: &#39;Você não tem permissão para consultar este pedido.&#39;,
+        404: &#39;Pedido não encontrado.&#39;,
+      };
+      return {
+        ok: false,
+        statusCode: res.status,
+        userMessage: mensagensPorStatus[res.status] ?? &#39;Serviço temporariamente indisponível.&#39;,
+      };
+    }
+
+    const json: unknown = await res.json();
+    if (!isPedidoApiDTO(json)) {
+      return { ok: false, statusCode: 502, userMessage: &#39;Formato de resposta inesperado.&#39; };
+    }
+
+    return { ok: true, data: mapPedidoToViewModel(json) };
+  } catch (err) {
+    if (err instanceof DOMException &amp;&amp; err.name === &#39;AbortError&#39;) {
+      return { ok: false, statusCode: 0, userMessage: &#39;Requisição cancelada.&#39; };
+    }
+    return { ok: false, statusCode: 0, userMessage: &#39;Sem conexão. Verifique sua internet.&#39; };
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">3. Sanitização de dados e defesa contra XSS no Front-end</h2>
+        <p>Um equívoco perigoso é achar que &quot;usar TypeScript impede ataques de injeção&quot;. Uma string contendo &lt;img src=x onerror=&quot;alert(document.cookie)&quot;&gt; ou uma URL começando com javascript:alert(1) é 100% válida para o tipo string do TypeScript! A proteção contra Cross-Site Scripting (XSS) exige sanitização e escape conscientes antes de renderizar qualquer dado dinâmico.</p>
+        <p>Frameworks modernos (React, Angular, Vue) fazem escape automático quando você interpola texto comum ({usuario.bio} ou {{ usuario.bio }}), transformando &lt;script&gt; em texto inofensivo (&amp;lt;script&amp;gt;). O risco real surge quando a aplicação precisa renderizar HTML rico (editores WYSIWYG, markdown convertido, e-mails ou previews), montar links dinâmicos (&lt;a href={url}&gt;) ou injetar parâmetros em URLs.</p>
+        <ul class="detail-list">
+          <li><strong>Escape Automático vs HTML Dinâmico:</strong> Sempre prefira renderização de texto puro (textContent / interpolação JSX ou Angular). Só recorra a HTML dinâmico quando estritamente necessário — e sempre passe antes por DOMPurify (allowlist de tags e atributos seguros).</li>
+          <li><strong>Pegadinha do Angular DomSanitizer:</strong> O Angular sanitiza [innerHTML] automaticamente. Chamar bypassSecurityTrustHtml() DESLIGA a proteção e abre brecha direta para XSS caso o conteúdo não tenha sido rigorosamente sanitizado antes.</li>
+          <li><strong>Segurança em URLs e Parâmetros:</strong> Sempre valide protocolos de links vindos do banco (permitindo apenas https:, http: e mailto:) e use encodeURIComponent() ao interpolar parâmetros na query string para evitar quebra de rota ou injeção de parâmetros.</li>
+          <li><strong>Defesa em Profundidade (CSP + Backend):</strong> Sanitização no front-end melhora a segurança e a UX, mas não substitui validação no backend nem cabeçalhos HTTP como Content-Security-Policy (CSP) e cookies HttpOnly.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Sanitização Segura de HTML, URLs e Inputs em TypeScript</div>
+          <pre><code>import DOMPurify from &#39;dompurify&#39;;
+
+// 1) Sanitizar HTML rico antes de renderizar (React: dangerouslySetInnerHTML)
+export function sanitizarHtmlSeguro(htmlBruto: string): string {
+  return DOMPurify.sanitize(htmlBruto, {
+    ALLOWED_TAGS: [&#39;b&#39;, &#39;i&#39;, &#39;em&#39;, &#39;strong&#39;, &#39;p&#39;, &#39;br&#39;, &#39;ul&#39;, &#39;ol&#39;, &#39;li&#39;, &#39;a&#39;, &#39;code&#39;],
+    ALLOWED_ATTR: [&#39;href&#39;, &#39;title&#39;, &#39;target&#39;, &#39;rel&#39;],
+    ALLOW_DATA_ATTR: false,
+  });
+}
+
+// 2) Validar protocolo de URLs dinâmicas (bloqueia &quot;javascript:&quot; e &quot;data:&quot;)
+export function sanitizarUrl(urlBruta: string | null | undefined): string {
+  if (!urlBruta) return &#39;#&#39;;
+  try {
+    const parsed = new URL(urlBruta.trim(), window.location.origin);
+    const protocolosPermitidos = new Set([&#39;https:&#39;, &#39;http:&#39;, &#39;mailto:&#39;]);
+    return protocolosPermitidos.has(parsed.protocol) ? parsed.href : &#39;#&#39;;
+  } catch {
+    return &#39;#&#39;;
+  }
+}
+
+// 3) Normalização e sanitização de inputs antes de enviar ao Service
+export function limparTextoEntrada(valor: string, maxLength = 200): string {
+  return valor
+    .normalize(&#39;NFC&#39;)                 // padroniza acentuação Unicode
+    .replace(/[\u0000-\u001F\u007F]/g, &#39;&#39;) // remove caracteres de controle invisíveis
+    .trim()
+    .slice(0, maxLength);
+}
+
+// Nota Angular: use o DomSanitizer nativo (SecurityContext.HTML).
+// Evite bypassSecurityTrustHtml() com dados vindos de usuários ou APIs externas!</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-4">
+        <h2 id="secao-4">4. Lazy Load (Carregamento Sob Demanda) e Code Splitting</h2>
+        <p>Em aplicações SPA (Single Page Application), empacotar todas as páginas, gráficos pesados, editores e bibliotecas em um único arquivo bundle.js faz o usuário esperar segundos em tela branca antes de interagir. O Lazy Load (carregamento preguiçoso) resolve esse gargalo dividindo o código em blocos menores (Code Splitting) que só são baixados quando o usuário realmente precisa deles.</p>
+        <p>O TypeScript suporta nativamente dynamic imports (import(&quot;./Modulo&quot;)) preservando 100% da inferência de tipos. Bundlers modernos como Vite, Webpack e ESBuild detectam automaticamente esses imports dinâmicos e geram chunks separados — reduzindo drasticamente o tempo de carregamento inicial e melhorando métricas de Core Web Vitals como LCP (Largest Contentful Paint) e INP (Interaction to Next Paint).</p>
+        <ul class="detail-list">
+          <li><strong>Lazy Load de Rotas e Componentes Pesados:</strong> Páginas administrativas, modais complexos, gráficos e exportadores de PDF/Excel são candidatos ideais para import() dinâmico, mantendo o bundle inicial enxuto.</li>
+          <li><strong>Preload / Prefetch Inteligente:</strong> Você pode combinar Lazy Load com pré-carregamento no hover do menu (onMouseEnter={() =&gt; import(&quot;./Pagina&quot;)}), mantendo o início leve e deixando a navegação instantânea.</li>
+          <li><strong>Lazy Load de Imagens e Virtualização:</strong> Use loading=&quot;lazy&quot; e width/height fixos em imagens abaixo da dobra (evita Cumulative Layout Shift — CLS). Em tabelas com milhares de registros, combine paginação no backend ou virtualização de lista (renderizando apenas os itens visíveis na viewport).</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Lazy Load em React (lazy + Suspense), Angular (loadComponent) e Mídia</div>
+          <pre><code>// A) React + TypeScript: Code Splitting por rota ou painel pesado
+import React, { Suspense, lazy } from &#39;react&#39;;
+
+const RelatorioFinanceiroPage = lazy(() =&gt; import(&#39;./pages/RelatorioFinanceiroPage&#39;));
+
+export function AreaRelatorios() {
+  return (
+    &lt;Suspense fallback={&lt;div role=&quot;status&quot; aria-busy=&quot;true&quot;&gt;Carregando relatório...&lt;/div&gt;}&gt;
+      &lt;RelatorioFinanceiroPage /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
+// B) Angular + TypeScript: Lazy Load de rotas standalone ou módulos
+// export const routes: Routes = [
+//   {
+//     path: &#39;relatorios&#39;,
+//     loadComponent: () =&gt;
+//       import(&#39;./relatorios/relatorios.component&#39;).then((m) =&gt; m.RelatoriosComponent),
+//   },
+// ];
+
+// C) Lazy Load de biblioteca pesada só no clique do usuário (ex.: exportar PDF)
+async function exportarRelatorioPdf(dados: PedidoViewModel[]) {
+  const { gerarPdf } = await import(&#39;./utils/pdfGenerator&#39;); // chunk baixado sob demanda
+  gerarPdf(dados);
+}
+
+// D) Lazy Load nativo de imagens e listas (IntersectionObserver)
+// &lt;img src={capa} alt=&quot;Capa do curso&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width={640} height={360} /&gt;</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-5">
+        <h2 id="secao-5">5. Outras features essenciais para uma exibição amigável e resiliente (UX)</h2>
+        <p>Uma aplicação tecnicamente correta ainda parece &quot;quebrada&quot; aos olhos do usuário se piscar, travar enquanto digita ou sumir com a tela inteira diante de um erro pontual. A combinação de TypeScript estrito com padrões modernos de interface transforma chamadas assíncronas em experiências fluidas e previsíveis:</p>
+        <ul class="detail-list">
+          <li><strong>Skeleton Screens em vez de tela branca:</strong> Esqueletos com dimensões equivalentes ao conteúdo final reduzem a percepção de espera e eliminam saltos visuais (CLS) quando o Service responde.</li>
+          <li><strong>Debounce e Throttle em eventos frequentes:</strong> Debounce aguarda o usuário pausar a digitação (ex.: 300 ms) antes de chamar o Service de busca; Throttle limita a frequência máxima de execução em eventos contínuos como scroll e resize.</li>
+          <li><strong>Error Boundaries e Retry Amigável:</strong> Isolam falhas inesperadas de renderização em um componente sem derrubar a aplicação inteira, exibindo um fallback educado com ação de recarregar.</li>
+          <li><strong>Optimistic UI e Cache Inteligente (SWR / React Query):</strong> Atualiza a tela imediatamente em ações comuns (como favoritar ou concluir uma tarefa) revertendo automaticamente em caso de erro no servidor, além de reaproveitar cache e revalidar dados em segundo plano.</li>
+          <li><strong>Acessibilidade (A11y) e Feedback Semântico:</strong> Use regiões aria-live=&quot;polite&quot; para anunciar resultados de busca e alertas, aria-busy=&quot;true&quot; durante carregamentos, foco gerenciado em modais e contraste adequado para leitura confortável.</li>
+        </ul>
+        <div class="code-diagram">
+          <div class="code-diagram-title">Padrões de UX Amigável: Debounce + Estados Explícitos (Skeleton, Empty, Error)</div>
+          <pre><code>// Hook genérico tipado de Debounce para campos de busca
+import { useEffect, useState } from &#39;react&#39;;
+
+export function useDebounce&lt;T&gt;(valor: T, atrasoMs = 300): T {
+  const [debounced, setDebounced] = useState&lt;T&gt;(valor);
+
+  useEffect(() =&gt; {
+    const timer = window.setTimeout(() =&gt; setDebounced(valor), atrasoMs);
+    return () =&gt; window.clearTimeout(timer);
+  }, [valor, atrasoMs]);
+
+  return debounced;
+}
+
+// Máquina de estados tipada para evitar combinações impossíveis (ex.: loading=true E error!=null)
+export type ViewState&lt;T&gt; =
+  | { status: &#39;loading&#39; }
+  | { status: &#39;empty&#39;; message: string }
+  | { status: &#39;error&#39;; message: string; canRetry: boolean }
+  | { status: &#39;ready&#39;; items: T[] };
+
+// Renderização exaustiva com verificação do compilador TypeScript:
+// - &#39;loading&#39; -&gt; Skeleton Screen (mantém a geometria dos cards sem Layout Shift)
+// - &#39;empty&#39;   -&gt; Empty State orientando o próximo passo (&quot;Nenhum item encontrado&quot;)
+// - &#39;error&#39;   -&gt; Alerta claro com botão &quot;Tentar novamente&quot;
+// - &#39;ready&#39;   -&gt; Lista formatada com paginação e feedback acessível (aria-live=&quot;polite&quot;)</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="animacao-didatica">
+        <h2 id="animacao-didatica">Diagrama Animado: TypeScript vs JS, Fluxo do Service, Sanitização XSS e Lazy Load</h2>
+        <figure class="gif-figure">
+          <div class="gif-frame">
+            <img
+              src="/assets/gifs/typescript-service-sanitizacao-lazy-load.gif"
+              alt="Animação didática comparando TypeScript e JavaScript, o fluxo de tratamento de retorno de Service (DTO para ViewModel), sanitização contra XSS e técnicas de Lazy Load e UX amigável"
+              width="840"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Acompanhe nos 4 quadros a diferença de checagem estática e Type Erasure do TypeScript, o pipeline de validação e mapeamento do Service, as defesas contra XSS e os recursos de Lazy Load e UX resiliente.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="tabela-comparativa">
+        <h2 id="tabela-comparativa">Resumo Comparativo: JavaScript vs TypeScript e Pilares de Tratamento no Front-end</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimensão / Recurso</th>
+                <th>JavaScript Puro</th>
+                <th>TypeScript + Boas Práticas de UI</th>
+                <th>Impacto Prático / Prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">Verificação de Tipos</td>
+                <td>Dinâmica (erros surgem apenas em runtime)</td>
+                <td>Estática estrutural no build (tsc) com Type Erasure</td>
+                <td>Captura bugs antes do deploy sem pesar no bundle final</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Valores Nulos / Indefinidos</td>
+                <td>Risco frequente de TypeError em cadeia</td>
+                <td>strictNullChecks + ?. (optional chaining) + ?? (nullish)</td>
+                <td>Preserva 0 e false e evita quebras por campo ausente</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Retorno do Service (API)</td>
+                <td>JSON consumido direto na tela</td>
+                <td>Type Guard/Zod + Mapper (DTO → ViewModel) + AbortController</td>
+                <td>Protege contra mudanças da API, nulos e race conditions</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Segurança &amp; Sanitização</td>
+                <td>Vulnerável a XSS em innerHTML e links dinâmicos</td>
+                <td>Escape padrão + DOMPurify / DomSanitizer + validação de URL</td>
+                <td>Tipar como string NÃO evita XSS; sanitizar é obrigatório</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Carregamento (Lazy Load)</td>
+                <td>Bundle monolítico lento se não dividido</td>
+                <td>import() dinâmico, React.lazy/Suspense, Angular loadComponent</td>
+                <td>Reduz bundle inicial e acelera LCP / tempo de interação</td>
+              </tr>
+              <tr>
+                <td class="col-structure">Exibição Amigável (UX)</td>
+                <td>Telas brancas ou erros técnicos crus</td>
+                <td>Skeleton, Empty State, Debounce, Error Boundary, Intl e A11y</td>
+                <td>Interface previsível, acessível e tolerante a falhas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="questao-comentada">
+        <h2 id="questao-comentada">Questão Comentada</h2>
+        <div class="question-box">
+          <span class="question-tag">Questão Autoral no Estilo FGV / Cebraspe · TypeScript, Services, Sanitização e Lazy Load</span>
+          <p class="question-statement">Uma equipe de desenvolvimento front-end migrou um portal web corporativo de JavaScript para TypeScript visando maior confiabilidade no consumo de APIs REST, segurança contra ataques XSS e melhor desempenho de carregamento inicial. Considerando o funcionamento oficial do TypeScript e as boas práticas modernas de engenharia front-end, assinale a alternativa correta:</p>
+
+          <ul class="options-list">
+            <li class="option-card is-correct">
+              <div class="option-header">
+                <span class="option-letter">A</span>
+                <p class="option-text">Por aplicar Type Erasure na transpilação para JavaScript, as interfaces TypeScript não validam automaticamente payloads externos em tempo de execução; portanto, o retorno do Service deve combinar validação em runtime (como Type Guards ou schemas), mapeamento de DTO para ViewModel e sanitização de HTML/URLs dinâmicos contra XSS, enquanto o Lazy Load via import() dinâmico reduz o bundle inicial.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Gabarito (Correta):</strong> Correta! Os tipos TypeScript são apagados na compilação (Type Erasure), não protegendo contra payloads corrompidos da API nem contra strings maliciosas (XSS). Validar/mapear o retorno do Service, sanitizar HTML/URLs e dividir o bundle com import() dinâmico (Lazy Load) formam a arquitetura correta.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">B</span>
+                <p class="option-text">Ao declarar uma interface TypeScript com campos do tipo string no retorno de uma função assíncrona, o navegador verifica automaticamente em tempo de execução cada campo do JSON recebido e bloqueia scripts maliciosos de XSS sem necessidade de sanitização adicional.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta por dois erros clássicos de prova: (1) navegadores executam o JavaScript transpilado após Type Erasure (não verificam interfaces TS em runtime); e (2) uma tag &lt;script&gt; ou URL javascript: continua sendo uma string válida, exigindo sanitização explícita.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">C</span>
+                <p class="option-text">O operador de coalescência nula (??) em TypeScript comporta-se de maneira idêntica ao operador lógico OU (||), substituindo tanto null e undefined quanto 0, false e string vazia pelo valor padrão informado à direita.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta! Essa é a principal diferença entre ?? e ||: o operador ?? (Nullish Coalescing) aplica o fallback APENAS para null e undefined, preservando valores legítimos como 0, false e &quot;&quot;.
+              </p>
+            </li>
+
+            <li class="option-card">
+              <div class="option-header">
+                <span class="option-letter">D</span>
+                <p class="option-text">No TypeScript, o tipo any oferece maior segurança de tipos que o tipo unknown, pois exige obrigatoriamente narrowing (estreitamento de tipo) antes de acessar métodos ou propriedades retornados por um Service.</p>
+              </div>
+              <p class="option-comment">
+                <strong>Errada:</strong> Incorreta — os conceitos foram invertidos! O tipo any desativa a checagem de tipos; quem exige obrigatoriamente narrowing (typeof, instanceof ou Type Guard) antes de operar sobre o dado é o tipo unknown.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta-green-box" aria-label="Chamada para treino prático">
+        <h2>Fixe o conceito praticando agora</h2>
+        <p>Dominou as diferenças entre TypeScript e JavaScript, o tratamento seguro de retornos de Service, sanitização contra XSS e Lazy Load? Consolide esses conceitos agora nos Flashcards e na Digitação de Código!</p>
+        <div class="cta-actions">
+          <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
+            Treinar isso agora na Digitação →
+          </a>
+          <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
+            Ou revisar nos Flashcards com repetição espaçada →
+          </a>
+        </div>
+      </section>
+
+      <section class="author-card" aria-label="Sobre o autor">
+        <div class="author-avatar" aria-hidden="true">EL</div>
+        <div>
+          <span class="author-label">Sobre o autor</span>
+          <p class="author-name">Eduardo Lessa</p>
+          <p class="author-role">Engenheiro de Software &amp; Especialista em Concursos de TI</p>
+          <p class="author-bio">Engenheiro de Software dedicado à arquitetura de sistemas, bancos de dados, segurança da informação e metodologias de estudo ativo para concursos públicos de TI (FGV, Cebraspe e Cesgranrio).</p>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="artigos-relacionados">
+        <h2 id="artigos-relacionados">Artigos relacionados</h2>
+        <div class="related-grid">
+          <a href="/blog/javascript-dinamizacao-sites-concursos-ti/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">JavaScript na prática: dinamização de sites e o que cai em provas</span>
+            <p class="mini-macete">Macete: === valor E tipo / let e const = bloco / DOM + Fetch + Event Loop</p>
+          </a>
+
+          <a href="/blog/html5-css3-bootstrap-estilizacao-concursos/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">HTML5, CSS3 e Bootstrap: estilização e o que mais cai nos certames</span>
+            <p class="mini-macete">Macete: HTML = estrutura / CSS = ID &gt; Classe &gt; Tag / Bootstrap = 12 colunas</p>
+          </a>
+
+          <a href="/blog/java-annotations-crud-jpa-spring-concursos/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Annotations em Java: como JPA e Spring impactam o CRUD na prática</span>
+            <p class="mini-macete">Macete: @Entity/@Id = tabela · *ToOne = EAGER · *ToMany = LAZY · @Transactional = ACID</p>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="article-footer">
+    <p>
+      <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
+      <a href="/blog/">Blog</a>
+      <a href="/flashcards">Flashcards</a>
+      <a href="/digitacao">Digitação</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/privacidade/">Privacidade</a>
+      <a href="/termos/">Termos</a>
+      <a href="/contato/">Contato</a>
+    </p>
+  </footer>
+</body>
+</html>

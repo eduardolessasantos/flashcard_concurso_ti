@@ -24,6 +24,7 @@ import imgPythonDjangoProjetos from '../assets/images/blog_python_django_projeto
 import imgDockerComposeComandos from '../assets/images/blog_docker_compose_comandos_1796654437190.jpg';
 import imgKubernetesCluster from '../assets/images/blog_kubernetes_arquitetura_cluster_1796654437082.jpg';
 import imgIpv4Ipv6Subredes from '../assets/images/blog_ipv4_ipv6_mascara_subredes_1796733238533.jpg';
+import imgTypescriptServiceUx from '../assets/images/blog_typescript_service_ux_1797025696544.jpg';
 
 export const BLOG_AUTHOR = {
   name: 'Eduardo Lessa',
@@ -4302,6 +4303,481 @@ Cálculo de Sub-redes no IPv6 (fronteira de nibble — de 4 em 4 bits):
         'metodo do salto subredes mascara 255 255 255 192',
         'o que cada algarismo representa ipv4 octeto ipv6 hexadecimal',
         'regras abreviacao ipv6 rfc 5952 multicast fe80 fgv cebraspe',
+      ],
+    },
+  },
+  {
+    slug: 'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
+    category: 'code',
+    readingTime: '14 min de leitura',
+    level: 'Intermediário',
+    publishedAt: '2026-12-11',
+    updatedAt: '2026-12-11',
+    title: 'TypeScript vs JavaScript: Retorno de Services, Sanitização, Lazy Load e UX Amigável',
+    cardMacete: 'TS = Superset estático com Type Erasure; Service = DTO + Type Guard + Mapper; Segurança = DOMPurify/DomSanitizer; UX = Lazy Load + Skeleton + AbortController.',
+    articleMacete:
+      'TypeScript protege no compile-time (os tipos somem no JS gerado — Type Erasure!). Por isso, no retorno do Service valide payloads externos, sanitize HTML/URLs contra XSS e use Lazy Load + Skeleton + Debounce para uma interface rápida e amigável.',
+    image: imgTypescriptServiceUx,
+    imageAlt:
+      'Ilustração editorial sobre TypeScript com camadas de tipagem estática, sanitização de dados de API e carregamento sob demanda (lazy load) para interfaces web amigáveis',
+    introHeading: 'Por que TypeScript domina o front-end corporativo e os editais modernos de TI?',
+    introParagraphs: [
+      'Quem desenvolve aplicações web modernas (Angular, React, Next.js, Vue ou Node.js) ou estuda para concursos públicos de TI (FGV, Cebraspe, Cesgranrio e FCC) percebe rapidamente que JavaScript puro deixou de ser suficiente em projetos de médio e grande porte. À medida que a aplicação cresce, erros silenciosos de tipo — como acessar propriedades de undefined no retorno de uma API — transformam pequenas alterações em bugs críticos em produção.',
+      'Neste guia completo, você vai entender as diferenças arquiteturais reais entre TypeScript e JavaScript, dominar os principais tratamentos de dados no retorno da camada de Service (DTOs, Mappers, Type Guards, tratamento de erros HTTP e cancelamento de requisições), aprender como aplicar sanitização contra ataques XSS e implementar Lazy Load e recursos essenciais de UX amigável.',
+    ],
+    explanationParagraphs: [
+      'O segredo que separa quem só escreve anotações de tipo de quem projeta front-end robusto é compreender o limite entre tempo de compilação e tempo de execução: o compilador TypeScript (tsc) elimina bugs internos antes do deploy, mas dados vindos de APIs e formulários chegam em runtime — exigindo validação, normalização, sanitização e estados de interface bem pensados.',
+    ],
+    sections: [
+      {
+        heading: '1. TypeScript vs JavaScript: o que realmente muda na arquitetura e na prova',
+        paragraphs: [
+          'TypeScript é um superset (superconjunto) sintático e tipado estaticamente do JavaScript desenvolvido pela Microsoft. Isso significa que todo código JavaScript válido também é TypeScript válido, mas o TypeScript adiciona um sistema avançado de tipos verificado em tempo de compilação antes de ser transpilado para JavaScript padrão executável por navegadores e Node.js.',
+          'Diferente de Java ou C#, onde os tipos existem em tempo de execução (reflexão/JVM), o TypeScript aplica Type Erasure (apagamento de tipos): todas as interfaces, types, generics e modificadores de acesso (private, readonly) são removidos na transpilação e não geram sobrecarga no bundle final. Além disso, sua tipagem é estrutural (duck typing): dois objetos com a mesma estrutura de propriedades são compatíveis mesmo sem herança explícita.',
+        ],
+        codeBlock: {
+          title: 'Diferenças Práticas: Tipagem Estática, unknown vs any e Null Safety',
+          content: `// 1) JavaScript permite coerção silenciosa e erros só em runtime:
+// function calcularTotal(preco, qtd) { return preco * qtd; }
+// calcularTotal("100 reais", 2) -> NaN (quebra a tela sem aviso!)
+
+// 2) TypeScript: contratos claros, Generics e Utility Types
+export interface ProdutoDTO {
+  readonly id: string;
+  nome: string;
+  precoCentavos: number | null;
+  categoria?: 'curso' | 'livro' | 'assinatura';
+}
+
+// Utility Types muito cobrados: Partial, Pick, Omit, Readonly, Record
+export type AtualizarProdutoPayload = Partial<Omit<ProdutoDTO, 'id'>>;
+
+// 3) unknown (SEGURO) vs any (DESLIGA A CHECAGEM!)
+function lerMensagem(payload: unknown): string {
+  // payload.toUpperCase(); -> ERRO de compilação! Exige narrowing:
+  if (typeof payload === 'string') {
+    return payload.trim().toUpperCase();
+  }
+  return 'Sem mensagem';
+}
+
+// 4) Optional Chaining (?.) + Nullish Coalescing (?? vs ||)
+const desconto = 0;
+const comOuLogico = desconto || 10;  // 10 (BUG! 0 é falsy em JS)
+const comNullish  = desconto ?? 10;  // 0  (CORRETO! só troca null/undefined)`,
+        },
+        bullets: [
+          {
+            label: 'Superset com Type Erasure (pegadinha clássica)',
+            text: 'Bancas adoram afirmar que "o navegador executa TypeScript nativamente" ou que "interfaces TypeScript validam automaticamente o JSON vindo do backend em runtime". Ambos são FALSOS: o código é transpilado para JS e as interfaces deixam de existir na execução.',
+          },
+          {
+            label: 'Tipagem Estrutural vs Nominal',
+            text: 'No TypeScript, compatibilidade depende da forma (estrutura) do objeto, não do nome da classe/interface. Se um objeto possui todos os campos exigidos por interface Usuario, ele é aceito automaticamente.',
+          },
+          {
+            label: 'any vs unknown vs never',
+            text: 'any desativa o verificador de tipos (perigoso). unknown aceita qualquer valor, mas proíbe operações até você validar o tipo (type narrowing). never representa valores impossíveis (ex.: função que sempre lança exceção ou checagem exaustiva de switch).',
+          },
+          {
+            label: 'strictNullChecks e operadores ?. / ??',
+            text: 'Com strict: true no tsconfig.json, null e undefined não são atribuíveis a outros tipos por padrão. Combine optional chaining (?.) para navegar propriedades aninhadas sem lançar TypeError e nullish coalescing (??) para fallbacks que preservam 0, false e "".',
+          },
+        ],
+      },
+      {
+        heading: '2. Principais tratamentos de dados no retorno do Service (API → UI)',
+        paragraphs: [
+          'A camada de Service é a fronteira entre o backend (API REST/GraphQL) e os componentes visuais. Um erro comum em aplicações iniciantes é passar o JSON bruto da resposta diretamente para a tela. Quando o backend muda um nome de campo, envia null em vez de lista vazia ou retorna um erro HTTP 422/500, a interface inteira quebra ou exibe mensagens técnicas como "TypeError: Cannot read properties of null".',
+          'Em TypeScript profissional, o retorno do Service passa por um pipeline previsível de 4 etapas: (1) validação em runtime com Type Guard ou biblioteca de schema (como Zod); (2) normalização e mapeamento DTO → ViewModel (Adapter); (3) formatação localizada (datas e moedas com Intl); e (4) encapsulamento em Discriminated Unions (loading | success | error) com tratamento amigável de erros HTTP e suporte a cancelamento via AbortController (fetch) ou RxJS (Angular).',
+        ],
+        codeBlock: {
+          title: 'Service Tipado: Type Guard, Adapter (DTO -> ViewModel), Intl e AbortController',
+          content: `// Contrato bruto que vem do backend (DTO)
+interface PedidoApiDTO {
+  id: string;
+  valor_centavos?: number | null;
+  criado_em?: string | null;
+  status?: 'PAID' | 'PENDING' | 'CANCELED' | string;
+  itens?: Array<{ nome?: string; qtd?: number }> | null;
+}
+
+// Modelo limpo pronto para exibição na tela (ViewModel)
+export interface PedidoViewModel {
+  id: string;
+  valorFormatado: string;
+  dataFormatada: string;
+  statusLabel: string;
+  totalItens: number;
+}
+
+// 1) Type Guard em runtime (protege contra mudanças inesperadas da API)
+function isPedidoApiDTO(raw: unknown): raw is PedidoApiDTO {
+  return typeof raw === 'object' && raw !== null && typeof (raw as PedidoApiDTO).id === 'string';
+}
+
+// 2) Adapter / Mapper: normaliza nulos, datas ISO e moeda em pt-BR
+const brlFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+const STATUS_LABELS: Record<string, string> = {
+  PAID: 'Pagamento aprovado',
+  PENDING: 'Aguardando confirmação',
+  CANCELED: 'Cancelado',
+};
+
+function mapPedidoToViewModel(dto: PedidoApiDTO): PedidoViewModel {
+  const valor = (dto.valor_centavos ?? 0) / 100;
+  const dataValida = dto.criado_em ? new Date(dto.criado_em) : null;
+  const itens = Array.isArray(dto.itens) ? dto.itens : [];
+
+  return {
+    id: dto.id,
+    valorFormatado: brlFormatter.format(valor),
+    dataFormatada:
+      dataValida && !Number.isNaN(dataValida.getTime())
+        ? dateFormatter.format(dataValida)
+        : 'Data indisponível',
+    statusLabel: STATUS_LABELS[dto.status ?? ''] ?? 'Em processamento',
+    totalItens: itens.reduce((acc, item) => acc + (item.qtd ?? 0), 0),
+  };
+}
+
+// 3) Discriminated Union para resposta segura do Service
+export type ServiceResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; statusCode: number; userMessage: string };
+
+export async function buscarPedido(
+  id: string,
+  signal?: AbortSignal
+): Promise<ServiceResult<PedidoViewModel>> {
+  try {
+    const res = await fetch(\`/api/pedidos/\${encodeURIComponent(id)}\`, { signal });
+
+    if (!res.ok) {
+      const mensagensPorStatus: Record<number, string> = {
+        401: 'Sua sessão expirou. Faça login novamente.',
+        403: 'Você não tem permissão para consultar este pedido.',
+        404: 'Pedido não encontrado.',
+      };
+      return {
+        ok: false,
+        statusCode: res.status,
+        userMessage: mensagensPorStatus[res.status] ?? 'Serviço temporariamente indisponível.',
+      };
+    }
+
+    const json: unknown = await res.json();
+    if (!isPedidoApiDTO(json)) {
+      return { ok: false, statusCode: 502, userMessage: 'Formato de resposta inesperado.' };
+    }
+
+    return { ok: true, data: mapPedidoToViewModel(json) };
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      return { ok: false, statusCode: 0, userMessage: 'Requisição cancelada.' };
+    }
+    return { ok: false, statusCode: 0, userMessage: 'Sem conexão. Verifique sua internet.' };
+  }
+}`,
+        },
+        bullets: [
+          {
+            label: 'Separação DTO vs ViewModel (Mapper / Adapter)',
+            text: 'Isola os componentes visuais de nomes em snake_case, campos nulos ou formatos de data ISO do backend. Se a API mudar "valor_centavos" para "amount_cents", você ajusta apenas 1 linha no Mapper, sem quebrar 20 telas.',
+          },
+          {
+            label: 'Operadores RxJS em Services Angular',
+            text: 'Em Angular com HttpClient, o mesmo tratamento é feito de forma declarativa no pipe(): map() para transformar DTO em ViewModel, catchError() para traduzir HttpErrorResponse em mensagem amigável, retry() com backoff para falhas transitórias, finalize() para desligar o spinner e switchMap() para cancelar requisições antigas.',
+          },
+          {
+            label: 'Proteção contra Race Conditions',
+            text: 'Sem AbortController (ou switchMap), uma busca lenta digitada antes ("java") pode chegar depois de uma busca rápida ("javascript") e sobrescrever a tela com resultados desatualizados.',
+          },
+          {
+            label: 'Mensagens de Erro Humanizadas',
+            text: 'Nunca exiba stack traces, SQL errors ou códigos internos crus ao usuário final. Mapeie status HTTP (400, 401, 403, 404, 429, 500) para orientações claras e acionáveis.',
+          },
+        ],
+      },
+      {
+        heading: '3. Sanitização de dados e defesa contra XSS no Front-end',
+        paragraphs: [
+          'Um equívoco perigoso é achar que "usar TypeScript impede ataques de injeção". Uma string contendo <img src=x onerror="alert(document.cookie)"> ou uma URL começando com javascript:alert(1) é 100% válida para o tipo string do TypeScript! A proteção contra Cross-Site Scripting (XSS) exige sanitização e escape conscientes antes de renderizar qualquer dado dinâmico.',
+          'Frameworks modernos (React, Angular, Vue) fazem escape automático quando você interpola texto comum ({usuario.bio} ou {{ usuario.bio }}), transformando <script> em texto inofensivo (&lt;script&gt;). O risco real surge quando a aplicação precisa renderizar HTML rico (editores WYSIWYG, markdown convertido, e-mails ou previews), montar links dinâmicos (<a href={url}>) ou injetar parâmetros em URLs.',
+        ],
+        codeBlock: {
+          title: 'Sanitização Segura de HTML, URLs e Inputs em TypeScript',
+          content: `import DOMPurify from 'dompurify';
+
+// 1) Sanitizar HTML rico antes de renderizar (React: dangerouslySetInnerHTML)
+export function sanitizarHtmlSeguro(htmlBruto: string): string {
+  return DOMPurify.sanitize(htmlBruto, {
+    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br', 'ul', 'ol', 'li', 'a', 'code'],
+    ALLOWED_ATTR: ['href', 'title', 'target', 'rel'],
+    ALLOW_DATA_ATTR: false,
+  });
+}
+
+// 2) Validar protocolo de URLs dinâmicas (bloqueia "javascript:" e "data:")
+export function sanitizarUrl(urlBruta: string | null | undefined): string {
+  if (!urlBruta) return '#';
+  try {
+    const parsed = new URL(urlBruta.trim(), window.location.origin);
+    const protocolosPermitidos = new Set(['https:', 'http:', 'mailto:']);
+    return protocolosPermitidos.has(parsed.protocol) ? parsed.href : '#';
+  } catch {
+    return '#';
+  }
+}
+
+// 3) Normalização e sanitização de inputs antes de enviar ao Service
+export function limparTextoEntrada(valor: string, maxLength = 200): string {
+  return valor
+    .normalize('NFC')                 // padroniza acentuação Unicode
+    .replace(/[\\u0000-\\u001F\\u007F]/g, '') // remove caracteres de controle invisíveis
+    .trim()
+    .slice(0, maxLength);
+}
+
+// Nota Angular: use o DomSanitizer nativo (SecurityContext.HTML).
+// Evite bypassSecurityTrustHtml() com dados vindos de usuários ou APIs externas!`,
+        },
+        bullets: [
+          {
+            label: 'Escape Automático vs HTML Dinâmico',
+            text: 'Sempre prefira renderização de texto puro (textContent / interpolação JSX ou Angular). Só recorra a HTML dinâmico quando estritamente necessário — e sempre passe antes por DOMPurify (allowlist de tags e atributos seguros).',
+          },
+          {
+            label: 'Pegadinha do Angular DomSanitizer',
+            text: 'O Angular sanitiza [innerHTML] automaticamente. Chamar bypassSecurityTrustHtml() DESLIGA a proteção e abre brecha direta para XSS caso o conteúdo não tenha sido rigorosamente sanitizado antes.',
+          },
+          {
+            label: 'Segurança em URLs e Parâmetros',
+            text: 'Sempre valide protocolos de links vindos do banco (permitindo apenas https:, http: e mailto:) e use encodeURIComponent() ao interpolar parâmetros na query string para evitar quebra de rota ou injeção de parâmetros.',
+          },
+          {
+            label: 'Defesa em Profundidade (CSP + Backend)',
+            text: 'Sanitização no front-end melhora a segurança e a UX, mas não substitui validação no backend nem cabeçalhos HTTP como Content-Security-Policy (CSP) e cookies HttpOnly.',
+          },
+        ],
+      },
+      {
+        heading: '4. Lazy Load (Carregamento Sob Demanda) e Code Splitting',
+        paragraphs: [
+          'Em aplicações SPA (Single Page Application), empacotar todas as páginas, gráficos pesados, editores e bibliotecas em um único arquivo bundle.js faz o usuário esperar segundos em tela branca antes de interagir. O Lazy Load (carregamento preguiçoso) resolve esse gargalo dividindo o código em blocos menores (Code Splitting) que só são baixados quando o usuário realmente precisa deles.',
+          'O TypeScript suporta nativamente dynamic imports (import("./Modulo")) preservando 100% da inferência de tipos. Bundlers modernos como Vite, Webpack e ESBuild detectam automaticamente esses imports dinâmicos e geram chunks separados — reduzindo drasticamente o tempo de carregamento inicial e melhorando métricas de Core Web Vitals como LCP (Largest Contentful Paint) e INP (Interaction to Next Paint).',
+        ],
+        codeBlock: {
+          title: 'Lazy Load em React (lazy + Suspense), Angular (loadComponent) e Mídia',
+          content: `// A) React + TypeScript: Code Splitting por rota ou painel pesado
+import React, { Suspense, lazy } from 'react';
+
+const RelatorioFinanceiroPage = lazy(() => import('./pages/RelatorioFinanceiroPage'));
+
+export function AreaRelatorios() {
+  return (
+    <Suspense fallback={<div role="status" aria-busy="true">Carregando relatório...</div>}>
+      <RelatorioFinanceiroPage />
+    </Suspense>
+  );
+}
+
+// B) Angular + TypeScript: Lazy Load de rotas standalone ou módulos
+// export const routes: Routes = [
+//   {
+//     path: 'relatorios',
+//     loadComponent: () =>
+//       import('./relatorios/relatorios.component').then((m) => m.RelatoriosComponent),
+//   },
+// ];
+
+// C) Lazy Load de biblioteca pesada só no clique do usuário (ex.: exportar PDF)
+async function exportarRelatorioPdf(dados: PedidoViewModel[]) {
+  const { gerarPdf } = await import('./utils/pdfGenerator'); // chunk baixado sob demanda
+  gerarPdf(dados);
+}
+
+// D) Lazy Load nativo de imagens e listas (IntersectionObserver)
+// <img src={capa} alt="Capa do curso" loading="lazy" decoding="async" width={640} height={360} />`,
+        },
+        bullets: [
+          {
+            label: 'Lazy Load de Rotas e Componentes Pesados',
+            text: 'Páginas administrativas, modais complexos, gráficos e exportadores de PDF/Excel são candidatos ideais para import() dinâmico, mantendo o bundle inicial enxuto.',
+          },
+          {
+            label: 'Preload / Prefetch Inteligente',
+            text: 'Você pode combinar Lazy Load com pré-carregamento no hover do menu (onMouseEnter={() => import("./Pagina")}), mantendo o início leve e deixando a navegação instantânea.',
+          },
+          {
+            label: 'Lazy Load de Imagens e Virtualização',
+            text: 'Use loading="lazy" e width/height fixos em imagens abaixo da dobra (evita Cumulative Layout Shift — CLS). Em tabelas com milhares de registros, combine paginação no backend ou virtualização de lista (renderizando apenas os itens visíveis na viewport).',
+          },
+        ],
+      },
+      {
+        heading: '5. Outras features essenciais para uma exibição amigável e resiliente (UX)',
+        paragraphs: [
+          'Uma aplicação tecnicamente correta ainda parece "quebrada" aos olhos do usuário se piscar, travar enquanto digita ou sumir com a tela inteira diante de um erro pontual. A combinação de TypeScript estrito com padrões modernos de interface transforma chamadas assíncronas em experiências fluidas e previsíveis:',
+        ],
+        codeBlock: {
+          title: 'Padrões de UX Amigável: Debounce + Estados Explícitos (Skeleton, Empty, Error)',
+          content: `// Hook genérico tipado de Debounce para campos de busca
+import { useEffect, useState } from 'react';
+
+export function useDebounce<T>(valor: T, atrasoMs = 300): T {
+  const [debounced, setDebounced] = useState<T>(valor);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebounced(valor), atrasoMs);
+    return () => window.clearTimeout(timer);
+  }, [valor, atrasoMs]);
+
+  return debounced;
+}
+
+// Máquina de estados tipada para evitar combinações impossíveis (ex.: loading=true E error!=null)
+export type ViewState<T> =
+  | { status: 'loading' }
+  | { status: 'empty'; message: string }
+  | { status: 'error'; message: string; canRetry: boolean }
+  | { status: 'ready'; items: T[] };
+
+// Renderização exaustiva com verificação do compilador TypeScript:
+// - 'loading' -> Skeleton Screen (mantém a geometria dos cards sem Layout Shift)
+// - 'empty'   -> Empty State orientando o próximo passo ("Nenhum item encontrado")
+// - 'error'   -> Alerta claro com botão "Tentar novamente"
+// - 'ready'   -> Lista formatada com paginação e feedback acessível (aria-live="polite")`,
+        },
+        bullets: [
+          {
+            label: 'Skeleton Screens em vez de tela branca',
+            text: 'Esqueletos com dimensões equivalentes ao conteúdo final reduzem a percepção de espera e eliminam saltos visuais (CLS) quando o Service responde.',
+          },
+          {
+            label: 'Debounce e Throttle em eventos frequentes',
+            text: 'Debounce aguarda o usuário pausar a digitação (ex.: 300 ms) antes de chamar o Service de busca; Throttle limita a frequência máxima de execução em eventos contínuos como scroll e resize.',
+          },
+          {
+            label: 'Error Boundaries e Retry Amigável',
+            text: 'Isolam falhas inesperadas de renderização em um componente sem derrubar a aplicação inteira, exibindo um fallback educado com ação de recarregar.',
+          },
+          {
+            label: 'Optimistic UI e Cache Inteligente (SWR / React Query)',
+            text: 'Atualiza a tela imediatamente em ações comuns (como favoritar ou concluir uma tarefa) revertendo automaticamente em caso de erro no servidor, além de reaproveitar cache e revalidar dados em segundo plano.',
+          },
+          {
+            label: 'Acessibilidade (A11y) e Feedback Semântico',
+            text: 'Use regiões aria-live="polite" para anunciar resultados de busca e alertas, aria-busy="true" durante carregamentos, foco gerenciado em modais e contraste adequado para leitura confortável.',
+          },
+        ],
+      },
+    ],
+    animatedGif: {
+      src: '/assets/gifs/typescript-service-sanitizacao-lazy-load.gif',
+      alt: 'Animação didática comparando TypeScript e JavaScript, o fluxo de tratamento de retorno de Service (DTO para ViewModel), sanitização contra XSS e técnicas de Lazy Load e UX amigável',
+      title: 'Diagrama Animado: TypeScript vs JS, Fluxo do Service, Sanitização XSS e Lazy Load',
+      caption:
+        'Acompanhe nos 4 quadros a diferença de checagem estática e Type Erasure do TypeScript, o pipeline de validação e mapeamento do Service, as defesas contra XSS e os recursos de Lazy Load e UX resiliente.',
+      width: 840,
+      height: 460,
+    },
+    tableTitle: 'Resumo Comparativo: JavaScript vs TypeScript e Pilares de Tratamento no Front-end',
+    tableHeaders: ['Dimensão / Recurso', 'JavaScript Puro', 'TypeScript + Boas Práticas de UI', 'Impacto Prático / Prova'],
+    tableRows: [
+      [
+        'Verificação de Tipos',
+        'Dinâmica (erros surgem apenas em runtime)',
+        'Estática estrutural no build (tsc) com Type Erasure',
+        'Captura bugs antes do deploy sem pesar no bundle final',
+      ],
+      [
+        'Valores Nulos / Indefinidos',
+        'Risco frequente de TypeError em cadeia',
+        'strictNullChecks + ?. (optional chaining) + ?? (nullish)',
+        'Preserva 0 e false e evita quebras por campo ausente',
+      ],
+      [
+        'Retorno do Service (API)',
+        'JSON consumido direto na tela',
+        'Type Guard/Zod + Mapper (DTO → ViewModel) + AbortController',
+        'Protege contra mudanças da API, nulos e race conditions',
+      ],
+      [
+        'Segurança & Sanitização',
+        'Vulnerável a XSS em innerHTML e links dinâmicos',
+        'Escape padrão + DOMPurify / DomSanitizer + validação de URL',
+        'Tipar como string NÃO evita XSS; sanitizar é obrigatório',
+      ],
+      [
+        'Carregamento (Lazy Load)',
+        'Bundle monolítico lento se não dividido',
+        'import() dinâmico, React.lazy/Suspense, Angular loadComponent',
+        'Reduz bundle inicial e acelera LCP / tempo de interação',
+      ],
+      [
+        'Exibição Amigável (UX)',
+        'Telas brancas ou erros técnicos crus',
+        'Skeleton, Empty State, Debounce, Error Boundary, Intl e A11y',
+        'Interface previsível, acessível e tolerante a falhas',
+      ],
+    ],
+    questionBancaStyle: 'Questão Autoral no Estilo FGV / Cebraspe · TypeScript, Services, Sanitização e Lazy Load',
+    questionStatement:
+      'Uma equipe de desenvolvimento front-end migrou um portal web corporativo de JavaScript para TypeScript visando maior confiabilidade no consumo de APIs REST, segurança contra ataques XSS e melhor desempenho de carregamento inicial. Considerando o funcionamento oficial do TypeScript e as boas práticas modernas de engenharia front-end, assinale a alternativa correta:',
+    questionOptions: [
+      {
+        letra: 'A',
+        texto:
+          'Por aplicar Type Erasure na transpilação para JavaScript, as interfaces TypeScript não validam automaticamente payloads externos em tempo de execução; portanto, o retorno do Service deve combinar validação em runtime (como Type Guards ou schemas), mapeamento de DTO para ViewModel e sanitização de HTML/URLs dinâmicos contra XSS, enquanto o Lazy Load via import() dinâmico reduz o bundle inicial.',
+        correta: true,
+        explicacao:
+          'Correta! Os tipos TypeScript são apagados na compilação (Type Erasure), não protegendo contra payloads corrompidos da API nem contra strings maliciosas (XSS). Validar/mapear o retorno do Service, sanitizar HTML/URLs e dividir o bundle com import() dinâmico (Lazy Load) formam a arquitetura correta.',
+      },
+      {
+        letra: 'B',
+        texto:
+          'Ao declarar uma interface TypeScript com campos do tipo string no retorno de uma função assíncrona, o navegador verifica automaticamente em tempo de execução cada campo do JSON recebido e bloqueia scripts maliciosos de XSS sem necessidade de sanitização adicional.',
+        correta: false,
+        explicacao:
+          'Incorreta por dois erros clássicos de prova: (1) navegadores executam o JavaScript transpilado após Type Erasure (não verificam interfaces TS em runtime); e (2) uma tag <script> ou URL javascript: continua sendo uma string válida, exigindo sanitização explícita.',
+      },
+      {
+        letra: 'C',
+        texto:
+          'O operador de coalescência nula (??) em TypeScript comporta-se de maneira idêntica ao operador lógico OU (||), substituindo tanto null e undefined quanto 0, false e string vazia pelo valor padrão informado à direita.',
+        correta: false,
+        explicacao:
+          'Incorreta! Essa é a principal diferença entre ?? e ||: o operador ?? (Nullish Coalescing) aplica o fallback APENAS para null e undefined, preservando valores legítimos como 0, false e "".',
+      },
+      {
+        letra: 'D',
+        texto:
+          'No TypeScript, o tipo any oferece maior segurança de tipos que o tipo unknown, pois exige obrigatoriamente narrowing (estreitamento de tipo) antes de acessar métodos ou propriedades retornados por um Service.',
+        correta: false,
+        explicacao:
+          'Incorreta — os conceitos foram invertidos! O tipo any desativa a checagem de tipos; quem exige obrigatoriamente narrowing (typeof, instanceof ou Type Guard) antes de operar sobre o dado é o tipo unknown.',
+      },
+    ],
+    conclusionText:
+      'Dominou as diferenças entre TypeScript e JavaScript, o tratamento seguro de retornos de Service, sanitização contra XSS e Lazy Load? Consolide esses conceitos agora nos Flashcards e na Digitação de Código!',
+    relatedSlugs: [
+      'javascript-dinamizacao-sites-concursos-ti',
+      'html5-css3-bootstrap-estilizacao-concursos',
+      'java-annotations-crud-jpa-spring-concursos',
+    ],
+    seo: {
+      title: 'TypeScript vs JavaScript: Service, Sanitização, Lazy Load e UX',
+      description:
+        'Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável.',
+      keywords: [
+        'typescript vs javascript diferencas type erasure',
+        'tratamento de dados retorno service typescript dto mapper',
+        'sanitizacao xss typescript dompurify domsanitizer',
+        'lazy load code splitting react suspense angular loadcomponent',
+        'debounce skeleton screen ux amigavel typescript concursos ti',
       ],
     },
   },

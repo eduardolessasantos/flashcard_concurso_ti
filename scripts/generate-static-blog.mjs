@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
-const TODAY = '2026-12-10';
+const TODAY = '2026-12-11';
 
 function escapeHtml(str) {
   return String(str ?? '')

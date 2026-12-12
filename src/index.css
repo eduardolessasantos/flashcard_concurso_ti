@@ -280,5 +280,65 @@
     animation: none;
     opacity: 0;
   }
+  .marquee-track-rtl,
+  .marquee-track-ltr {
+    animation: none !important;
+  }
 }
+
+/* Smooth continuous horizontal marquee ribbons */
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-rtl var(--marquee-duration, 38s) linear infinite;
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-ltr var(--marquee-duration, 44s) linear infinite;
+}
+
+.marquee-row:hover .marquee-track-rtl,
+.marquee-row:hover .marquee-track-ltr {
+  animation-play-state: paused;
+}
+
 

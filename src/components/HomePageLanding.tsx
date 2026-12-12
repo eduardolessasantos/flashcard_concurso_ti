@@ -18,6 +18,7 @@ import {
 import { Topico, Banca } from '../types';
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from '../data/blogArticlesData';
 import { SectionBackdrop } from './SectionBackdrop';
+import { HeroMarqueeRibbons } from './HeroMarqueeRibbons';
 import bgHomeHeroStudying from '../assets/images/bg_home_hero_studying_1795821319377.jpg';
 import bgHomeFocusStudy from '../assets/images/bg_home_focus_study_1795821321610.jpg';
 
@@ -153,8 +154,11 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
 
   return (
     <div className="bg-slate-950 text-slate-200 font-sans antialiased">
+      {/* ================= FAIXAS CONTÍNUAS: BANCAS, ÓRGÃOS E TECNOLOGIAS ================= */}
+      <HeroMarqueeRibbons />
+
       {/* ================= 1. INTRODUÇÃO (HERO + TESTE INTERATIVO) ================= */}
-      <section className="relative overflow-hidden border-b border-slate-800/80 pt-10 pb-14 lg:pt-16 lg:pb-20">
+      <section className="relative overflow-hidden border-b border-slate-800/80 pt-8 pb-14 lg:pt-11 lg:pb-20">
         <SectionBackdrop
           imageSrc={bgHomeHeroStudying}
           alt="Profissional de TI estudando focado em mesa com notebook e caderno"

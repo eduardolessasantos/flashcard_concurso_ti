@@ -410,7 +410,7 @@ function drawTsFrame(c, i) {
 }
 
 async function main() {
-  await renderGif('typescript-service-sanitizacao-lazy-load', 48, 4, drawTsFrame);
+  await renderGif('typescript-service-sanitizacao-lazy-load', 48, 2, drawTsFrame);
   fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 }
 

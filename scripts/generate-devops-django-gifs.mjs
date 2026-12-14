@@ -704,9 +704,9 @@ function drawK8sFrame(c, i) {
 }
 
 async function main() {
-  await renderGif('python-django-mvt-projetos', 48, 4, drawDjangoFrame);
-  await renderGif('docker-compose-comandos-fluxo', 48, 4, drawDockerFrame);
-  await renderGif('kubernetes-arquitetura-cluster', 48, 4, drawK8sFrame);
+  await renderGif('python-django-mvt-projetos', 48, 2, drawDjangoFrame);
+  await renderGif('docker-compose-comandos-fluxo', 48, 2, drawDockerFrame);
+  await renderGif('kubernetes-arquitetura-cluster', 48, 2, drawK8sFrame);
   fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 }
 

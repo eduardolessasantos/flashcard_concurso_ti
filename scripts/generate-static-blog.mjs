@@ -6,7 +6,8 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
-const TODAY = '2026-12-11';
+const COVERS_DIR = path.join(PUBLIC_DIR, 'assets', 'blog-covers');
+const TODAY = '2026-12-14';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -41,8 +42,8 @@ function getCategoryIconSvg(categoryId) {
 async function loadBlogModule() {
   const rawTs = fs.readFileSync(DATA_PATH, 'utf8');
   const cleanedTs = rawTs.replace(
-    /^import\s+([A-Za-z0-9_$]+)\s+from\s+['"][^'"]+\.(?:jpg|jpeg|png|webp|svg)['"];\s*$/gm,
-    'const $1 = "";'
+    /^import\s+([A-Za-z0-9_$]+)\s+from\s+['"]([^'"]+\.(?:jpg|jpeg|png|webp|svg))['"];\s*$/gm,
+    'const $1 = "$2";'
   );
   const { code } = await transform(cleanedTs, {
     loader: 'ts',
@@ -53,12 +54,26 @@ async function loadBlogModule() {
   return import(dataUrl);
 }
 
-function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR) {
+function resolvePublicCoverPath(article) {
+  if (!article.image || typeof article.image !== 'string') return null;
+  const sourcePath = path.resolve(path.dirname(DATA_PATH), article.image);
+  if (!fs.existsSync(sourcePath)) return null;
+  const ext = path.extname(sourcePath) || '.jpg';
+  const fileName = `${article.slug}${ext}`;
+  fs.mkdirSync(COVERS_DIR, { recursive: true });
+  fs.copyFileSync(sourcePath, path.join(COVERS_DIR, fileName));
+  return `/assets/blog-covers/${fileName}`;
+}
+
+function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR, coverPublicPath) {
   const cat = categories[article.category];
   const publishedIso = article.publishedAt || '2026-12-01';
   const updatedIso = article.updatedAt || TODAY;
   const formattedUpdated = formatBlogDateBR(updatedIso);
   const canonicalUrl = `https://flashconcursoti.com.br/blog/${article.slug}/`;
+  const coverAbsoluteUrl = coverPublicPath
+    ? `https://flashconcursoti.com.br${coverPublicPath}`
+    : 'https://flashconcursoti.com.br/favicon.png';
   const levelBadgeClass = article.level === 'Básico' ? 'meta-level-basico' : 'meta-level-intermediario';
 
   const ldJson = {
@@ -66,6 +81,7 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
     '@type': 'BlogPosting',
     headline: article.title,
     description: article.seo.description,
+    image: [coverAbsoluteUrl],
     inLanguage: 'pt-BR',
     articleSection: cat.label,
     timeRequired: parseMinutesToISO(article.readingTime),
@@ -94,6 +110,35 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
       },
     },
   };
+
+  const breadcrumbLdJson = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Início',
+        item: 'https://flashconcursoti.com.br/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog de TI',
+        item: 'https://flashconcursoti.com.br/blog/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  const coverFigureHtml = coverPublicPath
+    ? `\n      <figure class="article-cover">\n        <img src="${escapeHtml(coverPublicPath)}" alt="${escapeHtml(article.imageAlt || article.title)}" width="1280" height="720" loading="eager" decoding="async" />\n      </figure>\n`
+    : '';
 
   const introParagraphsHtml = (article.introParagraphs || [])
     .map((p) => `        <p>${escapeHtml(p)}</p>`)
@@ -225,6 +270,8 @@ ${paragraphs}${bullets}${codeBlock}
   <meta property="og:title" content="${escapeHtml(article.title)}" />
   <meta property="og:description" content="${escapeHtml(article.seo.description)}" />
   <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="${escapeHtml(coverAbsoluteUrl)}" />
+  <meta property="og:image:alt" content="${escapeHtml(article.imageAlt || article.title)}" />
   <meta property="article:published_time" content="${publishedIso}" />
   <meta property="article:modified_time" content="${updatedIso}" />
   <meta property="article:author" content="${escapeHtml(author.name)}" />
@@ -233,6 +280,7 @@ ${paragraphs}${bullets}${codeBlock}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(article.title)}" />
   <meta name="twitter:description" content="${escapeHtml(article.seo.description)}" />
+  <meta name="twitter:image" content="${escapeHtml(coverAbsoluteUrl)}" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -269,6 +317,11 @@ ${paragraphs}${bullets}${codeBlock}
   <!-- Schema.org BlogPosting -->
   <script type="application/ld+json">
 ${JSON.stringify(ldJson, null, 2)}
+  </script>
+
+  <!-- Schema.org BreadcrumbList -->
+  <script type="application/ld+json">
+${JSON.stringify(breadcrumbLdJson, null, 2)}
   </script>
 
   <style>
@@ -884,6 +937,22 @@ ${JSON.stringify(ldJson, null, 2)}
       text-decoration: underline;
     }
 
+    .article-cover {
+      margin: 22px 0 26px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #0f172a;
+    }
+
+    .article-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
     @media (min-width: 680px) {
       .related-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -914,7 +983,7 @@ ${JSON.stringify(ldJson, null, 2)}
           <time datetime="${updatedIso}">Atualizado em ${escapeHtml(formattedUpdated)}</time>
         </div>
       </header>
-
+${coverFigureHtml}
       <aside class="macete-box" aria-label="Macete de prova">
         <span class="macete-label">Macete pra não errar na prova</span>
         <p class="macete-text">${escapeHtml(article.articleMacete)}</p>
@@ -2090,7 +2159,15 @@ async function main() {
   for (const article of BLOG_ARTICLES) {
     const dir = path.join(BLOG_DIR, article.slug);
     fs.mkdirSync(dir, { recursive: true });
-    const html = renderArticleHtml(article, articlesMap, BLOG_CATEGORIES, BLOG_AUTHOR, formatBlogDateBR);
+    const coverPublicPath = resolvePublicCoverPath(article);
+    const html = renderArticleHtml(
+      article,
+      articlesMap,
+      BLOG_CATEGORIES,
+      BLOG_AUTHOR,
+      formatBlogDateBR,
+      coverPublicPath
+    );
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
   }
 

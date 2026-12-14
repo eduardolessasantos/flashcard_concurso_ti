@@ -937,10 +937,10 @@ function drawJavaScriptEventLoop(c, frame, total) {
   c.footerBar(st.footer, '#EFF6FF', '#BFDBFE', '#1E3A8A');
 }
 
-await renderGif('mensageria-exchanges', 80, 8, drawMensageria);
-await renderGif('blockchain-cadeia', 48, 5, drawBlockchain);
-await renderGif('html-css-bootstrap-grid', 72, 8, drawHtmlCssBootstrap);
-await renderGif('javascript-event-loop', 48, 5, drawJavaScriptEventLoop);
+await renderGif('mensageria-exchanges', 80, 4, drawMensageria);
+await renderGif('blockchain-cadeia', 48, 2.5, drawBlockchain);
+await renderGif('html-css-bootstrap-grid', 72, 3.33, drawHtmlCssBootstrap);
+await renderGif('javascript-event-loop', 48, 2.5, drawJavaScriptEventLoop);
 
 fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 console.log('All 4 educational GIFs generated successfully!');

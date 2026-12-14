@@ -684,7 +684,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     conclusionText:
       'Guarde a regra de ouro: colchete em chave ausente gera KeyError, else roda apenas sem exceção e finally executa sempre.',
-    relatedSlugs: ['list-vs-set-vs-map-java', 'gof-3-padroes-fgv', 'hash-vs-arvore-b-mais'],
+    relatedSlugs: ['python-django-framework-arquitetura-tipos-de-projetos', 'list-vs-set-vs-map-java', 'gof-3-padroes-fgv'],
     seo: {
       title: 'Python List, Dict e Try/Except: Macete para Concursos',
       description:
@@ -1524,8 +1524,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Fixou a regra de ouro? Sigilo usa a pública de quem RECEBE; assinatura usa a privada de quem ENVIA sobre o hash — e assinatura sozinha não dá confidencialidade.',
     relatedSlugs: [
       'iso-27002-2022-4-temas-93-controles',
-      '7-principios-da-lgpd',
       'modelo-osi-vs-tcp-ip-portas-protocolos',
+      'ipv4-ipv6-calculo-mascara-subredes-concursos',
     ],
     seo: {
       title: 'Criptografia Simétrica, Assimétrica e Assinatura Digital | Resumo',
@@ -1752,9 +1752,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     conclusionText:
       'Revisou as 7 camadas do OSI, as 4 do TCP/IP e a tabela de portas padrão? Agora pratique na Digitação e nos Flashcards para memorizar sem hesitar.',
     relatedSlugs: [
+      'ipv4-ipv6-calculo-mascara-subredes-concursos',
       'criptografia-simetrica-assimetrica-assinatura-digital',
-      'hash-vs-arvore-b-mais',
-      'nucleo-duro-ti-disciplinas-maior-peso',
+      'docker-compose-yml-containers-principais-comandos',
     ],
     seo: {
       title: 'Modelo OSI vs TCP/IP e Portas Essenciais para Concursos de TI',
@@ -2269,9 +2269,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     conclusionText:
       'Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.',
     relatedSlugs: [
-      'mensageria-tipos-de-exchange-filas',
-      'iso-27002-2022-4-temas-93-controles',
-      'cobit-2019-governanca-vs-gestao-edm',
+      'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+      'ipv4-ipv6-calculo-mascara-subredes-concursos',
+      'python-django-framework-arquitetura-tipos-de-projetos',
     ],
     seo: {
       title: 'Cloud Computing: IaaS, PaaS, SaaS, FaaS e CaaS para Concursos',
@@ -2455,8 +2455,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Revisou HTML5 semântico, Box Model, especificidade CSS, Flexbox vs Grid e o sistema de 12 colunas do Bootstrap? Agora fixe tudo praticando nos Flashcards e na Digitação de Código.',
     relatedSlugs: [
       'javascript-dinamizacao-sites-concursos-ti',
+      'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
       'gof-3-padroes-fgv',
-      'mensageria-tipos-de-exchange-filas',
     ],
     seo: {
       title: 'HTML5, CSS3 e Bootstrap para Concursos de TI: Guia de Estilização',
@@ -2627,9 +2627,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     conclusionText:
       'Fixou manipulação do DOM, Eventos, Fetch API, escopo let/const, closures e a ordem do Event Loop? Agora pratique completando códigos reais de JavaScript na Digitação e revise nos Flashcards!',
     relatedSlugs: [
+      'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
       'html5-css3-bootstrap-estilizacao-concursos',
-      'python-list-dict-try-except',
-      'mensageria-tipos-de-exchange-filas',
+      'python-django-framework-arquitetura-tipos-de-projetos',
     ],
     seo: {
       title: 'JavaScript para Concursos de TI: DOM, Fetch, ES6 e Event Loop',
@@ -2889,8 +2889,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Dominou o pom.xml, os escopos do Maven, a árvore de diretórios e o fluxo Controller → Service → Repository para Cliente, Pedido e Item? Agora fixe o tema nos Flashcards e na Digitação de Código!',
     relatedSlugs: [
       'java-annotations-crud-jpa-spring-concursos',
+      'python-django-framework-arquitetura-tipos-de-projetos',
       'list-vs-set-vs-map-java',
-      'gof-3-padroes-fgv',
     ],
     seo: {
       title: 'Estrutura de Projetos Java Maven: pom.xml, Pastas e Camadas',
@@ -3134,8 +3134,8 @@ public class PedidoService {
       'Fixou como @Entity, @ManyToOne, @OneToMany, cascade, orphanRemoval, @Valid e @Transactional impactam cada operação do CRUD? Agora consolide tudo nos Flashcards e na Digitação de Código!',
     relatedSlugs: [
       'java-estrutura-projeto-maven-pom-xml-camadas',
+      'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
       'propriedades-acid-niveis-isolamento-sql',
-      'list-vs-set-vs-map-java',
     ],
     seo: {
       title: 'Annotations em Java (JPA e Spring): Impactos no CRUD',
@@ -3399,7 +3399,7 @@ pedidos_recentes = Pedido.objects.select_related("cliente").filter(valor_total__
     conclusionText:
       'Entendeu a arquitetura MVT, a organização em Apps e a versatilidade do Django para criar portais, APIs REST, SaaS e plataformas de IA? Pratique Python na Digitação de Código e revise as pegadinhas nos Flashcards!',
     relatedSlugs: [
-      'python-try-except-else-finally',
+      'python-list-dict-try-except',
       'java-estrutura-projeto-maven-pom-xml-camadas',
       'docker-compose-yml-containers-principais-comandos',
     ],
@@ -4039,8 +4039,8 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
       'Entendeu a fundo o Control Plane, os Worker Nodes, os manifestos YAML e a auto-cura do Kubernetes? Consolide esse conhecimento nos Flashcards e revise também o artigo complementar sobre Docker!',
     relatedSlugs: [
       'docker-compose-yml-containers-principais-comandos',
+      'ipv4-ipv6-calculo-mascara-subredes-concursos',
       'cloud-computing-iaas-paas-saas-modelos-servico',
-      'mensageria-tipos-de-exchange-filas',
     ],
     seo: {
       title: 'Kubernetes (K8s): Arquitetura, YAML e Funcionamento Completo',

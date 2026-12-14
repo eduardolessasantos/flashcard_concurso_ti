@@ -389,7 +389,7 @@ function drawIpFrame(c, i) {
 }
 
 async function main() {
-  await renderGif('ipv4-ipv6-mascara-subredes', 48, 4, drawIpFrame);
+  await renderGif('ipv4-ipv6-mascara-subredes', 48, 2, drawIpFrame);
   fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 }
 

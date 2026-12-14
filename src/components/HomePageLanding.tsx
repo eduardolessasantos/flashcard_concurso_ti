@@ -244,14 +244,19 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 <span>Treinar Digitação de Código</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => onNavigateToBlog?.()}
+              <a
+                href="/blog/"
+                onClick={(e) => {
+                  if (onNavigateToBlog) {
+                    e.preventDefault();
+                    onNavigateToBlog();
+                  }
+                }}
                 className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-transparent hover:bg-slate-900/70 border border-slate-800 text-slate-200 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-amber-400" />
                 <span>Ler o Blog</span>
-              </button>
+              </a>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
@@ -568,23 +573,28 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                   Resumos autorais com tabelas comparativas, macetes e questões comentadas cobrindo editais, Banco de Dados, Segurança (LGPD e ISO 27002), Redes, Programação e Governança (ITIL 4 e COBIT 2019).
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigateToBlog?.()}
+              <a
+                href="/blog/"
+                onClick={(e) => {
+                  if (onNavigateToBlog) {
+                    e.preventDefault();
+                    onNavigateToBlog();
+                  }
+                }}
                 className="text-xs sm:text-sm font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Ver todos os {BLOG_ARTICLES.length} artigos</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
+                'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
                 'ipv4-ipv6-calculo-mascara-subredes-concursos',
                 'python-django-framework-arquitetura-tipos-de-projetos',
                 'docker-compose-yml-containers-principais-comandos',
                 'kubernetes-k8s-arquitetura-configuracao-funcionamento',
-                'java-estrutura-projeto-maven-pom-xml-camadas',
                 'java-annotations-crud-jpa-spring-concursos',
               ]
                 .map((slug) => BLOG_ARTICLES.find((a) => a.slug === slug))

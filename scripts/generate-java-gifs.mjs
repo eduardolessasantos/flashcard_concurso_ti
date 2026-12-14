@@ -570,8 +570,8 @@ function drawJavaAnnotationsCrud(c, frame, total) {
   c.footerBar(st.footer, st.soft, st.accent, '#0F172A');
 }
 
-await renderGif('java-estrutura-maven-camadas', 64, 5, drawJavaMavenStructure);
-await renderGif('java-annotations-crud-impacto', 48, 4, drawJavaAnnotationsCrud);
+await renderGif('java-estrutura-maven-camadas', 64, 2.5, drawJavaMavenStructure);
+await renderGif('java-annotations-crud-impacto', 48, 2, drawJavaAnnotationsCrud);
 
 fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 console.log('Java educational diagram GIFs generated successfully!');

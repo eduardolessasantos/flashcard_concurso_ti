@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Terminal,
   Sparkles,
@@ -14,6 +14,8 @@ import {
   TrendingUp,
   ExternalLink,
   Play,
+  Search,
+  X,
 } from 'lucide-react';
 import { Topico, Banca } from '../types';
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from '../data/blogArticlesData';
@@ -84,6 +86,32 @@ const SAMPLE_PREVIEW_CARDS: InteractivePreviewCard[] = [
   },
 ];
 
+const TOP_EXAM_ARTICLES = [
+  {
+    title: 'Blockchain para Concursos TI: Conceitos e Aplicações',
+    slug: 'blockchain-concursos-ti-conceitos-aplicacoes',
+  },
+  {
+    title: 'Cloud Computing IaaS PaaS SaaS: Modelos de Serviço',
+    slug: 'cloud-computing-iaas-paas-saas-modelos-servico',
+  },
+  {
+    title: 'List vs Set vs Map Java',
+    slug: 'list-vs-set-vs-map-java',
+  },
+  {
+    title: 'HTML5 CSS3 Bootstrap Estilização',
+    slug: 'html5-css3-bootstrap-estilizacao-concursos',
+  },
+] as const;
+
+const normalizeSearchText = (value: string) =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
 export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   onStartStudy,
   onNavigateToCarreira,
@@ -95,6 +123,15 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   const [selectedSampleIndex, setSelectedSampleIndex] = useState(0);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
   const [userAnswer, setUserAnswer] = useState<'CERTO' | 'ERRADO' | null>(null);
+  const [blogSearchQuery, setBlogSearchQuery] = useState('');
+
+  const filteredBlogArticles = useMemo(() => {
+    const query = normalizeSearchText(blogSearchQuery);
+    if (!query) return [];
+    return BLOG_ARTICLES.filter((article) =>
+      normalizeSearchText(article.title).includes(query)
+    );
+  }, [blogSearchQuery]);
 
   const currentSample = SAMPLE_PREVIEW_CARDS[selectedSampleIndex];
 
@@ -153,7 +190,143 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   ];
 
   return (
-    <div className="bg-slate-950 text-slate-200 font-sans antialiased">
+    <div className="bg-slate-950 text-slate-200 font-sans antialiased overflow-x-clip">
+      {/* ================= HERO SIMPLES + BUSCA + ARTIGOS QUE MAIS CAEM ================= */}
+      <section
+        aria-labelledby="home-start-heading"
+        className="border-b border-slate-800/80 bg-slate-950 pt-7 pb-10 sm:pt-10 sm:pb-12"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="max-w-2xl mx-auto text-center space-y-4">
+            <h1
+              id="home-start-heading"
+              className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight text-balance"
+            >
+              Estudando pra concurso de TI? Começa por aqui 👇
+            </h1>
+            <p className="text-base text-slate-300 leading-relaxed">
+              Flashcards, artigos em 5 minutos e treino digitando código.
+            </p>
+
+            {/* Campo de busca de artigos do blog por título */}
+            <div className="pt-1 text-left">
+              <label htmlFor="home-blog-search" className="sr-only">
+                Buscar artigos do blog por título
+              </label>
+              <div className="relative">
+                <Search
+                  aria-hidden="true"
+                  className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                />
+                <input
+                  id="home-blog-search"
+                  type="search"
+                  value={blogSearchQuery}
+                  onChange={(e) => setBlogSearchQuery(e.target.value)}
+                  placeholder="Buscar artigo por título (ex.: Java, Cloud, LGPD...)"
+                  className="w-full min-h-[48px] pl-10 pr-12 py-3 rounded-xl bg-slate-900 border border-slate-700/90 text-base text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                />
+                {blogSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setBlogSearchQuery('')}
+                    aria-label="Limpar busca"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {blogSearchQuery.trim() !== '' && (
+                <div className="mt-2.5 rounded-xl bg-slate-900/95 border border-slate-800 overflow-hidden shadow-xl">
+                  {filteredBlogArticles.length > 0 ? (
+                    <ul className="divide-y divide-slate-800/80 max-h-72 overflow-y-auto">
+                      {filteredBlogArticles.map((article) => {
+                        const cat = BLOG_CATEGORIES[article.category];
+                        return (
+                          <li key={article.slug}>
+                            <a
+                              href={`/blog/${article.slug}`}
+                              onClick={(e) => {
+                                if (onSelectBlogArticle) {
+                                  e.preventDefault();
+                                  onSelectBlogArticle(article.slug);
+                                }
+                              }}
+                              className="min-h-[48px] flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-800/70 transition-colors"
+                            >
+                              <div className="min-w-0">
+                                <p className="text-base sm:text-sm font-semibold text-white truncate">
+                                  {article.title}
+                                </p>
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                  {cat.label} · {article.readingTime}
+                                </p>
+                              </div>
+                              <ArrowRight className="w-4 h-4 text-indigo-400 shrink-0" />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="px-4 py-3.5 text-base sm:text-sm text-slate-400">
+                      Nenhum artigo encontrado com &ldquo;{blogSearchQuery.trim()}&rdquo;. Tente outro termo como Java, Cloud, Python ou SQL.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Seção: Artigos que mais caem em prova */}
+          <div className="space-y-4">
+            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+              Artigos que mais caem em prova
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              {TOP_EXAM_ARTICLES.map((item) => {
+                const matchedArticle = BLOG_ARTICLES.find((a) => a.slug === item.slug);
+                const cat = matchedArticle ? BLOG_CATEGORIES[matchedArticle.category] : null;
+                return (
+                  <article
+                    key={item.slug}
+                    className="bg-slate-900/90 border border-slate-800 hover:border-indigo-500/40 rounded-2xl p-4 sm:p-5 transition-colors flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2">
+                      {cat && (
+                        <p className="text-xs font-semibold text-indigo-300">
+                          {cat.label}
+                        </p>
+                      )}
+                      <h3 className="text-base font-bold text-white leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <a
+                      href={`/blog/${item.slug}`}
+                      onClick={(e) => {
+                        if (onSelectBlogArticle) {
+                          e.preventDefault();
+                          onSelectBlogArticle(item.slug);
+                        }
+                      }}
+                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    >
+                      <span>Ler em 5 min</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ================= FAIXAS CONTÍNUAS: BANCAS, ÓRGÃOS E TECNOLOGIAS ================= */}
       <HeroMarqueeRibbons />
 
@@ -183,6 +356,8 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                     <img
                       src="/assets/aistudio/IMG_20261206_212640_055_7c060f16.jpg"
                       alt="Escudo oficial Flash Concurso TI"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top scale-[1.28] translate-y-[7%] select-none"
                     />
                     {/* Reflexo vítreo superior sutil */}
@@ -200,13 +375,13 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               </div>
 
               <div className="text-center sm:text-left space-y-1.5">
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-white tracking-tight leading-none">
+                <p className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-white tracking-tight leading-none">
                   Flash Concurso{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400">
                     TI
                   </span>
-                </h1>
-                <p className="text-xs sm:text-sm font-semibold text-sky-300/90 tracking-wide">
+                </p>
+                <p className="text-sm font-semibold text-sky-300/90 tracking-wide">
                   Plataforma gratuita de revisão ativa para concursos públicos de TI
                 </p>
               </div>
@@ -219,7 +394,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               </span>
             </h2>
 
-            <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
               Estude 20 minutos por dia com repetição espaçada, treino de digitação de código e artigos curtos feitos para fixar o que FGV, Cebraspe e Cesgranrio mais cobram.
             </p>
 
@@ -296,7 +471,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       key={card.id}
                       type="button"
                       onClick={() => handleSelectSample(idx)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         selectedSampleIndex === idx
                           ? 'bg-indigo-600 text-white'
                           : 'text-slate-400 hover:text-slate-200'
@@ -320,7 +495,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 </div>
 
                 <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-                  <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
+                  <p className="text-base text-slate-100 leading-relaxed">
                     {currentSample.pergunta}
                   </p>
                 </div>
@@ -341,7 +516,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                           <XCircle className="w-5 h-5 text-rose-400" />
                         )}
                       </div>
-                      <div className="space-y-1 text-xs sm:text-sm">
+                      <div className="space-y-1 text-base sm:text-sm">
                         <div className="font-bold">
                           Gabarito: {currentSample.resposta}
                           {userAnswer && (
@@ -356,7 +531,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3 bg-indigo-950/30 border border-indigo-500/20 rounded-xl flex items-center gap-2 text-xs text-indigo-200">
+                    <div className="p-3 bg-indigo-950/30 border border-indigo-500/20 rounded-xl flex items-center gap-2 text-sm text-indigo-200">
                       <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
                       <span>
                         <strong>Macete:</strong> {currentSample.dica}
@@ -367,7 +542,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsCardFlipped(false)}
-                        className="text-xs text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
+                        className="min-h-[44px] px-3 inline-flex items-center justify-center text-sm text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
                       >
                         Ocultar gabarito
                       </button>
@@ -375,7 +550,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartStudy(currentSample.topico)}
-                        className="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <span>Praticar este tópico</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -388,17 +563,17 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAnswerSample('CERTO')}
-                        className="flex-1 sm:flex-none min-h-[42px] px-5 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 sm:flex-none min-h-[44px] px-4 sm:px-5 py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>Julgar CERTO</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleAnswerSample('ERRADO')}
-                        className="flex-1 sm:flex-none min-h-[42px] px-5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 sm:flex-none min-h-[44px] px-4 sm:px-5 py-2.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <XCircle className="w-4 h-4 text-rose-400" />
+                        <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                         <span>Julgar ERRADO</span>
                       </button>
                     </div>
@@ -406,7 +581,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsCardFlipped(true)}
-                      className="text-xs text-slate-400 hover:text-slate-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[44px] px-3 text-sm text-slate-400 hover:text-slate-200 transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <span>Ver gabarito</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -441,11 +616,11 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 Veja na prática como funciona o Flash Concurso TI
               </h2>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-base text-slate-300 leading-relaxed">
                 Preparamos um tour rápido explicando como combinar os flashcards com repetição espaçada, o treino de digitação de código, o blog técnico e os cadernos teóricos na sua rotina diária de estudos.
               </p>
 
-              <ul className="space-y-2.5 text-sm text-slate-300 pt-1">
+              <ul className="space-y-2.5 text-base text-slate-300 pt-1">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
                   <span>Fluxo de revisão ativa focado em FGV, Cebraspe e Cesgranrio</span>
@@ -522,7 +697,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-balance">
               Tudo o que você precisa para revisar TI em um só lugar
             </h2>
-            <p className="text-sm sm:text-base text-slate-400">
+            <p className="text-base text-slate-400">
               Escolha o modo de estudo ideal para o seu momento — da revisão rápida de 5 minutos ao treino prático de código.
             </p>
           </div>
@@ -542,7 +717,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-lg font-bold text-white">{feat.title}</h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
+                    <p className="text-base text-slate-400 leading-relaxed">
                       {feat.description}
                     </p>
                   </div>
@@ -551,7 +726,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                     <button
                       type="button"
                       onClick={feat.onClick}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer"
+                      className="min-h-[44px] py-2 inline-flex items-center gap-1.5 text-base sm:text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer"
                     >
                       <span>{feat.actionLabel}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -569,7 +744,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                   Artigos recentes do Blog de TI para Concursos
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+                <p className="text-base sm:text-sm text-slate-400 max-w-2xl">
                   Resumos autorais com tabelas comparativas, macetes e questões comentadas cobrindo editais, Banco de Dados, Segurança (LGPD e ISO 27002), Redes, Programação e Governança (ITIL 4 e COBIT 2019).
                 </p>
               </div>
@@ -581,7 +756,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                     onNavigateToBlog();
                   }
                 }}
-                className="text-xs sm:text-sm font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[44px] py-2 text-sm font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Ver todos os {BLOG_ARTICLES.length} artigos</span>
                 <ArrowRight className="w-4 h-4" />
@@ -641,10 +816,10 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
             <h2 className="text-lg sm:text-xl font-extrabold text-white">
               Por que combinar leitura rápida, recordação ativa e prática de código funciona?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-base text-slate-300 leading-relaxed">
               Nos concursos públicos de Tecnologia da Informação (como TRFs, TREs, TCU, CGU, Receita Federal, Banco do Brasil, Caixa, Serpro e Dataprev), o maior desafio não é encontrar material — é reter centenas de conceitos de Engenharia de Software, Banco de Dados, Redes, Segurança da Informação, LGPD, ITIL 4 e COBIT 2019 até o dia da prova.
             </p>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <p className="text-base text-slate-400 leading-relaxed">
               No <strong>Flash Concurso TI</strong>, você aprende o conceito central nos artigos e cadernos teóricos, testa a memória imediatamente com flashcards de repetição espaçada (SRS) e fixa a sintaxe de SQL, Python, Java e JavaScript na digitação guiada. Todo o acervo é produzido de forma independente e atualizado continuamente para acompanhar o perfil de cobrança das bancas FGV, Cebraspe, FCC e Cesgranrio.
             </p>
           </div>
@@ -656,10 +831,10 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-base font-bold text-white">
                   Quer conhecer os cargos e salários da carreira pública de TI?
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400">
+                <p className="text-base sm:text-sm text-slate-400">
                   Confira o guia resumido de tribunais, fisco, controle e empresas públicas.
                 </p>
               </div>
@@ -668,7 +843,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
             <button
               type="button"
               onClick={onNavigateToCarreira}
-              className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Ver Guia de Carreira →
             </button>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cloud Computing: IaaS, PaaS, SaaS, FaaS e CaaS para Concursos | Blog Flash Concurso TI</title>
-  <meta name="description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+  <title>Cloud Computing para Concurso TI: IaaS, PaaS, SaaS e FaaS</title>
+  <meta name="description" content="Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete." />
   <meta name="keywords" content="cloud computing concursos ti, iaas paas saas diferencas vantagens, faas serverless caas dbaas concurso, modelo responsabilidade compartilhada nuvem, computacao em nuvem nist fgv cebraspe" />
   <meta name="author" content="Eduardo Lessa" />
   <meta name="robots" content="index, follow" />
@@ -19,8 +19,8 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática" />
-  <meta property="og:description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+  <meta property="og:title" content="Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática" />
+  <meta property="og:description" content="Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete." />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/" />
   <meta property="og:image" content="https://flashconcursoti.com.br/assets/blog-covers/cloud-computing-iaas-paas-saas-modelos-servico.jpg" />
   <meta property="og:image:alt" content="Ilustração flat design de nuvem conectada a três camadas de arquitetura representando IaaS, PaaS e SaaS" />
@@ -30,8 +30,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática" />
-  <meta name="twitter:description" content="Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada." />
+  <meta name="twitter:title" content="Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática" />
+  <meta name="twitter:description" content="Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/assets/blog-covers/cloud-computing-iaas-paas-saas-modelos-servico.jpg" />
 
   <!-- Google Fonts -->
@@ -71,8 +71,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática",
-  "description": "Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada.",
+  "headline": "Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática",
+  "description": "Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete.",
   "image": [
     "https://flashconcursoti.com.br/assets/blog-covers/cloud-computing-iaas-paas-saas-modelos-servico.jpg"
   ],
@@ -127,7 +127,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática",
+      "name": "Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática",
       "item": "https://flashconcursoti.com.br/blog/cloud-computing-iaas-paas-saas-modelos-servico/"
     }
   ]
@@ -157,13 +157,22 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+      font-size: 16px;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.72;
-      font-size: 16px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    article, h1, h2, p, li {
+      overflow-wrap: break-word;
     }
 
     .topbar {
@@ -177,7 +186,7 @@
     .topbar-inner {
       max-width: 820px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -187,11 +196,12 @@
     .back-link {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
       gap: 6px;
       color: var(--heading-blue);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     .back-link:hover {
@@ -199,7 +209,10 @@
     }
 
     .brand-tag {
-      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
       text-decoration: none;
@@ -207,8 +220,9 @@
 
     .article-wrapper {
       max-width: 820px;
+      width: 100%;
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 28px 16px 64px;
     }
 
     .article-meta {
@@ -305,7 +319,7 @@
     }
 
     .detail-list li {
-      font-size: 0.99rem;
+      font-size: 1rem;
       color: var(--text-main);
       line-height: 1.65;
     }
@@ -487,7 +501,7 @@
     }
 
     .question-statement {
-      font-size: 0.99rem;
+      font-size: 1rem;
       font-weight: 500;
       color: #0f172a;
       margin-bottom: 20px;
@@ -543,19 +557,58 @@
       font-weight: 600;
       color: #0f172a;
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .option-comment {
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text-muted);
       margin: 0 0 0 38px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .option-card.is-correct .option-comment {
       color: #14532d;
       font-weight: 500;
+    }
+
+    .mid-article-mobile-cta {
+      margin: 26px 0;
+      padding: 16px;
+      border-radius: var(--radius-box);
+      background: var(--cta-bg);
+      border: 1.5px solid var(--cta-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mid-article-mobile-cta p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.4;
+    }
+
+    .mid-article-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .mid-article-cta-btn:hover {
+      background: var(--cta-btn-hover);
     }
 
     .cta-green-box {
@@ -577,7 +630,7 @@
       color: #166534;
       max-width: 580px;
       margin: 0 auto 20px;
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
     .cta-actions {
@@ -611,7 +664,12 @@
     }
 
     .cta-secondary-link {
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #15803d;
       text-decoration: underline;
@@ -667,10 +725,10 @@
     }
 
     .author-bio {
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text-muted);
       margin-bottom: 0;
-      line-height: 1.58;
+      line-height: 1.6;
     }
 
     .related-section {
@@ -737,6 +795,9 @@
     }
 
     .article-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--heading-blue);
       font-weight: 600;
       text-decoration: none;
@@ -763,6 +824,83 @@
       object-fit: cover;
     }
 
+    .share-box {
+      margin-top: 28px;
+      padding: 22px 20px;
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .share-box-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      margin-bottom: 16px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: #4f46e5;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .share-btn:hover {
+      background: #6366f1;
+    }
+
+    @media (max-width: 639px) {
+      .share-btn {
+        width: 100%;
+      }
+      .doubt-box,
+      .question-box,
+      .cta-green-box {
+        padding: 18px 16px;
+      }
+      .option-comment {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+      .author-card {
+        flex-direction: column;
+        padding: 18px 16px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .mid-article-mobile-cta {
+        display: none;
+      }
+      .article-wrapper {
+        padding: 36px 20px 72px;
+      }
+    }
+
     @media (min-width: 680px) {
       .related-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -786,7 +924,7 @@
           <span class="meta-badge meta-time">7 min de leitura</span>
           <span class="meta-badge meta-level-basico">Básico</span>
         </div>
-        <h1>Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática</h1>
+        <h1>Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática</h1>
         <div class="author-byline">
           <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
           <span class="author-sep" aria-hidden="true">·</span>
@@ -805,8 +943,8 @@
 
       <section class="doubt-box" aria-labelledby="intro-artigo">
         <h2 id="intro-artigo">Por que modelos de serviço em Cloud Computing caem em quase toda prova de TI</h2>
-        <p>A computação em nuvem (definida no padrão clássico NIST SP 800-145) transformou a forma como órgãos públicos e empresas contratam tecnologia: saiu o modelo pesado de compra antecipada de servidores físicos (CAPEX) e entrou o modelo sob demanda pago conforme o uso (OPEX), sustentado pelas cinco características essenciais do NIST — autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos (pooling), elasticidade rápida e serviço medido.</p>
-        <p>Em provas da FGV, Cebraspe, FCC e Cesgranrio, a questão mais frequente apresenta necessidades reais de uma organização (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo de serviço — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega, além de cobrar quem responde pela segurança em cada camada.</p>
+        <p>Modelos de serviço em Cloud Computing (padrão NIST SP 800-145) estão entre os assuntos mais cobrados em provas de concurso TI como DATAPREV, TJ-RJ e bancas como FGV, Cebraspe, FCC e Cesgranrio — sempre testando a troca de CAPEX por OPEX e a pegadinha da Responsabilidade Compartilhada. Para nunca mais errar na hora da prova, fixe este macete visual: IaaS = você gerencia o SO, PaaS = só código e dados, SaaS = você só usa e FaaS = paga por evento — lembrando que dados e controle de acesso são SEMPRE responsabilidade da organização.</p>
+        <p>Na prática, além das cinco características essenciais do NIST (autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço medido), a questão mais frequente apresenta cenários reais (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega.</p>
       </section>
 
       <section aria-labelledby="secao-1">
@@ -835,6 +973,11 @@
         <p>Não confunda modelos de SERVIÇO (IaaS, PaaS, SaaS) com modelos de IMPLANTAÇÃO (Pública, Privada, Híbrida e Comunitária). A Nuvem Pública maximiza economia de escala; a Privada oferece isolamento dedicado para exigências regulatórias rígidas; a Híbrida combina ambiente local/privado com nuvem pública (ex.: manter dados sensíveis internos e absorver picos na nuvem pública — cloud bursting); e a Comunitária atende organizações com interesses e normas comuns (como consórcios públicos). Já a estratégia Multicloud usa dois ou mais provedores distintos para elevar resiliência e reduzir dependência tecnológica (vendor lock-in).</p>
         <p>A pegadinha número um das bancas está no Modelo de Responsabilidade Compartilhada: o provedor cuida da segurança DA nuvem (hardware físico, rede física, data center), enquanto a organização contratante cuida da segurança NA nuvem. Mesmo no SaaS — modelo mais gerenciado — a governança, a classificação dos dados, o controle de acesso (IAM/MFA) e a conformidade com a LGPD NUNCA deixam de ser responsabilidade da organização.</p>
       </section>
+
+      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
+        <p>Fixe este conteúdo na prática sem autocomplete</p>
+        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      </aside>
 
       <section aria-labelledby="tabela-comparativa">
         <h2 id="tabela-comparativa">Comparativo prático: modelos de serviço em Cloud Computing e suas vantagens</h2>
@@ -985,6 +1128,46 @@
           </a>
         </div>
       </section>
+
+      <section class="share-box" aria-label="Compartilhar artigo">
+        <p class="share-box-title">Gostou? Manda pra quem está estudando com você</p>
+        <div class="share-actions">
+          <a
+            id="share-whatsapp-btn"
+            href="https://wa.me/?text=Cloud%20Computing%20no%20Concurso%20TI%3A%20IaaS%2C%20PaaS%2C%20SaaS%20e%20FaaS%20na%20Pr%C3%A1tica%20https%3A%2F%2Fflashconcursoti.com.br%2Fblog%2Fcloud-computing-iaas-paas-saas-modelos-servico%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+          >
+            📤 Compartilhar no WhatsApp
+          </a>
+          <button type="button" id="share-copy-btn" class="share-btn">
+            🔗 Copiar link
+          </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="proximo-passo">
+        <h2 id="proximo-passo">Próximo passo</h2>
+        <div class="related-grid">
+          <a href="/blog/blockchain-concursos-ti-conceitos-aplicacoes/" class="mini-card">
+            <span class="mini-cat" style="color:#2563EB;">LGPD &amp; Segurança</span>
+            <span class="mini-title">Blockchain para Concurso TI: Conceitos, Consenso e Aplicações</span>
+            <p class="mini-macete">Macete: Imutável via Hash do bloco anterior + Consenso distribuído</p>
+          </a>
+
+          <a href="/blog/list-vs-set-vs-map-java/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">List vs Set vs Map em Java: Tabela Visual e Macete para Concurso TI</span>
+            <p class="mini-macete">Macete: Não pode repetir = Set</p>
+          </a>
+
+          <a href="/blog/mensageria-tipos-de-exchange-filas/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Mensageria e Tipos de Exchange no Concurso TI: Direct, Fanout, Topic e Headers</span>
+            <p class="mini-macete">Macete: Direct = exata / Fanout = broadcast / Topic = curingas (* e #)</p>
+          </a>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -1000,5 +1183,43 @@
       <a href="/contato/">Contato</a>
     </p>
   </footer>
+
+  <script>
+    (function () {
+      var waBtn = document.getElementById('share-whatsapp-btn');
+      var copyBtn = document.getElementById('share-copy-btn');
+      var articleTitle = "Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática";
+      var currentUrl = window.location.href;
+      if (waBtn) {
+        waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(articleTitle + ' ' + currentUrl);
+      }
+      if (copyBtn) {
+        var timer = null;
+        copyBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          var done = function () {
+            copyBtn.textContent = 'Link copiado!';
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyBtn.textContent = '🔗 Copiar link';
+            }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {});
+          } else {
+            var tmp = document.createElement('textarea');
+            tmp.value = url;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(tmp);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

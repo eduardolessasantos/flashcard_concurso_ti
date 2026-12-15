@@ -427,7 +427,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: 'code',
     readingTime: '5 min de leitura',
     level: 'Básico',
-    title: 'List vs Set vs Map em Java',
+    title: 'List vs Set vs Map em Java: Tabela Visual e Macete para Concurso TI',
     cardMacete: 'Não pode repetir = Set',
     articleMacete: 'Aceita repetição com índice = List / Não pode repetir = Set / Chave → Valor = Map',
     image: imgJavaCollections,
@@ -435,7 +435,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Ilustração flat design comparando List, Set e Map na biblioteca de coleções do Java',
     introHeading: 'A dúvida da prova',
     introParagraphs: [
-      'A Java Collections Framework aparece em praticamente toda prova de desenvolvimento Java. As bancas testam três pegadinhas previsíveis: qual interface proíbe duplicatas, qual garante ordenação automática e se a interface Map herda de Collection (spoiler: NÃO herda!).',
+      'A Java Collections Framework aparece em quase toda prova de desenvolvimento de concurso TI, incluindo editais de tribunais como o TJ-RJ (estilo FGV) e estatais como a DATAPREV. As bancas cobram sempre três pegadinhas previsíveis: qual interface barra duplicatas, qual mantém ordenação automática e se Map herda de Collection (spoiler: NÃO herda!). Para resolver em segundos, grave o macete visual: aceita repetição com índice = List, não pode repetir = Set e chave → valor = Map.',
     ],
     tableTitle: 'Comparativo: List vs Set vs Map em Java',
     tableHeaders: ['Interface', 'Como funciona', 'Quando usar', 'Exemplo de questão'],
@@ -496,9 +496,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Memorize o trio: List aceita repetição por índice, Set barra duplicatas e Map guarda pares chave-valor fora da hierarquia de Collection.',
     relatedSlugs: ['python-list-dict-try-except', 'gof-3-padroes-fgv', 'hash-vs-arvore-b-mais'],
     seo: {
-      title: 'List vs Set vs Map em Java: Resumo para Concursos',
+      title: 'List vs Set vs Map em Java para Concurso TI (Com Macete)',
       description:
-        'Entenda List, Set e Map na Java Collections Framework com tabela comparativa, macete de prova e questão comentada estilo FGV.',
+        'Compare List, Set e Map em Java para concurso TI e TJ-RJ (FGV): tabela visual, a pegadinha do Map fora de Collection, macete e questão comentada.',
       keywords: [
         'list vs set vs map java',
         'java collections concurso',
@@ -1776,7 +1776,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     level: 'Intermediário',
     publishedAt: '2026-12-05',
     updatedAt: '2026-12-05',
-    title: 'Mensageria e Tipos de Exchange: Direct, Fanout, Topic e Headers',
+    title: 'Mensageria e Tipos de Exchange no Concurso TI: Direct, Fanout, Topic e Headers',
     cardMacete: 'Direct = exata / Fanout = broadcast / Topic = curingas (* e #)',
     articleMacete:
       'Direct = chave exata · Fanout = todas as filas (broadcast) · Topic = * (1 palavra) e # (0 ou mais) · Headers = cabeçalho (all/any)',
@@ -1785,8 +1785,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Ilustração flat design de hub broker de mensageria roteando envelopes para múltiplas filas de processamento assíncrono',
     introHeading: 'Por que mensageria e Exchanges caem tanto em provas de TI',
     introParagraphs: [
-      'Com a consolidação da arquitetura de microsserviços e sistemas orientados a eventos em órgãos públicos, bancos e empresas estatais (como Serpro, Dataprev, Banco do Brasil, Caixa e tribunais), mensageria assíncrona virou assunto recorrente em provas da FGV, Cebraspe e Cesgranrio. Em vez de fazer um serviço chamar outro diretamente via HTTP síncrono e derrubar tudo se houver lentidão, o produtor publica uma mensagem em um broker (como RabbitMQ ou Apache Kafka) e segue seu fluxo com baixo acoplamento e tolerância a picos de tráfego.',
-      'A primeira pegadinha clássica sobre o protocolo AMQP (base do RabbitMQ) é justamente o papel do Exchange: o produtor NUNCA envia mensagens diretamente para uma fila. Ele envia a mensagem para um Exchange, que consulta suas regras de vinculação (bindings) para decidir para qual fila — ou para quantas filas — aquela mensagem será roteada.',
+      'Com microsserviços e arquitetura orientada a eventos dominando editais de concurso TI — de estatais como DATAPREV e Serpro a tribunais como o TJ-RJ —, mensageria assíncrona (AMQP/RabbitMQ) virou figurinha carimbada na FGV, Cebraspe e Cesgranrio. A primeira pegadinha clássica é lembrar que o produtor NUNCA envia direto para a fila, e sim para um Exchange; para acertar qualquer questão, fixe o macete visual do GIF abaixo: Direct = chave exata, Fanout = todas as filas (broadcast), Topic = curingas (* para 1 palavra e # para 0 ou mais) e Headers = cabeçalho (all/any).',
+      'No protocolo AMQP (base do RabbitMQ), o Exchange consulta suas regras de vinculação (bindings) para decidir para qual fila — ou para quantas filas — aquela mensagem será roteada, garantindo baixo acoplamento e tolerância a picos de tráfego em comparação com chamadas HTTP síncronas.',
     ],
     sections: [
       {
@@ -1926,9 +1926,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'propriedades-acid-niveis-isolamento-sql',
     ],
     seo: {
-      title: 'Mensageria e Tipos de Exchange (Direct, Fanout, Topic, Headers)',
+      title: 'Mensageria no Concurso TI: Direct, Fanout, Topic e Headers',
       description:
-        'Domine mensageria AMQP/RabbitMQ para concursos de TI: Direct, Fanout, Topic (* e #), Headers, DLX, Pub/Sub e questão comentada estilo FGV.',
+        'Domine mensageria AMQP/RabbitMQ para concurso TI (DATAPREV e TJ-RJ): Direct, Fanout, Topic (* e #), Headers e DLQ com GIF visual, tabela e macete.',
       keywords: [
         'mensageria concursos ti',
         'tipos de exchange rabbitmq amqp',
@@ -1945,7 +1945,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     level: 'Intermediário',
     publishedAt: '2026-12-05',
     updatedAt: '2026-12-05',
-    title: 'Blockchain nos concursos de TI: conceitos, consenso e aplicações',
+    title: 'Blockchain para Concurso TI: Conceitos, Consenso e Aplicações',
     cardMacete: 'Imutável via Hash do bloco anterior + Consenso distribuído',
     articleMacete:
       'Hash do bloco anterior = imutabilidade · Merkle Tree = prova em O(log n) · Pública = sem permissão · Privada/Consórcio = permissionada · LGPD = dados off-chain + hash on-chain',
@@ -1963,8 +1963,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       height: 460,
     },
     introParagraphs: [
-      'Nos últimos anos, Blockchain deixou de ser um tópico restrito a finanças digitais e passou a figurar com peso em editais de bancos públicos (Banco do Brasil, Caixa, Banco Central), estatais de tecnologia (Serpro, Dataprev) e órgãos de controle (TCU, CGU e tribunais). Impulsionado por projetos reais como o Drex (Real Digital do Banco Central) e a Rede Blockchain Brasil (RBB), o tema hoje é cobrado de forma técnica e prática por FGV, Cebraspe e Cesgranrio.',
-      'As bancas raramente perguntam sobre cotação de moedas: o foco real está na arquitetura de livro-razão distribuído (DLT), nas propriedades criptográficas que garantem integridade e imutabilidade, nos algoritmos de consenso (PoW, PoS, PBFT), na diferença entre redes públicas, privadas e de consórcio, nos Smart Contracts (com Oráculos) e nos desafios de aplicação com a LGPD.',
+      'Se você estuda para concurso TI em editais como DATAPREV, Serpro, bancos públicos e tribunais, saiba que Blockchain deixou de ser tema de criptomoeda e virou questão técnica certa na FGV, Cebraspe e Cesgranrio. Em vez de decorar teoria longa, guarde o macete visual: Hash do bloco anterior garante imutabilidade (efeito avalanche) e o consenso distribuído (PoW, PoS ou PBFT) impede fraudes sem autoridade central — tudo explicado passo a passo no GIF animado abaixo, junto com Merkle Tree, Smart Contracts e LGPD.',
+      'As bancas raramente perguntam sobre cotação de moedas: o foco real está na arquitetura de livro-razão distribuído (DLT), nas propriedades criptográficas que garantem integridade e imutabilidade, nos algoritmos de consenso (PoW, PoS, PBFT), na diferença entre redes públicas, privadas e de consórcio, nos Smart Contracts (com Oráculos) e nos desafios de aplicação com a LGPD (incluindo projetos como o Drex e a Rede Blockchain Brasil).',
     ],
     sections: [
       {
@@ -2105,9 +2105,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'iso-27002-2022-4-temas-93-controles',
     ],
     seo: {
-      title: 'Blockchain nos Concursos de TI: Guia Completo, Consenso e Aplicações',
+      title: 'Blockchain para Concurso TI: Hash, Consenso e Aplicações',
       description:
-        'Tudo que cai sobre Blockchain em concursos de TI: hash, Merkle Tree, PoW vs PoS vs PBFT, Smart Contracts, Oráculos, Drex, RBB e LGPD com questão comentada.',
+        'Entenda Blockchain para concurso TI (DATAPREV, FGV e Cebraspe): Hash, Merkle Tree, PoW vs PoS, Smart Contracts e LGPD com GIF visual e macete.',
       keywords: [
         'blockchain concursos ti',
         'dlt merkle tree proof of work proof of stake',
@@ -2124,7 +2124,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     level: 'Básico',
     publishedAt: '2026-12-05',
     updatedAt: '2026-12-05',
-    title: 'Cloud Computing: IaaS, PaaS, SaaS e outros modelos na prática',
+    title: 'Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática',
     cardMacete: 'IaaS = infra / PaaS = código / SaaS = pronto / FaaS = evento',
     articleMacete:
       'IaaS = você gerencia o SO · PaaS = você cuida só do código e dados · SaaS = você só usa · FaaS = paga só quando a função roda (e dados/acessos são SEMPRE sua responsabilidade!)',
@@ -2133,8 +2133,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Ilustração flat design de nuvem conectada a três camadas de arquitetura representando IaaS, PaaS e SaaS',
     introHeading: 'Por que modelos de serviço em Cloud Computing caem em quase toda prova de TI',
     introParagraphs: [
-      'A computação em nuvem (definida no padrão clássico NIST SP 800-145) transformou a forma como órgãos públicos e empresas contratam tecnologia: saiu o modelo pesado de compra antecipada de servidores físicos (CAPEX) e entrou o modelo sob demanda pago conforme o uso (OPEX), sustentado pelas cinco características essenciais do NIST — autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos (pooling), elasticidade rápida e serviço medido.',
-      'Em provas da FGV, Cebraspe, FCC e Cesgranrio, a questão mais frequente apresenta necessidades reais de uma organização (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo de serviço — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega, além de cobrar quem responde pela segurança em cada camada.',
+      'Modelos de serviço em Cloud Computing (padrão NIST SP 800-145) estão entre os assuntos mais cobrados em provas de concurso TI como DATAPREV, TJ-RJ e bancas como FGV, Cebraspe, FCC e Cesgranrio — sempre testando a troca de CAPEX por OPEX e a pegadinha da Responsabilidade Compartilhada. Para nunca mais errar na hora da prova, fixe este macete visual: IaaS = você gerencia o SO, PaaS = só código e dados, SaaS = você só usa e FaaS = paga por evento — lembrando que dados e controle de acesso são SEMPRE responsabilidade da organização.',
+      'Na prática, além das cinco características essenciais do NIST (autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço medido), a questão mais frequente apresenta cenários reais (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega.',
     ],
     sections: [
       {
@@ -2274,9 +2274,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'python-django-framework-arquitetura-tipos-de-projetos',
     ],
     seo: {
-      title: 'Cloud Computing: IaaS, PaaS, SaaS, FaaS e CaaS para Concursos',
+      title: 'Cloud Computing para Concurso TI: IaaS, PaaS, SaaS e FaaS',
       description:
-        'Entenda IaaS, PaaS, SaaS, FaaS (Serverless), CaaS e DBaaS: uso, vantagens organizacionais, modelo de responsabilidade compartilhada e questão comentada.',
+        'Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete.',
       keywords: [
         'cloud computing concursos ti',
         'iaas paas saas diferencas vantagens',

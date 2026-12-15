@@ -246,12 +246,49 @@ ${paragraphs}${bullets}${codeBlock}
     })
     .join('\n\n');
 
+  const seoClusterSlugs = [
+    'blockchain-concursos-ti-conceitos-aplicacoes',
+    'cloud-computing-iaas-paas-saas-modelos-servico',
+    'list-vs-set-vs-map-java',
+    'mensageria-tipos-de-exchange-filas',
+  ];
+
+  const nextStepCardsHtml = seoClusterSlugs.includes(article.slug)
+    ? seoClusterSlugs
+        .filter((slug) => slug !== article.slug)
+        .map((slug) => allArticlesMap.get(slug))
+        .filter(Boolean)
+        .map((nextArticle) => {
+          const nextCat = categories[nextArticle.category];
+          return `          <a href="/blog/${escapeHtml(nextArticle.slug)}/" class="mini-card">
+            <span class="mini-cat" style="color:${escapeHtml(nextCat.color)};">${escapeHtml(nextCat.label)}</span>
+            <span class="mini-title">${escapeHtml(nextArticle.title)}</span>
+            <p class="mini-macete">Macete: ${escapeHtml(nextArticle.cardMacete)}</p>
+          </a>`;
+        })
+        .join('\n\n')
+    : '';
+
+  const nextStepSectionHtml = nextStepCardsHtml
+    ? `\n      <section class="related-section" aria-labelledby="proximo-passo">
+        <h2 id="proximo-passo">Próximo passo</h2>
+        <div class="related-grid">
+${nextStepCardsHtml}
+        </div>
+      </section>`
+    : '';
+
+  const pageTitle =
+    article.seo.title.length <= 45
+      ? `${article.seo.title} | Flash Concurso TI`
+      : article.seo.title;
+
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(article.seo.title)} | Blog Flash Concurso TI</title>
+  <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(article.seo.description)}" />
   <meta name="keywords" content="${escapeHtml(article.seo.keywords.join(', '))}" />
   <meta name="author" content="${escapeHtml(author.name)}" />
@@ -347,13 +384,22 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       padding: 0;
     }
 
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+      font-size: 16px;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.72;
-      font-size: 16px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    article, h1, h2, p, li {
+      overflow-wrap: break-word;
     }
 
     .topbar {
@@ -367,7 +413,7 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     .topbar-inner {
       max-width: 820px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -377,11 +423,12 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     .back-link {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
       gap: 6px;
       color: var(--heading-blue);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     .back-link:hover {
@@ -389,7 +436,10 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .brand-tag {
-      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
       text-decoration: none;
@@ -397,8 +447,9 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
 
     .article-wrapper {
       max-width: 820px;
+      width: 100%;
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 28px 16px 64px;
     }
 
     .article-meta {
@@ -495,7 +546,7 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .detail-list li {
-      font-size: 0.99rem;
+      font-size: 1rem;
       color: var(--text-main);
       line-height: 1.65;
     }
@@ -677,7 +728,7 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .question-statement {
-      font-size: 0.99rem;
+      font-size: 1rem;
       font-weight: 500;
       color: #0f172a;
       margin-bottom: 20px;
@@ -733,19 +784,58 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       font-weight: 600;
       color: #0f172a;
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .option-comment {
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text-muted);
       margin: 0 0 0 38px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .option-card.is-correct .option-comment {
       color: #14532d;
       font-weight: 500;
+    }
+
+    .mid-article-mobile-cta {
+      margin: 26px 0;
+      padding: 16px;
+      border-radius: var(--radius-box);
+      background: var(--cta-bg);
+      border: 1.5px solid var(--cta-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mid-article-mobile-cta p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.4;
+    }
+
+    .mid-article-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--cta-btn);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .mid-article-cta-btn:hover {
+      background: var(--cta-btn-hover);
     }
 
     .cta-green-box {
@@ -767,7 +857,7 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       color: #166534;
       max-width: 580px;
       margin: 0 auto 20px;
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
     .cta-actions {
@@ -801,7 +891,12 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .cta-secondary-link {
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #15803d;
       text-decoration: underline;
@@ -857,10 +952,10 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .author-bio {
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text-muted);
       margin-bottom: 0;
-      line-height: 1.58;
+      line-height: 1.6;
     }
 
     .related-section {
@@ -927,6 +1022,9 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     }
 
     .article-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--heading-blue);
       font-weight: 600;
       text-decoration: none;
@@ -951,6 +1049,83 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       height: auto;
       aspect-ratio: 16 / 9;
       object-fit: cover;
+    }
+
+    .share-box {
+      margin-top: 28px;
+      padding: 22px 20px;
+      border-radius: var(--radius-box);
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .share-box-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--heading-blue);
+      margin-bottom: 16px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background: #4f46e5;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .share-btn:hover {
+      background: #6366f1;
+    }
+
+    @media (max-width: 639px) {
+      .share-btn {
+        width: 100%;
+      }
+      .doubt-box,
+      .question-box,
+      .cta-green-box {
+        padding: 18px 16px;
+      }
+      .option-comment {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+      .author-card {
+        flex-direction: column;
+        padding: 18px 16px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .mid-article-mobile-cta {
+        display: none;
+      }
+      .article-wrapper {
+        padding: 36px 20px 72px;
+      }
     }
 
     @media (min-width: 680px) {
@@ -996,6 +1171,11 @@ ${introParagraphsHtml}
 ${explanationHtml}
 ${sectionsHtml}
 ${animatedGifHtml}
+      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
+        <p>Fixe este conteúdo na prática sem autocomplete</p>
+        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      </aside>
+
       <section aria-labelledby="tabela-comparativa">
         <h2 id="tabela-comparativa">${escapeHtml(article.tableTitle)}</h2>
         <div class="table-container">
@@ -1053,6 +1233,24 @@ ${optionsHtml}
 ${relatedCardsHtml}
         </div>
       </section>
+
+      <section class="share-box" aria-label="Compartilhar artigo">
+        <p class="share-box-title">Gostou? Manda pra quem está estudando com você</p>
+        <div class="share-actions">
+          <a
+            id="share-whatsapp-btn"
+            href="https://wa.me/?text=${encodeURIComponent(`${article.title} ${canonicalUrl}`)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn"
+          >
+            📤 Compartilhar no WhatsApp
+          </a>
+          <button type="button" id="share-copy-btn" class="share-btn">
+            🔗 Copiar link
+          </button>
+        </div>
+      </section>${nextStepSectionHtml}
     </article>
   </main>
 
@@ -1068,6 +1266,44 @@ ${relatedCardsHtml}
       <a href="/contato/">Contato</a>
     </p>
   </footer>
+
+  <script>
+    (function () {
+      var waBtn = document.getElementById('share-whatsapp-btn');
+      var copyBtn = document.getElementById('share-copy-btn');
+      var articleTitle = ${JSON.stringify(article.title)};
+      var currentUrl = window.location.href;
+      if (waBtn) {
+        waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(articleTitle + ' ' + currentUrl);
+      }
+      if (copyBtn) {
+        var timer = null;
+        copyBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          var done = function () {
+            copyBtn.textContent = 'Link copiado!';
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyBtn.textContent = '🔗 Copiar link';
+            }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {});
+          } else {
+            var tmp = document.createElement('textarea');
+            tmp.value = url;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(tmp);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
 `;

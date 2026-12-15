@@ -34,6 +34,13 @@ interface BlogViewProps {
   onNavigateToFlashcards: () => void;
 }
 
+const SEO_CLUSTER_SLUGS: readonly string[] = [
+  'blockchain-concursos-ti-conceitos-aplicacoes',
+  'cloud-computing-iaas-paas-saas-modelos-servico',
+  'list-vs-set-vs-map-java',
+  'mensageria-tipos-de-exchange-filas',
+];
+
 const CategoryIcon: React.FC<{ category: BlogCategoryId; className?: string }> = ({
   category,
   className = 'w-6 h-6',
@@ -61,6 +68,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | BlogCategoryId>('all');
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | null>(null);
   const [showAllComments, setShowAllComments] = useState(true);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const activeArticle: BlogArticle | undefined = activeSlug
     ? getBlogArticleBySlug(activeSlug)
@@ -69,12 +77,37 @@ export const BlogView: React.FC<BlogViewProps> = ({
   useEffect(() => {
     setSelectedOption(null);
     setShowAllComments(true);
+    setCopiedLink(false);
     if (typeof document !== 'undefined') {
       document.title = activeArticle
-        ? `${activeArticle.seo.title} | Flash Concurso TI`
+        ? activeArticle.seo.title.length <= 45
+          ? `${activeArticle.seo.title} | Flash Concurso TI`
+          : activeArticle.seo.title
         : 'Blog Flash Concurso TI – Artigos e Macetes para Concursos de TI';
     }
   }, [activeSlug, activeArticle]);
+
+  const handleCopyArticleLink = async (urlToCopy: string) => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(urlToCopy);
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = urlToCopy;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
 
   // ==================== ARTICLE PAGE (CLEAN WHITE, NO AD SIDEBAR) ====================
   if (activeArticle) {
@@ -84,14 +117,14 @@ export const BlogView: React.FC<BlogViewProps> = ({
       .filter((item): item is BlogArticle => Boolean(item));
 
     return (
-      <div className="min-h-screen bg-white text-slate-900">
-        <article className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <div className="min-h-screen bg-white text-slate-900 overflow-x-clip">
+        <article className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 break-words">
           {/* Breadcrumb / Back to Blog */}
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onSelectArticle(null)}
-              className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] text-xs sm:text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Voltar ao Blog</span>
@@ -153,6 +186,8 @@ export const BlogView: React.FC<BlogViewProps> = ({
               <img
                 src={activeArticle.image}
                 alt={activeArticle.imageAlt}
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-32 h-32 sm:w-36 sm:h-36 rounded-xl object-cover shrink-0 shadow-sm"
               />
@@ -160,7 +195,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Resumo focado em FGV &amp; Cebraspe
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-base text-slate-700 leading-relaxed">
                   {activeArticle.seo.description}
                 </p>
               </div>
@@ -228,7 +263,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                         {section.bullets.map((bullet, bIdx) => (
                           <li
                             key={bIdx}
-                            className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm sm:text-base text-slate-700 leading-relaxed"
+                            className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-base text-slate-700 leading-relaxed"
                           >
                             {bullet.label && (
                               <strong className="text-[#1E3A8A] font-bold">
@@ -281,14 +316,35 @@ export const BlogView: React.FC<BlogViewProps> = ({
             </section>
           )}
 
+          {/* CTA intermediário mobile: Treinar digitando no meio do artigo */}
+          <section
+            aria-label="Treinar digitando"
+            className="sm:hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-3"
+          >
+            <p className="text-base font-bold text-emerald-950 leading-snug">
+              Fixe este conteúdo na prática sem autocomplete
+            </p>
+            <a
+              href="/digitacao"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateToDigitacao();
+              }}
+              className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white font-extrabold text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+            >
+              <Keyboard className="w-4 h-4 shrink-0" />
+              <span>Treinar digitando</span>
+            </a>
+          </section>
+
           {/* 5. Tabela comparativa visual com zebrado */}
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">
               {activeArticle.tableTitle}
             </h2>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
-              <table className="w-full text-left border-collapse text-sm">
+            <div className="max-w-full overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+              <table className="w-full text-left border-collapse text-base sm:text-sm">
                 <thead>
                   <tr className="bg-[#1E3A8A] text-white">
                     {activeArticle.tableHeaders.map((header) => (
@@ -338,8 +394,8 @@ export const BlogView: React.FC<BlogViewProps> = ({
               </span>
             </div>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-5">
-              <p className="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-6 space-y-5">
+              <p className="text-base text-slate-900 leading-relaxed font-medium">
                 {activeArticle.questionStatement}
               </p>
 
@@ -365,10 +421,10 @@ export const BlogView: React.FC<BlogViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedOption(opt.letra)}
-                        className="w-full text-left flex items-start gap-3 cursor-pointer"
+                        className="w-full min-h-[44px] text-left flex items-start gap-3 cursor-pointer"
                       >
                         <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                          className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
                             showResult && opt.correta
                               ? 'bg-emerald-600 text-white'
                               : isSelected && !opt.correta
@@ -378,17 +434,17 @@ export const BlogView: React.FC<BlogViewProps> = ({
                         >
                           {opt.letra}
                         </span>
-                        <span className="text-sm text-slate-800 leading-relaxed font-medium">
+                        <span className="text-base text-slate-800 leading-relaxed font-medium">
                           {opt.texto}
                         </span>
                       </button>
 
                       {showResult && (
-                        <div className="mt-3 pt-3 border-t border-slate-200/80 flex items-start gap-2 text-xs sm:text-sm leading-relaxed">
+                        <div className="mt-3 pt-3 border-t border-slate-200/80 flex items-start gap-2 text-base sm:text-sm leading-relaxed">
                           {opt.correta ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                            <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-1" />
                           )}
                           <p
                             className={
@@ -410,7 +466,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAllComments((prev) => !prev)}
-                  className="text-xs font-bold text-[#1E3A8A] hover:underline cursor-pointer"
+                  className="min-h-[44px] px-2 inline-flex items-center text-sm font-bold text-[#1E3A8A] hover:underline cursor-pointer"
                 >
                   {showAllComments
                     ? 'Ocultar comentários para testar sem spoiler'
@@ -421,12 +477,12 @@ export const BlogView: React.FC<BlogViewProps> = ({
           </section>
 
           {/* 7. Conclusão + Box final verde com CTA para Digitação */}
-          <section className="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-6 sm:p-7 space-y-4">
+          <section className="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-5 sm:p-7 space-y-4">
             <div className="space-y-2">
               <h2 className="text-lg sm:text-xl font-extrabold text-emerald-950">
                 Fixe na memória antes da prova
               </h2>
-              <p className="text-sm sm:text-base text-emerald-900 leading-relaxed">
+              <p className="text-base text-emerald-900 leading-relaxed">
                 {activeArticle.conclusionText}
               </p>
             </div>
@@ -466,7 +522,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
               <p className="text-xs font-semibold text-slate-500">
                 {BLOG_AUTHOR.role}
               </p>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-0.5">
+              <p className="text-base sm:text-sm text-slate-700 leading-relaxed pt-0.5">
                 {BLOG_AUTHOR.bio}
               </p>
             </div>
@@ -493,6 +549,8 @@ export const BlogView: React.FC<BlogViewProps> = ({
                         <img
                           src={rel.image}
                           alt={rel.imageAlt}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-12 h-12 rounded-lg object-cover shrink-0"
                         />
@@ -516,6 +574,101 @@ export const BlogView: React.FC<BlogViewProps> = ({
               })}
             </div>
           </section>
+
+          {/* Caixa de compartilhamento no final do artigo */}
+          {(() => {
+            const currentUrl =
+              typeof window !== 'undefined'
+                ? window.location.href
+                : `https://flashconcursoti.com.br/blog/${activeArticle.slug}/`;
+            const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
+              `${activeArticle.title} ${currentUrl}`
+            )}`;
+            return (
+              <section
+                aria-label="Compartilhar artigo"
+                className="rounded-xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4 text-center"
+              >
+                <p className="text-base sm:text-lg font-extrabold text-[#1E3A8A]">
+                  Gostou? Manda pra quem está estudando com você
+                </p>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto min-h-[48px] px-5 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base sm:text-sm transition-colors shadow-sm inline-flex items-center justify-center gap-2 text-center"
+                  >
+                    📤 Compartilhar no WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyArticleLink(currentUrl)}
+                    className="w-full sm:w-auto min-h-[48px] px-5 sm:px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base sm:text-sm transition-colors shadow-sm inline-flex items-center justify-center gap-2 text-center cursor-pointer"
+                  >
+                    {copiedLink ? 'Link copiado!' : '🔗 Copiar link'}
+                  </button>
+                </div>
+              </section>
+            );
+          })()}
+          {/* Seção "Próximo passo" do cluster de SEO nos 4 artigos principais */}
+          {SEO_CLUSTER_SLUGS.includes(activeArticle.slug) && (
+            <section className="pt-4 border-t border-slate-200 space-y-4" aria-labelledby="proximo-passo">
+              <h2
+                id="proximo-passo"
+                className="text-xl font-extrabold text-[#1E3A8A] tracking-tight"
+              >
+                Próximo passo
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {SEO_CLUSTER_SLUGS.filter((slug) => slug !== activeArticle.slug)
+                  .map((slug) => getBlogArticleBySlug(slug))
+                  .filter((a): a is BlogArticle => Boolean(a))
+                  .map((nextArticle) => {
+                    const nextCat = BLOG_CATEGORIES[nextArticle.category];
+                    return (
+                      <a
+                        key={nextArticle.slug}
+                        href={`/blog/${nextArticle.slug}/`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectArticle(nextArticle.slug);
+                        }}
+                        className="text-left group rounded-xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md p-4 transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-center gap-2.5">
+                            <img
+                              src={nextArticle.image}
+                              alt={nextArticle.imageAlt}
+                              loading="lazy"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              className="w-12 h-12 rounded-lg object-cover shrink-0"
+                            />
+                            <span
+                              className="text-[11px] font-bold leading-tight"
+                              style={{ color: nextCat.darkText }}
+                            >
+                              {nextCat.label}
+                            </span>
+                          </div>
+                          <h3 className="text-sm font-extrabold text-[#1E3A8A] group-hover:text-blue-700 leading-snug">
+                            {nextArticle.title}
+                          </h3>
+                        </div>
+
+                        <span className="text-xs font-bold text-slate-600 group-hover:text-[#1E3A8A] inline-flex items-center gap-1">
+                          Ler artigo <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </a>
+                    );
+                  })}
+              </div>
+            </section>
+          )}
         </article>
       </div>
     );
@@ -530,7 +683,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
   const categoryList: BlogCategoryId[] = ['estrategia', 'lgpd', 'bd', 'code', 'itil'];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 overflow-x-clip">
       {/* Topo do Blog */}
       <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80 py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
@@ -610,7 +763,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
 
         {/* Grade de Cards: 3 colunas desktop, 1 mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredArticles.map((article) => {
+          {filteredArticles.map((article, idx) => {
             const cat = BLOG_CATEGORIES[article.category];
             return (
               <article
@@ -623,6 +776,8 @@ export const BlogView: React.FC<BlogViewProps> = ({
                     <img
                       src={article.image}
                       alt={article.imageAlt}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />

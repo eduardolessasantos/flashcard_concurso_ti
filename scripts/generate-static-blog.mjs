@@ -1014,11 +1014,29 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
 
     .article-footer {
       border-top: 1px solid var(--border-soft);
-      padding: 26px 20px;
+      padding: 0 0 26px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--text-muted);
       background: #f8fafc;
+    }
+
+    .verse-footer-bar {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-style: italic;
+      font-size: 14px;
+      text-align: center;
+      padding: 10px 16px;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .article-footer > p {
+      padding: 0 20px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
     }
 
     .article-footer a {
@@ -1255,6 +1273,9 @@ ${relatedCardsHtml}
   </main>
 
   <footer class="article-footer">
+    <div class="verse-footer-bar" role="note" aria-label="Versículo inspiracional">
+      “Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.” — Provérbios 16:3
+    </div>
     <p>
       <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
       <a href="/blog/">Blog</a>
@@ -2167,6 +2188,13 @@ ${cardsHtml}
   </main>
 
   <footer class="site-footer">
+    <div
+      role="note"
+      aria-label="Versículo inspiracional"
+      style="background:#1e3a8a;color:#ffffff;font-style:italic;font-size:14px;text-align:center;padding:10px 16px;margin-bottom:24px;line-height:1.45;"
+    >
+      “Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.” — Provérbios 16:3
+    </div>
     <div class="container">
       <div class="footer-inner">
         <div>

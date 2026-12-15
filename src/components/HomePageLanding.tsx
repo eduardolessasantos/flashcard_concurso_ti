@@ -124,6 +124,22 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   const [isCardFlipped, setIsCardFlipped] = useState(false);
   const [userAnswer, setUserAnswer] = useState<'CERTO' | 'ERRADO' | null>(null);
   const [blogSearchQuery, setBlogSearchQuery] = useState('');
+  const [hideVerse, setHideVerse] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('hideVerse') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleCloseVerse = () => {
+    setHideVerse(true);
+    try {
+      window.localStorage.setItem('hideVerse', 'true');
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  };
 
   const filteredBlogArticles = useMemo(() => {
     const query = normalizeSearchText(blogSearchQuery);
@@ -326,6 +342,26 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
           </div>
         </div>
       </section>
+
+      {/* ================= FAIXA DISCRETA DE VERSÍCULO ================= */}
+      {!hideVerse && (
+        <aside
+          aria-label="Versículo inspiracional"
+          className="relative bg-[#1E3A8A] border-b border-blue-800/80 text-white text-[14px] italic text-center p-[10px] pr-12 pl-12"
+        >
+          <p className="max-w-5xl mx-auto leading-snug">
+            &ldquo;Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.&rdquo; — Provérbios 16:3
+          </p>
+          <button
+            type="button"
+            onClick={handleCloseVerse}
+            aria-label="Fechar versículo"
+            className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-sm not-italic leading-none cursor-pointer"
+          >
+            ✕
+          </button>
+        </aside>
+      )}
 
       {/* ================= FAIXAS CONTÍNUAS: BANCAS, ÓRGÃOS E TECNOLOGIAS ================= */}
       <HeroMarqueeRibbons />

@@ -295,6 +295,16 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
       </div>
 
+      <div
+        role="note"
+        aria-label="Versículo inspiracional"
+        className="max-w-7xl mx-auto mb-6 bg-[#1E3A8A] text-white italic text-[14px] text-center p-[10px] rounded-lg"
+      >
+        <p className="leading-snug">
+          &ldquo;Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.&rdquo; — Provérbios 16:3
+        </p>
+      </div>
+
       <div className="max-w-7xl mx-auto pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados. Ferramenta educacional independente.</p>
         <p className="flex items-center gap-1">

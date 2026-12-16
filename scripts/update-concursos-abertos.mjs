@@ -33,7 +33,7 @@ const RENDER_ONLY = process.argv.includes('--render-only');
 const COLLECT_ONLY = process.argv.includes('--collect-only');
 const STRICT_CI = process.argv.includes('--strict');
 
-const PRIMARY_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-2.0-flash';
+const PRIMARY_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-3.8-flash';
 const MODEL_CANDIDATES = [PRIMARY_GEMINI_MODEL];
 
 const DEFAULT_FALLBACK_URL = 'https://www.pciconcursos.com.br/concursos/informatica/';

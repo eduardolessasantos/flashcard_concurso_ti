@@ -67,6 +67,33 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
     return map;
   }, []);
 
+  const bancaOptions = useMemo(() => {
+    const preferredOrder = ['FGV', 'Cebraspe', 'Cesgranrio'];
+    const seen = new Map<string, string>();
+    for (const item of feed.concursos) {
+      const label = (item.banca || '').trim();
+      if (!label) continue;
+      const key = label.toLowerCase();
+      if (!seen.has(key)) seen.set(key, label);
+    }
+    const ordered: string[] = ['TODAS'];
+    for (const pref of preferredOrder) {
+      const key = pref.toLowerCase();
+      if (seen.has(key)) {
+        ordered.push(seen.get(key)!);
+        seen.delete(key);
+      }
+    }
+    const others = [...seen.values()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    return [...ordered, ...others];
+  }, [feed.concursos]);
+
+  useEffect(() => {
+    if (filterBanca !== 'TODAS' && !bancaOptions.includes(filterBanca)) {
+      setFilterBanca('TODAS');
+    }
+  }, [bancaOptions, filterBanca]);
+
   const filteredConcursos = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     return feed.concursos.filter((item) => {
@@ -140,7 +167,7 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-            {['TODAS', 'FGV', 'Cebraspe', 'Cesgranrio'].map((banca) => (
+            {bancaOptions.map((banca) => (
               <button
                 key={banca}
                 onClick={() => setFilterBanca(banca)}

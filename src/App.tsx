@@ -65,6 +65,35 @@ const STORAGE_KEY_STATS = 'flashcards_ti_stats_v2';
 
 export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | StaticRoute;
 
+const VALID_TOPICOS_LIST: Topico[] = [
+  'Engenharia de Software',
+  'Linguagens (Java/Python)',
+  'Bancos de Dados',
+  'Arquitetura de Software',
+  'Segurança da Informação',
+  'Governança & Gestão de TI',
+  'Inteligência de Negócios (BI)',
+  'Legislação & Proteção de Dados',
+  'Língua Portuguesa',
+  'Raciocínio Lógico e Matemática',
+  'Língua Inglesa',
+  'Atualidades & IA',
+];
+
+function parseTopicoFromSearch(search: string): Topico | null {
+  try {
+    const params = new URLSearchParams(search);
+    const raw = params.get('topico');
+    if (!raw) return null;
+    const match = VALID_TOPICOS_LIST.find(
+      (t) => t.toLowerCase() === raw.trim().toLowerCase()
+    );
+    return match || null;
+  } catch {
+    return null;
+  }
+}
+
 function parseBlogSlugFromPath(pathname: string): string | null {
   const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (clean === 'blog') return null;
@@ -134,7 +163,11 @@ export default function App() {
       else if (path === 'preparatorios' || path === 'cursos') setCurrentView('preparatorios');
       else if (path === 'guia-carreira-ti') setCurrentView('guia-carreira-ti');
       else if (path === 'guias' || path === 'cadernos') setCurrentView('guides');
-      else if (path === 'flashcards' || path === 'estudar' || path === 'praticar') setCurrentView('flashcards');
+      else if (path === 'flashcards' || path === 'estudar' || path === 'praticar') {
+        const queryTopic = parseTopicoFromSearch(window.location.search);
+        if (queryTopic) setSelectedTopico(queryTopic);
+        setCurrentView('flashcards');
+      }
       else if (path === '' || path === 'index.html' || path === 'home') setCurrentView('home');
       trackPageView(window.location.pathname + window.location.search);
     };
@@ -200,7 +233,13 @@ export default function App() {
 
   // Filter state
   const [selectedBanca, setSelectedBanca] = useState<Banca | 'TODAS'>('TODAS');
-  const [selectedTopico, setSelectedTopico] = useState<Topico | 'TODOS'>('TODOS');
+  const [selectedTopico, setSelectedTopico] = useState<Topico | 'TODOS'>(() => {
+    if (typeof window !== 'undefined') {
+      const queryTopic = parseTopicoFromSearch(window.location.search);
+      if (queryTopic) return queryTopic;
+    }
+    return 'TODOS';
+  });
   const [searchQuery, setSearchQuery] = useState('');
 
   // Modals state

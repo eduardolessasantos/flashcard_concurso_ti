@@ -5,13 +5,23 @@ on:
     # Roda todo dia às 09:00 UTC (06:00 Horário de Brasília)
     - cron: '0 9 * * *'
   workflow_dispatch:
+    inputs:
+      gemini_model:
+        description: 'Modelo Gemini opcional (vazio usa o padrão do script)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-concursos-abertos
+  cancel-in-progress: false
+
 jobs:
   update-concursos:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v4
@@ -20,14 +30,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund --prefer-offline
+          fi
 
       - name: Coletar editais públicos e curar via Gemini Free Tier
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.gemini_model || vars.GEMINI_MODEL || '' }}
         run: node scripts/update-concursos-abertos.mjs --strict
 
       - name: Sincronizar sitemap.xml

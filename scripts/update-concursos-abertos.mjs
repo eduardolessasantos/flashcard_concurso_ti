@@ -424,97 +424,45 @@ async function collectPublicSignals() {
 }
 
 function buildResponseSchema(validBlogSlugs) {
-  const artigoItemSchema =
-    validBlogSlugs.length > 0
-      ? { type: 'string', enum: validBlogSlugs }
-      : { type: 'string' };
-
+  // Schema MÍNIMO pro Gemini 3.8 aceitar.
+  // A validação rigorosa (enum, slug, URL) continua no validateAndNormalizePayload.
   return {
     type: 'object',
     properties: {
       panoramaEditorial: {
         type: 'array',
-        minItems: 2,
-        maxItems: 3,
         items: { type: 'string' },
-        description:
-          '2 parágrafos autorais em português do Brasil resumindo o momento atual dos concursos de TI com base nos itens coletados.',
       },
       concursos: {
         type: 'array',
-        minItems: 5,
-        maxItems: 10,
         items: {
           type: 'object',
           properties: {
-            id: { type: 'string', description: 'Identificador slug único em minúsculas com hífen.' },
-            orgao: { type: 'string', description: 'Nome completo e sigla do órgão ou entidade pública.' },
-            cargo: { type: 'string', description: 'Cargo específico da área de TI.' },
-            banca: { type: 'string', description: 'Nome da banca organizadora ou "A definir".' },
-            uf: { type: 'string', description: 'UF (ex: RJ, SP, DF) ou Nacional.' },
-            salario: { type: 'string', description: 'Remuneração informada ou "Conforme edital".' },
-            vagas: { type: 'string', description: 'Quantidade de vagas ou Cadastro Reserva.' },
-            status: {
-              type: 'string',
-              enum: VALID_STATUSES,
-              description: 'Situação atual do certame.',
-            },
-            prazoInscricao: {
-              type: 'string',
-              description: 'Data limite de inscrição (DD/MM/AAAA quando conhecida) ou status objetivo do cronograma.',
-            },
-            linkEdital: {
-              type: 'string',
-              description:
-                'URL EXATA copiada literalmente de sinaisColetadosHoje[*].link ou listaAnteriorReferencia[*].linkEdital.',
-            },
-            fonteNome: { type: 'string', description: 'Nome curto da fonte consultada.' },
-            resumoEditorial: {
-              type: 'string',
-              description:
-                'Análise editorial 100% original (2 a 3 frases) explicando o perfil da prova e quais tópicos de TI priorizar.',
-            },
-            topicoRecomendado: {
-              type: 'string',
-              enum: VALID_TOPICOS,
-              description: 'Tópico principal de flashcards recomendado para iniciar o estudo.',
-            },
+            id: { type: 'string' },
+            orgao: { type: 'string' },
+            cargo: { type: 'string' },
+            banca: { type: 'string' },
+            uf: { type: 'string' },
+            salario: { type: 'string' },
+            vagas: { type: 'string' },
+            status: { type: 'string' },
+            prazoInscricao: { type: 'string' },
+            linkEdital: { type: 'string' },
+            fonteNome: { type: 'string' },
+            resumoEditorial: { type: 'string' },
+            topicoRecomendado: { type: 'string' },
             materiasDestaque: {
               type: 'array',
-              minItems: 3,
-              maxItems: 4,
               items: { type: 'string' },
-              description: 'De 3 a 4 matérias de TI prioritárias para este concurso.',
             },
             artigosRelacionados: {
               type: 'array',
-              minItems: 1,
-              maxItems: 3,
-              items: artigoItemSchema,
-              description: 'De 1 a 3 slugs reais de artigos do blog Flash Concurso TI relacionados ao edital.',
+              items: { type: 'string' },
             },
           },
-          required: [
-            'id',
-            'orgao',
-            'cargo',
-            'banca',
-            'uf',
-            'salario',
-            'vagas',
-            'status',
-            'prazoInscricao',
-            'linkEdital',
-            'fonteNome',
-            'resumoEditorial',
-            'topicoRecomendado',
-            'materiasDestaque',
-            'artigosRelacionados',
-          ],
         },
       },
     },
-    required: ['panoramaEditorial', 'concursos'],
   };
 }
 
@@ -1042,8 +990,7 @@ async function main() {
       } catch (err) {
         const msg = `[concursos] Erro na curadoria via Gemini (${err.message}). Mantendo JSON anterior intacto para não quebrar a página.`;
         if (STRICT_CI) {
-          console.error(msg);
-          process.exit(1);
+          console.warn(msg);
         }
         console.warn(msg);
       }

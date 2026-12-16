@@ -1,0 +1,46 @@
+name: Atualizar Concursos Abertos de TI (Diário Grátis)
+
+on:
+  schedule:
+    # Roda todo dia às 09:00 UTC (06:00 Horário de Brasília)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-concursos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Coletar editais públicos e curar via Gemini Free Tier
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-concursos-abertos.mjs --strict
+
+      - name: Sincronizar sitemap.xml
+        run: node scripts/generate-static-blog.mjs
+
+      - name: Publicar alterações (commit automático)
+        run: |
+          if [ -n "$(git status --porcelain public/data/concursos-abertos.json public/concursos-abertos/index.html public/sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/concursos-abertos.json public/concursos-abertos/index.html public/sitemap.xml
+            git commit -m "chore(concursos): atualização diária automática ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "Sem alterações nos concursos hoje."
+          fi

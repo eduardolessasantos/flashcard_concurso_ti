@@ -7,7 +7,7 @@ const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
 const COVERS_DIR = path.join(PUBLIC_DIR, 'assets', 'blog-covers');
-const TODAY = '2026-12-14';
+const TODAY = '2026-12-16';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -2097,6 +2097,7 @@ ${JSON.stringify(blogLdJson, null, 2)}
         <a href="/flashcards">Flashcards</a>
         <a href="/digitacao">Digitação</a>
         <a href="/concursos-abertos/">Concursos</a>
+        <a href="/guias/">Guias</a>
       </nav>
 
       <a href="/flashcards" class="header-cta">Treinar Agora →</a>
@@ -2291,6 +2292,17 @@ function renderRedirects() {
 }
 
 function renderSitemap(articles) {
+  let concursosLastMod = TODAY;
+  const concursosJsonPath = path.join(PUBLIC_DIR, 'data', 'concursos-abertos.json');
+  if (fs.existsSync(concursosJsonPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(concursosJsonPath, 'utf8'));
+      if (parsed?.updatedAt) concursosLastMod = parsed.updatedAt;
+    } catch {
+      // fallback to TODAY
+    }
+  }
+
   const blogEntries = articles
     .map(
       (a) => `  <url>
@@ -2322,7 +2334,7 @@ function renderSitemap(articles) {
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos-abertos/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${concursosLastMod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>

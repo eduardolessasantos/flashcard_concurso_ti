@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "blog:generate": "node scripts/generate-static-blog.mjs",
+    "concursos:update": "node scripts/update-concursos-abertos.mjs",
+    "concursos:render": "node scripts/update-concursos-abertos.mjs --render-only"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

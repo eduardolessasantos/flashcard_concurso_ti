@@ -25,7 +25,7 @@
   <meta property="og:image" content="https://flashconcursoti.com.br/assets/blog-covers/hash-vs-arvore-b-mais.jpg" />
   <meta property="og:image:alt" content="Ilustração flat design de árvore de dados B+ com lupa inspecionando tabela hash e banco de dados" />
   <meta property="article:published_time" content="2026-12-01" />
-  <meta property="article:modified_time" content="2026-12-14" />
+  <meta property="article:modified_time" content="2026-12-16" />
   <meta property="article:author" content="Eduardo Lessa" />
 
   <!-- Twitter Card -->
@@ -78,10 +78,10 @@
   ],
   "inLanguage": "pt-BR",
   "articleSection": "Banco de Dados & Redes",
-  "timeRequired": "PT5M",
+  "timeRequired": "PT6M",
   "educationalLevel": "Intermediário",
   "datePublished": "2026-12-01",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-16",
   "keywords": "hash vs arvore b+, indice hash concurso, arvore b+ banco de dados, banco de dados concurso ti, indexacao sql fgv cebraspe",
   "url": "https://flashconcursoti.com.br/blog/hash-vs-arvore-b-mais/",
   "mainEntityOfPage": {
@@ -939,14 +939,14 @@
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
-          <span class="meta-badge meta-time">5 min de leitura</span>
+          <span class="meta-badge meta-time">6 min de leitura</span>
           <span class="meta-badge meta-level-intermediario">Intermediário</span>
         </div>
         <h1>Hash vs Árvore B+: o macete pra não errar</h1>
         <div class="author-byline">
           <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
           <span class="author-sep" aria-hidden="true">·</span>
-          <time datetime="2026-12-14">Atualizado em 14/12/2026</time>
+          <time datetime="2026-12-16">Atualizado em 16/12/2026</time>
         </div>
       </header>
 
@@ -964,7 +964,48 @@
         <p>Em questões de Bancos de Dados da FGV e do Cebraspe, a pegadinha clássica não pede para você implementar um índice do zero: ela descreve uma consulta SQL com igualdade exata, faixa de datas ou ordenação e pergunta qual estrutura de índice entrega melhor desempenho. O candidato que tenta decorar dezenas de propriedades técnicas trava na hora H — mas basta olhar o operador do WHERE ou a presença de ORDER BY para matar a questão em segundos.</p>
       </section>
 
+      <section aria-labelledby="secao-1">
+        <h2 id="secao-1">Como o Índice Hash funciona por baixo dos panos (Buckets e Colisões)</h2>
+        <p>No índice Hash, o SGBD aplica uma função de espalhamento h(chave) diretamente sobre o valor pesquisado para calcular o endereço do bucket (cesto de páginas em disco) onde o ponteiro para a tupla está armazenado. Quando não há colisões excessivas, o custo médio de leitura é constante — O(1) — exigindo apenas um acesso direto ao bucket calculado.</p>
+        <p>Justamente porque a função hash busca distribuir as chaves de maneira uniforme e pseudoaleatória para evitar agrupamento, valores numericamente ou alfabeticamente vizinhos (como 2026-01-01 e 2026-01-02) acabam em buckets completamente distantes. É por isso que o índice Hash não consegue percorrer intervalos (BETWEEN, &gt;, &lt;), não otimiza ORDER BY e não atende consultas por prefixo (LIKE &#39;TI%&#39;).</p>
+        <ul class="detail-list">
+          <li><strong>Colisões e overflow:</strong> Quando duas chaves distintas produzem o mesmo endereço de bucket, ocorre colisão — resolvida por encadeamento em páginas de overflow ou técnicas de hash dinâmico (extensível e linear), que crescem sob demanda sem reorganizar toda a tabela.</li>
+          <li><strong>Igualdade em chave composta:</strong> Um índice Hash composto sobre (cpf, ano) só é usado quando a consulta informa TODOS os atributos da chave composta com igualdade (=); filtrar apenas por cpf não aproveita o hash calculado sobre o par completo.</li>
+        </ul>
+      </section>
 
+      <section aria-labelledby="secao-2">
+        <h2 id="secao-2">Árvore B+ vs Árvore B: o detalhe estrutural e a Regra do Prefixo</h2>
+        <p>A Árvore B+ é a estrutura padrão da imensa maioria dos SGBDs relacionais (PostgreSQL, MySQL/InnoDB, Oracle, SQL Server). Trata-se de uma árvore m-ária balanceada — todas as folhas ficam exatamente na mesma profundidade — com alto fator de ramificação (fan-out), o que permite indexar dezenas de milhões de registros com apenas 3 ou 4 níveis de altura em disco.</p>
+        <p>A diferença decisiva que o Cebraspe e a FGV cobram entre Árvore B e Árvore B+ está no armazenamento dos ponteiros de dados: na Árvore B tradicional, chaves e ponteiros para registros aparecem tanto nos nós internos quanto nas folhas; já na Árvore B+, os nós internos guardam apenas chaves de roteamento, enquanto TODAS as chaves e ponteiros para registros ficam nos nós-folha, que são encadeados sequencialmente em lista ligada. Assim, em um BETWEEN, o SGBD desce até a primeira folha em O(log n) e percorre as folhas seguintes lateralmente sem voltar à raiz.</p>
+        <div class="code-diagram">
+          <div class="code-diagram-title">SQL — Regra do Prefixo Mais à Esquerda em Índice Composto B+</div>
+          <pre><code>-- Índice B+ composto criado em (orgao_id, data_pagamento, status)
+CREATE INDEX idx_pag_composto
+  ON pagamentos (orgao_id, data_pagamento, status);
+
+-- USA o índice B+ (respeita o prefixo da esquerda para a direita):
+SELECT * FROM pagamentos WHERE orgao_id = 12;
+SELECT * FROM pagamentos WHERE orgao_id = 12 AND data_pagamento BETWEEN &#39;2026-01-01&#39; AND &#39;2026-01-31&#39;;
+
+-- NÃO aproveita o índice B+ de forma eficiente (pulou a 1ª coluna orgao_id):
+SELECT * FROM pagamentos WHERE data_pagamento = &#39;2026-01-15&#39;;
+
+-- NÃO usa índice B+ padrão (curinga % no início impede busca ordenada):
+SELECT * FROM servidores WHERE nome LIKE &#39;%SILVA&#39;;</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="secao-3">
+        <h2 id="secao-3">Armadilhas clássicas de FGV, Cebraspe e Cesgranrio</h2>
+        <p>Além de escolher entre Hash e B+, as bancas exploram o impacto dos índices nas operações de escrita e em predicados SQL específicos. Revise estes quatro pontos antes de resolver a questão comentada:</p>
+        <ul class="detail-list">
+          <li><strong>Trade-off de leitura vs escrita:</strong> Criar índices em excesso acelera SELECT, mas penaliza INSERT, UPDATE e DELETE, pois cada modificação de dados exige atualizar todas as estruturas de índice associadas e consome espaço adicional em disco.</li>
+          <li><strong>Árvore B+ também faz igualdade:</strong> Cuidado com itens restritivos do Cebraspe dizendo que &quot;Árvore B+ só serve para intervalos&quot;: ela atende perfeitamente igualdade exata (=) em O(log n) e, na prática, costuma ser preferida mesmo para chaves primárias.</li>
+          <li><strong>LIKE com prefixo vs sufixo:</strong> LIKE &#39;ANA%&#39; pode usar índice B+ (equivale a um intervalo ordenado de strings), enquanto LIKE &#39;%ANA&#39; ou LIKE &#39;%ANA%&#39; exige varredura completa em índice B+ comum.</li>
+          <li><strong>Index-Only Scan (Índice de Cobertura):</strong> Quando todas as colunas do SELECT e do WHERE já estão presentes nas folhas da Árvore B+, o SGBD responde à consulta lendo apenas o índice, sem acessar a tabela principal (heap).</li>
+        </ul>
+      </section>
 
       <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
         <p>Fixe este conteúdo na prática sem autocomplete</p>

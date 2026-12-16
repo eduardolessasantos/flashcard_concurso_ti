@@ -151,6 +151,16 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
+                href="/concursos-abertos/"
+                onClick={(e) => handleNav(e, 'concursos-abertos')}
+                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
+              >
+                <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Concursos Abertos de TI (Radar Diário)</span>
+              </a>
+            </li>
+            <li>
+              <a 
                 href="/preparatorios"
                 onClick={(e) => handleNav(e, 'preparatorios')}
                 className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"

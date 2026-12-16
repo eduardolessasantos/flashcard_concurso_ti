@@ -146,8 +146,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'hash-vs-arvore-b-mais',
     category: 'bd',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Intermediário',
+    updatedAt: '2026-12-16',
     title: 'Hash vs Árvore B+: o macete pra não errar',
     cardMacete: 'EXATA = Hash / ENTRE = Árvore',
     articleMacete: 'EXATA = Hash / ENTRE ou ORDEM = Árvore',
@@ -157,6 +158,72 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     introHeading: 'A dúvida da prova',
     introParagraphs: [
       'Em questões de Bancos de Dados da FGV e do Cebraspe, a pegadinha clássica não pede para você implementar um índice do zero: ela descreve uma consulta SQL com igualdade exata, faixa de datas ou ordenação e pergunta qual estrutura de índice entrega melhor desempenho. O candidato que tenta decorar dezenas de propriedades técnicas trava na hora H — mas basta olhar o operador do WHERE ou a presença de ORDER BY para matar a questão em segundos.',
+    ],
+    sections: [
+      {
+        heading: 'Como o Índice Hash funciona por baixo dos panos (Buckets e Colisões)',
+        paragraphs: [
+          'No índice Hash, o SGBD aplica uma função de espalhamento h(chave) diretamente sobre o valor pesquisado para calcular o endereço do bucket (cesto de páginas em disco) onde o ponteiro para a tupla está armazenado. Quando não há colisões excessivas, o custo médio de leitura é constante — O(1) — exigindo apenas um acesso direto ao bucket calculado.',
+          'Justamente porque a função hash busca distribuir as chaves de maneira uniforme e pseudoaleatória para evitar agrupamento, valores numericamente ou alfabeticamente vizinhos (como 2026-01-01 e 2026-01-02) acabam em buckets completamente distantes. É por isso que o índice Hash não consegue percorrer intervalos (BETWEEN, >, <), não otimiza ORDER BY e não atende consultas por prefixo (LIKE \'TI%\').',
+        ],
+        bullets: [
+          {
+            label: 'Colisões e overflow',
+            text: 'Quando duas chaves distintas produzem o mesmo endereço de bucket, ocorre colisão — resolvida por encadeamento em páginas de overflow ou técnicas de hash dinâmico (extensível e linear), que crescem sob demanda sem reorganizar toda a tabela.',
+          },
+          {
+            label: 'Igualdade em chave composta',
+            text: 'Um índice Hash composto sobre (cpf, ano) só é usado quando a consulta informa TODOS os atributos da chave composta com igualdade (=); filtrar apenas por cpf não aproveita o hash calculado sobre o par completo.',
+          },
+        ],
+      },
+      {
+        heading: 'Árvore B+ vs Árvore B: o detalhe estrutural e a Regra do Prefixo',
+        paragraphs: [
+          'A Árvore B+ é a estrutura padrão da imensa maioria dos SGBDs relacionais (PostgreSQL, MySQL/InnoDB, Oracle, SQL Server). Trata-se de uma árvore m-ária balanceada — todas as folhas ficam exatamente na mesma profundidade — com alto fator de ramificação (fan-out), o que permite indexar dezenas de milhões de registros com apenas 3 ou 4 níveis de altura em disco.',
+          'A diferença decisiva que o Cebraspe e a FGV cobram entre Árvore B e Árvore B+ está no armazenamento dos ponteiros de dados: na Árvore B tradicional, chaves e ponteiros para registros aparecem tanto nos nós internos quanto nas folhas; já na Árvore B+, os nós internos guardam apenas chaves de roteamento, enquanto TODAS as chaves e ponteiros para registros ficam nos nós-folha, que são encadeados sequencialmente em lista ligada. Assim, em um BETWEEN, o SGBD desce até a primeira folha em O(log n) e percorre as folhas seguintes lateralmente sem voltar à raiz.',
+        ],
+        codeBlock: {
+          title: 'SQL — Regra do Prefixo Mais à Esquerda em Índice Composto B+',
+          content: `-- Índice B+ composto criado em (orgao_id, data_pagamento, status)
+CREATE INDEX idx_pag_composto
+  ON pagamentos (orgao_id, data_pagamento, status);
+
+-- USA o índice B+ (respeita o prefixo da esquerda para a direita):
+SELECT * FROM pagamentos WHERE orgao_id = 12;
+SELECT * FROM pagamentos WHERE orgao_id = 12 AND data_pagamento BETWEEN '2026-01-01' AND '2026-01-31';
+
+-- NÃO aproveita o índice B+ de forma eficiente (pulou a 1ª coluna orgao_id):
+SELECT * FROM pagamentos WHERE data_pagamento = '2026-01-15';
+
+-- NÃO usa índice B+ padrão (curinga % no início impede busca ordenada):
+SELECT * FROM servidores WHERE nome LIKE '%SILVA';`,
+        },
+      },
+      {
+        heading: 'Armadilhas clássicas de FGV, Cebraspe e Cesgranrio',
+        paragraphs: [
+          'Além de escolher entre Hash e B+, as bancas exploram o impacto dos índices nas operações de escrita e em predicados SQL específicos. Revise estes quatro pontos antes de resolver a questão comentada:',
+        ],
+        bullets: [
+          {
+            label: 'Trade-off de leitura vs escrita',
+            text: 'Criar índices em excesso acelera SELECT, mas penaliza INSERT, UPDATE e DELETE, pois cada modificação de dados exige atualizar todas as estruturas de índice associadas e consome espaço adicional em disco.',
+          },
+          {
+            label: 'Árvore B+ também faz igualdade',
+            text: 'Cuidado com itens restritivos do Cebraspe dizendo que "Árvore B+ só serve para intervalos": ela atende perfeitamente igualdade exata (=) em O(log n) e, na prática, costuma ser preferida mesmo para chaves primárias.',
+          },
+          {
+            label: 'LIKE com prefixo vs sufixo',
+            text: 'LIKE \'ANA%\' pode usar índice B+ (equivale a um intervalo ordenado de strings), enquanto LIKE \'%ANA\' ou LIKE \'%ANA%\' exige varredura completa em índice B+ comum.',
+          },
+          {
+            label: 'Index-Only Scan (Índice de Cobertura)',
+            text: 'Quando todas as colunas do SELECT e do WHERE já estão presentes nas folhas da Árvore B+, o SGBD responde à consulta lendo apenas o índice, sem acessar a tabela principal (heap).',
+          },
+        ],
+      },
     ],
     tableTitle: 'Comparativo direto: Índice Hash vs Índice Árvore B+',
     tableHeaders: ['Estrutura', 'Como funciona', 'Quando usar', 'Exemplo de questão'],
@@ -230,8 +297,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: '7-principios-da-lgpd',
     category: 'lgpd',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Básico',
+    updatedAt: '2026-12-16',
     title: '7 Princípios da LGPD com exemplos de prova',
     cardMacete: 'Finalidade é o porquê',
     articleMacete: 'Finalidade é o porquê; Adequação é o encaixe; Necessidade é o mínimo.',
@@ -247,6 +315,49 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Embora o Art. 6º da LGPD liste dez princípios ao todo (além da boa-fé no caput), sete deles concentram quase todas as cobranças em provas de TI. A forma mais simples de não misturar os nomes é traduzir cada princípio para uma pergunta direta que você faria como desenvolvedor ou analista ao projetar um sistema.',
       'Pense assim: antes de criar uma tabela ou formulário, você precisa saber por que está pedindo aquele dado (Finalidade), se o uso real combina com o que foi prometido ao usuário (Adequação) e se não dá para fazer a mesma operação pedindo menos campos (Necessidade). Depois disso, entra o cuidado com o titular: ele precisa consultar seus dados de graça (Livre Acesso), ter certeza de que o cadastro está atualizado (Qualidade), entender de forma clara o que é feito com a informação (Transparência) e contar com proteção técnica contra vazamentos (Segurança).',
       'Fique ligado na troca favorita da FGV neste resumo dos princípios da LGPD: a banca descreve uma coleta exagerada de informações extras ("para uso estatístico futuro") e coloca "Finalidade" e "Necessidade" nas alternativas. Se o problema é coletar dado em excesso além do indispensável, a violação direta é à Necessidade (também chamada de minimização de dados). Se o problema é desviar o dado para um objetivo diferente do que foi informado inicialmente, a violação pega Finalidade e Adequação. Já o Cebraspe costuma trocar Livre Acesso (consultar os próprios dados de graça) por Transparência (clareza sobre quem trata e como). Veja o resumo organizado na tabela comparativa abaixo:',
+    ],
+    sections: [
+      {
+        heading: 'Os outros 3 princípios que completam os 10 do Art. 6º (mais a Boa-fé)',
+        paragraphs: [
+          'Para não ser surpreendido quando a prova exigir o rol completo do Art. 6º da Lei nº 13.709/2018, vale memorizar que o caput exige a observância da boa-fé e lista mais três princípios que dialogam diretamente com governança de TI e auditoria de sistemas:',
+        ],
+        bullets: [
+          {
+            label: '8. Prevenção',
+            text: 'Adoção de medidas ANTES que o dano aconteça (ex.: elaboração de Relatório de Impacto à Proteção de Dados — RIPD, testes de intrusão periódicos e revisão de permissões antes de colocar um sistema em produção).',
+          },
+          {
+            label: '9. Não discriminação',
+            text: 'Impossibilidade de realização do tratamento para fins discriminatórios ilícitos ou abusivos — muito cobrado em cenários de algoritmos de IA, análise de crédito ou triagem automatizada que penalizam grupos protegidos.',
+          },
+          {
+            label: '10. Responsabilização e prestação de contas (Accountability)',
+            text: 'O agente de tratamento não apenas deve cumprir a lei, mas precisa DEMONSTRAR a adoção de medidas eficazes e capazes de comprovar o cumprimento das normas (logs auditáveis, políticas documentadas e trilhas de consentimento).',
+          },
+        ],
+      },
+      {
+        heading: 'Privacidade desde a Concepção (Privacy by Design) na prática de TI',
+        paragraphs: [
+          'Em provas modernas da FGV e da Cesgranrio para Analista de Sistemas, a LGPD aparece conectada à engenharia de software e à arquitetura de banco de dados. Um conceito-chave é distinguir dado anonimizado de dado pseudonimizado:',
+          'Na anonimização (Art. 5º, XI e Art. 12), meios técnicos razoáveis impedem a associação direta ou indireta ao indivíduo de forma irreversível — por isso, o dado efetivamente anonimizado NÃO é considerado dado pessoal pela LGPD (salvo se o processo puder ser revertido). Já na pseudonimização (Art. 13, § 4º), o dado perde a associação direta, mas pode ser religado ao titular mediante informação adicional mantida separadamente em ambiente controlado e seguro; logo, o dado pseudonimizado CONTINUA sendo dado pessoal protegido pela lei.',
+        ],
+        bullets: [
+          {
+            label: 'Minimização em APIs e DTOs',
+            text: 'Retornar apenas os campos estritamente necessários no JSON de resposta evita exposição acidental de CPF, telefone ou endereço em logs de front-end (princípios da Necessidade e Segurança).',
+          },
+          {
+            label: 'Retenção e descarte automático',
+            text: 'Alcançada a finalidade do tratamento (Art. 15), o dado deve ser eliminado, respeitadas as exceções legais de conservação (como cumprimento de obrigação legal ou regulatória pelo controlador).',
+          },
+          {
+            label: 'Consentimento não é a única base legal',
+            text: 'Pegadinha clássica: o tratamento de dados pessoais NÃO depende sempre de consentimento. O Art. 7º prevê 10 bases legais — incluindo cumprimento de obrigação legal, execução de políticas públicas pela Administração Pública e execução de contrato.',
+          },
+        ],
+      },
     ],
     tableTitle: 'Princípios da LGPD resumo: tabela comparativa para prova',
     tableHeaders: ['Princípio (Art. 6º)', 'Explicação simples', 'Exemplo clássico de prova (FGV / Cebraspe)'],
@@ -339,8 +450,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'gof-3-padroes-fgv',
     category: 'code',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Intermediário',
+    updatedAt: '2026-12-16',
     title: 'GoF: Os 3 padrões que a FGV mais cobra',
     cardMacete: 'Observer = avisa todo mundo',
     articleMacete: 'Observer = avisa todo mundo / Strategy = troca o algoritmo / Factory Method = delega a criação',
@@ -350,6 +462,80 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     introHeading: 'A dúvida da prova',
     introParagraphs: [
       'O catálogo GoF reúne 23 padrões de projeto, mas quem analisa as provas recentes da FGV percebe rapidamente um padrão: Observer, Strategy e Factory Method aparecem com uma frequência muito superior aos demais. O erro mais comum é confundir a categoria (Criacional, Estrutural ou Comportamental) ou misturar Strategy com State na hora de ler o cenário descrito no enunciado.',
+    ],
+    sections: [
+      {
+        heading: 'Mapa rápido das 3 categorias do GoF (para nunca trocar na prova)',
+        paragraphs: [
+          'Uma das questões mais baratas — e mais erradas — em concursos de Engenharia de Software pede apenas a classificação de um padrão GoF. Em vez de tentar decorar os 23 nomes de uma vez, associe o verbo principal de cada categoria:',
+        ],
+        bullets: [
+          {
+            label: 'Criacionais (5 padrões — verbo: CRIAR / INSTANCIAR)',
+            text: 'Controlam como objetos são criados sem acoplar o cliente às classes concretas: Factory Method, Abstract Factory, Singleton, Builder e Prototype.',
+          },
+          {
+            label: 'Estruturais (7 padrões — verbo: COMPOR / ADAPTAR)',
+            text: 'Tratam de como classes e objetos são montados em estruturas maiores: Adapter, Bridge, Composite, Decorator, Facade, Flyweight e Proxy.',
+          },
+          {
+            label: 'Comportamentais (11 padrões — verbo: COMUNICAR / DELEGAR)',
+            text: 'Definem algoritmos e a divisão de responsabilidades entre objetos: Observer, Strategy, State, Command, Chain of Responsibility, Iterator, Mediator, Memento, Template Method, Visitor e Interpreter.',
+          },
+        ],
+      },
+      {
+        heading: 'As 3 comparações que mais derrubam candidatos na FGV',
+        paragraphs: [
+          'A FGV raramente pergunta uma definição isolada de livro. Ela descreve um problema de manutenção e coloca dois padrões estruturalmente parecidos nas alternativas para testar se você domina a intenção de cada um:',
+        ],
+        bullets: [
+          {
+            label: 'Strategy vs State (UML quase idêntico, intenções opostas)',
+            text: 'No Strategy, o cliente escolhe e injeta qual algoritmo usar (ex.: frete PAC, SEDEX ou Retirada) e as estratégias não conhecem umas às outras. No State, o comportamento do objeto muda automaticamente quando seu estado interno transita (ex.: Pedido Novo -> Pago -> Enviado -> Cancelado) e os próprios estados costumam controlar a transição.',
+          },
+          {
+            label: 'Factory Method vs Abstract Factory',
+            text: 'O Factory Method usa herança (um método de fábrica sobrescrito por subclasses) para criar UM produto. O Abstract Factory usa composição para fornecer uma interface capaz de criar FAMÍLIAS inteiras de produtos relacionados que precisam combinar entre si (ex.: botão + janela + menu no tema Claro ou Escuro).',
+          },
+          {
+            label: 'Observer vs Mediator',
+            text: 'No Observer, há uma relação um-para-muitos em que o Subject notifica todos os assinantes quando seu estado muda. No Mediator, um objeto central coordena comunicações complexas muitos-para-muitos entre colegas que não se referenciam diretamente (como uma torre de controle de aeroporto).',
+          },
+        ],
+      },
+      {
+        heading: 'Exemplo prático de Strategy em código (eliminando cadeias de if/else)',
+        paragraphs: [
+          'Veja como o padrão Strategy aplica diretamente o Princípio Aberto/Fechado (OCP do SOLID): para adicionar uma nova regra de desconto, basta criar uma nova classe implementando a interface, sem modificar o serviço que já está em produção:',
+        ],
+        codeBlock: {
+          title: 'Java — Padrão Strategy aplicado a regras de cálculo',
+          content: `interface RegraDesconto {
+    double aplicar(double valor);
+}
+
+class DescontoServidor implements RegraDesconto {
+    public double aplicar(double valor) { return valor * 0.90; }
+}
+
+class DescontoFidelidade implements RegraDesconto {
+    public double aplicar(double valor) { return valor * 0.85; }
+}
+
+class CalculadoraPedido {
+    private RegraDesconto estrategia; // Composição no lugar de if/else
+
+    public CalculadoraPedido(RegraDesconto estrategia) {
+        this.estrategia = estrategia;
+    }
+
+    public double calcularTotal(double valorBruto) {
+        return estrategia.aplicar(valorBruto);
+    }
+}`,
+        },
+      },
     ],
     tableTitle: 'Os 3 padrões GoF favoritos da FGV',
     tableHeaders: ['Padrão (Categoria)', 'Como funciona', 'Quando usar', 'Exemplo de questão'],
@@ -425,8 +611,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'list-vs-set-vs-map-java',
     category: 'code',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Básico',
+    updatedAt: '2026-12-16',
     title: 'List vs Set vs Map em Java: Tabela Visual e Macete para Concurso TI',
     cardMacete: 'Não pode repetir = Set',
     articleMacete: 'Aceita repetição com índice = List / Não pode repetir = Set / Chave → Valor = Map',
@@ -436,6 +623,54 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     introHeading: 'A dúvida da prova',
     introParagraphs: [
       'A Java Collections Framework aparece em quase toda prova de desenvolvimento de concurso TI, incluindo editais de tribunais como o TJ-RJ (estilo FGV) e estatais como a DATAPREV. As bancas cobram sempre três pegadinhas previsíveis: qual interface barra duplicatas, qual mantém ordenação automática e se Map herda de Collection (spoiler: NÃO herda!). Para resolver em segundos, grave o macete visual: aceita repetição com índice = List, não pode repetir = Set e chave → valor = Map.',
+    ],
+    sections: [
+      {
+        heading: 'ArrayList vs LinkedList: complexidade e escolha certa na prova',
+        paragraphs: [
+          'Dentro da interface List, as duas implementações mais comparadas em concursos são ArrayList e LinkedList. Ambas mantêm a ordem de inserção, aceitam valores duplicados e permitem elementos null, mas possuem estruturas internas completamente diferentes.',
+          'O ArrayList usa um array redimensionável contíguo em memória: isso garante acesso aleatório por índice get(i) em tempo constante O(1), porém inserir ou remover no início ou no meio exige deslocar elementos — custo O(n). Já a LinkedList é uma lista duplamente encadeada (que também implementa a interface Deque): inserir ou remover nas extremidades custa O(1), mas acessar um elemento no meio por get(i) exige percorrer os nós em O(n).',
+        ],
+        bullets: [
+          {
+            label: 'Quando a banca descreve muita leitura por índice',
+            text: 'Prefira ArrayList — além da complexidade O(1) em get(i), os dados contíguos favorecem o cache da CPU.',
+          },
+          {
+            label: 'Vector e CopyOnWriteArrayList',
+            text: 'Vector é uma classe legada com métodos sincronizados (thread-safe, porém mais lenta). Em aplicações concorrentes modernas com muitas leituras e poucas escritas, o Java oferece CopyOnWriteArrayList.',
+          },
+        ],
+      },
+      {
+        heading: 'HashSet, LinkedHashSet e TreeSet: ordem e o contrato equals()/hashCode()',
+        paragraphs: [
+          'Toda implementação de Set garante unicidade de elementos, mas a forma como eles ficam organizados varia bastante: HashSet usa internamente uma tabela hash (baseada em HashMap) com operações add/contains em média O(1) e SEM garantia de ordem; LinkedHashSet mantém uma lista duplamente ligada paralela para preservar a ordem exata de inserção; e TreeSet usa uma árvore Rubro-Negra (Red-Black Tree) com operações em O(log n), mantendo os elementos sempre ordenados conforme Comparable (ordem natural) ou um Comparator.',
+          'Pegadinha frequente em provas de Java: ao armazenar objetos próprios (como Servidor ou Processo) em um HashSet ou como chave de um HashMap, você DEVE sobrescrever os métodos equals() e hashCode() de forma consistente. Se dois objetos são iguais segundo equals(), eles obrigatoriamente precisam retornar o mesmo hashCode(); caso contrário, a coleção falhará ao detectar duplicatas ou localizar chaves.',
+        ],
+      },
+      {
+        heading: 'HashMap, TreeMap, Hashtable e ConcurrentHashMap: nulos e concorrência',
+        paragraphs: [
+          'Apesar de fazer parte do framework Java Collections, a interface Map NÃO herda de Collection (nem de Iterable) porque armazena pares chave → valor em vez de elementos isolados. Para percorrer um Map, o código usa as visões keySet(), values() ou entrySet().',
+          'As bancas adoram cobrar as diferenças quanto a valores nulos e segurança em múltiplas threads: HashMap permite UMA chave null e vários valores null, mas não é thread-safe; TreeMap ordena pelas chaves e não aceita chave null (lança NullPointerException ao comparar); já Hashtable (legado) e ConcurrentHashMap (moderno, com travamento granular por segmento/bucket) são thread-safe e NÃO aceitam nem chave null nem valor null.',
+        ],
+        codeBlock: {
+          title: 'Java — Comportamento prático de List, Set e Map',
+          content: `List<String> historico = new ArrayList<>();
+historico.add("LOGIN");
+historico.add("LOGIN"); // Aceita duplicata -> tamanho 2
+
+Set<String> cpfsUnicos = new HashSet<>();
+cpfsUnicos.add("111.222.333-44");
+cpfsUnicos.add("111.222.333-44"); // Ignorado -> tamanho 1
+
+Map<String, String> cargos = new HashMap<>();
+cargos.put("MAT-01", "Analista TI");
+cargos.put("MAT-01", "Auditor TI"); // Sobrescreve o valor da mesma chave
+cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no ConcurrentHashMap)`,
+        },
+      },
     ],
     tableTitle: 'Comparativo: List vs Set vs Map em Java',
     tableHeaders: ['Interface', 'Como funciona', 'Quando usar', 'Exemplo de questão'],
@@ -511,8 +746,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'itil4-cadeia-de-valor',
     category: 'itil',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Básico',
+    updatedAt: '2026-12-16',
     title: 'ITIL 4: Cadeia de Valor em 5 minutos',
     cardMacete: 'Planejar, Melhorar, Engajar',
     articleMacete: 'PIODMT: Planejar, Melhorar, Engajar + Desenhar/Transição, Obter/Construir, Entregar/Suportar',
@@ -522,6 +758,61 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     introHeading: 'A dúvida da prova',
     introParagraphs: [
       'No ITIL 4, o antigo ciclo de vida rígido da v3 deu lugar ao Sistema de Valor de Serviço (SVS), cujo coração operacional é a Cadeia de Valor de Serviço (SVC). Em prova, Cebraspe e FGV cobram os nomes exatos das 6 atividades e testam se você sabe que elas NÃO seguem uma ordem linear obrigatória.',
+    ],
+    sections: [
+      {
+        heading: 'Onde a Cadeia de Valor (SVC) entra no Sistema de Valor de Serviço (SVS)',
+        paragraphs: [
+          'O Sistema de Valor de Serviço (SVS) descreve como todos os componentes e atividades de uma organização trabalham juntos para facilitar a cocriação de valor. Na esquerda entram Oportunidade e Demanda; no centro atuam 5 componentes integrados; na direita sai o Valor percebido pelas partes interessadas.',
+          'Fique atento a uma pegadinha recorrente do Cebraspe: as 4 Dimensões do Gerenciamento de Serviço (Organizações e Pessoas; Informação e Tecnologia; Parceiros e Fornecedores; Fluxos de Valor e Processos) envolvem e sustentam o SVS inteiro, mas NÃO são listadas entre os 5 componentes internos do SVS.',
+        ],
+        bullets: [
+          {
+            label: 'Os 5 componentes internos do SVS',
+            text: '(1) Princípios Orientadores (7 princípios), (2) Governança, (3) Cadeia de Valor de Serviço — SVC (6 atividades), (4) Práticas (34 práticas de gerenciamento) e (5) Melhoria Contínua.',
+          },
+          {
+            label: 'Papel central da SVC',
+            text: 'A Cadeia de Valor de Serviço é o modelo operacional que transforma demanda em produtos e serviços valiosos, consumindo recursos de diferentes práticas do ITIL 4 conforme o cenário.',
+          },
+        ],
+      },
+      {
+        heading: 'Fluxos de Valor (Value Streams) na prática: dois cenários de prova',
+        paragraphs: [
+          'Como as 6 atividades da SVC não obedecem a uma sequência engessada, cada organização combina essas atividades em jornadas específicas chamadas Fluxos de Valor (Value Streams). Entender dois exemplos concretos elimina qualquer dúvida na hora da prova:',
+        ],
+        bullets: [
+          {
+            label: 'Cenário 1 — Restauração de incidente crítico',
+            text: 'Um sistema judicial cai (Demanda) -> Central de Serviços registra o chamado e comunica o usuário (Engajar) -> Equipe técnica diagnostica e restabelece o serviço dentro do SLA (Entregar e Suportar) -> Após o fechamento, a equipe revisa a causa raiz para evitar recorrência (Melhorar) -> Valor restaurado.',
+          },
+          {
+            label: 'Cenário 2 — Lançamento de um novo módulo web',
+            text: 'Área de negócio solicita novo recurso (Demanda) -> Levantamento com stakeholders (Engajar) -> Priorização no portfólio e orçamento (Planejar) -> Especificação de arquitetura e critérios de aceite (Desenhar e fazer a transição) -> Desenvolvimento do código e provisionamento de nuvem (Obter/Construir) -> Testes integrados e implantação controlada (Desenhar e fazer a transição) -> Operação assistida em produção (Entregar e Suportar).',
+          },
+        ],
+      },
+      {
+        heading: 'ITIL v3 vs ITIL 4: as 3 mudanças que as bancas adoram cobrar',
+        paragraphs: [
+          'Muitas questões da FGV e do Cebraspe misturam propositalmente conceitos da ITIL v3 (2011) em enunciados sobre o ITIL 4 para testar se o candidato está atualizado:',
+        ],
+        bullets: [
+          {
+            label: 'De Processos para Práticas (34 no total)',
+            text: 'A ITIL v3 organizava o conteúdo em 26 processos e 4 funções. O ITIL 4 evoluiu para 34 Práticas de Gerenciamento divididas em 14 de Gerenciamento Geral, 17 de Gerenciamento de Serviço e 3 de Gerenciamento Técnico.',
+          },
+          {
+            label: 'De Ciclo de Vida Linear para SVC Flexível',
+            text: 'Em vez dos 5 estágios rígidos da v3 (Estratégia, Desenho, Transição, Operação e Melhoria Contínua), a SVC do ITIL 4 permite combinações dinâmicas compatíveis com Agile, DevOps e Lean.',
+          },
+          {
+            label: 'De Entrega Unilateral para Cocriação de Valor',
+            text: 'No ITIL 4, o provedor de TI não "entrega valor sozinho": o valor é sempre COCRIADO por meio da colaboração ativa entre provedor, consumidor e demais partes interessadas.',
+          },
+        ],
+      },
     ],
     tableTitle: 'As 6 atividades da Cadeia de Valor de Serviço (ITIL 4)',
     tableHeaders: ['Atividade da SVC', 'Como funciona', 'Quando usar / Foco', 'Exemplo de questão'],
@@ -615,8 +906,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'python-list-dict-try-except',
     category: 'code',
-    readingTime: '5 min de leitura',
+    readingTime: '6 min de leitura',
     level: 'Básico',
+    updatedAt: '2026-12-16',
     title: 'Python: List, Dict e Try/Except',
     cardMacete: 'finally SEMPRE executa',
     articleMacete: 'List e Dict são mutáveis / else roda só sem erro / finally SEMPRE executa',
@@ -626,6 +918,55 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     introHeading: 'A dúvida da prova',
     introParagraphs: [
       'Nas questões de Python de concursos de TI, a banca adora misturar acesso a listas e dicionários dentro de um bloco try / except / else / finally para testar qual saída será impressa na tela. Quem lembra que o bloco else só roda quando não há exceção e que o finally executa em qualquer cenário acerta sem perder tempo.',
+    ],
+    sections: [
+      {
+        heading: 'Mutabilidade, fatiamento (slicing) e cópia rasa em listas Python',
+        paragraphs: [
+          'Em Python 3, saber quais tipos nativos são mutáveis e quais são imutáveis resolve dezenas de questões de trace de código. Listas (list), dicionários (dict) e conjuntos (set) são mutáveis — ou seja, podem ser alterados in-place sem criar um novo objeto em memória. Já tuplas (tuple), strings (str), inteiros (int) e frozenset são imutáveis.',
+          'Outro alvo favorito da FGV é o fatiamento lista[inicio:fim:passo]: o índice de início é inclusivo e o índice de fim é EXCLUSIVO. Além disso, diferentemente do acesso direto lista[99] (que lança IndexError), o fatiamento lista[1:99] NÃO lança erro — ele apenas retorna até o último elemento disponível. E cuidado ao copiar listas: fazer b = a cria apenas outra referência para a MESMA lista em memória; para criar uma cópia rasa independente, use b = a.copy() ou b = a[:].',
+        ],
+        bullets: [
+          {
+            label: 'Índices negativos',
+            text: 'lista[-1] acessa o último elemento, lista[-2] o penúltimo, e lista[::-1] gera uma nova lista invertida.',
+          },
+          {
+            label: 'append() vs extend()',
+            text: 'a.append([3, 4]) insere a lista inteira como UM único elemento aninhado; a.extend([3, 4]) desempacota e adiciona cada item separadamente ao final.',
+          },
+        ],
+      },
+      {
+        heading: 'Dicionários (dict): chaves hashables, .get() e ordem de inserção',
+        paragraphs: [
+          'Um dict associa chaves únicas a valores em tempo médio O(1) usando tabela hash. Por exigir hash estável, toda chave de dicionário precisa ser imutável (hashable): strings, números e tuplas contendo apenas imutáveis podem ser chaves, mas tentar usar uma list como chave dispara TypeError: unhashable type: \'list\'.',
+          'A partir do Python 3.7, os dicionários passaram a garantir oficialmente a preservação da ordem de inserção das chaves. Ao consultar uma chave que pode não existir, d[chave] dispara KeyError, enquanto d.get(chave, padrao) retorna o valor padrão (ou None se omitido) sem interromper o fluxo — e d.setdefault(chave, valor) retorna o valor existente ou insere e retorna o valor padrão caso a chave esteja ausente.',
+        ],
+      },
+      {
+        heading: 'Fluxo completo de try / except / else / finally (e a pegadinha do return)',
+        paragraphs: [
+          'Quando há múltiplos blocos except, Python testa de cima para baixo e executa apenas o primeiro que casar com a exceção (por isso, coloque exceções específicas como KeyError ou ValueError ANTES de Exception genérica). Se nenhuma exceção ocorrer no try, o bloco else executa logo em seguida. Por fim, o bloco finally executa SEMPRE — mesmo quando existe um comando return dentro do try ou do except.',
+        ],
+        codeBlock: {
+          title: 'Python 3 — Trace clássico com return dentro de try + finally',
+          content: `def consultar_nota(notas, disciplina):
+    try:
+        valor = notas[disciplina]
+    except KeyError:
+        print("ERRO")
+        return -1
+    else:
+        print("OK")
+        return valor
+    finally:
+        print("FIM") # Executa SEMPRE, antes de devolver o retorno!
+
+# Chamada 1: consultar_nota({"bd": 9}, "bd") -> imprime "OK", depois "FIM", retorna 9
+# Chamada 2: consultar_nota({"bd": 9}, "ia") -> imprime "ERRO", depois "FIM", retorna -1`,
+        },
+      },
     ],
     tableTitle: 'Estruturas essenciais e fluxo de exceções em Python 3',
     tableHeaders: ['Recurso', 'Como funciona', 'Quando usar', 'Exemplo de questão'],

@@ -17,6 +17,7 @@ import { EducationalGuideModal } from './components/EducationalGuideModal';
 import { EducationalSection } from './components/EducationalSection';
 import { StaticPageView, StaticRoute } from './components/StaticPageView';
 import { PreparatoriosView } from './components/PreparatoriosView';
+import { ConcursosAbertosView } from './components/ConcursosAbertosView';
 import { GuiaCarreiraView } from './components/GuiaCarreiraView';
 import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
@@ -107,7 +108,8 @@ export default function App() {
       if (path === 'termos' || path === 'termos-de-uso') return 'termos';
       if (path === 'contato') return 'contato';
       if (path === 'digitacao' || path === 'aprenda-digitacao' || path === 'teclado') return 'digitacao';
-      if (path === 'preparatorios' || path === 'concursos-abertos' || path === 'cursos') return 'preparatorios';
+      if (path === 'concursos-abertos') return 'concursos-abertos';
+      if (path === 'preparatorios' || path === 'cursos') return 'preparatorios';
       if (path === 'guia-carreira-ti') return 'guia-carreira-ti';
       if (path === 'guias' || path === 'cadernos') return 'guides';
       if (path === 'flashcards' || path === 'estudar' || path === 'praticar') return 'flashcards';
@@ -128,7 +130,8 @@ export default function App() {
       else if (path === 'termos' || path === 'termos-de-uso') setCurrentView('termos');
       else if (path === 'contato') setCurrentView('contato');
       else if (path === 'digitacao' || path === 'aprenda-digitacao' || path === 'teclado') setCurrentView('digitacao');
-      else if (path === 'preparatorios' || path === 'concursos-abertos' || path === 'cursos') setCurrentView('preparatorios');
+      else if (path === 'concursos-abertos') setCurrentView('concursos-abertos');
+      else if (path === 'preparatorios' || path === 'cursos') setCurrentView('preparatorios');
       else if (path === 'guia-carreira-ti') setCurrentView('guia-carreira-ti');
       else if (path === 'guias' || path === 'cadernos') setCurrentView('guides');
       else if (path === 'flashcards' || path === 'estudar' || path === 'praticar') setCurrentView('flashcards');
@@ -171,7 +174,7 @@ export default function App() {
   };
   const navigateToGuides = () => navigateToView('guides');
   const navigateToPreparatorios = () => navigateToView('preparatorios');
-  const navigateToConcursos = navigateToPreparatorios;
+  const navigateToConcursos = () => navigateToView('concursos-abertos');
   const navigateToCarreira = () => navigateToView('guia-carreira-ti');
   const navigateToDigitacao = () => navigateToView('digitacao');
 
@@ -614,8 +617,12 @@ export default function App() {
       <header className="min-h-16 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-3 sm:px-8 py-2 flex items-center justify-between gap-2 shadow-lg overflow-x-clip">
         {/* Brand & Mode Switcher */}
         <div className="flex items-center gap-2 sm:gap-6 min-w-0">
-          <div 
-            onClick={navigateHome}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateHome();
+            }}
             className="flex items-center gap-2 sm:gap-2.5 min-h-[44px] min-w-0 cursor-pointer group"
           >
             <div className="w-9 h-10 p-[1.5px] shield-clip bg-gradient-to-b from-sky-300 via-cyan-400 to-blue-600 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)] group-hover:scale-105 transition-transform shrink-0">
@@ -634,12 +641,16 @@ export default function App() {
                 Flash Concurso TI
               </span>
             </div>
-          </div>
+          </a>
 
           {/* View Navigation Tabs */}
-          <nav className="hidden lg:flex items-center p-1 bg-slate-950/80 rounded-full border border-slate-800 text-xs">
-            <button
-              onClick={navigateHome}
+          <nav aria-label="Navegação principal" className="hidden lg:flex items-center p-1 bg-slate-950/80 rounded-full border border-slate-800 text-xs">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateHome();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 currentView === 'home'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -648,10 +659,14 @@ export default function App() {
             >
               <Home className="w-3.5 h-3.5" />
               <span>Início</span>
-            </button>
+            </a>
 
-            <button
-              onClick={() => navigateToFlashcards()}
+            <a
+              href="/flashcards"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToFlashcards();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 currentView === 'flashcards'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -660,12 +675,32 @@ export default function App() {
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Flashcards (SRS)</span>
-            </button>
+            </a>
 
-            <button
-              onClick={navigateToPreparatorios}
+            <a
+              href="/concursos-abertos/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToConcursos();
+              }}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                currentView === 'concursos-abertos'
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Concursos</span>
+            </a>
+
+            <a
+              href="/preparatorios"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPreparatorios();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'preparatorios' || currentView === 'concursos-abertos'
+                currentView === 'preparatorios'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -675,10 +710,14 @@ export default function App() {
               <span className="text-[9px] px-1.5 py-0.2 bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30">
                 Guia
               </span>
-            </button>
+            </a>
 
-            <button
-              onClick={navigateToCarreira}
+            <a
+              href="/guia-carreira-ti/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToCarreira();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 currentView === 'guia-carreira-ti'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -687,10 +726,14 @@ export default function App() {
             >
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
               <span>Guia de Carreira</span>
-            </button>
+            </a>
 
-            <button
-              onClick={navigateToGuides}
+            <a
+              href="/guias/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToGuides();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 currentView === 'guides'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -699,10 +742,14 @@ export default function App() {
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Cadernos Teóricos</span>
-            </button>
+            </a>
 
-            <button
-              onClick={navigateToDigitacao}
+            <a
+              href="/digitacao"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToDigitacao();
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
                 currentView === 'digitacao' || currentView === 'aprenda-digitacao'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -711,10 +758,14 @@ export default function App() {
             >
               <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
               <span>Digitação Guiada</span>
-            </button>
+            </a>
 
-            <button
-              onClick={() => navigateToBlog(null)}
+            <a
+              href="/blog/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToBlog(null);
+              }}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 currentView === 'blog'
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
@@ -723,7 +774,7 @@ export default function App() {
             >
               <Rss className="w-3.5 h-3.5 text-orange-400"/>
               <span>Blog</span>
-            </button>
+            </a>
           </nav>
         </div>
 
@@ -784,49 +835,85 @@ export default function App() {
       </header>
 
       {/* Mobile Sub-Navigation Bar */}
-      <div className="lg:hidden bg-slate-900/90 border-b border-slate-800 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto text-xs scrollbar-none">
-        <button
-          onClick={navigateHome}
+      <nav aria-label="Navegação mobile" className="lg:hidden bg-slate-900/90 border-b border-slate-800 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto text-xs scrollbar-none">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateHome();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
             currentView === 'home' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Início
-        </button>
-        <button
-          onClick={() => navigateToFlashcards()}
+        </a>
+        <a
+          href="/flashcards"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToFlashcards();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
             currentView === 'flashcards' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Flashcards (SRS)
-        </button>
-        <button
-          onClick={navigateToPreparatorios}
+        </a>
+        <a
+          href="/concursos-abertos/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToConcursos();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
-            currentView === 'preparatorios' || currentView === 'concursos-abertos' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+            currentView === 'concursos-abertos' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Concursos Abertos
+        </a>
+        <a
+          href="/preparatorios"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToPreparatorios();
+          }}
+          className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
+            currentView === 'preparatorios' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Preparatórios de TI
-        </button>
-        <button
-          onClick={navigateToCarreira}
+        </a>
+        <a
+          href="/guia-carreira-ti/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToCarreira();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
             currentView === 'guia-carreira-ti' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Guia de Carreira
-        </button>
-        <button
-          onClick={navigateToGuides}
+        </a>
+        <a
+          href="/guias/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToGuides();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
             currentView === 'guides' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Cadernos Teóricos
-        </button>
-        <button
-          onClick={navigateToDigitacao}
+        </a>
+        <a
+          href="/digitacao"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToDigitacao();
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center gap-1.5 shrink-0 ${
             currentView === 'digitacao' || currentView === 'aprenda-digitacao' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
@@ -834,16 +921,20 @@ export default function App() {
           <Keyboard className="w-3.5 h-3.5" />
           <span>Digitação</span>
           <span className="text-[9px] px-1 py-0.2 bg-emerald-500/30 text-emerald-300 rounded-full font-bold">Novo</span>
-        </button>
-        <button
-          onClick={() => navigateToBlog(null)}
+        </a>
+        <a
+          href="/blog/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToBlog(null);
+          }}
           className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
             currentView === 'blog' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
           }`}
         >
           Blog
-        </button>
-      </div>
+        </a>
+      </nav>
 
       {/* Gamification Floating Toast Notification */}
       {gamificationNotification && (
@@ -886,7 +977,13 @@ export default function App() {
           onNavigateHome={navigateHome}
           onNavigateRoute={(r) => navigateToView(r as ExtendedViewMode)}
         />
-      ) : currentView === 'preparatorios' || currentView === 'concursos-abertos' ? (
+      ) : currentView === 'concursos-abertos' ? (
+        <ConcursosAbertosView
+          onSelectTopicForStudy={handleStartFlashcardTopic}
+          onNavigateHome={navigateHome}
+          onSelectBlogArticle={(slug) => navigateToBlog(slug)}
+        />
+      ) : currentView === 'preparatorios' ? (
         <PreparatoriosView
           onSelectTopicForStudy={handleStartFlashcardTopic}
           onNavigateHome={navigateHome}

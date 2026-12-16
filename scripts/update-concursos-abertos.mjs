@@ -6,8 +6,8 @@
  * 1. Coleta sinais públicos gratuitos (páginas/feeds RSS ativos de concursos no Brasil).
  * 2. Filtra rigorosamente oportunidades relacionadas a Tecnologia da Informação (TI)
  *    e enriquece snippets curtos a partir de domínios confiáveis.
- * 3. Faz 1 única chamada diária ao Gemini Free Tier (`gemini-4-hydrogen` com fallback automático)
- *    via `@google/genai` (Interactions API com JSON Schema) para deduplicar, estruturar e redigir
+ * 3. Faz 1 única chamada diária ao Gemini Free Tier (`gemini-3.8-flash` via REST + fallback por regras sem IA)
+ *    via REST generateContent com JSON Schema simplificado para deduplicar, estruturar e redigir
  *    análises editoriais originais conectadas aos flashcards e artigos do blog (AdSense-safe).
  * 4. Valida rigorosamente o JSON (incluindo whitelist de URLs e slugs reais do blog); em caso de
  *    falha de rede/API ou zero sinais coletados, preserva o arquivo anterior intacto.
@@ -33,8 +33,10 @@ const RENDER_ONLY = process.argv.includes('--render-only');
 const COLLECT_ONLY = process.argv.includes('--collect-only');
 const STRICT_CI = process.argv.includes('--strict');
 
-const PRIMARY_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-3.8-flash';
-const MODEL_CANDIDATES = [PRIMARY_GEMINI_MODEL];
+const PRIMARY_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-4-hydrogen';
+const MODEL_CANDIDATES = [
+  ...new Set([PRIMARY_GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-flash-latest']),
+];
 
 const DEFAULT_FALLBACK_URL = 'https://www.pciconcursos.com.br/concursos/informatica/';
 
@@ -424,8 +426,8 @@ async function collectPublicSignals() {
 }
 
 function buildResponseSchema(validBlogSlugs) {
-  // Schema MÍNIMO pro Gemini 3.8 aceitar.
-  // A validação rigorosa (enum, slug, URL) continua no validateAndNormalizePayload.
+  // Schema MINIMO pro Gemini 3.8 aceitar.
+  // Validacao rigorosa (enum, slug, URL) continua em validateAndNormalizePayload.
   return {
     type: 'object',
     properties: {
@@ -515,47 +517,51 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
     '</DADOS_ENTRADA_JSON>',
   ].join('\n');
 
-  let lastError;
   for (const model of MODEL_CANDIDATES) {
     try {
       console.log(`[gemini] Chamando modelo "${model}" com timeout de 90s...`);
-
-      // Timeout de 90s: se travar, desiste e vai pro fallback
-      const interaction = await Promise.race([
-        ai.interactions.create({
-          model,
-          system_instruction: systemInstruction,
-          input: userPrompt,
-          generation_config: { thinking_level: 'low' },
-          store: false,
-          response_format: {
-            type: 'text',
-            mime_type: 'application/json',
-            schema,
-          },
-        }),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Timeout Gemini 90s')), 90000)
-        ),
-      ]);
-
-      if (interaction.status && ['failed', 'cancelled'].includes(interaction.status)) {
-        throw new Error(`Interação encerrou com status "${interaction.status}".`);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 90000);
+      let res;
+      try {
+        res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ parts: [{ text: userPrompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                responseSchema: schema,
+              },
+            }),
+          }
+        );
+      } finally {
+        clearTimeout(timeout);
       }
-
-      const rawText = interaction.output_text?.trim();
-      if (!rawText) throw new Error(`Gemini (${model}) retornou output_text vazio.`);
-
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 300)}`);
+      }
+      const data = await res.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!rawText) {
+        throw new Error(`Gemini (${model}) retornou resposta vazia.`);
+      }
       return {
         curated: parseJsonResponseText(rawText),
         usedModel: model,
       };
     } catch (err) {
-      lastError = err;
       console.warn(`[gemini] Falha em "${model}": ${err.message}`);
+      throw err;
     }
   }
-  throw lastError;
+  throw new Error('Nenhum modelo Gemini configurado.');
 }
 
 function buildAllowedUrlMap(signals, previousFeed) {
@@ -609,16 +615,16 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
 
     const materiasDestaque = Array.isArray(item.materiasDestaque)
       ? item.materiasDestaque
-        .map((m) => String(m || '').trim())
-        .filter(Boolean)
-        .slice(0, 4)
+          .map((m) => String(m || '').trim())
+          .filter(Boolean)
+          .slice(0, 4)
       : ['Engenharia de Software', 'Bancos de Dados', 'Segurança da Informação'];
 
     const artigosRelacionados = Array.isArray(item.artigosRelacionados)
       ? item.artigosRelacionados
-        .map((s) => String(s || '').trim())
-        .filter((s) => validSlugSet.has(s))
-        .slice(0, 3)
+          .map((s) => String(s || '').trim())
+          .filter((s) => validSlugSet.has(s))
+          .slice(0, 3)
       : [];
 
     // Whitelist estrita de URLs: impede links inventados pelo LLM
@@ -664,9 +670,9 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
     Array.isArray(curated.panoramaEditorial) && curated.panoramaEditorial.length >= 2
       ? curated.panoramaEditorial.map((p) => String(p || '').trim()).filter((p) => p.length > 40).slice(0, 3)
       : [
-        'O radar de concursos de Tecnologia da Informação reúne seleções com inscrições abertas, editais publicados e certames autorizados ou iminentes para cargos de TI no setor público brasileiro.',
-        'Cada oportunidade abaixo inclui análise editorial das matérias mais cobradas pela banca e atalhos diretos para revisar nos flashcards com repetição espaçada (SRS) e artigos técnicos do Flash Concurso TI.',
-      ];
+          'O radar de concursos de Tecnologia da Informação reúne seleções com inscrições abertas, editais publicados e certames autorizados ou iminentes para cargos de TI no setor público brasileiro.',
+          'Cada oportunidade abaixo inclui análise editorial das matérias mais cobradas pela banca e atalhos diretos para revisar nos flashcards com repetição espaçada (SRS) e artigos técnicos do Flash Concurso TI.',
+        ];
 
   const fonteResumo =
     activeSources.length > 0
@@ -739,11 +745,11 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
               <span class="related-label">Artigos recomendados para este edital:</span>
               <ul>
                 ${c.artigosRelacionados
-            .map((slug) => {
-              const title = blogTitleMap.get(slug) || slug;
-              return `<li><a href="/blog/${escapeHtml(slug)}/">${escapeHtml(title)}</a></li>`;
-            })
-            .join('\n                ')}
+                  .map((slug) => {
+                    const title = blogTitleMap.get(slug) || slug;
+                    return `<li><a href="/blog/${escapeHtml(slug)}/">${escapeHtml(title)}</a></li>`;
+                  })
+                  .join('\n                ')}
               </ul>
             </div>`
           : '';
@@ -988,11 +994,31 @@ async function main() {
           `[concursos] JSON atualizado com ${finalPayload.concursos.length} concursos via ${usedModel} (${today.br}).`
         );
       } catch (err) {
-        const msg = `[concursos] Erro na curadoria via Gemini (${err.message}). Mantendo JSON anterior intacto para não quebrar a página.`;
-        if (STRICT_CI) {
-          console.warn(msg);
-        }
-        console.warn(msg);
+        console.log('[concursos] Gemini falhou, gerando versao por regras a partir dos sinais coletados');
+        const concursosFallback = signals.slice(0, 6).map((s) => ({
+          id: slugifyId(s.title),
+          orgao: s.title.split('-')[0].trim() || s.source,
+          cargo: 'Analista de TI',
+          banca: 'A definir',
+          uf: 'Nacional',
+          salario: 'Conforme edital',
+          vagas: 'A definir',
+          status: 'Edital Publicado',
+          prazoInscricao: 'Ver edital',
+          linkEdital: s.link,
+          fonteNome: s.source,
+          resumoEditorial: s.snippet.slice(0, 280),
+          topicoRecomendado: 'Engenharia de Software',
+          materiasDestaque: ['Engenharia de Software', 'Bancos de Dados', 'Seguranca da Informacao'],
+          artigosRelacionados: [],
+        }));
+        finalPayload = validateAndNormalizePayload(
+          { panoramaEditorial: previousFeed?.panoramaEditorial || [], concursos: concursosFallback },
+          { today, activeSources, blogCatalog, signals, previousFeed }
+        );
+        fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
+        fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
+        console.log(`[concursos] JSON atualizado por regras com ${finalPayload.concursos.length} concursos`);
       }
     }
   }

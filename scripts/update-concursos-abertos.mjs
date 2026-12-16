@@ -6,7 +6,7 @@
  * 1. Coleta sinais públicos gratuitos (páginas/feeds RSS ativos de concursos no Brasil).
  * 2. Filtra rigorosamente oportunidades relacionadas a Tecnologia da Informação (TI)
  *    e enriquece snippets curtos a partir de domínios confiáveis.
- * 3. Faz 1 única chamada diária ao Gemini Free Tier (`gemini-3.8-flash` via REST + fallback por regras sem IA)
+ * 3. Faz 1 única chamada diária ao Gemini Free Tier (`gemini-3.8-flash` (fallback 2.5-flash, 2.0-flash-lite) + fallback por regras)
  *    via REST generateContent com JSON Schema simplificado para deduplicar, estruturar e redigir
  *    análises editoriais originais conectadas aos flashcards e artigos do blog (AdSense-safe).
  * 4. Valida rigorosamente o JSON (incluindo whitelist de URLs e slugs reais do blog); em caso de
@@ -33,10 +33,12 @@ const RENDER_ONLY = process.argv.includes('--render-only');
 const COLLECT_ONLY = process.argv.includes('--collect-only');
 const STRICT_CI = process.argv.includes('--strict');
 
-const PRIMARY_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-4-hydrogen';
-const MODEL_CANDIDATES = [
-  ...new Set([PRIMARY_GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-flash-latest']),
-];
+// Modelo principal: ignora valores antigos/invalidos vindos de GEMINI_MODEL
+// (ex: gemini-4-hydrogen vive com 503 de sobrecarga).
+const _envModel = (process.env.GEMINI_MODEL || '').trim();
+const _isBadModel = ['gemini-4-hydrogen', 'gemini-flash-latest', ''].includes(_envModel);
+const PRIMARY_GEMINI_MODEL = _isBadModel ? 'gemini-3.8-flash' : _envModel;
+const MODEL_CANDIDATES = [...new Set([PRIMARY_GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash-lite'])];
 
 const DEFAULT_FALLBACK_URL = 'https://www.pciconcursos.com.br/concursos/informatica/';
 
@@ -426,15 +428,12 @@ async function collectPublicSignals() {
 }
 
 function buildResponseSchema(validBlogSlugs) {
-  // Schema MINIMO pro Gemini 3.8 aceitar.
-  // Validacao rigorosa (enum, slug, URL) continua em validateAndNormalizePayload.
+  // Schema MINIMO pro Gemini 3.8 aceitar (sem description/enum/min/max).
+  // Validacao rigorosa continua em validateAndNormalizePayload.
   return {
     type: 'object',
     properties: {
-      panoramaEditorial: {
-        type: 'array',
-        items: { type: 'string' },
-      },
+      panoramaEditorial: { type: 'array', items: { type: 'string' } },
       concursos: {
         type: 'array',
         items: {
@@ -453,14 +452,8 @@ function buildResponseSchema(validBlogSlugs) {
             fonteNome: { type: 'string' },
             resumoEditorial: { type: 'string' },
             topicoRecomendado: { type: 'string' },
-            materiasDestaque: {
-              type: 'array',
-              items: { type: 'string' },
-            },
-            artigosRelacionados: {
-              type: 'array',
-              items: { type: 'string' },
-            },
+            materiasDestaque: { type: 'array', items: { type: 'string' } },
+            artigosRelacionados: { type: 'array', items: { type: 'string' } },
           },
         },
       },
@@ -517,6 +510,7 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
     '</DADOS_ENTRADA_JSON>',
   ].join('\n');
 
+  let lastError;
   for (const model of MODEL_CANDIDATES) {
     try {
       console.log(`[gemini] Chamando modelo "${model}" com timeout de 90s...`);
@@ -525,7 +519,7 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
       let res;
       try {
         res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -557,11 +551,11 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
         usedModel: model,
       };
     } catch (err) {
-      console.warn(`[gemini] Falha em "${model}": ${err.message}`);
-      throw err;
+      lastError = err;
+      console.warn(`[gemini] Falha em "${model}": ${err.message} - tentando proximo modelo...`);
     }
   }
-  throw new Error('Nenhum modelo Gemini configurado.');
+  throw lastError;
 }
 
 function buildAllowedUrlMap(signals, previousFeed) {

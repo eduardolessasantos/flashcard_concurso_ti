@@ -502,8 +502,8 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
   const inputPayload = {
     dataHojeBrasil: today.br,
     dataHojeISO: today.iso,
-    sinaisColetadosHoje: signals,
-    listaAnteriorReferencia: previousFeed?.concursos || [],
+    sinaisColetadosHoje: signals.slice(0, 12),
+    listaAnteriorReferencia: (previousFeed?.concursos || []).slice(0, 6),
     catalogoArtigosBlogDisponiveis: blogCatalog,
   };
 
@@ -518,9 +518,9 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
   let lastError;
   for (const model of MODEL_CANDIDATES) {
     try {
-      console.log(`[gemini] Chamando modelo "${model}" com timeout de 25s...`);
+      console.log(`[gemini] Chamando modelo "${model}" com timeout de 90s...`);
 
-      // Timeout de 25s: se travar, desiste e vai pro fallback
+      // Timeout de 90s: se travar, desiste e vai pro fallback
       const interaction = await Promise.race([
         ai.interactions.create({
           model,
@@ -535,7 +535,7 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
           },
         }),
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Timeout Gemini 25s')), 25000)
+          setTimeout(() => reject(new Error('Timeout Gemini 90s')), 90000)
         ),
       ]);
 

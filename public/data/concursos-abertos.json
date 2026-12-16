@@ -1,167 +1,116 @@
 {
   "updatedAt": "2026-12-16",
   "updatedAtLabel": "16/12/2026",
-  "fonteResumo": "Monitoramento diário automatizado de editais e portais públicos de concursos de TI, com curadoria editorial focada nas disciplinas cobradas por FGV, Cebraspe e Cesgranrio.",
+  "fonteResumo": "Atualizado em 16/12/2026 a partir de monitoramento diário de fontes públicas (PCI Concursos — Informática & TI, Google News — Editais de TI, Google News — Órgãos Públicos de TI) com curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
     "O radar de concursos de Tecnologia da Informação reúne seleções com inscrições abertas, editais publicados e certames autorizados ou iminentes para cargos de Analista de TI, Desenvolvedor, Especialista em Dados e Perito em Informática no setor público brasileiro.",
     "Mais do que listar vagas e salários, cada card abaixo traduz o foco técnico da banca examinadora e conecta o concurso diretamente aos flashcards de repetição espaçada (SRS) e artigos com macetes do Flash Concurso TI para você montar seu ciclo de revisão sem perder tempo."
   ],
   "concursos": [
     {
-      "id": "trt-1-rj-analista-ti",
-      "orgao": "TRT - 1ª Região (Rio de Janeiro)",
-      "cargo": "Analista Judiciário — Especialidade Tecnologia da Informação",
-      "banca": "FGV",
-      "uf": "RJ",
-      "salario": "R$ 15.815,00 + benefícios",
-      "vagas": "12 imediatas + Cadastro Reserva",
-      "status": "Inscrições Abertas",
-      "prazoInscricao": "Confira cronograma no portal da banca",
-      "linkEdital": "https://conhecimento.fgv.br/concursos",
-      "fonteNome": "FGV Conhecimento",
-      "resumoEditorial": "Prova clássica da FGV com forte peso em estudos de caso de Engenharia de Software, Padrões GoF, Governança (ITIL 4 e COBIT 2019), Java e Segurança da Informação (ISO 27002:2022). Priorize questões situacionais e revisão de arquitetura em camadas.",
+      "id": "associacao-das-pioneiras-sociais-abre-processo-seletivo-para-ana",
+      "orgao": "Associação das Pioneiras Sociais abre processo seletivo para analista de tecnologia da informação",
+      "cargo": "Analista de TI",
+      "banca": "A definir",
+      "uf": "Nacional",
+      "salario": "Conforme edital",
+      "vagas": "A definir",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://www.pciconcursos.com.br/noticias/associacao-das-pioneiras-sociais-abre-processo-seletivo-para-analista-de-tecnologia-da-informacao",
+      "fonteNome": "PCI Concursos — Informática & TI",
+      "resumoEditorial": "Estão abertas as oportunidades para profissionais de nível superior em diversas capitais com remuneração inicial de R$ 14.972,56. A seleção contempla áreas de desenvolvimento e infraestrutura. A Associação das Pioneiras Sociais (APS) abriu um processo seletivo para preencher 11 v",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
         "Engenharia de Software",
-        "Java & Padrões GoF",
-        "ITIL 4 & COBIT 2019",
-        "ISO 27002:2022"
+        "Bancos de Dados",
+        "Seguranca da Informacao"
       ],
-      "artigosRelacionados": [
-        "gof-3-padroes-fgv",
-        "list-vs-set-vs-map-java",
-        "itil4-cadeia-de-valor"
-      ]
+      "artigosRelacionados": []
     },
     {
-      "id": "bacen-analista-ti",
-      "orgao": "Banco Central do Brasil (Bacen)",
-      "cargo": "Analista — Área 2: Tecnologia da Informação",
-      "banca": "Cebraspe",
-      "uf": "Nacional (DF)",
-      "salario": "R$ 22.900,00",
-      "vagas": "100 imediatas + 200 CR",
-      "status": "Inscrições Abertas",
-      "prazoInscricao": "Acompanhe editais e retificações no Cebraspe",
-      "linkEdital": "https://www.cebraspe.org.br/concursos/",
-      "fonteNome": "Cebraspe",
-      "resumoEditorial": "No formato Certo/Errado do Cebraspe, cada detalhe conceitual conta. Os maiores pesos ficam em Bancos de Dados (indexação, ACID e isolamento), Cloud Computing (IaaS/PaaS/SaaS), mensageria, segurança cibernética e ciência de dados.",
-      "topicoRecomendado": "Bancos de Dados",
-      "materiasDestaque": [
-        "Bancos de Dados & SQL",
-        "Cloud Computing",
-        "Mensageria & Microsserviços",
-        "Segurança Cibernética"
-      ],
-      "artigosRelacionados": [
-        "hash-vs-arvore-b-mais",
-        "cloud-computing-iaas-paas-saas-modelos-servico",
-        "mensageria-tipos-de-exchange-filas"
-      ]
-    },
-    {
-      "id": "tcu-auditor-ti",
-      "orgao": "Tribunal de Contas da União (TCU)",
-      "cargo": "Auditor Federal de Controle Externo — Tecnologia da Informação",
-      "banca": "FGV",
-      "uf": "Nacional (DF)",
-      "salario": "R$ 24.500,00",
-      "vagas": "Previsão de 30 imediatas + CR",
-      "status": "Edital Iminente",
-      "prazoInscricao": "A definir após publicação do edital",
-      "linkEdital": "https://portal.tcu.gov.br/concursos/",
-      "fonteNome": "Portal TCU",
-      "resumoEditorial": "Edital de altíssimo nível técnico com foco em Governança de TI (COBIT 2019 e ITIL 4), Auditoria de Dados, Python, SQL avançado, contratação de TI e proteção de dados (LGPD). Ideal começar o ciclo de flashcards com antecedência.",
-      "topicoRecomendado": "Governança & Gestão de TI",
-      "materiasDestaque": [
-        "COBIT 2019",
-        "Python & Ciência de Dados",
-        "LGPD & Contratação de TI",
-        "Normalização & ACID"
-      ],
-      "artigosRelacionados": [
-        "cobit-2019-governanca-vs-gestao-edm",
-        "python-list-dict-try-except",
-        "7-principios-da-lgpd"
-      ]
-    },
-    {
-      "id": "dataprev-analista-ti",
-      "orgao": "Dataprev (Empresa de Tecnologia da Previdência)",
-      "cargo": "Analista de Tecnologia da Informação (Dev, Infra e Dados)",
-      "banca": "Cesgranrio",
-      "uf": "Nacional (RJ/DF/RN/SC/CE)",
-      "salario": "R$ 10.250,00 + PLR e benefícios",
-      "vagas": "Cadastro Reserva / Novo ciclo previsto",
-      "status": "Previsto",
-      "prazoInscricao": "Acompanhe avisos oficiais da Dataprev",
-      "linkEdital": "https://portal.dataprev.gov.br/concursos",
-      "fonteNome": "Portal Dataprev",
-      "resumoEditorial": "Concurso muito visado por profissionais do RJ e todo o país. A Cesgranrio cobra bastante Cloud Computing, contêineres Docker e Kubernetes, mensageria (RabbitMQ/Kafka), desenvolvimento Java/Web e Blockchain aplicado ao governo digital.",
-      "topicoRecomendado": "Arquitetura de Software",
-      "materiasDestaque": [
-        "Docker & Kubernetes",
-        "Cloud Computing",
-        "Blockchain & Mensageria",
-        "Java & Web (HTML/CSS/JS)"
-      ],
-      "artigosRelacionados": [
-        "blockchain-concursos-ti-conceitos-aplicacoes",
-        "docker-compose-yml-containers-principais-comandos",
-        "kubernetes-k8s-arquitetura-configuracao-funcionamento"
-      ]
-    },
-    {
-      "id": "pf-perito-informatica",
-      "orgao": "Polícia Federal (PF)",
-      "cargo": "Perito Criminal Federal — Área 3 (Informática Forense)",
-      "banca": "Cebraspe",
+      "id": "concursos-ti-2027-editais-publicados-e-previstos-atualizado-estr",
+      "orgao": "Concursos TI 2027: editais publicados e previstos! [ATUALIZADO]",
+      "cargo": "Analista de TI",
+      "banca": "A definir",
       "uf": "Nacional",
-      "salario": "R$ 26.500,00",
-      "vagas": "Comissão formada / Solicitação em andamento",
-      "status": "Edital Iminente",
-      "prazoInscricao": "A definir após publicação do edital",
-      "linkEdital": "https://www.gov.br/pf/pt-br/assuntos/concursos",
-      "fonteNome": "Polícia Federal",
-      "resumoEditorial": "Exige base sólida em Redes de Computadores (OSI, TCP/IP, sub-redes IPv4/IPv6), Criptografia simétrica/assimétrica, assinatura digital, normas ISO 27002 e sistemas operacionais Linux. Treinar questões estilo Cebraspe diariamente faz toda a diferença.",
-      "topicoRecomendado": "Segurança da Informação",
+      "salario": "Conforme edital",
+      "vagas": "A definir",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14RmF2eXZzS3lHYTc5ZHF5MWxIak4tWXhyb3lvMjcyLWJ4eEFCLXVidEZrNDZuelJMelRSUTFQSHFaUk9PWHFrY1FKT3pqYTh4SHc5cXZMZWdpZzQ5Ny1hU1ZWNNIBaEFVX3lxTE1NbU04eEY2Nm1EZ1lpTFZyZV9TYWVlNGVrVWU5UDhvaXVWS0JhOHJGak54dDQxb3RRNEVjUkpOb2p3cEhHanB1WFpQaEhhMkx0LUJ4VHN0aURzNXFlcDJGNi04N1kxMl81?oc=5",
+      "fonteNome": "Estratégia Concursos (via Google News)",
+      "resumoEditorial": "Concursos TI 2027: editais publicados e previstos! [ATUALIZADO] Estratégia Concursos",
+      "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
-        "Criptografia & ICP-Brasil",
-        "ISO/IEC 27002:2022",
-        "Redes OSI/TCP-IP & IPv4/IPv6",
-        "Forense Computacional"
+        "Engenharia de Software",
+        "Bancos de Dados",
+        "Seguranca da Informacao"
       ],
-      "artigosRelacionados": [
-        "criptografia-simetrica-assimetrica-assinatura-digital",
-        "iso-27002-2022-4-temas-93-controles",
-        "ipv4-ipv6-calculo-mascara-subredes-concursos"
-      ]
+      "artigosRelacionados": []
     },
     {
-      "id": "inss-analista-ti",
-      "orgao": "INSS (Instituto Nacional do Seguro Social)",
-      "cargo": "Analista do Seguro Social — Tecnologia da Informação",
-      "banca": "Cebraspe",
+      "id": "analista-de-ti-da-prefeitura-de-contagem-mg-o-que-estudar-vagas",
+      "orgao": "Analista de TI da Prefeitura de Contagem (MG): o que estudar, vagas e prova",
+      "cargo": "Analista de TI",
+      "banca": "A definir",
       "uf": "Nacional",
-      "salario": "R$ 9.850,00 + benefícios",
-      "vagas": "Pedido de 150 vagas para TI em análise",
-      "status": "Autorizado",
-      "prazoInscricao": "A definir",
-      "linkEdital": "https://www.gov.br/inss/pt-br",
-      "fonteNome": "Portal Gov.br / INSS",
-      "resumoEditorial": "Excelente porta de entrada para carreiras federais de TI. Os editais da área previdenciária priorizam LGPD, Redes de Computadores, Banco de Dados Relacional (normalização e SQL) e fundamentos de segurança da informação.",
-      "topicoRecomendado": "Legislação & Proteção de Dados",
+      "salario": "Conforme edital",
+      "vagas": "A definir",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUo4eFhnTldhNVFxZVhTdmRLX0pvSWh4anBQU3NuM0tYZm5iMWM3a2NiV08tNFkxbVZqRkxlcVNxTzBnZVdnUHJFZndwSkRrWGhWb2k1Rk90YnpRWWdPU091WmhQODJIUVZLQmpKMVNCb0pXMzd4SVk4a0ZJdFlOdHpTUUFtNDgxdGJnWHo3bzYxOHFZNzdfWkN4VUZNUHZXbUxjWTlnaWNIQkNBcFN6OXkxaFc3QQ?oc=5",
+      "fonteNome": "Meu Preparatório (via Google News)",
+      "resumoEditorial": "Analista de TI da Prefeitura de Contagem (MG): o que estudar, vagas e prova Meu Preparatório",
+      "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
-        "LGPD & LAI",
-        "Modelo OSI & TCP/IP",
-        "Normalização de BD",
-        "Segurança da Informação"
+        "Engenharia de Software",
+        "Bancos de Dados",
+        "Seguranca da Informacao"
       ],
-      "artigosRelacionados": [
-        "7-principios-da-lgpd",
-        "modelo-osi-vs-tcp-ip-portas-protocolos",
-        "normalizacao-banco-de-dados-1fn-2fn-3fn"
-      ]
+      "artigosRelacionados": []
+    },
+    {
+      "id": "concurso-dataprev-1-8-mil-vagas-iniciais-de-ate-r-10-6-mil-estra",
+      "orgao": "Concurso Dataprev: 1,8 mil vagas! Iniciais de até R$ 10,6 mil",
+      "cargo": "Analista de TI",
+      "banca": "A definir",
+      "uf": "Nacional",
+      "salario": "Conforme edital",
+      "vagas": "A definir",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
+      "fonteNome": "Estratégia Concursos (via Google News)",
+      "resumoEditorial": "Concurso Dataprev: 1,8 mil vagas! Iniciais de até R$ 10,6 mil Estratégia Concursos",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Engenharia de Software",
+        "Bancos de Dados",
+        "Seguranca da Informacao"
+      ],
+      "artigosRelacionados": []
+    },
+    {
+      "id": "dataprev-reserva-vagas-a-indigenas-e-quilombolas-em-concurso-tv",
+      "orgao": "Dataprev reserva vagas a indígenas e quilombolas em concurso",
+      "cargo": "Analista de TI",
+      "banca": "A definir",
+      "uf": "Nacional",
+      "salario": "Conforme edital",
+      "vagas": "A definir",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcGs0UG56SWo0OHZ2RHJLNkpDOEEzWm1kZkVkeVkzOFQtRTNDNnBzajZnUDNkb3MxMmZ2dF9PcmtPVmZjVFZSRzA1Wjh6cC1KVmdGSHlXcE5FZ2dHbGlSVlNRRjI5ZTVOcjBIcjJSb09reTluQWhteXhueE5JSXctbnFfbjB6V2x5QUx6R1VWT1pjWENqZnhqR1hrcThWWmJUSnRfemtjZnBMdTV3WVM4MzlBUXc1cjQ?oc=5",
+      "fonteNome": "TV Sim Brasil (via Google News)",
+      "resumoEditorial": "Dataprev reserva vagas a indígenas e quilombolas em concurso TV Sim Brasil",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Engenharia de Software",
+        "Bancos de Dados",
+        "Seguranca da Informacao"
+      ],
+      "artigosRelacionados": []
     }
   ]
 }

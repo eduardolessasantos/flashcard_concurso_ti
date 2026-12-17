@@ -27,6 +27,7 @@ import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
 import { TopGamificationBar } from './components/TopGamificationBar';
+import { GuestLoginCta } from './components/GuestLoginCta';
 import { 
   loadGamificationState, 
   saveGamificationState, 
@@ -602,7 +603,7 @@ export default function App() {
       )}
 
       {/* ================= TOP BRAND & NAV BAR ================= */}
-      <header className="min-h-16 border-b border-slate-800 bg-slate-900/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 py-2 shadow-lg overflow-x-clip">
+      <header className="relative z-40 min-h-16 border-b border-slate-800 bg-slate-900/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 py-2 shadow-lg">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand & Desktop Mode Switcher */}
           <div className="flex items-center gap-2 sm:gap-4 xl:gap-5 min-w-0">
@@ -800,14 +801,10 @@ export default function App() {
                 </span>
               </button>
             ) : (
-              <button
-                onClick={() => setIsAuthModalOpen(true)}
-                className="min-h-[44px] flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs font-bold transition-all shadow-md shadow-indigo-600/20 active:scale-98 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <LogIn className="w-3.5 h-3.5 shrink-0" />
-                <span>Entrar</span>
-                <span className="hidden sm:inline">/ Cadastrar</span>
-              </button>
+              <GuestLoginCta
+                onOpenAuth={() => setIsAuthModalOpen(true)}
+                isAuthModalOpen={isAuthModalOpen}
+              />
             )}
 
             {/* Quick actions in top bar */}

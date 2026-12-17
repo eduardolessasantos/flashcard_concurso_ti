@@ -831,6 +831,7 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     gtag('js', new Date());
     gtag('config', 'G-B91XT5E6VF');
   </script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }

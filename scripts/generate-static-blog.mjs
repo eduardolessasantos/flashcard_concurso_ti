@@ -360,6 +360,9 @@ ${nextStepCardsHtml}
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
 
+  <!-- Ahrefs Web Analytics -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
+
   <!-- Schema.org BlogPosting -->
   <script type="application/ld+json">
 ${JSON.stringify(ldJson, null, 2)}
@@ -1476,6 +1479,9 @@ function renderBlogIndexHtml(articles, categories, author) {
     gtag('js', new Date());
     gtag('config', 'G-B91XT5E6VF');
   </script>
+
+  <!-- Ahrefs Web Analytics -->
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
   <!-- Schema.org Structured Data (Blog + ${articles.length} BlogPostings) -->
   <script type="application/ld+json">

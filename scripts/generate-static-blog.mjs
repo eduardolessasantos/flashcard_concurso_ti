@@ -160,9 +160,60 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
     ? `\n      <figure class="article-cover">\n        <img src="${escapeHtml(coverPublicPath)}" alt="${escapeHtml(article.imageAlt || article.title)}" width="1280" height="720" loading="eager" decoding="async" />\n      </figure>\n`
     : '';
 
-  const introParagraphsHtml = (article.introParagraphs || [])
+  const firstIntroParagraphHtml = (article.introParagraphs || [])[0]
+    ? `        <p>${escapeHtml(article.introParagraphs[0])}</p>`
+    : '';
+
+  const remainingIntroParagraphsHtml = (article.introParagraphs || [])
+    .slice(1)
     .map((p) => `        <p>${escapeHtml(p)}</p>`)
     .join('\n');
+
+  const introCodeBlockHtml = article.introCodeBlock
+    ? `\n      <section aria-label="${escapeHtml(article.introCodeBlock.title)}">
+        <div class="code-diagram">
+          <div class="code-diagram-title">${escapeHtml(article.introCodeBlock.title)}</div>
+          <pre><code>${escapeHtml(article.introCodeBlock.content)}</code></pre>
+        </div>
+      </section>`
+    : '';
+
+  const introTableHtml = article.introTable
+    ? `\n      <section aria-labelledby="resumo-rapido-tabela">
+        <h2 id="resumo-rapido-tabela">${escapeHtml(article.introTable.title)}</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+${article.introTable.headers.map((h) => `                <th>${escapeHtml(h)}</th>`).join('\n')}
+              </tr>
+            </thead>
+            <tbody>
+${article.introTable.rows
+  .map(
+    (row) =>
+      `              <tr>\n${row
+        .map((cell, ci) =>
+          ci === 0
+            ? `                <td class="col-structure">${escapeHtml(cell)}</td>`
+            : `                <td>${escapeHtml(cell)}</td>`
+        )
+        .join('\n')}\n              </tr>`
+  )
+  .join('\n')}
+            </tbody>
+          </table>
+        </div>${
+          article.introTable.macete
+            ? `\n        <aside class="macete-box" aria-label="Macete de prova">\n          <span class="macete-label">Macete de prova</span>\n          <p class="macete-text">${escapeHtml(article.introTable.macete)}</p>\n        </aside>`
+            : ''
+        }
+      </section>`
+    : '';
+
+  const remainingIntroSectionHtml = remainingIntroParagraphsHtml
+    ? `\n      <section class="content-block" aria-label="Contexto adicional">\n${remainingIntroParagraphsHtml}\n      </section>`
+    : '';
 
   const explanationHtml =
     article.explanationParagraphs && article.explanationParagraphs.length > 0
@@ -297,6 +348,38 @@ ${nextStepCardsHtml}
         </div>
       </section>`
     : '';
+
+  const faqsSectionHtml =
+    article.faqs && article.faqs.length > 0
+      ? `\n      <section aria-labelledby="perguntas-frequentes">
+        <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+        <ul class="detail-list">
+${article.faqs
+  .map(
+    (faq) =>
+      `          <li><strong>${escapeHtml(faq.question)}</strong><br />${escapeHtml(faq.answer)}</li>`
+  )
+  .join('\n')}
+        </ul>
+      </section>`
+      : '';
+
+  const continueStudyingSectionHtml =
+    article.continueStudying && article.continueStudying.length > 0
+      ? `\n      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+${article.continueStudying
+  .map(
+    (item) => `          <a href="${escapeHtml(item.href)}" class="mini-card">
+            <span class="mini-title">${escapeHtml(item.label)}</span>
+            <p class="mini-macete">${escapeHtml(item.description)}</p>
+          </a>`
+  )
+  .join('\n\n')}
+        </div>
+      </section>`
+      : '';
 
   const pageTitle =
     article.seo.title.length <= 40
@@ -1207,8 +1290,8 @@ ${coverFigureHtml}
 
       <section class="doubt-box" aria-labelledby="intro-artigo">
         <h2 id="intro-artigo">${escapeHtml(article.introHeading)}</h2>
-${introParagraphsHtml}
-      </section>
+${firstIntroParagraphHtml}
+      </section>${introCodeBlockHtml}${introTableHtml}${remainingIntroSectionHtml}
 ${explanationHtml}
 ${sectionsHtml}
 ${animatedGifHtml}
@@ -1291,7 +1374,7 @@ ${relatedCardsHtml}
             🔗 Copiar link
           </button>
         </div>
-      </section>${nextStepSectionHtml}
+      </section>${nextStepSectionHtml}${faqsSectionHtml}${continueStudyingSectionHtml}
     </article>
   </main>
 

@@ -227,9 +227,9 @@ export default function App() {
         canonicalUrl: `${SITE_ORIGIN}/concursos-abertos/`,
       },
       'guia-carreira-ti': {
-        title: 'Carreira Pública em TI 2026: Salários, Cargos e Plano',
+        title: 'Concurso de TI em 2026: cargos, matérias e por onde começar',
         description:
-          'Guia completo da carreira pública em TI: salários de até R$ 28 mil, principais cargos, editais, plano de estudos e revisão com flashcards SRS.',
+          'Veja como começar em concurso de TI em 2026: principais cargos, matérias mais cobradas, ordem de estudo e como montar um plano de 20 minutos por dia.',
         canonicalUrl: `${SITE_ORIGIN}/guia-carreira-ti/`,
       },
       digitacao: {

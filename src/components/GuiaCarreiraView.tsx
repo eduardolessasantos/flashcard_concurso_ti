@@ -50,10 +50,10 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
           <span>Manual de Orientação Profissional & Estratégia de Aprovação</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-          Guia Definitivo da Carreira Pública de TI: Salários, Cargos e Plano de Estudos
+          Como começar em concurso de TI em 2026
         </h1>
         <p className="text-base sm:text-lg text-slate-400 leading-relaxed">
-          Tudo o que você precisa saber sobre estabilidade, remunerações acima de R$ 25 mil, teletrabalho formal e a rota exata de 6 meses para conquistar sua vaga em tribunais, carreiras fiscais e órgãos federais.
+          Começar em concurso de TI fica mais simples quando você separa três decisões: qual cargo perseguir, quais matérias realmente caem para Analista de TI e em que ordem estudar. Neste guia, você encontra os cargos mais comuns, o núcleo de disciplinas técnicas e um caminho de estudo enxuto para sair do zero sem tentar abraçar todos os editais ao mesmo tempo.
         </p>
       </header>
 
@@ -312,6 +312,42 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+
+      {/* Continue estudando */}
+      <section aria-labelledby="continue-estudando" className="space-y-4">
+        <h2 id="continue-estudando" className="text-2xl font-bold text-white">
+          Continue estudando
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href="/concursos-abertos/"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">Concursos Abertos de TI</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Acompanhe editais abertos e previstos, salários, bancas e matérias prioritárias para Analista de TI.
+            </p>
+          </a>
+          <a
+            href="/guias/lgpd-concursos/"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">LGPD para concursos de TI</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Revise as 10 bases legais, agentes de tratamento e sanções da ANPD cobradas em quase todo edital.
+            </p>
+          </a>
+          <a
+            href="/guias/iso-27002-2022/"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">ISO/IEC 27002:2022 para concursos</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Domine os 4 temas estruturais, os 93 controles e os 11 novos controles de Segurança da Informação.
+            </p>
+          </a>
+        </div>
+      </section>
 
     </div>
   );

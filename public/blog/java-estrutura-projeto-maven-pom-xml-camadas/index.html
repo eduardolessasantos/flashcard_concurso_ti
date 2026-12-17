@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas</title>
-  <meta name="description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
+  <title>pom.xml do Maven: exemplo comentado e estrutura Java</title>
+  <meta name="description" content="Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso." />
   <meta name="keywords" content="estrutura projeto java maven pom.xml, escopos dependencias maven compile test provided, arquitetura em camadas java controller service repository, pastas projeto spring boot concursos ti, ciclo de vida maven fgv cebraspe" />
   <meta name="author" content="Eduardo Lessa" />
   <meta name="robots" content="index, follow" />
@@ -19,19 +19,19 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas" />
-  <meta property="og:description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
+  <meta property="og:title" content="pom.xml do Maven: exemplo comentado e estrutura Java" />
+  <meta property="og:description" content="Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso." />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/java-estrutura-projeto-maven-pom-xml-camadas/" />
   <meta property="og:image" content="https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg" />
   <meta property="og:image:alt" content="Ilustração flat design de projeto Java Maven com arquivo pom.xml, árvore de diretórios src/main/test e blocos de arquitetura em camadas" />
   <meta property="article:published_time" content="2026-12-07T09:00:00-03:00" />
-  <meta property="article:modified_time" content="2026-12-07T09:00:00-03:00" />
+  <meta property="article:modified_time" content="2026-12-17T09:00:00-03:00" />
   <meta property="article:author" content="Eduardo Lessa" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas" />
-  <meta name="twitter:description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
+  <meta name="twitter:title" content="pom.xml do Maven: exemplo comentado e estrutura Java" />
+  <meta name="twitter:description" content="Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg" />
 
   <!-- Google Fonts -->
@@ -74,8 +74,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Estrutura de projetos Java com Maven: pom.xml, pastas e camadas",
-  "description": "Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS.",
+  "headline": "pom.xml do Maven: exemplo comentado",
+  "description": "Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso.",
   "image": [
     "https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg"
   ],
@@ -84,7 +84,7 @@
   "timeRequired": "PT8M",
   "educationalLevel": "Intermediário",
   "datePublished": "2026-12-07T09:00:00-03:00",
-  "dateModified": "2026-12-07T09:00:00-03:00",
+  "dateModified": "2026-12-17T09:00:00-03:00",
   "keywords": "estrutura projeto java maven pom.xml, escopos dependencias maven compile test provided, arquitetura em camadas java controller service repository, pastas projeto spring boot concursos ti, ciclo de vida maven fgv cebraspe",
   "url": "https://flashconcursoti.com.br/blog/java-estrutura-projeto-maven-pom-xml-camadas/",
   "mainEntityOfPage": {
@@ -132,7 +132,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Estrutura de projetos Java com Maven: pom.xml, pastas e camadas",
+      "name": "pom.xml do Maven: exemplo comentado",
       "item": "https://flashconcursoti.com.br/blog/java-estrutura-projeto-maven-pom-xml-camadas/"
     }
   ]
@@ -947,11 +947,11 @@
           <span class="meta-badge meta-time">8 min de leitura</span>
           <span class="meta-badge meta-level-intermediario">Intermediário</span>
         </div>
-        <h1>Estrutura de projetos Java com Maven: pom.xml, pastas e camadas</h1>
+        <h1>pom.xml do Maven: exemplo comentado</h1>
         <div class="author-byline">
           <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
           <span class="author-sep" aria-hidden="true">·</span>
-          <time datetime="2026-12-07T09:00:00-03:00">Atualizado em 07/12/2026</time>
+          <time datetime="2026-12-17T09:00:00-03:00">Atualizado em 17/12/2026</time>
         </div>
       </header>
 
@@ -966,7 +966,115 @@
 
       <section class="doubt-box" aria-labelledby="intro-artigo">
         <h2 id="intro-artigo">Por que a estrutura Maven e o pom.xml caem tanto nos concursos de TI</h2>
-        <p>Quem entra em um time corporativo de Java — seja no Serpro, Dataprev, Banco do Brasil, Caixa, TRFs ou tribunais de contas — raramente precisa &quot;adivinhar&quot; onde fica cada classe. O ecossistema Java consolidou o princípio de Convenção sobre Configuração (Convention over Configuration) por meio do Apache Maven e da arquitetura em camadas do Spring Boot. Em provas da FGV, Cebraspe e Cesgranrio, esse assunto aparece tanto em Engenharia de Software quanto em Desenvolvimento Java: as bancas cobram a função do pom.xml, os escopos de dependência, o ciclo de vida do build e a responsabilidade de cada pasta do projeto.</p>
+        <p>O pom.xml é o arquivo central de um projeto Maven. É nele que ficam as coordenadas do projeto, como groupId, artifactId e version, além das dependências, plugins e configurações de build. Em concurso de TI, a banca costuma cobrar a leitura desse arquivo e a função de cada bloco. Veja primeiro um exemplo completo e comentado e, em seguida, a explicação de cada parte.</p>
+      </section>
+      <section aria-label="pom.xml — Exemplo mínimo e comentado para concurso de TI">
+        <div class="code-diagram">
+          <div class="code-diagram-title">pom.xml — Exemplo mínimo e comentado para concurso de TI</div>
+          <pre><code>&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;!-- Versão do modelo POM (sempre 4.0.0 no Maven 2/3) --&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;!-- Coordenadas GAV que identificam o projeto de forma única --&gt;
+  &lt;groupId&gt;br.com.flashconcursoti&lt;/groupId&gt;
+  &lt;artifactId&gt;sistema-vendas&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+
+  &lt;!-- Propriedades reutilizáveis, como a versão do Java --&gt;
+  &lt;properties&gt;
+    &lt;java.version&gt;21&lt;/java.version&gt;
+  &lt;/properties&gt;
+
+  &lt;!-- Bibliotecas externas baixadas automaticamente pelo Maven --&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;version&gt;5.10.2&lt;/version&gt;
+      &lt;!-- Disponível apenas na compilação e execução dos testes --&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;!-- Configuração do processo de compilação e empacotamento --&gt;
+  &lt;build&gt;
+    &lt;plugins&gt;
+      &lt;!-- Plugin que define a versão do compilador Java no build --&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
+        &lt;version&gt;3.13.0&lt;/version&gt;
+        &lt;configuration&gt;
+          &lt;release&gt;${java.version}&lt;/release&gt;
+        &lt;/configuration&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;</code></pre>
+        </div>
+      </section>
+      <section aria-labelledby="resumo-rapido-tabela">
+        <h2 id="resumo-rapido-tabela">Blocos essenciais do pom.xml que caem em prova</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Bloco</th>
+                <th>Função</th>
+                <th>O que a banca cobra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-structure">&lt;groupId&gt;</td>
+                <td>Identifica a organização ou domínio base do projeto (estilo pacote invertido).</td>
+                <td>Diferenciar groupId (organização) de artifactId (nome do módulo/JAR).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;artifactId&gt;</td>
+                <td>Define o nome do artefato (projeto ou biblioteca) gerado no build.</td>
+                <td>Saber que forma o nome do arquivo final (.jar/.war) junto com a versão.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;version&gt;</td>
+                <td>Indica a versão atual do projeto (ex.: 1.0.0 ou 1.0.0-SNAPSHOT).</td>
+                <td>Significado de SNAPSHOT (versão em desenvolvimento, ainda não finalizada).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;dependencies&gt;</td>
+                <td>Agrupa todas as bibliotecas externas necessárias ao projeto.</td>
+                <td>Resolução automática de dependências transitivas pelo Maven.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;dependency&gt;</td>
+                <td>Declara uma biblioteca específica por suas coordenadas GAV.</td>
+                <td>Identificar que cada dependência exige groupId, artifactId e version (salvo herdada).</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;scope&gt;</td>
+                <td>Controla em quais fases e classpaths a dependência entra.</td>
+                <td>Diferença entre compile (padrão), test (só testes), provided (fornecida pelo servidor) e runtime.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;properties&gt;</td>
+                <td>Centraliza variáveis e versões reutilizadas com ${nome}.</td>
+                <td>Uso de java.version e maven.compiler.source/target para padronizar o build.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;build&gt;</td>
+                <td>Configura como o projeto é compilado, testado e empacotado.</td>
+                <td>Entender que a saída padrão gerada vai para a pasta target/.</td>
+              </tr>
+              <tr>
+                <td class="col-structure">&lt;plugins&gt;</td>
+                <td>Lista extensões que executam tarefas nas fases do ciclo de vida Maven.</td>
+                <td>Papel de plugins como maven-compiler-plugin e maven-surefire-plugin nos testes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="content-block" aria-label="Contexto adicional">
         <p>Para tornar tudo concreto e impossível de esquecer na hora da prova, vamos usar como fio condutor um sistema real de vendas com três entidades clássicas: Cliente, Pedido e Item (onde 1 Cliente realiza N Pedidos, e 1 Pedido contém N Itens). Veja como cada arquivo e pacote desse projeto se encaixa no dia a dia de uma equipe Java.</p>
       </section>
 
@@ -1236,7 +1344,7 @@
 
           <a href="/blog/gof-3-padroes-fgv/" class="mini-card">
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
-            <span class="mini-title">GoF: Os 3 padrões que a FGV mais cobra</span>
+            <span class="mini-title">Padrões GOF para concurso de TI</span>
             <p class="mini-macete">Macete: Observer = avisa todo mundo</p>
           </a>
         </div>
@@ -1247,7 +1355,7 @@
         <div class="share-actions">
           <a
             id="share-whatsapp-btn"
-            href="https://wa.me/?text=Estrutura%20de%20projetos%20Java%20com%20Maven%3A%20pom.xml%2C%20pastas%20e%20camadas%20https%3A%2F%2Fflashconcursoti.com.br%2Fblog%2Fjava-estrutura-projeto-maven-pom-xml-camadas%2F"
+            href="https://wa.me/?text=pom.xml%20do%20Maven%3A%20exemplo%20comentado%20https%3A%2F%2Fflashconcursoti.com.br%2Fblog%2Fjava-estrutura-projeto-maven-pom-xml-camadas%2F"
             target="_blank"
             rel="noopener noreferrer"
             class="share-btn"
@@ -1257,6 +1365,33 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section aria-labelledby="perguntas-frequentes">
+        <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+        <ul class="detail-list">
+          <li><strong>O que significa GAV no pom.xml do Maven?</strong><br />GAV é a sigla para groupId, artifactId e version. Essas três tags juntas identificam de forma única qualquer projeto ou biblioteca nos repositórios Maven.</li>
+          <li><strong>Qual a diferença entre scope test e scope provided no Maven?</strong><br />O escopo test restringe a dependência à compilação e execução dos testes automatizados (como JUnit). Já provided entra na compilação, mas não é empacotada no WAR/JAR porque o servidor já a fornece.</li>
+          <li><strong>A pasta target/ de um projeto Maven deve ir para o Git?</strong><br />Não. A pasta target/ armazena apenas arquivos compilados e o pacote final gerados pelo build; ela é recriada com mvn package e deve ficar listada no .gitignore.</li>
+        </ul>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="/blog/java-annotations-crud-jpa-spring-concursos/" class="mini-card">
+            <span class="mini-title">Annotations em Java (JPA e Spring): impactos no CRUD</span>
+            <p class="mini-macete">Avance no ecossistema Spring Boot entendendo @Entity, @Transactional, @Valid e carregamento LAZY/EAGER.</p>
+          </a>
+
+          <a href="/blog/docker-compose-yml-containers-principais-comandos/" class="mini-card">
+            <span class="mini-title">Docker Compose: comandos principais e exemplo de docker-compose.yml</span>
+            <p class="mini-macete">Veja como empacotar e subir uma aplicação Java junto com banco PostgreSQL usando Docker Compose.</p>
+          </a>
+
+          <a href="/blog/list-vs-set-vs-map-java/" class="mini-card">
+            <span class="mini-title">List vs Set vs Map em Java para concursos de TI</span>
+            <p class="mini-macete">Revise as coleções Java mais cobradas em prova com tabela comparativa e macetes rápidos.</p>
+          </a>
         </div>
       </section>
     </article>
@@ -1282,7 +1417,7 @@
     (function () {
       var waBtn = document.getElementById('share-whatsapp-btn');
       var copyBtn = document.getElementById('share-copy-btn');
-      var articleTitle = "Estrutura de projetos Java com Maven: pom.xml, pastas e camadas";
+      var articleTitle = "pom.xml do Maven: exemplo comentado";
       var currentUrl = window.location.href;
       if (waBtn) {
         waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(articleTitle + ' ' + currentUrl);

@@ -967,6 +967,8 @@
       <section class="doubt-box" aria-labelledby="intro-artigo">
         <h2 id="intro-artigo">Por que mensageria e Exchanges caem tanto em provas de TI</h2>
         <p>Com microsserviços e arquitetura orientada a eventos dominando editais de concurso TI — de estatais como DATAPREV e Serpro a tribunais como o TJ-RJ —, mensageria assíncrona (AMQP/RabbitMQ) virou figurinha carimbada na FGV, Cebraspe e Cesgranrio. A primeira pegadinha clássica é lembrar que o produtor NUNCA envia direto para a fila, e sim para um Exchange; para acertar qualquer questão, fixe o macete visual do GIF abaixo: Direct = chave exata, Fanout = todas as filas (broadcast), Topic = curingas (* para 1 palavra e # para 0 ou mais) e Headers = cabeçalho (all/any).</p>
+      </section>
+      <section class="content-block" aria-label="Contexto adicional">
         <p>No protocolo AMQP (base do RabbitMQ), o Exchange consulta suas regras de vinculação (bindings) para decidir para qual fila — ou para quantas filas — aquela mensagem será roteada, garantindo baixo acoplamento e tolerância a picos de tráfego em comparação com chamadas HTTP síncronas.</p>
       </section>
 
@@ -1140,7 +1142,7 @@
         <div class="related-grid">
           <a href="/blog/gof-3-padroes-fgv/" class="mini-card">
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
-            <span class="mini-title">GoF: Os 3 padrões que a FGV mais cobra</span>
+            <span class="mini-title">Padrões GOF para concurso de TI</span>
             <p class="mini-macete">Macete: Observer = avisa todo mundo</p>
           </a>
 
@@ -1186,7 +1188,7 @@
 
           <a href="/blog/cloud-computing-iaas-paas-saas-modelos-servico/" class="mini-card">
             <span class="mini-cat" style="color:#7C3AED;">ITIL / COBIT / Gestão</span>
-            <span class="mini-title">Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática</span>
+            <span class="mini-title">IaaS, PaaS e SaaS: qual é a diferença?</span>
             <p class="mini-macete">Macete: IaaS = infra / PaaS = código / SaaS = pronto / FaaS = evento</p>
           </a>
 

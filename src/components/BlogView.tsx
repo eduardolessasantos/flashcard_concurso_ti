@@ -244,8 +244,81 @@ export const BlogView: React.FC<BlogViewProps> = ({
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">
               {activeArticle.introHeading}
             </h2>
-            {activeArticle.introParagraphs.map((paragraph, idx) => (
-              <p key={idx} className="text-base text-slate-700 leading-relaxed">
+            {activeArticle.introParagraphs[0] && (
+              <p className="text-base text-slate-700 leading-relaxed">
+                {activeArticle.introParagraphs[0]}
+              </p>
+            )}
+
+            {activeArticle.introCodeBlock && (
+              <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 shadow-sm mt-3">
+                <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-bold text-sky-300 font-mono">
+                  {activeArticle.introCodeBlock.title}
+                </div>
+                <pre className="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed text-slate-100 font-mono">
+                  <code>{activeArticle.introCodeBlock.content}</code>
+                </pre>
+              </div>
+            )}
+
+            {activeArticle.introTable && (
+              <div className="space-y-3 pt-2">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E3A8A] tracking-tight">
+                  {activeArticle.introTable.title}
+                </h2>
+                <div className="max-w-full overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                  <table className="w-full text-left border-collapse text-base sm:text-sm">
+                    <thead>
+                      <tr className="bg-[#1E3A8A] text-white">
+                        {activeArticle.introTable.headers.map((header) => (
+                          <th
+                            key={header}
+                            scope="col"
+                            className="px-4 py-3.5 font-bold text-xs sm:text-sm whitespace-nowrap"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {activeArticle.introTable.rows.map((row, rowIdx) => (
+                        <tr
+                          key={rowIdx}
+                          className={rowIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}
+                        >
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={cellIdx}
+                              className={`px-4 py-3.5 align-top leading-relaxed ${
+                                cellIdx === 0
+                                  ? 'font-bold text-[#1E3A8A] whitespace-nowrap'
+                                  : 'text-slate-700'
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {activeArticle.introTable.macete && (
+                  <aside className="rounded-xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5 shadow-sm">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1">
+                      Macete de prova
+                    </p>
+                    <p className="text-base font-bold text-slate-900 leading-snug">
+                      {activeArticle.introTable.macete}
+                    </p>
+                  </aside>
+                )}
+              </div>
+            )}
+
+            {activeArticle.introParagraphs.slice(1).map((paragraph, idx) => (
+              <p key={idx + 1} className="text-base text-slate-700 leading-relaxed">
                 {paragraph}
               </p>
             ))}
@@ -686,6 +759,72 @@ export const BlogView: React.FC<BlogViewProps> = ({
                       </a>
                     );
                   })}
+              </div>
+            </section>
+          )}
+
+          {/* Perguntas frequentes curtas (conteúdo visível) */}
+          {activeArticle.faqs && activeArticle.faqs.length > 0 && (
+            <section className="pt-4 border-t border-slate-200 space-y-4" aria-labelledby="perguntas-frequentes">
+              <h2
+                id="perguntas-frequentes"
+                className="text-xl font-extrabold text-[#1E3A8A] tracking-tight"
+              >
+                Perguntas frequentes
+              </h2>
+              <div className="space-y-3">
+                {activeArticle.faqs.map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5"
+                  >
+                    <h3 className="text-base font-bold text-[#1E3A8A] leading-snug">
+                      {faq.question}
+                    </h3>
+                    <p className="text-base sm:text-sm text-slate-700 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Seção "Continue estudando" com links internos descritivos */}
+          {activeArticle.continueStudying && activeArticle.continueStudying.length > 0 && (
+            <section className="pt-4 border-t border-slate-200 space-y-4" aria-labelledby="continue-estudando">
+              <h2
+                id="continue-estudando"
+                className="text-xl font-extrabold text-[#1E3A8A] tracking-tight"
+              >
+                Continue estudando
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {activeArticle.continueStudying.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => {
+                      if (item.slug) {
+                        e.preventDefault();
+                        onSelectArticle(item.slug);
+                      }
+                    }}
+                    className="text-left group rounded-xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md p-4 transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                  >
+                    <div className="space-y-1.5">
+                      <h3 className="text-sm font-extrabold text-[#1E3A8A] group-hover:text-blue-700 leading-snug">
+                        {item.label}
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold text-slate-600 group-hover:text-[#1E3A8A] inline-flex items-center gap-1">
+                      Estudar tema <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                ))}
               </div>
             </section>
           )}

@@ -117,6 +117,16 @@ export interface BlogArticle {
   imageAlt: string;
   introHeading: string;
   introParagraphs: string[];
+  introCodeBlock?: {
+    title: string;
+    content: string;
+  };
+  introTable?: {
+    title: string;
+    headers: string[];
+    rows: string[][];
+    macete?: string;
+  };
   explanationParagraphs?: string[];
   sections?: BlogArticleSection[];
   animatedGif?: {
@@ -134,6 +144,16 @@ export interface BlogArticle {
   questionStatement: string;
   questionOptions: BlogQuestionOption[];
   conclusionText: string;
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
+  continueStudying?: {
+    label: string;
+    description: string;
+    href: string;
+    slug?: string;
+  }[];
   relatedSlugs: [string, string, string];
   seo: {
     title: string;
@@ -460,8 +480,8 @@ SELECT * FROM servidores WHERE nome LIKE '%SILVA';`,
     category: 'code',
     readingTime: '6 min de leitura',
     level: 'Intermediário',
-    updatedAt: '2026-12-16',
-    title: 'GoF: Os 3 padrões que a FGV mais cobra',
+    updatedAt: '2026-12-17',
+    title: 'Padrões GOF para concurso de TI',
     cardMacete: 'Observer = avisa todo mundo',
     articleMacete: 'Observer = avisa todo mundo / Strategy = troca o algoritmo / Factory Method = delega a criação',
     image: imgGofPadroes,
@@ -469,8 +489,32 @@ SELECT * FROM servidores WHERE nome LIKE '%SILVA';`,
       'Ilustração flat design de sinal de notificação conectado a três cubos de padrões de projeto GoF',
     introHeading: 'A dúvida da prova',
     introParagraphs: [
-      'O catálogo GoF reúne 23 padrões de projeto, mas quem analisa as provas recentes da FGV percebe rapidamente um padrão: Observer, Strategy e Factory Method aparecem com uma frequência muito superior aos demais. O erro mais comum é confundir a categoria (Criacional, Estrutural ou Comportamental) ou misturar Strategy com State na hora de ler o cenário descrito no enunciado.',
+      'GOF é o nome dado aos 23 padrões de projeto do livro Gang of Four. Em concurso de TI, você não precisa decorar todos de uma vez: Singleton, Factory Method e Observer estão entre os mais cobrados porque permitem testar criação de objetos, encapsulamento e comunicação entre classes. Abaixo, veja o que cada um resolve, como reconhecer o padrão no enunciado e qual alternativa costuma ser a pegadinha da banca.',
     ],
+    introTable: {
+      title: 'Tabela comparativa: Singleton, Factory Method e Observer',
+      headers: ['Padrão', 'Problema que resolve', 'Palavra-chave no enunciado', 'Pegadinha'],
+      rows: [
+        [
+          'Singleton',
+          'Garantir que uma classe tenha apenas uma instância global em toda a aplicação.',
+          '"instância única", "ponto global de acesso", "construtor privado"',
+          'Banca classifica como Estrutural ou diz que usa construtor público.',
+        ],
+        [
+          'Factory Method',
+          'Delegar às subclasses a decisão de qual classe concreta instanciar.',
+          '"delega criação às subclasses", "desacoplar new", "método fábrica"',
+          'Trocar por Abstract Factory (família de produtos) ou chamar de Comportamental.',
+        ],
+        [
+          'Observer',
+          'Notificar automaticamente múltiplos dependentes quando o estado de um objeto muda.',
+          '"dependência um-para-muitos", "notificação automática", "inscritos/eventos"',
+          'Confundir com Mediator (centraliza comunicação muitos-para-muitos) ou Strategy.',
+        ],
+      ],
+    },
     sections: [
       {
         heading: 'Mapa rápido das 3 categorias do GoF (para nunca trocar na prova)',
@@ -602,15 +646,52 @@ class CalculadoraPedido {
     ],
     conclusionText:
       'Falou em avisar vários inscritos? Observer. Falou em trocar algoritmo sem if/else? Strategy. Falou em delegar criação a subclasses? Factory Method.',
+    faqs: [
+      {
+        question: 'Quais padrões GoF mais caem em concurso de TI?',
+        answer:
+          'Singleton, Factory Method, Abstract Factory, Adapter, Decorator, Strategy e Observer lideram as cobranças em FGV, Cebraspe e Cesgranrio. Dominar a categoria e o problema central de cada um resolve a maioria das questões.',
+      },
+      {
+        question: 'Qual a diferença entre Singleton e Factory Method?',
+        answer:
+          'Ambos são padrões Criacionais, mas têm objetivos distintos: Singleton garante uma única instância compartilhada na aplicação, enquanto Factory Method delega às subclasses qual objeto concreto será instanciado.',
+      },
+      {
+        question: 'Observer é padrão Estrutural ou Comportamental?',
+        answer:
+          'Observer é Comportamental porque trata da comunicação e reação entre objetos quando o estado muda. Padrões Estruturais (como Adapter e Facade) focam na composição de classes e interfaces.',
+      },
+    ],
+    continueStudying: [
+      {
+        label: 'Annotations em Java (JPA e Spring): impactos no CRUD',
+        description: 'Veja como @Entity, Fetch LAZY/EAGER e @Transactional afetam o comportamento de sistemas Java em prova.',
+        href: '/blog/java-annotations-crud-jpa-spring-concursos/',
+        slug: 'java-annotations-crud-jpa-spring-concursos',
+      },
+      {
+        label: 'List vs Set vs Map em Java para concursos de TI',
+        description: 'Compare coleções Java, ordem, duplicidade e a pegadinha clássica do Map fora de Collection.',
+        href: '/blog/list-vs-set-vs-map-java/',
+        slug: 'list-vs-set-vs-map-java',
+      },
+      {
+        label: 'Núcleo Duro da TI: Engenharia de Software e matérias de maior peso',
+        description: 'Entenda como Engenharia de Software e padrões de projeto se encaixam nos 70% mais cobrados das provas.',
+        href: '/blog/nucleo-duro-ti-disciplinas-maior-peso/',
+        slug: 'nucleo-duro-ti-disciplinas-maior-peso',
+      },
+    ],
     relatedSlugs: [
       'list-vs-set-vs-map-java',
       'java-estrutura-projeto-maven-pom-xml-camadas',
       'java-annotations-crud-jpa-spring-concursos',
     ],
     seo: {
-      title: 'GoF na FGV: os 3 padrões de projeto que mais caem',
+      title: 'Padrões GOF para concurso: Singleton, Factory e Observer',
       description:
-        'Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI.',
+        'Entenda os padrões GOF que mais caem em concurso de TI, com exemplos em Java e macetes para diferenciar Singleton, Factory e Observer na prova.',
       keywords: [
         'padroes gof fgv',
         'observer strategy factory method',
@@ -2488,8 +2569,8 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     readingTime: '7 min de leitura',
     level: 'Básico',
     publishedAt: '2026-12-05',
-    updatedAt: '2026-12-05',
-    title: 'Cloud Computing no Concurso TI: IaaS, PaaS, SaaS e FaaS na Prática',
+    updatedAt: '2026-12-17',
+    title: 'IaaS, PaaS e SaaS: qual é a diferença?',
     cardMacete: 'IaaS = infra / PaaS = código / SaaS = pronto / FaaS = evento',
     articleMacete:
       'IaaS = você gerencia o SO · PaaS = você cuida só do código e dados · SaaS = você só usa · FaaS = paga só quando a função roda (e dados/acessos são SEMPRE sua responsabilidade!)',
@@ -2498,9 +2579,35 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Ilustração flat design de nuvem conectada a três camadas de arquitetura representando IaaS, PaaS e SaaS',
     introHeading: 'Por que modelos de serviço em Cloud Computing caem em quase toda prova de TI',
     introParagraphs: [
-      'Modelos de serviço em Cloud Computing (padrão NIST SP 800-145) estão entre os assuntos mais cobrados em provas de concurso TI como DATAPREV, TJ-RJ e bancas como FGV, Cebraspe, FCC e Cesgranrio — sempre testando a troca de CAPEX por OPEX e a pegadinha da Responsabilidade Compartilhada. Para nunca mais errar na hora da prova, fixe este macete visual: IaaS = você gerencia o SO, PaaS = só código e dados, SaaS = você só usa e FaaS = paga por evento — lembrando que dados e controle de acesso são SEMPRE responsabilidade da organização.',
+      'IaaS, PaaS e SaaS são os três modelos clássicos de serviço em computação em nuvem. A diferença está no quanto você gerencia e no quanto o provedor gerencia: no IaaS, você controla mais a infraestrutura; no PaaS, você foca na aplicação; no SaaS, você apenas usa o software pronto. Essa divisão de responsabilidade é exatamente o que as bancas cobram.',
       'Na prática, além das cinco características essenciais do NIST (autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço medido), a questão mais frequente apresenta cenários reais (migrar um sistema legado, acelerar o deploy de uma API interna ou adotar correio eletrônico corporativo) e pergunta qual modelo — IaaS, PaaS, SaaS, FaaS, CaaS ou DBaaS — oferece o melhor equilíbrio entre controle, custo e velocidade de entrega.',
     ],
+    introTable: {
+      title: 'Tabela comparativa: IaaS, PaaS e SaaS',
+      headers: ['Modelo', 'Você gerencia', 'Provedor gerencia', 'Exemplo'],
+      rows: [
+        [
+          'IaaS',
+          'Sistema operacional, runtime, middleware, aplicações e dados.',
+          'Hardware físico, virtualização, rede física e data center.',
+          'Amazon EC2, Azure Virtual Machines, Google Compute Engine.',
+        ],
+        [
+          'PaaS',
+          'Apenas suas aplicações (código-fonte) e dados.',
+          'SO, runtime, middleware, servidores, rede e armazenamento.',
+          'AWS Elastic Beanstalk, Heroku, Google App Engine, Azure App Service.',
+        ],
+        [
+          'SaaS',
+          'Apenas seus dados, usuários e configurações de acesso.',
+          'Aplicação pronta, runtime, SO, servidores e toda a infraestrutura.',
+          'Google Workspace, Microsoft 365, Salesforce.',
+        ],
+      ],
+      macete:
+        'Quanto mais você sobe de IaaS para SaaS, menos infraestrutura você gerencia e mais você apenas consome o serviço.',
+    },
     sections: [
       {
         heading: 'Os 3 modelos clássicos do NIST: uso e vantagens para a organização',
@@ -2633,15 +2740,52 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     ],
     conclusionText:
       'Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.',
+    faqs: [
+      {
+        question: 'Em qual modelo o cliente precisa atualizar o sistema operacional?',
+        answer:
+          'No IaaS (Infraestrutura como Serviço). Como o cliente recebe máquinas virtuais provisionadas, patches do sistema operacional, runtime e aplicação ficam sob responsabilidade da equipe cliente.',
+      },
+      {
+        question: 'No SaaS o provedor é responsável pelos dados e acessos do usuário?',
+        answer:
+          'Não — essa é uma das maiores pegadinhas de prova. Mesmo no SaaS, a classificação dos dados, o controle de permissões e a governança das contas de usuários continuam sendo responsabilidade do cliente.',
+      },
+      {
+        question: 'Qual a diferença entre modelo de serviço e modelo de implantação?',
+        answer:
+          'Modelos de serviço (IaaS, PaaS, SaaS) definem o que você controla versus o que o provedor gerencia. Modelos de implantação (Pública, Privada, Híbrida e Comunitária) indicam onde e para quem a nuvem é disponibilizada.',
+      },
+    ],
+    continueStudying: [
+      {
+        label: 'Docker Compose: comandos principais e exemplo de docker-compose.yml',
+        description: 'Aprenda a subir múltiplos containers com um único YAML e revise os comandos mais cobrados em prova.',
+        href: '/blog/docker-compose-yml-containers-principais-comandos/',
+        slug: 'docker-compose-yml-containers-principais-comandos',
+      },
+      {
+        label: 'Kubernetes (K8s): arquitetura, Control Plane, Pods e Services',
+        description: 'Entenda como orquestrar containers em escala na nuvem e acerte questões de DevOps e Cloud.',
+        href: '/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/',
+        slug: 'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+      },
+      {
+        label: 'Mensageria AMQP e RabbitMQ: Direct, Fanout, Topic e Headers',
+        description: 'Domine filas assíncronas, exchanges e DLQ em arquiteturas distribuídas e microsserviços.',
+        href: '/blog/mensageria-tipos-de-exchange-filas/',
+        slug: 'mensageria-tipos-de-exchange-filas',
+      },
+    ],
     relatedSlugs: [
       'cobit-2019-governanca-vs-gestao-edm',
       'itil4-cadeia-de-valor',
       'kubernetes-k8s-arquitetura-configuracao-funcionamento',
     ],
     seo: {
-      title: 'Cloud Computing para Concurso TI: IaaS, PaaS, SaaS e FaaS',
+      title: 'IaaS, PaaS e SaaS: diferenças para concurso de TI',
       description:
-        'Domine Cloud Computing para concursos de TI: IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e flashcards SRS.',
+        'Entenda a diferença entre IaaS, PaaS e SaaS para concurso de TI, com exemplos, responsabilidades de cada modelo e macete para não errar na prova.',
       keywords: [
         'cloud computing concursos ti',
         'iaas paas saas diferencas vantagens',
@@ -3015,8 +3159,8 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     readingTime: '8 min de leitura',
     level: 'Intermediário',
     publishedAt: '2026-12-07',
-    updatedAt: '2026-12-07',
-    title: 'Estrutura de projetos Java com Maven: pom.xml, pastas e camadas',
+    updatedAt: '2026-12-17',
+    title: 'pom.xml do Maven: exemplo comentado',
     cardMacete: 'pom.xml = GAV + deps · src/main/java · Controller → Service → Repository',
     articleMacete:
       'pom.xml governa build e dependências (GAV: groupId, artifactId, version) · src/main/java (código) · src/main/resources (configs) · src/test/java (testes) · target/ (compilado, fora do Git) · Fluxo: Controller → Service → Repository → Model',
@@ -3025,9 +3169,103 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Ilustração flat design de projeto Java Maven com arquivo pom.xml, árvore de diretórios src/main/test e blocos de arquitetura em camadas',
     introHeading: 'Por que a estrutura Maven e o pom.xml caem tanto nos concursos de TI',
     introParagraphs: [
-      'Quem entra em um time corporativo de Java — seja no Serpro, Dataprev, Banco do Brasil, Caixa, TRFs ou tribunais de contas — raramente precisa "adivinhar" onde fica cada classe. O ecossistema Java consolidou o princípio de Convenção sobre Configuração (Convention over Configuration) por meio do Apache Maven e da arquitetura em camadas do Spring Boot. Em provas da FGV, Cebraspe e Cesgranrio, esse assunto aparece tanto em Engenharia de Software quanto em Desenvolvimento Java: as bancas cobram a função do pom.xml, os escopos de dependência, o ciclo de vida do build e a responsabilidade de cada pasta do projeto.',
+      'O pom.xml é o arquivo central de um projeto Maven. É nele que ficam as coordenadas do projeto, como groupId, artifactId e version, além das dependências, plugins e configurações de build. Em concurso de TI, a banca costuma cobrar a leitura desse arquivo e a função de cada bloco. Veja primeiro um exemplo completo e comentado e, em seguida, a explicação de cada parte.',
       'Para tornar tudo concreto e impossível de esquecer na hora da prova, vamos usar como fio condutor um sistema real de vendas com três entidades clássicas: Cliente, Pedido e Item (onde 1 Cliente realiza N Pedidos, e 1 Pedido contém N Itens). Veja como cada arquivo e pacote desse projeto se encaixa no dia a dia de uma equipe Java.',
     ],
+    introCodeBlock: {
+      title: 'pom.xml — Exemplo mínimo e comentado para concurso de TI',
+      content: `<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <!-- Versão do modelo POM (sempre 4.0.0 no Maven 2/3) -->
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Coordenadas GAV que identificam o projeto de forma única -->
+  <groupId>br.com.flashconcursoti</groupId>
+  <artifactId>sistema-vendas</artifactId>
+  <version>1.0.0</version>
+
+  <!-- Propriedades reutilizáveis, como a versão do Java -->
+  <properties>
+    <java.version>21</java.version>
+  </properties>
+
+  <!-- Bibliotecas externas baixadas automaticamente pelo Maven -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.2</version>
+      <!-- Disponível apenas na compilação e execução dos testes -->
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- Configuração do processo de compilação e empacotamento -->
+  <build>
+    <plugins>
+      <!-- Plugin que define a versão do compilador Java no build -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>\${java.version}</release>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>`,
+    },
+    introTable: {
+      title: 'Blocos essenciais do pom.xml que caem em prova',
+      headers: ['Bloco', 'Função', 'O que a banca cobra'],
+      rows: [
+        [
+          '<groupId>',
+          'Identifica a organização ou domínio base do projeto (estilo pacote invertido).',
+          'Diferenciar groupId (organização) de artifactId (nome do módulo/JAR).',
+        ],
+        [
+          '<artifactId>',
+          'Define o nome do artefato (projeto ou biblioteca) gerado no build.',
+          'Saber que forma o nome do arquivo final (.jar/.war) junto com a versão.',
+        ],
+        [
+          '<version>',
+          'Indica a versão atual do projeto (ex.: 1.0.0 ou 1.0.0-SNAPSHOT).',
+          'Significado de SNAPSHOT (versão em desenvolvimento, ainda não finalizada).',
+        ],
+        [
+          '<dependencies>',
+          'Agrupa todas as bibliotecas externas necessárias ao projeto.',
+          'Resolução automática de dependências transitivas pelo Maven.',
+        ],
+        [
+          '<dependency>',
+          'Declara uma biblioteca específica por suas coordenadas GAV.',
+          'Identificar que cada dependência exige groupId, artifactId e version (salvo herdada).',
+        ],
+        [
+          '<scope>',
+          'Controla em quais fases e classpaths a dependência entra.',
+          'Diferença entre compile (padrão), test (só testes), provided (fornecida pelo servidor) e runtime.',
+        ],
+        [
+          '<properties>',
+          'Centraliza variáveis e versões reutilizadas com ${nome}.',
+          'Uso de java.version e maven.compiler.source/target para padronizar o build.',
+        ],
+        [
+          '<build>',
+          'Configura como o projeto é compilado, testado e empacotado.',
+          'Entender que a saída padrão gerada vai para a pasta target/.',
+        ],
+        [
+          '<plugins>',
+          'Lista extensões que executam tarefas nas fases do ciclo de vida Maven.',
+          'Papel de plugins como maven-compiler-plugin e maven-surefire-plugin nos testes.',
+        ],
+      ],
+    },
     sections: [
       {
         heading: 'O papel central do pom.xml (Project Object Model)',
@@ -3252,15 +3490,52 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     ],
     conclusionText:
       'Dominou o pom.xml, os escopos do Maven, a árvore de diretórios e o fluxo Controller → Service → Repository para Cliente, Pedido e Item? Agora fixe o tema nos Flashcards e na Digitação de Código!',
+    faqs: [
+      {
+        question: 'O que significa GAV no pom.xml do Maven?',
+        answer:
+          'GAV é a sigla para groupId, artifactId e version. Essas três tags juntas identificam de forma única qualquer projeto ou biblioteca nos repositórios Maven.',
+      },
+      {
+        question: 'Qual a diferença entre scope test e scope provided no Maven?',
+        answer:
+          'O escopo test restringe a dependência à compilação e execução dos testes automatizados (como JUnit). Já provided entra na compilação, mas não é empacotada no WAR/JAR porque o servidor já a fornece.',
+      },
+      {
+        question: 'A pasta target/ de um projeto Maven deve ir para o Git?',
+        answer:
+          'Não. A pasta target/ armazena apenas arquivos compilados e o pacote final gerados pelo build; ela é recriada com mvn package e deve ficar listada no .gitignore.',
+      },
+    ],
+    continueStudying: [
+      {
+        label: 'Annotations em Java (JPA e Spring): impactos no CRUD',
+        description: 'Avance no ecossistema Spring Boot entendendo @Entity, @Transactional, @Valid e carregamento LAZY/EAGER.',
+        href: '/blog/java-annotations-crud-jpa-spring-concursos/',
+        slug: 'java-annotations-crud-jpa-spring-concursos',
+      },
+      {
+        label: 'Docker Compose: comandos principais e exemplo de docker-compose.yml',
+        description: 'Veja como empacotar e subir uma aplicação Java junto com banco PostgreSQL usando Docker Compose.',
+        href: '/blog/docker-compose-yml-containers-principais-comandos/',
+        slug: 'docker-compose-yml-containers-principais-comandos',
+      },
+      {
+        label: 'List vs Set vs Map em Java para concursos de TI',
+        description: 'Revise as coleções Java mais cobradas em prova com tabela comparativa e macetes rápidos.',
+        href: '/blog/list-vs-set-vs-map-java/',
+        slug: 'list-vs-set-vs-map-java',
+      },
+    ],
     relatedSlugs: [
       'java-annotations-crud-jpa-spring-concursos',
       'list-vs-set-vs-map-java',
       'gof-3-padroes-fgv',
     ],
     seo: {
-      title: 'Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas',
+      title: 'pom.xml do Maven: exemplo comentado e estrutura Java',
       description:
-        'Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS.',
+        'Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso.',
       keywords: [
         'estrutura projeto java maven pom.xml',
         'escopos dependencias maven compile test provided',
@@ -3787,8 +4062,8 @@ pedidos_recentes = Pedido.objects.select_related("cliente").filter(valor_total__
     readingTime: '12 min de leitura',
     level: 'Intermediário',
     publishedAt: '2026-12-07',
-    updatedAt: '2026-12-07',
-    title: 'Docker, docker-compose.yml e os Principais Comandos na Prática e em Concursos',
+    updatedAt: '2026-12-17',
+    title: 'Docker Compose: comandos principais e exemplo de YML',
     cardMacete: 'Container compartilha o Kernel do Host (Namespaces + cgroups). No Compose, "down" só apaga volumes com "-v"!',
     articleMacete:
       'Docker = Imagens imutáveis em camadas + Containers isolados no Kernel do Host (Namespaces/cgroups). No docker-compose.yml, services sobem juntos em rede DNS interna, volumes persistem dados e "docker compose down" preserva volumes sem "-v"!',
@@ -3796,9 +4071,82 @@ pedidos_recentes = Pedido.objects.select_related("cliente").filter(valor_total__
     imageAlt: 'Ilustração sobre containers Docker, arquivo docker-compose.yml e comandos CLI',
     introHeading: 'Por que o Docker eliminou o "na minha máquina funciona" e virou tema fixo de concursos?',
     introParagraphs: [
-      'Antes da popularização dos containers, implantar uma aplicação web exigia configurar manualmente versões de Python, Java, bibliotecas do sistema operacional, banco de dados e variáveis de ambiente em cada servidor. Pequenas divergências entre desenvolvimento, homologação e produção geravam falhas difíceis de rastrear.',
+      'Docker Compose é a ferramenta que permite subir vários containers com um único arquivo docker-compose.yml. Para concurso de TI, o que mais importa é saber ler esse arquivo, reconhecer os comandos up, ps, down, logs e build e entender a diferença entre service, image, container, volume e network. Comece pelo exemplo comentado abaixo e depois veja a tabela de comandos.',
       'O Docker resolveu esse problema empacotando a aplicação e todas as suas dependências em uma unidade portável e imutável chamada Imagem, que roda de maneira isolada como um Container. Quando um projeto envolve múltiplos serviços — como uma API web, um banco PostgreSQL e um cache Redis — entra em cena o arquivo docker-compose.yml para descrever e subir toda a infraestrutura com um único comando. Tanto no dia a dia de engenharia quanto em provas de TI (FGV, Cebraspe e Cesgranrio), dominar a arquitetura Docker, o arquivo YAML do Compose e os comandos CLI é indispensável.',
     ],
+    introCodeBlock: {
+      title: 'docker-compose.yml — Exemplo mínimo comentado para concurso de TI',
+      content: `# Define os serviços (containers) que sobem juntos no projeto
+services:
+  app:
+    # Constrói a imagem a partir do Dockerfile da pasta atual
+    build: .
+    # Mapeia porta_do_host:porta_do_container
+    ports:
+      - "8080:8080"
+    # Variáveis de ambiente injetadas no container da aplicação
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    # Garante que o container do banco inicie antes da aplicação
+    depends_on:
+      - db
+  db:
+    # Baixa e usa a imagem oficial pronta do PostgreSQL 16
+    image: postgres:16
+    # Credenciais iniciais usadas na criação do banco
+    environment:
+      - POSTGRES_DB=flash
+      - POSTGRES_USER=flash
+      - POSTGRES_PASSWORD=flash
+    # Monta volume nomeado para não perder os dados ao recriar o container
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+# Declara os volumes persistentes gerenciados pelo Docker
+volumes:
+  db_data:`,
+    },
+    introTable: {
+      title: 'Comandos que você precisa reconhecer',
+      headers: ['Comando', 'O que faz', 'Pegadinha de prova'],
+      rows: [
+        [
+          'docker compose up',
+          'Cria e inicia os containers dos serviços.',
+          'Sem -d, prende o terminal exibindo os logs em primeiro plano.',
+        ],
+        [
+          'docker compose up -d',
+          'Inicia os containers em segundo plano (detached).',
+          'Não reconstrói a imagem alterada sozinho; exige --build quando o Dockerfile muda.',
+        ],
+        [
+          'docker compose ps',
+          'Lista os containers do projeto e o status atual.',
+          'Mostra apenas os serviços daquele projeto Compose, não todos os containers do host.',
+        ],
+        [
+          'docker compose logs',
+          'Mostra os logs de saída dos serviços.',
+          'Use -f para acompanhar em tempo real; sem nome do serviço, mistura logs de todos.',
+        ],
+        [
+          'docker compose build',
+          'Constrói ou reconstrói as imagens definidas com build:.',
+          'Apenas cria/atualiza as imagens — não sobe nem inicia os containers.',
+        ],
+        [
+          'docker compose down',
+          'Para e remove containers e rede do projeto.',
+          'NÃO apaga volumes nomeados; os dados persistidos em volumes continuam salvos.',
+        ],
+        [
+          'docker compose down -v',
+          'Para e remove containers, rede e também os volumes nomeados.',
+          'A flag -v remove os volumes declarados e apaga os dados do banco local.',
+        ],
+      ],
+    },
     explanationParagraphs: [
       'Abaixo, você vai entender a diferença técnica entre containers e máquinas virtuais, a estrutura do Dockerfile e do docker-compose.yml passo a passo, além de um guia direto dos principais comandos executados na rotina DevOps e suas pegadinhas em provas.',
     ],
@@ -4068,15 +4416,52 @@ docker compose down -v                 # Para e remove containers, redes E VOLUM
     ],
     conclusionText:
       'Dominou o isolamento de containers, a estrutura do docker-compose.yml e os comandos essenciais do Docker? Agora avance para a orquestração em cluster com Kubernetes e fixe tudo nos Flashcards!',
+    faqs: [
+      {
+        question: 'Qual a diferença entre docker compose down e docker compose down -v?',
+        answer:
+          'O comando docker compose down para e remove containers e a rede do projeto, preservando os volumes nomeados. Já docker compose down -v também remove esses volumes e apaga os dados persistidos.',
+      },
+      {
+        question: 'O depends_on garante que o banco já está pronto para receber conexões?',
+        answer:
+          'Não por padrão. O depends_on garante apenas a ordem de inicialização do container; para esperar o banco ficar realmente pronto, é necessário configurar um healthcheck com condition: service_healthy.',
+      },
+      {
+        question: 'Qual a diferença entre image e build no docker-compose.yml?',
+        answer:
+          'A diretiva image baixa uma imagem pronta de um registry (como postgres:16), enquanto build aponta para uma pasta com Dockerfile para construir a imagem localmente.',
+      },
+    ],
+    continueStudying: [
+      {
+        label: 'Kubernetes (K8s): arquitetura, YAML, Pods e Services',
+        description: 'Dê o próximo passo após o Docker Compose entendendo orquestração de containers em cluster.',
+        href: '/blog/kubernetes-k8s-arquitetura-configuracao-funcionamento/',
+        slug: 'kubernetes-k8s-arquitetura-configuracao-funcionamento',
+      },
+      {
+        label: 'IaaS, PaaS e SaaS: diferenças e responsabilidades na nuvem',
+        description: 'Compare os modelos de serviço em Cloud Computing e acerte questões sobre responsabilidade compartilhada.',
+        href: '/blog/cloud-computing-iaas-paas-saas-modelos-servico/',
+        slug: 'cloud-computing-iaas-paas-saas-modelos-servico',
+      },
+      {
+        label: 'Mensageria no concurso TI: Direct, Fanout, Topic e Headers',
+        description: 'Entenda comunicação assíncrona entre containers e serviços usando filas AMQP e RabbitMQ.',
+        href: '/blog/mensageria-tipos-de-exchange-filas/',
+        slug: 'mensageria-tipos-de-exchange-filas',
+      },
+    ],
     relatedSlugs: [
       'kubernetes-k8s-arquitetura-configuracao-funcionamento',
       'modelo-osi-vs-tcp-ip-portas-protocolos',
       'ipv4-ipv6-calculo-mascara-subredes-concursos',
     ],
     seo: {
-      title: 'Docker, docker-compose.yml e Comandos para Concursos TI',
+      title: 'Docker Compose: comandos principais e exemplo de YML',
       description:
-        'Aprenda Docker para concursos de TI: namespaces, cgroups, Dockerfile, docker-compose.yml e comandos CLI e fixe o conteúdo com flashcards SRS.',
+        'Aprenda Docker Compose para concurso de TI: exemplo de docker-compose.yml comentado e comandos up, ps, down, logs e build explicados sem enrolação.',
       keywords: [
         'docker compose yml concursos ti',
         'principais comandos docker run build exec ps logs',

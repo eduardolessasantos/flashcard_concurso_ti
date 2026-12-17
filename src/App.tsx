@@ -28,6 +28,7 @@ import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
 import { TopGamificationBar } from './components/TopGamificationBar';
 import { GuestLoginCta } from './components/GuestLoginCta';
+import { applyPageSeo, DEFAULT_OG_IMAGE, PageSeoMetadata, SITE_ORIGIN } from './services/seoHead';
 import { 
   loadGamificationState, 
   saveGamificationState, 
@@ -177,12 +178,106 @@ export default function App() {
     return () => window.removeEventListener('popstate', handleLocation);
   }, []);
 
+  const VIEW_PATH_MAP: Record<Exclude<ExtendedViewMode, 'blog'>, string> = {
+    home: '/',
+    flashcards: '/flashcards',
+    guides: '/guias/',
+    preparatorios: '/preparatorios',
+    'concursos-abertos': '/concursos-abertos/',
+    'guia-carreira-ti': '/guia-carreira-ti/',
+    digitacao: '/digitacao',
+    'aprenda-digitacao': '/digitacao',
+    sobre: '/sobre/',
+    privacidade: '/privacidade/',
+    termos: '/termos/',
+    contato: '/contato/',
+  };
+
+  useEffect(() => {
+    if (currentView === 'blog') return;
+    const seoByView: Record<Exclude<ExtendedViewMode, 'blog'>, PageSeoMetadata> = {
+      home: {
+        title: 'Flash Concurso TI – Flashcards SRS para Concursos de TI',
+        description:
+          'Estude para concursos de TI grátis com flashcards de repetição espaçada (SRS), artigos técnicos em 5 minutos, treino digitando código e guias.',
+        canonicalUrl: `${SITE_ORIGIN}/`,
+      },
+      flashcards: {
+        title: 'Flashcards de TI com Repetição Espaçada (SRS) Grátis',
+        description:
+          'Pratique com flashcards gratuitos de TI para concursos FGV, Cebraspe e Cesgranrio usando repetição espaçada (SRS) em LGPD, Cloud, SQL e Java.',
+        canonicalUrl: `${SITE_ORIGIN}/flashcards`,
+      },
+      guides: {
+        title: 'Cadernos e Guias Teóricos de TI para Concursos Públicos',
+        description:
+          'Biblioteca gratuita de cadernos teóricos para concursos de TI com resumos de LGPD, ISO 27002, ITIL 4, COBIT 2019 e revisão com flashcards SRS.',
+        canonicalUrl: `${SITE_ORIGIN}/guias/`,
+      },
+      preparatorios: {
+        title: 'Melhores Cursos Preparatórios para Concursos de TI',
+        description:
+          'Compare cursos preparatórios e materiais recomendados para concursos públicos de TI e combine teoria completa com revisão diária em flashcards.',
+        canonicalUrl: `${SITE_ORIGIN}/preparatorios`,
+      },
+      'concursos-abertos': {
+        title: 'Concursos Abertos de TI 2026: Editais, Vagas e Salários',
+        description:
+          'Acompanhe concursos abertos e previstos de TI em 2026 com editais, salários, bancas, análise de matérias e links para revisar com flashcards.',
+        canonicalUrl: `${SITE_ORIGIN}/concursos-abertos/`,
+      },
+      'guia-carreira-ti': {
+        title: 'Carreira Pública em TI 2026: Salários, Cargos e Plano',
+        description:
+          'Guia completo da carreira pública em TI: salários de até R$ 28 mil, principais cargos, editais, plano de estudos e revisão com flashcards SRS.',
+        canonicalUrl: `${SITE_ORIGIN}/guia-carreira-ti/`,
+      },
+      digitacao: {
+        title: 'Treinar Digitando Código e Conceitos para Concursos TI',
+        description:
+          'Pratique digitação técnica em Java, Python, SQL, Linux e termos de concursos de TI para ganhar velocidade e memorizar junto com flashcards SRS.',
+        canonicalUrl: `${SITE_ORIGIN}/digitacao`,
+      },
+      'aprenda-digitacao': {
+        title: 'Treinar Digitando Código e Conceitos para Concursos TI',
+        description:
+          'Pratique digitação técnica em Java, Python, SQL, Linux e termos de concursos de TI para ganhar velocidade e memorizar junto com flashcards SRS.',
+        canonicalUrl: `${SITE_ORIGIN}/digitacao`,
+      },
+      sobre: {
+        title: 'Sobre Nós e Metodologia SRS | Flash Concurso TI',
+        description:
+          'Conheça o Flash Concurso TI e nossa metodologia gratuita de repetição espaçada (SRS), artigos técnicos, treino e flashcards para concursos de TI.',
+        canonicalUrl: `${SITE_ORIGIN}/sobre/`,
+      },
+      privacidade: {
+        title: 'Política de Privacidade e Cookies | Flash Concurso TI',
+        description:
+          'Leia a Política de Privacidade e Cookies do Flash Concurso TI em conformidade com a LGPD e saiba como protegemos seus dados nos estudos diários.',
+        canonicalUrl: `${SITE_ORIGIN}/privacidade/`,
+      },
+      termos: {
+        title: 'Termos de Uso da Plataforma | Flash Concurso TI',
+        description:
+          'Consulte os Termos de Uso e condições gerais da plataforma educacional gratuita Flash Concurso TI para uso de flashcards, artigos técnicos e guias.',
+        canonicalUrl: `${SITE_ORIGIN}/termos/`,
+      },
+      contato: {
+        title: 'Fale Conosco e Suporte | Flash Concurso TI',
+        description:
+          'Entre em contato com o suporte do Flash Concurso TI para enviar dúvidas, sugestões de flashcards ou relatar melhorias na plataforma gratuita.',
+        canonicalUrl: `${SITE_ORIGIN}/contato/`,
+      },
+    };
+    applyPageSeo({ ...seoByView[currentView], type: 'website', image: DEFAULT_OG_IMAGE });
+  }, [currentView]);
+
   const navigateToView = (view: ExtendedViewMode) => {
     if (view === 'blog') {
       navigateToBlog(null);
       return;
     }
-    const url = view === 'home' ? '/' : `/${view}`;
+    const url = VIEW_PATH_MAP[view] || '/';
     window.history.pushState({}, '', url);
     setActiveBlogSlug(null);
     setCurrentView(view);

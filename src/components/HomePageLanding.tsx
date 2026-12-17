@@ -263,7 +263,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                         return (
                           <li key={article.slug}>
                             <a
-                              href={`/blog/${article.slug}`}
+                              href={`/blog/${article.slug}/`}
                               onClick={(e) => {
                                 if (onSelectBlogArticle) {
                                   e.preventDefault();
@@ -323,7 +323,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                     </div>
 
                     <a
-                      href={`/blog/${item.slug}`}
+                      href={`/blog/${item.slug}/`}
                       onClick={(e) => {
                         if (onSelectBlogArticle) {
                           e.preventDefault();

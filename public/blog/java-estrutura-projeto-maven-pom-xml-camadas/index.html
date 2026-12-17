@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estrutura de Projetos Java Maven: pom.xml, Pastas e Camadas</title>
-  <meta name="description" content="Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido." />
+  <title>Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas</title>
+  <meta name="description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
   <meta name="keywords" content="estrutura projeto java maven pom.xml, escopos dependencias maven compile test provided, arquitetura em camadas java controller service repository, pastas projeto spring boot concursos ti, ciclo de vida maven fgv cebraspe" />
   <meta name="author" content="Eduardo Lessa" />
   <meta name="robots" content="index, follow" />
@@ -19,19 +19,19 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="Estrutura de projetos Java com Maven: pom.xml, pastas e camadas" />
-  <meta property="og:description" content="Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido." />
+  <meta property="og:title" content="Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas" />
+  <meta property="og:description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/java-estrutura-projeto-maven-pom-xml-camadas/" />
   <meta property="og:image" content="https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg" />
   <meta property="og:image:alt" content="Ilustração flat design de projeto Java Maven com arquivo pom.xml, árvore de diretórios src/main/test e blocos de arquitetura em camadas" />
-  <meta property="article:published_time" content="2026-12-07" />
-  <meta property="article:modified_time" content="2026-12-07" />
+  <meta property="article:published_time" content="2026-12-07T09:00:00-03:00" />
+  <meta property="article:modified_time" content="2026-12-07T09:00:00-03:00" />
   <meta property="article:author" content="Eduardo Lessa" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Estrutura de projetos Java com Maven: pom.xml, pastas e camadas" />
-  <meta name="twitter:description" content="Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido." />
+  <meta name="twitter:title" content="Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas" />
+  <meta name="twitter:description" content="Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg" />
 
   <!-- Google Fonts -->
@@ -73,9 +73,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "headline": "Estrutura de projetos Java com Maven: pom.xml, pastas e camadas",
-  "description": "Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido.",
+  "description": "Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS.",
   "image": [
     "https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg"
   ],
@@ -83,8 +83,8 @@
   "articleSection": "Java / Python / Lógica",
   "timeRequired": "PT8M",
   "educationalLevel": "Intermediário",
-  "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07T09:00:00-03:00",
+  "dateModified": "2026-12-07T09:00:00-03:00",
   "keywords": "estrutura projeto java maven pom.xml, escopos dependencias maven compile test provided, arquitetura em camadas java controller service repository, pastas projeto spring boot concursos ti, ciclo de vida maven fgv cebraspe",
   "url": "https://flashconcursoti.com.br/blog/java-estrutura-projeto-maven-pom-xml-camadas/",
   "mainEntityOfPage": {
@@ -103,7 +103,9 @@
     "url": "https://flashconcursoti.com.br/",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://flashconcursoti.com.br/favicon.png"
+      "url": "https://flashconcursoti.com.br/favicon.png",
+      "width": 256,
+      "height": 256
     }
   }
 }
@@ -949,7 +951,7 @@
         <div class="author-byline">
           <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
           <span class="author-sep" aria-hidden="true">·</span>
-          <time datetime="2026-12-07">Atualizado em 07/12/2026</time>
+          <time datetime="2026-12-07T09:00:00-03:00">Atualizado em 07/12/2026</time>
         </div>
       </header>
 
@@ -1226,16 +1228,16 @@
             <p class="mini-macete">Macete: @Entity/@Id = tabela · *ToOne = EAGER · *ToMany = LAZY · @Transactional = ACID</p>
           </a>
 
-          <a href="/blog/python-django-framework-arquitetura-tipos-de-projetos/" class="mini-card">
-            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
-            <span class="mini-title">Python com Django: Arquitetura MVT, Estrutura e Tipos de Projetos na Prática</span>
-            <p class="mini-macete">Macete: Django = MVT + Batteries-Included: View é a lógica (Controller do MVC) e Template é a apresentação HTML.</p>
-          </a>
-
           <a href="/blog/list-vs-set-vs-map-java/" class="mini-card">
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
             <span class="mini-title">List vs Set vs Map em Java: Tabela Visual e Macete para Concurso TI</span>
             <p class="mini-macete">Macete: Não pode repetir = Set</p>
+          </a>
+
+          <a href="/blog/gof-3-padroes-fgv/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">GoF: Os 3 padrões que a FGV mais cobra</span>
+            <p class="mini-macete">Macete: Observer = avisa todo mundo</p>
           </a>
         </div>
       </section>

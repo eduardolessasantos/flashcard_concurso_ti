@@ -813,15 +813,25 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concursos Abertos de TI ${escapeHtml(year)} – Editais, Salários e Vagas | Flash Concurso TI</title>
-  <meta name="description" content="Radar atualizado diariamente de concursos públicos abertos e previstos de Tecnologia da Informação (${escapeHtml(payload.updatedAtLabel)}): vagas, salários, bancas e guias de estudo para FGV, Cebraspe e Cesgranrio.">
+  <title>Concursos Abertos de TI ${escapeHtml(year)}: Editais, Vagas e Salários</title>
+  <meta name="description" content="Acompanhe concursos abertos e previstos de TI em ${escapeHtml(year)} com editais, salários, bancas, análise de matérias e links para revisar com flashcards.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://flashconcursoti.com.br/concursos-abertos/">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Concursos Abertos de TI ${escapeHtml(year)} | Flash Concurso TI">
-  <meta property="og:description" content="Acompanhe concursos abertos e previstos de TI com análise editorial de matérias, bancas e links diretos para revisão ativa.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Flash Concurso TI">
+  <meta property="og:title" content="Concursos Abertos de TI ${escapeHtml(year)}: Editais, Vagas e Salários">
+  <meta property="og:description" content="Acompanhe concursos abertos e previstos de TI em ${escapeHtml(year)} com editais, salários, bancas, análise de matérias e links para revisar com flashcards.">
   <meta property="og:url" content="https://flashconcursoti.com.br/concursos-abertos/">
+  <meta property="og:image" content="https://flashconcursoti.com.br/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Concursos Abertos de TI – Flash Concurso TI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Concursos Abertos de TI ${escapeHtml(year)}: Editais, Vagas e Salários">
+  <meta name="twitter:description" content="Acompanhe concursos abertos e previstos de TI em ${escapeHtml(year)} com editais, salários, bancas, análise de matérias e links para revisar com flashcards.">
+  <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png">
   <meta name="google-adsense-account" content="ca-pub-1242153191500402">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>

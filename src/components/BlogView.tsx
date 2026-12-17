@@ -25,6 +25,7 @@ import {
   formatBlogDateBR,
   getBlogArticleBySlug,
 } from '../data/blogArticlesData';
+import { applyPageSeo, DEFAULT_OG_IMAGE, SITE_ORIGIN } from '../services/seoHead';
 import { MercadoLivreShowcase } from './MercadoLivreShowcase';
 
 interface BlogViewProps {
@@ -78,12 +79,28 @@ export const BlogView: React.FC<BlogViewProps> = ({
     setSelectedOption(null);
     setShowAllComments(true);
     setCopiedLink(false);
-    if (typeof document !== 'undefined') {
-      document.title = activeArticle
-        ? activeArticle.seo.title.length <= 45
+    if (activeArticle) {
+      const pageTitle =
+        activeArticle.seo.title.length <= 40
           ? `${activeArticle.seo.title} | Flash Concurso TI`
-          : activeArticle.seo.title
-        : 'Blog Flash Concurso TI – Artigos e Macetes para Concursos de TI';
+          : activeArticle.seo.title;
+      applyPageSeo({
+        title: pageTitle,
+        description: activeArticle.seo.description,
+        canonicalUrl: `${SITE_ORIGIN}/blog/${activeArticle.slug}/`,
+        type: 'article',
+        image: `${SITE_ORIGIN}/assets/blog-covers/${activeArticle.slug}.jpg`,
+        imageAlt: activeArticle.imageAlt || activeArticle.title,
+      });
+    } else {
+      applyPageSeo({
+        title: 'Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI',
+        description:
+          'Artigos rápidos para concursos de TI sobre Cloud, Mensageria, Blockchain, LGPD, Banco de Dados, Redes, Java e Python para revisar com flashcards.',
+        canonicalUrl: `${SITE_ORIGIN}/blog/`,
+        type: 'website',
+        image: DEFAULT_OG_IMAGE,
+      });
     }
   }, [activeSlug, activeArticle]);
 
@@ -538,10 +555,13 @@ export const BlogView: React.FC<BlogViewProps> = ({
               {relatedArticles.map((rel) => {
                 const relCat = BLOG_CATEGORIES[rel.category];
                 return (
-                  <button
+                  <a
                     key={rel.slug}
-                    type="button"
-                    onClick={() => onSelectArticle(rel.slug)}
+                    href={`/blog/${rel.slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectArticle(rel.slug);
+                    }}
                     className="text-left group rounded-xl bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md p-4 transition-all flex flex-col justify-between gap-3 cursor-pointer"
                   >
                     <div className="space-y-2.5">
@@ -569,7 +589,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                     <span className="text-xs font-bold text-slate-600 group-hover:text-[#1E3A8A] inline-flex items-center gap-1">
                       Ler artigo <ArrowRight className="w-3.5 h-3.5" />
                     </span>
-                  </button>
+                  </a>
                 );
               })}
             </div>

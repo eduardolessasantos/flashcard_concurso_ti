@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GoF na FGV: os 3 padrões de projeto que mais caem</title>
-  <meta name="description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido e questão comentada no estilo FGV para concursos de TI." />
+  <meta name="description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI." />
   <meta name="keywords" content="padroes gof fgv, observer strategy factory method, design patterns concurso ti, gof resumo concurso, engenharia de software fgv" />
   <meta name="author" content="Eduardo Lessa" />
   <meta name="robots" content="index, follow" />
@@ -19,19 +19,19 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="GoF: Os 3 padrões que a FGV mais cobra" />
-  <meta property="og:description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido e questão comentada no estilo FGV para concursos de TI." />
+  <meta property="og:title" content="GoF na FGV: os 3 padrões de projeto que mais caem" />
+  <meta property="og:description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI." />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/gof-3-padroes-fgv/" />
   <meta property="og:image" content="https://flashconcursoti.com.br/assets/blog-covers/gof-3-padroes-fgv.jpg" />
   <meta property="og:image:alt" content="Ilustração flat design de sinal de notificação conectado a três cubos de padrões de projeto GoF" />
-  <meta property="article:published_time" content="2026-12-01" />
-  <meta property="article:modified_time" content="2026-12-16" />
+  <meta property="article:published_time" content="2026-12-01T09:00:00-03:00" />
+  <meta property="article:modified_time" content="2026-12-16T09:00:00-03:00" />
   <meta property="article:author" content="Eduardo Lessa" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GoF: Os 3 padrões que a FGV mais cobra" />
-  <meta name="twitter:description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido e questão comentada no estilo FGV para concursos de TI." />
+  <meta name="twitter:title" content="GoF na FGV: os 3 padrões de projeto que mais caem" />
+  <meta name="twitter:description" content="Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/assets/blog-covers/gof-3-padroes-fgv.jpg" />
 
   <!-- Google Fonts -->
@@ -73,9 +73,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "headline": "GoF: Os 3 padrões que a FGV mais cobra",
-  "description": "Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido e questão comentada no estilo FGV para concursos de TI.",
+  "description": "Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI.",
   "image": [
     "https://flashconcursoti.com.br/assets/blog-covers/gof-3-padroes-fgv.jpg"
   ],
@@ -83,8 +83,8 @@
   "articleSection": "Java / Python / Lógica",
   "timeRequired": "PT6M",
   "educationalLevel": "Intermediário",
-  "datePublished": "2026-12-01",
-  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-01T09:00:00-03:00",
+  "dateModified": "2026-12-16T09:00:00-03:00",
   "keywords": "padroes gof fgv, observer strategy factory method, design patterns concurso ti, gof resumo concurso, engenharia de software fgv",
   "url": "https://flashconcursoti.com.br/blog/gof-3-padroes-fgv/",
   "mainEntityOfPage": {
@@ -103,7 +103,9 @@
     "url": "https://flashconcursoti.com.br/",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://flashconcursoti.com.br/favicon.png"
+      "url": "https://flashconcursoti.com.br/favicon.png",
+      "width": 256,
+      "height": 256
     }
   }
 }
@@ -949,7 +951,7 @@
         <div class="author-byline">
           <span>Por <strong>Eduardo Lessa</strong> (Engenheiro de Software &amp; Especialista em Concursos de TI)</span>
           <span class="author-sep" aria-hidden="true">·</span>
-          <time datetime="2026-12-16">Atualizado em 16/12/2026</time>
+          <time datetime="2026-12-16T09:00:00-03:00">Atualizado em 16/12/2026</time>
         </div>
       </header>
 
@@ -1141,16 +1143,16 @@ class CalculadoraPedido {
             <p class="mini-macete">Macete: Não pode repetir = Set</p>
           </a>
 
-          <a href="/blog/python-list-dict-try-except/" class="mini-card">
+          <a href="/blog/java-estrutura-projeto-maven-pom-xml-camadas/" class="mini-card">
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
-            <span class="mini-title">Python: List, Dict e Try/Except</span>
-            <p class="mini-macete">Macete: finally SEMPRE executa</p>
+            <span class="mini-title">Estrutura de projetos Java com Maven: pom.xml, pastas e camadas</span>
+            <p class="mini-macete">Macete: pom.xml = GAV + deps · src/main/java · Controller → Service → Repository</p>
           </a>
 
-          <a href="/blog/hash-vs-arvore-b-mais/" class="mini-card">
-            <span class="mini-cat" style="color:#16A34A;">Banco de Dados &amp; Redes</span>
-            <span class="mini-title">Hash vs Árvore B+: o macete pra não errar</span>
-            <p class="mini-macete">Macete: EXATA = Hash / ENTRE = Árvore</p>
+          <a href="/blog/java-annotations-crud-jpa-spring-concursos/" class="mini-card">
+            <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
+            <span class="mini-title">Annotations em Java: como JPA e Spring impactam o CRUD na prática</span>
+            <p class="mini-macete">Macete: @Entity/@Id = tabela · *ToOne = EAGER · *ToMany = LAZY · @Transactional = ACID</p>
           </a>
         </div>
       </section>

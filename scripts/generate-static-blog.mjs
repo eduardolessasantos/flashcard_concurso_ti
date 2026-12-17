@@ -74,20 +74,29 @@ function resolvePublicCoverPath(article) {
   return `/assets/blog-covers/${fileName}`;
 }
 
+function toIso8601DateTime(dateStr) {
+  const clean = String(dateStr || TODAY).trim();
+  if (/^\d{4}-\d{2}-\d{2}T/.test(clean)) return clean;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return `${clean}T09:00:00-03:00`;
+  return `${TODAY}T09:00:00-03:00`;
+}
+
 function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR, coverPublicPath) {
   const cat = categories[article.category];
-  const publishedIso = article.publishedAt || '2026-12-01';
-  const updatedIso = article.updatedAt || TODAY;
-  const formattedUpdated = formatBlogDateBR(updatedIso);
+  const publishedRaw = article.publishedAt || '2026-12-01';
+  const updatedRaw = article.updatedAt || TODAY;
+  const publishedIso = toIso8601DateTime(publishedRaw);
+  const updatedIso = toIso8601DateTime(updatedRaw);
+  const formattedUpdated = formatBlogDateBR(updatedRaw);
   const canonicalUrl = `https://flashconcursoti.com.br/blog/${article.slug}/`;
   const coverAbsoluteUrl = coverPublicPath
     ? `https://flashconcursoti.com.br${coverPublicPath}`
-    : 'https://flashconcursoti.com.br/favicon.png';
+    : 'https://flashconcursoti.com.br/og-image.png';
   const levelBadgeClass = article.level === 'Básico' ? 'meta-level-basico' : 'meta-level-intermediario';
 
   const ldJson = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline: article.title,
     description: article.seo.description,
     image: [coverAbsoluteUrl],
@@ -116,6 +125,8 @@ function renderArticleHtml(article, allArticlesMap, categories, author, formatBl
       logo: {
         '@type': 'ImageObject',
         url: 'https://flashconcursoti.com.br/favicon.png',
+        width: 256,
+        height: 256,
       },
     },
   };
@@ -288,7 +299,7 @@ ${nextStepCardsHtml}
     : '';
 
   const pageTitle =
-    article.seo.title.length <= 45
+    article.seo.title.length <= 40
       ? `${article.seo.title} | Flash Concurso TI`
       : article.seo.title;
 
@@ -313,7 +324,7 @@ ${nextStepCardsHtml}
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="${escapeHtml(article.title)}" />
+  <meta property="og:title" content="${escapeHtml(pageTitle)}" />
   <meta property="og:description" content="${escapeHtml(article.seo.description)}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:image" content="${escapeHtml(coverAbsoluteUrl)}" />
@@ -324,7 +335,7 @@ ${nextStepCardsHtml}
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escapeHtml(article.title)}" />
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(article.seo.description)}" />
   <meta name="twitter:image" content="${escapeHtml(coverAbsoluteUrl)}" />
 
@@ -1343,18 +1354,22 @@ ${relatedCardsHtml}
 }
 
 function renderBlogIndexHtml(articles, categories, author) {
+  const blogIndexTitle = 'Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI';
+  const blogIndexDescription =
+    'Artigos rápidos para concursos de TI sobre Cloud, Mensageria, Blockchain, LGPD, Banco de Dados, Redes, Java e Python para revisar com flashcards.';
+
   const blogLdJson = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'Blog Flash Concurso TI',
-    description:
-      'Artigos técnicos e estratégicos para fixar os temas mais cobrados em concursos públicos de Tecnologia da Informação, com tabelas comparativas, questões comentadas, flashcards e treino de digitação de código.',
+    description: blogIndexDescription,
     url: 'https://flashconcursoti.com.br/blog/',
     inLanguage: 'pt-BR',
     author: {
       '@type': 'Person',
       name: author.name,
       jobTitle: author.role,
+      url: 'https://flashconcursoti.com.br/sobre/',
     },
     publisher: {
       '@type': 'Organization',
@@ -1363,18 +1378,26 @@ function renderBlogIndexHtml(articles, categories, author) {
       logo: {
         '@type': 'ImageObject',
         url: 'https://flashconcursoti.com.br/favicon.png',
+        width: 256,
+        height: 256,
       },
     },
     blogPost: articles.map((a) => ({
-      '@type': 'BlogPosting',
+      '@type': 'Article',
       headline: a.title,
       url: `https://flashconcursoti.com.br/blog/${a.slug}/`,
       articleSection: categories[a.category].label,
       timeRequired: parseMinutesToISO(a.readingTime),
       educationalLevel: a.level,
-      datePublished: a.publishedAt || '2026-12-01',
-      dateModified: a.updatedAt || TODAY,
+      datePublished: toIso8601DateTime(a.publishedAt || '2026-12-01'),
+      dateModified: toIso8601DateTime(a.updatedAt || TODAY),
       description: a.seo.description,
+      image: `https://flashconcursoti.com.br/assets/blog-covers/${a.slug}.jpg`,
+      author: {
+        '@type': 'Person',
+        name: author.name,
+        url: 'https://flashconcursoti.com.br/sobre/',
+      },
     })),
   };
 
@@ -1411,10 +1434,10 @@ function renderBlogIndexHtml(articles, categories, author) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI</title>
+  <title>${escapeHtml(blogIndexTitle)}</title>
   <meta
     name="description"
-    content="Artigos completos e objetivos para concursos públicos de TI: Cloud Computing (IaaS, PaaS, SaaS), Mensageria, Blockchain, LGPD, ISO 27002, Banco de Dados, Redes, Java, Python, ITIL 4 e COBIT 2019."
+    content="${escapeHtml(blogIndexDescription)}"
   />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#FFFFFF" />
@@ -1428,20 +1451,19 @@ function renderBlogIndexHtml(articles, categories, author) {
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Flash Concurso TI" />
-  <meta property="og:title" content="Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI" />
-  <meta
-    property="og:description"
-    content="Artigos rápidos pra fixar antes da prova: Cloud Computing, Mensageria, Blockchain, LGPD, Banco de Dados, Redes, Java, Python, Padrões GoF, ITIL 4 e COBIT 2019."
-  />
+  <meta property="og:title" content="${escapeHtml(blogIndexTitle)}" />
+  <meta property="og:description" content="${escapeHtml(blogIndexDescription)}" />
   <meta property="og:url" content="https://flashconcursoti.com.br/blog/" />
+  <meta property="og:image" content="https://flashconcursoti.com.br/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Blog Flash Concurso TI – Artigos Rápidos e Macetes de TI" />
-  <meta
-    name="twitter:description"
-    content="Artigos rápidos pra fixar antes da prova com macetes de concurso de TI, tabelas comparativas, questões comentadas e treino de código."
-  />
+  <meta name="twitter:title" content="${escapeHtml(blogIndexTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(blogIndexDescription)}" />
+  <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />

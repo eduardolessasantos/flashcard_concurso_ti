@@ -280,11 +280,15 @@ SELECT * FROM servidores WHERE nome LIKE '%SILVA';`,
     ],
     conclusionText:
       'Viu operador de igualdade pura? Pense em Hash. Viu faixa (BETWEEN, >, <), prefixo ou ORDER BY? Vá de Árvore B+ sem hesitar.',
-    relatedSlugs: ['7-principios-da-lgpd', 'list-vs-set-vs-map-java', 'python-list-dict-try-except'],
+    relatedSlugs: [
+      'normalizacao-banco-de-dados-1fn-2fn-3fn',
+      'propriedades-acid-niveis-isolamento-sql',
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
+    ],
     seo: {
       title: 'Hash vs Árvore B+: o macete pra não errar em concursos',
       description:
-        'Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e questão comentada estilo FGV.',
+        'Aprenda a diferença entre índice Hash e Árvore B+ para concursos de TI com tabela comparativa, macete de prova e revisão com flashcards SRS.',
       keywords: [
         'hash vs arvore b+',
         'indice hash concurso',
@@ -433,11 +437,15 @@ SELECT * FROM servidores WHERE nome LIKE '%SILVA';`,
     ],
     conclusionText:
       'Guardou o trio Finalidade (porquê), Adequação (encaixe) e Necessidade (mínimo), somado a Livre Acesso, Qualidade, Transparência e Segurança? Você já resolve a maioria das questões da LGPD com tranquilidade.',
-    relatedSlugs: ['hash-vs-arvore-b-mais', 'itil4-cadeia-de-valor', 'gof-3-padroes-fgv'],
+    relatedSlugs: [
+      'iso-27002-2022-4-temas-93-controles',
+      'criptografia-simetrica-assimetrica-assinatura-digital',
+      'blockchain-concursos-ti-conceitos-aplicacoes',
+    ],
     seo: {
       title: '7 Princípios da LGPD para Concursos: Resumo e Macete',
       description:
-        'Entenda o que é LGPD e domine os 7 princípios da LGPD para concurso com tabela resumo, macete de prova e questão comentada estilo FGV.',
+        'Entenda o que é LGPD e domine os 7 princípios para concursos de TI com tabela resumo, macete de prova, questão FGV e revisão com flashcards.',
       keywords: [
         'o que é LGPD',
         '7 princípios da LGPD concurso',
@@ -594,11 +602,15 @@ class CalculadoraPedido {
     ],
     conclusionText:
       'Falou em avisar vários inscritos? Observer. Falou em trocar algoritmo sem if/else? Strategy. Falou em delegar criação a subclasses? Factory Method.',
-    relatedSlugs: ['list-vs-set-vs-map-java', 'python-list-dict-try-except', 'hash-vs-arvore-b-mais'],
+    relatedSlugs: [
+      'list-vs-set-vs-map-java',
+      'java-estrutura-projeto-maven-pom-xml-camadas',
+      'java-annotations-crud-jpa-spring-concursos',
+    ],
     seo: {
       title: 'GoF na FGV: os 3 padrões de projeto que mais caem',
       description:
-        'Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido e questão comentada no estilo FGV para concursos de TI.',
+        'Revise Observer, Strategy e Factory Method com tabela comparativa, macete rápido, questão estilo FGV e fixe o conteúdo com flashcards de TI.',
       keywords: [
         'padroes gof fgv',
         'observer strategy factory method',
@@ -729,11 +741,15 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     ],
     conclusionText:
       'Memorize o trio: List aceita repetição por índice, Set barra duplicatas e Map guarda pares chave-valor fora da hierarquia de Collection.',
-    relatedSlugs: ['python-list-dict-try-except', 'gof-3-padroes-fgv', 'hash-vs-arvore-b-mais'],
+    relatedSlugs: [
+      'java-estrutura-projeto-maven-pom-xml-camadas',
+      'java-annotations-crud-jpa-spring-concursos',
+      'gof-3-padroes-fgv',
+    ],
     seo: {
       title: 'List vs Set vs Map em Java para Concurso TI (Com Macete)',
       description:
-        'Compare List, Set e Map em Java para concurso TI e TJ-RJ (FGV): tabela visual, a pegadinha do Map fora de Collection, macete e questão comentada.',
+        'Compare List, Set e Map em Java para concursos de TI (FGV e Cebraspe): tabela visual, pegadinha do Map fora de Collection e flashcards grátis.',
       keywords: [
         'list vs set vs map java',
         'java collections concurso',
@@ -889,11 +905,15 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     ],
     conclusionText:
       'Lembre sempre: são 6 atividades flexíveis (nunca lineares fixas), com Engajar cuidando dos stakeholders e Entregar e Suportar cuidando do SLA no dia a dia.',
-    relatedSlugs: ['7-principios-da-lgpd', 'hash-vs-arvore-b-mais', 'gof-3-padroes-fgv'],
+    relatedSlugs: [
+      'cobit-2019-governanca-vs-gestao-edm',
+      'cloud-computing-iaas-paas-saas-modelos-servico',
+      'iso-27002-2022-4-temas-93-controles',
+    ],
     seo: {
       title: 'ITIL 4: Cadeia de Valor (SVC) em 5 Minutos para Provas',
       description:
-        'Domine as 6 atividades da Cadeia de Valor de Serviço do ITIL 4 com tabela resumo, macete de memorização e questão comentada estilo FGV.',
+        'Domine as 6 atividades da Cadeia de Valor de Serviço do ITIL 4 com tabela resumo, macete de memorização, questão FGV e flashcards gratuitos.',
       keywords: [
         'itil 4 cadeia de valor',
         'svc itil 4 resumo',
@@ -1025,11 +1045,15 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     ],
     conclusionText:
       'Guarde a regra de ouro: colchete em chave ausente gera KeyError, else roda apenas sem exceção e finally executa sempre.',
-    relatedSlugs: ['python-django-framework-arquitetura-tipos-de-projetos', 'list-vs-set-vs-map-java', 'gof-3-padroes-fgv'],
+    relatedSlugs: [
+      'python-django-framework-arquitetura-tipos-de-projetos',
+      'list-vs-set-vs-map-java',
+      'javascript-dinamizacao-sites-concursos-ti',
+    ],
     seo: {
       title: 'Python List, Dict e Try/Except: Macete para Concursos',
       description:
-        'Revise list, dict, KeyError, else e finally em Python 3 com tabela comparativa, macete de prova e questão comentada estilo FGV.',
+        'Revise list, dict, KeyError, else e finally em Python 3 para concursos de TI com tabela comparativa, questão FGV e revisão com flashcards SRS.',
       keywords: [
         'python try except finally concurso',
         'python list dict resumo',
@@ -1157,12 +1181,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       'nucleo-duro-ti-disciplinas-maior-peso',
       'revisao-caderno-de-erros-reta-final',
-      'hash-vs-arvore-b-mais',
+      'cobit-2019-governanca-vs-gestao-edm',
     ],
     seo: {
-      title: 'Por onde começar nos concursos de TI: Editais, Bancas e Ciclo',
+      title: 'Por onde começar nos concursos de TI: Editais e Ciclo',
       description:
-        'Guia direto para iniciar nos concursos públicos de TI: escolha de foco, perfil de Cebraspe, FGV, FCC e Cesgranrio e como montar um ciclo 60/40.',
+        'Guia direto para iniciar nos concursos públicos de TI: escolha de foco, perfil das bancas, ciclo 60/40 e como estudar grátis com flashcards.',
       keywords: [
         'por onde comecar concursos ti',
         'ciclo de estudos ti concurso',
@@ -1271,12 +1295,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       'por-onde-comecar-concursos-ti',
       'revisao-caderno-de-erros-reta-final',
-      '7-principios-da-lgpd',
+      'normalizacao-banco-de-dados-1fn-2fn-3fn',
     ],
     seo: {
       title: 'Núcleo Duro da TI em Concursos: Disciplinas de Maior Peso',
       description:
-        'Descubra os pilares que concentram 70% das provas de TI: Engenharia de Software, ITIL/COBIT, Banco de Dados, Desenvolvimento, Redes e Segurança.',
+        'Descubra os pilares que concentram 70% das provas de TI: Engenharia, Governança, Banco de Dados, Redes, Segurança e revisão com flashcards SRS.',
       keywords: [
         'materias mais cobradas concurso ti',
         'nucleo duro ti concursos',
@@ -1395,9 +1419,9 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'itil4-cadeia-de-valor',
     ],
     seo: {
-      title: 'Revisão, Caderno de Erros e Reta Final para Concursos de TI',
+      title: 'Revisão, Caderno de Erros e Reta Final em Concursos TI',
       description:
-        'Aprenda a usar caderno de erros em 1 linha, revisões espaçadas de 15 minutos e simulados cronometrados para transformar teoria em pontos na prova de TI.',
+        'Aprenda a usar caderno de erros em 1 linha, revisões espaçadas de 15 minutos e simulados para fixar a teoria com flashcards SRS na reta final.',
       keywords: [
         'caderno de erros concurso ti',
         'revisao espacada concursos ti',
@@ -1521,14 +1545,14 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     conclusionText:
       'Antes de marcar 2FN na prova, cheque se a chave primária é composta. Chave simples em 1FN já está na 2FN; se um campo não-chave determina outro, o erro é na 3FN.',
     relatedSlugs: [
-      'hash-vs-arvore-b-mais',
       'propriedades-acid-niveis-isolamento-sql',
-      'nucleo-duro-ti-disciplinas-maior-peso',
+      'hash-vs-arvore-b-mais',
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
     ],
     seo: {
-      title: 'Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) | Resumo',
+      title: 'Normalização de Banco de Dados: 1FN, 2FN, 3FN e BCNF',
       description:
-        'Domine 1FN, 2FN, 3FN e BCNF para concursos de TI com macete rápido, tabela comparativa e questão comentada estilo FGV sobre dependência transitiva.',
+        'Domine 1FN, 2FN, 3FN e BCNF para concursos de TI com macete rápido, tabela comparativa, questão comentada estilo FGV e flashcards gratuitos.',
       keywords: [
         'normalizacao banco de dados concurso',
         '1fn 2fn 3fn bcnf resumo',
@@ -1648,12 +1672,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       'normalizacao-banco-de-dados-1fn-2fn-3fn',
       'hash-vs-arvore-b-mais',
-      'nucleo-duro-ti-disciplinas-maior-peso',
+      'mensageria-tipos-de-exchange-filas',
     ],
     seo: {
-      title: 'ACID e Níveis de Isolamento SQL: Tabela e Macete para Provas',
+      title: 'ACID e Níveis de Isolamento SQL: Tabela e Macete',
       description:
-        'Domine propriedades ACID, dirty read, non-repeatable read, phantom read e a tabela ANSI SQL de níveis de isolamento para concursos de TI.',
+        'Domine propriedades ACID, dirty read, phantom read e níveis de isolamento ANSI SQL para concursos de TI e fixe tudo com flashcards gratuitos.',
       keywords: [
         'propriedades acid concurso',
         'niveis de isolamento sql',
@@ -1759,12 +1783,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       '7-principios-da-lgpd',
       'criptografia-simetrica-assimetrica-assinatura-digital',
-      'nucleo-duro-ti-disciplinas-maior-peso',
+      'cobit-2019-governanca-vs-gestao-edm',
     ],
     seo: {
       title: 'ISO/IEC 27002:2022 para Concursos: 4 Temas e 93 Controles',
       description:
-        'Resumo direto da ABNT NBR ISO/IEC 27002:2022 para concursos de TI: os 4 temas (OPFT), 93 controles, 5 atributos, tabela comparativa e questão estilo FGV.',
+        'Resumo direto da ABNT NBR ISO/IEC 27002:2022 para concursos de TI: os 4 temas (OPFT), 93 controles, 5 atributos, tabela e revisão em flashcards.',
       keywords: [
         'iso 27002 2022 concurso',
         '4 temas 93 controles iso 27002',
@@ -1865,13 +1889,13 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Fixou a regra de ouro? Sigilo usa a pública de quem RECEBE; assinatura usa a privada de quem ENVIA sobre o hash — e assinatura sozinha não dá confidencialidade.',
     relatedSlugs: [
       'iso-27002-2022-4-temas-93-controles',
-      'modelo-osi-vs-tcp-ip-portas-protocolos',
-      'ipv4-ipv6-calculo-mascara-subredes-concursos',
+      '7-principios-da-lgpd',
+      'blockchain-concursos-ti-conceitos-aplicacoes',
     ],
     seo: {
-      title: 'Criptografia Simétrica, Assimétrica e Assinatura Digital | Resumo',
+      title: 'Criptografia Simétrica, Assimétrica e Assinatura Digital',
       description:
-        'Entenda AES, RSA, SHA-256 e assinatura digital (ICP-Brasil) sem confundir chave pública e privada com tabela comparativa e questão comentada.',
+        'Entenda AES, RSA, SHA-256 e assinatura digital (ICP-Brasil) sem confundir chave pública e privada com tabela comparativa e flashcards de TI.',
       keywords: [
         'criptografia simetrica e assimetrica concurso',
         'assinatura digital chave privada ou publica',
@@ -1981,13 +2005,13 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Nunca caia na pegadinha do MEA: só EDM é Governança. APO, BAI, DSS e MEA formam os 4 domínios de Gestão, somando 40 objetivos no COBIT 2019.',
     relatedSlugs: [
       'itil4-cadeia-de-valor',
+      'cloud-computing-iaas-paas-saas-modelos-servico',
       'iso-27002-2022-4-temas-93-controles',
-      'nucleo-duro-ti-disciplinas-maior-peso',
     ],
     seo: {
-      title: 'COBIT 2019 para Concursos: Governança (EDM) vs Gestão e Domínios',
+      title: 'COBIT 2019 para Concursos: Governança (EDM) vs Gestão',
       description:
-        'Domine os 5 domínios (EDM, APO, BAI, DSS, MEA), os 40 objetivos e os 7 componentes do COBIT 2019 com tabela resumo e questão comentada estilo FGV.',
+        'Domine os 5 domínios (EDM, APO, BAI, DSS, MEA), os 40 objetivos e os 7 componentes do COBIT 2019 com tabela resumo e revisão com flashcards.',
       keywords: [
         'cobit 2019 concurso ti',
         'edm apo bai dss mea resumo',
@@ -2094,13 +2118,13 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Revisou as 7 camadas do OSI, as 4 do TCP/IP e a tabela de portas padrão? Agora pratique na Digitação e nos Flashcards para memorizar sem hesitar.',
     relatedSlugs: [
       'ipv4-ipv6-calculo-mascara-subredes-concursos',
-      'criptografia-simetrica-assimetrica-assinatura-digital',
       'docker-compose-yml-containers-principais-comandos',
+      'kubernetes-k8s-arquitetura-configuracao-funcionamento',
     ],
     seo: {
-      title: 'Modelo OSI vs TCP/IP e Portas Essenciais para Concursos de TI',
+      title: 'Modelo OSI vs TCP/IP e Portas Essenciais em Concursos TI',
       description:
-        'Compare as 7 camadas do Modelo OSI e 4 do TCP/IP, revise TCP vs UDP e memorize as portas padrão (HTTP, HTTPS, SSH, DNS, DHCP, SMTP) para provas.',
+        'Compare as 7 camadas do Modelo OSI e 4 do TCP/IP, revise TCP vs UDP e memorize portas padrão para concursos de TI estudando com flashcards SRS.',
       keywords: [
         'modelo osi vs tcp ip concurso',
         'portas protocolos redes concurso ti',
@@ -2263,13 +2287,13 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Gravou o papel dos Exchanges Direct, Fanout, Topic (* e #), Headers e DLX? Agora leve esse raciocínio para o treino prático de Digitação e Flashcards para fixar de vez.',
     relatedSlugs: [
       'gof-3-padroes-fgv',
-      'modelo-osi-vs-tcp-ip-portas-protocolos',
-      'propriedades-acid-niveis-isolamento-sql',
+      'java-annotations-crud-jpa-spring-concursos',
+      'list-vs-set-vs-map-java',
     ],
     seo: {
       title: 'Mensageria no Concurso TI: Direct, Fanout, Topic e Headers',
       description:
-        'Domine mensageria AMQP/RabbitMQ para concurso TI (DATAPREV e TJ-RJ): Direct, Fanout, Topic (* e #), Headers e DLQ com GIF visual, tabela e macete.',
+        'Domine mensageria AMQP e RabbitMQ para concursos de TI: Direct, Fanout, Topic, Headers e DLQ com esquema visual, macete e flashcards grátis.',
       keywords: [
         'mensageria concursos ti',
         'tipos de exchange rabbitmq amqp',
@@ -2448,7 +2472,7 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     seo: {
       title: 'Blockchain para Concurso TI: Hash, Consenso e Aplicações',
       description:
-        'Entenda Blockchain para concurso TI (DATAPREV, FGV e Cebraspe): Hash, Merkle Tree, PoW vs PoS, Smart Contracts e LGPD com GIF visual e macete.',
+        'Entenda Blockchain para concursos de TI (FGV e Cebraspe): Hash, Merkle Tree, PoW vs PoS, Smart Contracts e LGPD com macete e flashcards SRS.',
       keywords: [
         'blockchain concursos ti',
         'dlt merkle tree proof of work proof of stake',
@@ -2610,14 +2634,14 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     conclusionText:
       'Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.',
     relatedSlugs: [
+      'cobit-2019-governanca-vs-gestao-edm',
+      'itil4-cadeia-de-valor',
       'kubernetes-k8s-arquitetura-configuracao-funcionamento',
-      'ipv4-ipv6-calculo-mascara-subredes-concursos',
-      'python-django-framework-arquitetura-tipos-de-projetos',
     ],
     seo: {
       title: 'Cloud Computing para Concurso TI: IaaS, PaaS, SaaS e FaaS',
       description:
-        'Domine Cloud Computing para concurso TI (DATAPREV e TJ-RJ): IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e macete.',
+        'Domine Cloud Computing para concursos de TI: IaaS, PaaS, SaaS, FaaS, NIST e Responsabilidade Compartilhada com tabela visual e flashcards SRS.',
       keywords: [
         'cloud computing concursos ti',
         'iaas paas saas diferencas vantagens',
@@ -2797,12 +2821,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       'javascript-dinamizacao-sites-concursos-ti',
       'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
-      'gof-3-padroes-fgv',
+      'python-django-framework-arquitetura-tipos-de-projetos',
     ],
     seo: {
-      title: 'HTML5, CSS3 e Bootstrap para Concursos de TI: Guia de Estilização',
+      title: 'HTML5, CSS3 e Bootstrap para Concursos de TI: Resumo',
       description:
-        'Domine HTML5 semântico, CSS3 (Box Model, especificidade, Flexbox, Grid) e Bootstrap (grid de 12 colunas e breakpoints) com tabela e questão comentada.',
+        'Domine HTML5 semântico, CSS3 (Box Model, Flexbox e Grid) e Bootstrap para concursos de TI com tabela prática e revisão usando flashcards SRS.',
       keywords: [
         'html5 css3 bootstrap concursos ti',
         'especificidade css box model border-box',
@@ -2970,12 +2994,12 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
     relatedSlugs: [
       'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
       'html5-css3-bootstrap-estilizacao-concursos',
-      'python-django-framework-arquitetura-tipos-de-projetos',
+      'python-list-dict-try-except',
     ],
     seo: {
-      title: 'JavaScript para Concursos de TI: DOM, Fetch, ES6 e Event Loop',
+      title: 'JavaScript para Concursos TI: DOM, Fetch, ES6 e Event Loop',
       description:
-        'Guia completo de JavaScript para certames de TI: DOM, Eventos, Fetch API, var/let/const, == vs ===, Closures, map/filter/reduce e Event Loop com questão comentada.',
+        'Domine JavaScript em concursos de TI: DOM, Fetch API, let/const, closures e Event Loop com questão comentada e revisão grátis em flashcards.',
       keywords: [
         'javascript concursos ti',
         'manipulacao dom eventos fetch api',
@@ -3230,13 +3254,13 @@ cargos.put(null, "Sem Matricula");  // Valido no HashMap (proibido no Concurrent
       'Dominou o pom.xml, os escopos do Maven, a árvore de diretórios e o fluxo Controller → Service → Repository para Cliente, Pedido e Item? Agora fixe o tema nos Flashcards e na Digitação de Código!',
     relatedSlugs: [
       'java-annotations-crud-jpa-spring-concursos',
-      'python-django-framework-arquitetura-tipos-de-projetos',
       'list-vs-set-vs-map-java',
+      'gof-3-padroes-fgv',
     ],
     seo: {
-      title: 'Estrutura de Projetos Java Maven: pom.xml, Pastas e Camadas',
+      title: 'Estrutura Java Maven: pom.xml, Pastas e Camadas em Provas',
       description:
-        'Entenda a estrutura padrão de projetos Java com Maven: função do pom.xml, escopos, pastas src/main/test/target e camadas com Cliente, Item e Pedido.',
+        'Entenda projetos Java com Maven: pom.xml, escopos, pastas src/main/test/target e camadas MVC para concursos de TI e revise com flashcards SRS.',
       keywords: [
         'estrutura projeto java maven pom.xml',
         'escopos dependencias maven compile test provided',
@@ -3475,13 +3499,13 @@ public class PedidoService {
       'Fixou como @Entity, @ManyToOne, @OneToMany, cascade, orphanRemoval, @Valid e @Transactional impactam cada operação do CRUD? Agora consolide tudo nos Flashcards e na Digitação de Código!',
     relatedSlugs: [
       'java-estrutura-projeto-maven-pom-xml-camadas',
-      'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load',
-      'propriedades-acid-niveis-isolamento-sql',
+      'list-vs-set-vs-map-java',
+      'mensageria-tipos-de-exchange-filas',
     ],
     seo: {
       title: 'Annotations em Java (JPA e Spring): Impactos no CRUD',
       description:
-        'Domine Annotations Java em concursos de TI: @Entity, @ManyToOne, @OneToMany, Fetch LAZY/EAGER, orphanRemoval, @Valid e @Transactional no CRUD com Cliente, Item e Pedido.',
+        'Domine Annotations Java (JPA e Spring) em concursos de TI: @Entity, Fetch LAZY/EAGER, @Valid e @Transactional no CRUD e estude com flashcards.',
       keywords: [
         'annotations java concursos ti',
         'jpa onetomany manytoone lazy eager cascade',
@@ -3741,13 +3765,13 @@ pedidos_recentes = Pedido.objects.select_related("cliente").filter(valor_total__
       'Entendeu a arquitetura MVT, a organização em Apps e a versatilidade do Django para criar portais, APIs REST, SaaS e plataformas de IA? Pratique Python na Digitação de Código e revise as pegadinhas nos Flashcards!',
     relatedSlugs: [
       'python-list-dict-try-except',
-      'java-estrutura-projeto-maven-pom-xml-camadas',
-      'docker-compose-yml-containers-principais-comandos',
+      'html5-css3-bootstrap-estilizacao-concursos',
+      'javascript-dinamizacao-sites-concursos-ti',
     ],
     seo: {
       title: 'Python com Django: Arquitetura MVT e Tipos de Projetos',
       description:
-        'Entenda o framework Django em Python: arquitetura MVT vs MVC, estrutura de Projeto e Apps, ORM, Migrations, segurança nativa e tipos de projetos (APIs, CMS, SaaS e IA).',
+        'Entenda Python com Django em concursos de TI: arquitetura MVT vs MVC, ORM, Migrations e segurança nativa com resumo prático e flashcards SRS.',
       keywords: [
         'python django concursos ti',
         'arquitetura mvt vs mvc django',
@@ -4046,13 +4070,13 @@ docker compose down -v                 # Para e remove containers, redes E VOLUM
       'Dominou o isolamento de containers, a estrutura do docker-compose.yml e os comandos essenciais do Docker? Agora avance para a orquestração em cluster com Kubernetes e fixe tudo nos Flashcards!',
     relatedSlugs: [
       'kubernetes-k8s-arquitetura-configuracao-funcionamento',
-      'python-django-framework-arquitetura-tipos-de-projetos',
-      'cloud-computing-iaas-paas-saas-modelos-servico',
+      'modelo-osi-vs-tcp-ip-portas-protocolos',
+      'ipv4-ipv6-calculo-mascara-subredes-concursos',
     ],
     seo: {
-      title: 'Docker, docker-compose.yml e Principais Comandos: Guia Completo',
+      title: 'Docker, docker-compose.yml e Comandos para Concursos TI',
       description:
-        'Aprenda Docker para a prática e concursos de TI: Namespaces e cgroups, Dockerfile, anatomia completa do docker-compose.yml (services, volumes, networks) e comandos CLI.',
+        'Aprenda Docker para concursos de TI: namespaces, cgroups, Dockerfile, docker-compose.yml e comandos CLI e fixe o conteúdo com flashcards SRS.',
       keywords: [
         'docker compose yml concursos ti',
         'principais comandos docker run build exec ps logs',
@@ -4384,9 +4408,9 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
       'cloud-computing-iaas-paas-saas-modelos-servico',
     ],
     seo: {
-      title: 'Kubernetes (K8s): Arquitetura, YAML e Funcionamento Completo',
+      title: 'Kubernetes (K8s): Arquitetura, YAML e Pods em Concursos',
       description:
-        'Domine Kubernetes (K8s) na prática e em concursos de TI: Control Plane (API Server, etcd, Scheduler), Worker Nodes (kubelet, kube-proxy), Pods, Deployments, Services, YAML e kubectl.',
+        'Domine Kubernetes (K8s) em concursos de TI: Control Plane, etcd, Pods, Deployments, Services e kubectl com guia visual e flashcards gratuitos.',
       keywords: [
         'kubernetes arquitetura control plane worker nodes',
         'kubernetes yaml deployment service ingress hpa',
@@ -4635,9 +4659,9 @@ Cálculo de Sub-redes no IPv6 (fronteira de nibble — de 4 em 4 bits):
       'kubernetes-k8s-arquitetura-configuracao-funcionamento',
     ],
     seo: {
-      title: 'IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e Cada Algarismo',
+      title: 'IPv4 e IPv6: Cálculo de Máscara IP e Sub-redes em Provas',
       description:
-        'Domine endereçamento IPv4 e IPv6 para concursos de TI: o que cada octeto binário e algarismo hexadecimal representa, cálculo rápido de máscara (Método do Salto), VLSM e regras IPv6.',
+        'Domine IPv4 e IPv6 em concursos de TI: octetos, hexadecimal, método do salto para máscara, VLSM e regras IPv6 e revise tudo com flashcards SRS.',
       keywords: [
         'calculo mascara ip ipv4 subredes cidr vlsm',
         'enderecamento ipv4 e ipv6 concursos ti',
@@ -5110,9 +5134,9 @@ export type ViewState<T> =
       'java-annotations-crud-jpa-spring-concursos',
     ],
     seo: {
-      title: 'TypeScript vs JavaScript: Service, Sanitização, Lazy Load e UX',
+      title: 'TypeScript vs JavaScript: Service, XSS e Lazy Load',
       description:
-        'Entenda as diferenças entre TypeScript e JavaScript, tratamento de retorno de Service (DTO, Type Guards, AbortController), sanitização contra XSS, Lazy Load e UX amigável.',
+        'Compare TypeScript e JavaScript em concursos de TI: retorno de Service, Type Guards, sanitização XSS e Lazy Load e estude com flashcards SRS.',
       keywords: [
         'typescript vs javascript diferencas type erasure',
         'tratamento de dados retorno service typescript dto mapper',

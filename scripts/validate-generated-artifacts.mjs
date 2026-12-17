@@ -148,9 +148,30 @@ if (rootIndexHtml) {
       rootIndexHtml.includes('<!-- BLOG_LINKS_END -->'),
     'index.html perdeu os marcadores BLOG_LINKS_START / BLOG_LINKS_END'
   );
+  assert(
+    !rootIndexHtml.includes('"@type": "VideoObject"'),
+    'index.html não deve conter VideoObject global (evita vazamento em rotas SPA como /flashcards)'
+  );
 }
 
-// 5. Validar assets compartilhados das páginas estáticas
+// 5. Validar página dedicada de exibição de vídeo (/tutorial/) e assets compartilhados
+const tutorialHtml = readText('public/tutorial/index.html');
+if (tutorialHtml) {
+  assert(
+    tutorialHtml.includes('"@type": "VideoObject"'),
+    'public/tutorial/index.html sem schema VideoObject'
+  );
+  assert(
+    tutorialHtml.includes('https://www.youtube.com/embed/PxpO3M3OknQ'),
+    'public/tutorial/index.html sem iframe do vídeo tutorial'
+  );
+}
+if (sitemapXml) {
+  assert(
+    sitemapXml.includes('<loc>https://flashconcursoti.com.br/tutorial/</loc>'),
+    'public/sitemap.xml não lista /tutorial/'
+  );
+}
 readText('public/static-pages.css');
 readText('public/cookie-banner.js');
 

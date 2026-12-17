@@ -2438,7 +2438,7 @@ function renderRedirects() {
 /termos-de-uso             /termos/        301!
 
 # Nota Netlify:
-# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/)
+# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/, /tutorial/)
 # possuem seus próprios arquivos index.html e são servidas nativamente com HTTP 200.
 # Regras "/rota /rota/ 301!" causam loop infinito de redirecionamento no Netlify porque a correspondência ignora a barra final.
 
@@ -2478,10 +2478,16 @@ function renderSitemap(articles) {
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/tutorial/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/PxpO3M3OknQ/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Apresentação do Flash Concurso TI – Como Estudar para Concursos Públicos de TI</video:title>
-      <video:description>Tour explicativo pela plataforma gratuita Flash Concurso TI: flashcards com repetição espaçada (SRS), treino de digitação de código e conceitos, blog técnico com macetes e cadernos teóricos para FGV, Cebraspe e Cesgranrio.</video:description>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/PxpO3M3OknQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Flash Concurso TI - Estude 20 min por dia e lembre na prova | Concurso TI</video:title>
+      <video:description>Tour explicativo oficial pela plataforma gratuita Flash Concurso TI: como estudar 20 minutos por dia combinando flashcards com repetição espaçada (SRS), treino de digitação de código e conceitos, blog técnico com macetes e cadernos teóricos para FGV, Cebraspe e Cesgranrio.</video:description>
       <video:player_loc>https://www.youtube.com/embed/PxpO3M3OknQ</video:player_loc>
       <video:publication_date>2026-12-07T10:00:00-03:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>

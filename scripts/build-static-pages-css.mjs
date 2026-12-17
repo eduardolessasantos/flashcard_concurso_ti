@@ -22,6 +22,7 @@ const STATIC_HTML_FILES = [
   'public/privacidade/index.html',
   'public/termos/index.html',
   'public/contato/index.html',
+  'public/tutorial/index.html',
 ];
 
 const candidates = new Set();

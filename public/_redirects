@@ -3,7 +3,7 @@
 /termos-de-uso             /termos/        301!
 
 # Nota Netlify:
-# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/)
+# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/, /tutorial/)
 # possuem seus próprios arquivos index.html e são servidas nativamente com HTTP 200.
 # Regras "/rota /rota/ 301!" causam loop infinito de redirecionamento no Netlify porque a correspondência ignora a barra final.
 

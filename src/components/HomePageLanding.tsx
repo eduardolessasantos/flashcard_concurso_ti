@@ -673,6 +673,13 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
+                  href="/tutorial/"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Play className="w-4 h-4" />
+                  <span>Abrir página do tutorial</span>
+                </a>
+                <a
                   href="https://youtu.be/PxpO3M3OknQ"
                   target="_blank"
                   rel="noopener noreferrer"

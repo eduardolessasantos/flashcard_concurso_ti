@@ -26,6 +26,7 @@ import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
+import { TopGamificationBar } from './components/TopGamificationBar';
 import { 
   loadGamificationState, 
   saveGamificationState, 
@@ -558,7 +559,6 @@ export default function App() {
     stats.totalRevisados > 0 ? Math.round((acertos / stats.totalRevisados) * 100) : 0;
 
   const currentCard = activeQueue[currentIndex];
-  const levelInfo = getLevelInfo(gamification.totalXp);
 
   const bancas: (Banca | 'TODAS')[] = ['TODAS', 'FGV', 'Cebraspe', 'Cesgranrio'];
   const topicosGerais: Topico[] = [
@@ -592,289 +592,240 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
       
-      {/* ================= BARRA SUPERIOR DE PROGRESSO FIXA (GAMIFICAÇÃO ADSENSE) ================= */}
-      <div className="bg-slate-900 border-b border-slate-800 text-xs px-3 sm:px-6 py-2 sticky top-0 z-50 shadow-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          
-          {/* Nível do Usuário */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs border border-indigo-500/30">
-              <Crown className="w-3.5 h-3.5" />
-            </div>
-            <div className="leading-tight">
-              <div className="font-bold text-white text-xs flex items-center gap-1.5">
-                <span>{levelInfo.level}</span>
-              </div>
-              <div className="text-[10px] text-slate-400 hidden sm:block">
-                {gamification.totalXp} XP Acumulados
-              </div>
-            </div>
-          </div>
-
-          {/* Barra de XP com progresso para o próximo nível */}
-          <div className="flex-1 max-w-xs sm:max-w-md mx-2 sm:mx-4">
-            <div className="flex justify-between items-center text-[10px] mb-1 font-semibold">
-              <span className="text-slate-400 hidden xs:inline">{levelInfo.minXp} XP</span>
-              <span className="text-indigo-400 font-bold">{levelInfo.progressPercent}% para o próx. nível</span>
-              <span className="text-slate-400 hidden xs:inline">{levelInfo.maxXp} XP</span>
-            </div>
-            <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
-              <div 
-                className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 transition-all duration-300"
-                style={{ width: `${Math.max(4, levelInfo.progressPercent)}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Streak Counter & Conquistas Modal Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Streak com tooltip nativo e visual de fogo */}
-            <div 
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/10 border border-amber-500/25 rounded-full text-amber-400 font-bold cursor-default"
-              title={`Ofensiva de ${gamification.currentStreak} dias consecutivos de estudo! Estude diariamente para manter seu bônus de +50 XP.`}
-            >
-              <Flame className="w-4 h-4 fill-amber-500 text-amber-500 animate-pulse" />
-              <span className="text-xs">{gamification.currentStreak}d</span>
-            </div>
-
-            {/* Botão Ver Conquistas */}
-            <button
-              onClick={() => setIsGamificationModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 rounded-full font-bold text-xs transition-all shadow-sm active:scale-98"
-              title="Abrir painel de conquistas, badges e ranking semanal"
-            >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span className="hidden md:inline">Ver Conquistas</span>
-              <span className="md:hidden">Badges</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
+      {/* ================= BARRA SUPERIOR DE GAMIFICAÇÃO (SOMENTE LOGADO) ================= */}
+      {isAuthenticated && (
+        <TopGamificationBar
+          gamification={gamification}
+          accuracyRate={accuracyRate}
+          onOpenAchievements={() => setIsGamificationModalOpen(true)}
+        />
+      )}
 
       {/* ================= TOP BRAND & NAV BAR ================= */}
-      <header className="min-h-16 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md px-3 sm:px-8 py-2 flex items-center justify-between gap-2 shadow-lg overflow-x-clip">
-        {/* Brand & Mode Switcher */}
-        <div className="flex items-center gap-2 sm:gap-6 min-w-0">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateHome();
-            }}
-            className="flex items-center gap-2 sm:gap-2.5 min-h-[44px] min-w-0 cursor-pointer group"
-          >
-            <div className="w-9 h-10 p-[1.5px] shield-clip bg-gradient-to-b from-sky-300 via-cyan-400 to-blue-600 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)] group-hover:scale-105 transition-transform shrink-0">
-              <div className="w-full h-full shield-clip bg-[#0A2F5F] overflow-hidden">
-                <img
-                  src="/assets/aistudio/IMG_20261206_212640_055_7c060f16.jpg"
-                  alt="Escudo Flash Concurso TI"
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top scale-[1.28] translate-y-[7%]"
-                />
-              </div>
-            </div>
-            <div className="min-w-0">
-              <span className="text-sm sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 truncate">
-                Flash Concurso TI
-              </span>
-            </div>
-          </a>
-
-          {/* View Navigation Tabs */}
-          <nav aria-label="Navegação principal" className="hidden lg:flex items-center p-1 bg-slate-950/80 rounded-full border border-slate-800 text-xs">
+      <header className="min-h-16 border-b border-slate-800 bg-slate-900/95 backdrop-blur-md px-3 sm:px-6 lg:px-8 py-2 shadow-lg overflow-x-clip">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          {/* Brand & Desktop Mode Switcher */}
+          <div className="flex items-center gap-2 sm:gap-4 xl:gap-5 min-w-0">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigateHome();
               }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'home'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
+              className="flex items-center gap-2 sm:gap-2.5 min-h-[44px] min-w-0 cursor-pointer group shrink-0"
             >
-              <Home className="w-3.5 h-3.5" />
-              <span>Início</span>
-            </a>
-
-            <a
-              href="/flashcards"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToFlashcards();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'flashcards'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Flashcards (SRS)</span>
-            </a>
-
-            <a
-              href="/concursos-abertos/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToConcursos();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
-                currentView === 'concursos-abertos'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Concursos</span>
-            </a>
-
-            <a
-              href="/preparatorios"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToPreparatorios();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'preparatorios'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-              <span>Preparatórios</span>
-              <span className="text-[9px] px-1.5 py-0.2 bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30">
-                Guia
-              </span>
-            </a>
-
-            <a
-              href="/guia-carreira-ti/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToCarreira();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'guia-carreira-ti'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Guia de Carreira</span>
-            </a>
-
-            <a
-              href="/guias/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToGuides();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'guides'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Cadernos Teóricos</span>
-            </a>
-
-            <a
-              href="/digitacao"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToDigitacao();
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all ${
-                currentView === 'digitacao' || currentView === 'aprenda-digitacao'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Digitação Guiada</span>
-            </a>
-
-            <a
-              href="/blog/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToBlog(null);
-              }}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                currentView === 'blog'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Rss className="w-3.5 h-3.5 text-orange-400"/>
-              <span>Blog</span>
-            </a>
-          </nav>
-        </div>
-
-        {/* User Auth & Actions */}
-        <div className="flex items-center gap-2.5">
-          {cloudSynced && user && (
-            <div className="hidden md:flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full animate-in fade-in">
-              <Cloud className="w-3.5 h-3.5" />
-              <span>Nuvem Sincronizada</span>
-            </div>
-          )}
-
-          {/* User Button */}
-          {isAuthenticated ? (
-            <button
-              onClick={() => setIsProfileModalOpen(true)}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-full transition-all shadow-sm group shrink-0"
-            >
-              {user?.photoURL ? (
-                <img
-                  src={user.photoURL}
-                  alt={userProfile?.displayName || 'User'}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-5 h-5 rounded-full object-cover"
-                />
-              ) : (
-                <div className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
-                  {(userProfile?.displayName || user?.email || 'U')[0].toUpperCase()}
+              <div className="w-9 h-10 p-[1.5px] shield-clip bg-gradient-to-b from-sky-300 via-cyan-400 to-blue-600 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)] group-hover:scale-105 transition-transform shrink-0">
+                <div className="w-full h-full shield-clip bg-[#0A2F5F] overflow-hidden">
+                  <img
+                    src="/assets/aistudio/IMG_20261206_212640_055_7c060f16.jpg"
+                    alt="Escudo Flash Concurso TI"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top scale-[1.28] translate-y-[7%]"
+                  />
                 </div>
-              )}
-              <span className="text-xs font-semibold text-slate-200 group-hover:text-white max-w-[90px] sm:max-w-[140px] truncate">
-                {userProfile?.displayName || user?.email?.split('@')[0] || 'Meu Perfil'}
-              </span>
-            </button>
-          ) : (
-            <button
-              onClick={() => setIsAuthModalOpen(true)}
-              className="min-h-[44px] flex items-center gap-1.5 px-3 sm:px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs font-bold transition-all shadow-md shadow-indigo-600/20 active:scale-98 whitespace-nowrap shrink-0"
-            >
-              <LogIn className="w-3.5 h-3.5 shrink-0" />
-              <span>Entrar</span>
-              <span className="hidden sm:inline">/ Cadastrar</span>
-            </button>
-          )}
+              </div>
+              <div className="min-w-0">
+                <span className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-white flex items-center gap-2 truncate">
+                  Flash Concurso TI
+                </span>
+              </div>
+            </a>
 
-          {/* Quick actions in top bar */}
-          <div className="hidden sm:flex items-center gap-1.5 border-l border-slate-800 pl-2.5">
-            <button
-              onClick={() => setIsExportModalOpen(true)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 text-slate-400 hover:text-emerald-400 bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 rounded-full transition-colors"
-              title="Exportar HTML autônomo"
-            >
-              <Download className="w-4 h-4" />
-            </button>
+            {/* Desktop Navigation Tabs (xl+ para não cortar em tablets/laptops 1024px) */}
+            <nav aria-label="Navegação principal" className="hidden xl:flex items-center gap-0.5 p-1 bg-slate-950/80 rounded-full border border-slate-800 text-xs">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateHome();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'home'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>Início</span>
+              </a>
+
+              <a
+                href="/flashcards"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToFlashcards();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'flashcards'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5 shrink-0" />
+                <span>Flashcards</span>
+              </a>
+
+              <a
+                href="/concursos-abertos/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToConcursos();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'concursos-abertos'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Briefcase className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Concursos</span>
+              </a>
+
+              <a
+                href="/preparatorios"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToPreparatorios();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'preparatorios'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>Preparatórios</span>
+              </a>
+
+              <a
+                href="/guia-carreira-ti/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToCarreira();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'guia-carreira-ti'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Carreira</span>
+              </a>
+
+              <a
+                href="/guias/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToGuides();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'guides'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span>Cadernos</span>
+              </a>
+
+              <a
+                href="/digitacao"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToDigitacao();
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                  currentView === 'digitacao' || currentView === 'aprenda-digitacao'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Keyboard className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <span>Digitação</span>
+              </a>
+
+              <a
+                href="/blog/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToBlog(null);
+                }}
+                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  currentView === 'blog'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Rss className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                <span>Blog</span>
+              </a>
+            </nav>
+          </div>
+
+          {/* User Auth & Actions */}
+          <div className="flex items-center gap-2 shrink-0">
+            {cloudSynced && user && (
+              <div
+                title="Nuvem Sincronizada"
+                className="hidden sm:flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 2xl:px-3 py-1.5 rounded-full animate-in fade-in"
+              >
+                <Cloud className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden 2xl:inline whitespace-nowrap">Nuvem Sincronizada</span>
+              </div>
+            )}
+
+            {/* User Button */}
+            {isAuthenticated ? (
+              <button
+                onClick={() => setIsProfileModalOpen(true)}
+                className="min-h-[44px] flex items-center gap-2 px-3 py-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-full transition-all shadow-sm group shrink-0 cursor-pointer"
+              >
+                {user?.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={userProfile?.displayName || 'User'}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-5 h-5 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">
+                    {(userProfile?.displayName || user?.email || 'U')[0].toUpperCase()}
+                  </div>
+                )}
+                <span className="text-xs font-semibold text-slate-200 group-hover:text-white max-w-[90px] sm:max-w-[130px] truncate">
+                  {userProfile?.displayName || user?.email?.split('@')[0] || 'Meu Perfil'}
+                </span>
+              </button>
+            ) : (
+              <button
+                onClick={() => setIsAuthModalOpen(true)}
+                className="min-h-[44px] flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs font-bold transition-all shadow-md shadow-indigo-600/20 active:scale-98 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5 shrink-0" />
+                <span>Entrar</span>
+                <span className="hidden sm:inline">/ Cadastrar</span>
+              </button>
+            )}
+
+            {/* Quick actions in top bar */}
+            <div className="hidden sm:flex items-center gap-1.5 border-l border-slate-800 pl-2">
+              <button
+                onClick={() => setIsExportModalOpen(true)}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 text-slate-400 hover:text-emerald-400 bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 rounded-full transition-colors cursor-pointer"
+                title="Exportar HTML autônomo"
+              >
+                <Download className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Sub-Navigation Bar */}
-      <nav aria-label="Navegação mobile" className="lg:hidden bg-slate-900/90 border-b border-slate-800 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto text-xs scrollbar-none">
+      {/* Mobile & Tablet Sub-Navigation Bar (< xl) */}
+      <nav aria-label="Navegação mobile e tablet" className="xl:hidden bg-slate-900/90 border-b border-slate-800 px-3 sm:px-6 py-1.5 flex items-center gap-1.5 overflow-x-auto text-xs scrollbar-none">
         <a
           href="/"
           onClick={(e) => {
@@ -975,9 +926,9 @@ export default function App() {
         </a>
       </nav>
 
-      {/* Gamification Floating Toast Notification */}
-      {gamificationNotification && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 border border-indigo-500/50 shadow-2xl rounded-2xl px-4 py-3 text-xs text-white font-bold flex items-center gap-3 animate-in slide-in-from-bottom-4 duration-300">
+      {/* Gamification Floating Toast Notification (somente logado) */}
+      {isAuthenticated && gamificationNotification && (
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-slate-900 border border-indigo-500/50 shadow-2xl rounded-2xl px-4 py-3 text-xs text-white font-bold flex items-center gap-3 animate-in slide-in-from-bottom-4 duration-300">
           <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
             <Trophy className="w-4 h-4 text-amber-300" />
           </div>
@@ -1394,12 +1345,14 @@ export default function App() {
       />
 
       {/* ================= MODALS ================= */}
-      <GamificationDashboardModal
-        isOpen={isGamificationModalOpen}
-        onClose={() => setIsGamificationModalOpen(false)}
-        gamification={gamification}
-        userName={userProfile?.displayName || user?.email?.split('@')[0] || 'Eduardo Lessa'}
-      />
+      {isAuthenticated && (
+        <GamificationDashboardModal
+          isOpen={isGamificationModalOpen}
+          onClose={() => setIsGamificationModalOpen(false)}
+          gamification={gamification}
+          userName={userProfile?.displayName || user?.email?.split('@')[0] || 'Usuário'}
+        />
+      )}
 
       <CardListModal
         isOpen={isListModalOpen}

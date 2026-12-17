@@ -7,7 +7,16 @@ const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BLOG_DIR = path.join(PUBLIC_DIR, 'blog');
 const COVERS_DIR = path.join(PUBLIC_DIR, 'assets', 'blog-covers');
-const TODAY = '2026-12-16';
+function getTodayBrazilIso() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+const TODAY = getTodayBrazilIso();
 
 function escapeHtml(str) {
   return String(str ?? '')

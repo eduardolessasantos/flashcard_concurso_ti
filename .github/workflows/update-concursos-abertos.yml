@@ -21,23 +21,19 @@ concurrency:
 jobs:
   update-concursos:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Configurar Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
+          cache: npm
 
-      - name: Instalar dependências
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund --prefer-offline
-          fi
+      - name: Instalar dependências (lockfile reproduzível)
+        run: npm ci --no-audit --no-fund
 
       - name: Coletar editais públicos e curar via Gemini Free Tier
         env:
@@ -45,17 +41,52 @@ jobs:
           GEMINI_MODEL: ${{ inputs.gemini_model || vars.GEMINI_MODEL || '' }}
         run: node scripts/update-concursos-abertos.mjs --strict
 
-      - name: Sincronizar sitemap.xml
+      - name: Sincronizar páginas estáticas do blog e sitemap.xml
         run: node scripts/generate-static-blog.mjs
 
-      - name: Publicar alterações (commit automático)
+      - name: Validar TypeScript e artefatos gerados
         run: |
-          if [ -n "$(git status --porcelain public/data/concursos-abertos.json public/concursos-abertos/index.html public/sitemap.xml)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/data/concursos-abertos.json public/concursos-abertos/index.html public/sitemap.xml
-            git commit -m "chore(concursos): atualização diária automática ($(date -u +%Y-%m-%d))"
-            git push
-          else
-            echo "Sem alterações nos concursos hoje."
+          npm run lint
+          npm run artifacts:validate
+
+      - name: Publicar alterações (commit e push resiliente)
+        run: |
+          GENERATED_PATHS=(
+            public/data/concursos-abertos.json
+            public/concursos-abertos/index.html
+            public/sitemap.xml
+            public/blog
+            public/assets/blog-covers
+            public/_redirects
+            index.html
+          )
+
+          if [ -z "$(git status --porcelain -- "${GENERATED_PATHS[@]}")" ]; then
+            echo "Sem alterações nos artefatos gerados hoje."
+            exit 0
           fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "${GENERATED_PATHS[@]}"
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança staged após git add."
+            exit 0
+          fi
+
+          git commit -m "chore(concursos): atualização diária automática ($(TZ=America/Sao_Paulo date +%Y-%m-%d))"
+
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for attempt in 1 2 3; do
+            echo "Tentativa de publicação ${attempt}/3 na branch ${BRANCH}..."
+            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:${BRANCH}"; then
+              echo "Publicação concluída com sucesso."
+              exit 0
+            fi
+            echo "Push rejeitado ou alteração concorrente detectada; aguardando nova tentativa..."
+            sleep 5
+          done
+
+          echo "Falha ao publicar alterações após 3 tentativas."
+          exit 1

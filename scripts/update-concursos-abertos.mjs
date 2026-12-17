@@ -6,17 +6,21 @@
  * 1. Coleta sinais públicos gratuitos (páginas/feeds RSS ativos de concursos no Brasil).
  * 2. Filtra rigorosamente oportunidades relacionadas a Tecnologia da Informação (TI)
  *    e enriquece snippets curtos a partir de domínios confiáveis.
- * 3. Faz 1 única chamada diária ao Gemini Free Tier (`gemini-3.8-flash` (fallback 2.5-flash, 2.0-flash-lite) + fallback por regras)
- *    via REST generateContent com JSON Schema simplificado para deduplicar, estruturar e redigir
- *    análises editoriais originais conectadas aos flashcards e artigos do blog (AdSense-safe).
+ * 3. Faz 1 única chamada diária ao Gemini Free Tier via SDK oficial `@google/genai`
+ *    (`ai.interactions.create`, autenticação via cabeçalho `x-goog-api-key`, sem chave na URL)
+ *    com JSON Schema para deduplicar, estruturar e redigir análises editoriais originais
+ *    conectadas aos flashcards e artigos do blog (AdSense-safe).
  * 4. Valida rigorosamente o JSON (incluindo whitelist de URLs e slugs reais do blog); em caso de
  *    falha de rede/API ou zero sinais coletados, preserva o arquivo anterior intacto.
+ *    Em modo `--strict`, qualquer falha do Gemini encerra o processo com código de erro (exit 1).
  * 5. Atualiza `public/data/concursos-abertos.json` e regenera `public/concursos-abertos/index.html`.
  *
  * Modos de uso:
- *   node scripts/update-concursos-abertos.mjs               # Coleta + Gemini Free Tier + Render HTML
- *   node scripts/update-concursos-abertos.mjs --render-only # Apenas regenera o HTML a partir do JSON
- *   node scripts/update-concursos-abertos.mjs --collect-only # Apenas testa coleta/filtro sem chamar Gemini
+ *   node scripts/update-concursos-abertos.mjs                       # Coleta + Gemini Free Tier + Render HTML
+ *   node scripts/update-concursos-abertos.mjs --strict              # CI: falha visivelmente se coleta/Gemini falhar
+ *   node scripts/update-concursos-abertos.mjs --render-only         # Apenas regenera o HTML a partir do JSON
+ *   node scripts/update-concursos-abertos.mjs --collect-only        # Apenas testa coleta/filtro sem chamar Gemini
+ *   node scripts/update-concursos-abertos.mjs --allow-rule-fallback # Permite fallback por regras sem --strict
  */
 
 import fs from 'node:fs';
@@ -32,13 +36,23 @@ const BLOG_DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 const RENDER_ONLY = process.argv.includes('--render-only');
 const COLLECT_ONLY = process.argv.includes('--collect-only');
 const STRICT_CI = process.argv.includes('--strict');
+const ALLOW_RULE_FALLBACK = process.argv.includes('--allow-rule-fallback');
 
-// Modelo principal: ignora valores antigos/invalidos vindos de GEMINI_MODEL
-// (ex: gemini-4-hydrogen vive com 503 de sobrecarga).
+const DEPRECATED_MODELS = new Set([
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'gemini-pro',
+  'gemini-2.0-flash',
+  'gemini-2.0-pro',
+  'gemini-2.0-flash-thinking',
+  'gemini-flash-latest',
+]);
 const _envModel = (process.env.GEMINI_MODEL || '').trim();
-const _isBadModel = ['gemini-4-hydrogen', 'gemini-flash-latest', ''].includes(_envModel);
-const PRIMARY_GEMINI_MODEL = _isBadModel ? 'gemini-3.8-flash' : _envModel;
-const MODEL_CANDIDATES = [...new Set([PRIMARY_GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.0-flash-lite'])];
+const PRIMARY_GEMINI_MODEL =
+  _envModel && !DEPRECATED_MODELS.has(_envModel) ? _envModel : 'gemini-4-hydrogen';
+const MODEL_CANDIDATES = [
+  ...new Set([PRIMARY_GEMINI_MODEL, 'gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']),
+];
 
 const DEFAULT_FALLBACK_URL = 'https://www.pciconcursos.com.br/concursos/informatica/';
 
@@ -470,13 +484,30 @@ function parseJsonResponseText(rawText) {
   return JSON.parse(cleaned);
 }
 
+function withTimeout(promise, timeoutMs, label) {
+  let timer;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`Timeout após ${Math.round(timeoutMs / 1000)}s em ${label}`));
+    }, timeoutMs);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
+}
+
 async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, today }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY não configurada no ambiente.');
   }
 
-  const ai = new GoogleGenAI({ apiKey });
+  // Autenticação via cabeçalho x-goog-api-key pelo SDK oficial (nunca na URL)
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      timeout: 90000,
+      headers: { 'User-Agent': 'aistudio-build' },
+    },
+  });
 
   const validBlogSlugs = blogCatalog.map((b) => b.slug);
   const schema = buildResponseSchema(validBlogSlugs);
@@ -513,38 +544,28 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
   let lastError;
   for (const model of MODEL_CANDIDATES) {
     try {
-      console.log(`[gemini] Chamando modelo "${model}" com timeout de 90s...`);
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 90000);
-      let res;
-      try {
-        res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: systemInstruction }] },
-              contents: [{ parts: [{ text: userPrompt }] }],
-              generationConfig: {
-                responseMimeType: 'application/json',
-                responseSchema: schema,
-              },
-            }),
-          }
-        );
-      } finally {
-        clearTimeout(timeout);
-      }
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 300)}`);
-      }
-      const data = await res.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      console.log(`[gemini] Chamando modelo "${model}" via SDK GoogleGenAI (timeout 90s)...`);
+      const supportsThinkingLevel = /^gemini-[34]/i.test(model);
+      const interaction = await withTimeout(
+        ai.interactions.create({
+          model,
+          system_instruction: systemInstruction,
+          input: userPrompt,
+          ...(supportsThinkingLevel ? { generation_config: { thinking_level: 'low' } } : {}),
+          store: false,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema,
+          },
+        }),
+        90000,
+        `Gemini (${model})`
+      );
+
+      const rawText = interaction.output_text?.trim();
       if (!rawText) {
-        throw new Error(`Gemini (${model}) retornou resposta vazia.`);
+        throw new Error(`Gemini (${model}) retornou output_text vazio.`);
       }
       return {
         curated: parseJsonResponseText(rawText),
@@ -552,7 +573,8 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
       };
     } catch (err) {
       lastError = err;
-      console.warn(`[gemini] Falha em "${model}": ${err.message} - tentando proximo modelo...`);
+      const safeErr = String(err?.message || err).replace(/key=[^&\s]+/gi, 'key=***');
+      console.warn(`[gemini] Falha em "${model}": ${safeErr} — tentando próximo modelo...`);
     }
   }
   throw lastError;
@@ -988,31 +1010,50 @@ async function main() {
           `[concursos] JSON atualizado com ${finalPayload.concursos.length} concursos via ${usedModel} (${today.br}).`
         );
       } catch (err) {
-        console.log('[concursos] Gemini falhou, gerando versao por regras a partir dos sinais coletados');
-        const concursosFallback = signals.slice(0, 6).map((s) => ({
-          id: slugifyId(s.title),
-          orgao: s.title.split('-')[0].trim() || s.source,
-          cargo: 'Analista de TI',
-          banca: 'A definir',
-          uf: 'Nacional',
-          salario: 'Conforme edital',
-          vagas: 'A definir',
-          status: 'Edital Publicado',
-          prazoInscricao: 'Ver edital',
-          linkEdital: s.link,
-          fonteNome: s.source,
-          resumoEditorial: s.snippet.slice(0, 280),
-          topicoRecomendado: 'Engenharia de Software',
-          materiasDestaque: ['Engenharia de Software', 'Bancos de Dados', 'Seguranca da Informacao'],
-          artigosRelacionados: [],
-        }));
-        finalPayload = validateAndNormalizePayload(
-          { panoramaEditorial: previousFeed?.panoramaEditorial || [], concursos: concursosFallback },
-          { today, activeSources, blogCatalog, signals, previousFeed }
-        );
-        fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
-        fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
-        console.log(`[concursos] JSON atualizado por regras com ${finalPayload.concursos.length} concursos`);
+        const safeErr = String(err?.message || err).replace(/key=[^&\s]+/gi, 'key=***');
+        if (STRICT_CI) {
+          console.error(
+            `[concursos] ERRO em modo --strict: curadoria via Gemini falhou (${safeErr}). ` +
+              'Preservando public/data/concursos-abertos.json anterior intacto e encerrando com erro.'
+          );
+          process.exit(1);
+        }
+
+        if (ALLOW_RULE_FALLBACK || !previousFeed) {
+          console.warn(
+            `[concursos] Gemini falhou (${safeErr}); aplicando fallback por regras explícito.`
+          );
+          const concursosFallback = signals.slice(0, 6).map((s) => ({
+            id: slugifyId(s.title),
+            orgao: s.title.split('-')[0].trim() || s.source,
+            cargo: 'Analista de TI',
+            banca: 'A definir',
+            uf: 'Nacional',
+            salario: 'Conforme edital',
+            vagas: 'A definir',
+            status: 'Edital Publicado',
+            prazoInscricao: 'Ver edital',
+            linkEdital: s.link,
+            fonteNome: s.source,
+            resumoEditorial: s.snippet.slice(0, 280),
+            topicoRecomendado: 'Engenharia de Software',
+            materiasDestaque: ['Engenharia de Software', 'Bancos de Dados', 'Segurança da Informação'],
+            artigosRelacionados: [],
+          }));
+          finalPayload = validateAndNormalizePayload(
+            { panoramaEditorial: previousFeed?.panoramaEditorial || [], concursos: concursosFallback },
+            { today, activeSources, blogCatalog, signals, previousFeed }
+          );
+          fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
+          fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
+          console.log(
+            `[concursos] JSON atualizado por regras com ${finalPayload.concursos.length} concursos.`
+          );
+        } else {
+          console.warn(
+            `[concursos] Curadoria via Gemini falhou (${safeErr}). Preservando public/data/concursos-abertos.json anterior intacto.`
+          );
+        }
       }
     }
   }

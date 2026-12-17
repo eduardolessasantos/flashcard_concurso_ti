@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "blog:generate": "node scripts/generate-static-blog.mjs",
     "concursos:update": "node scripts/update-concursos-abertos.mjs",
-    "concursos:render": "node scripts/update-concursos-abertos.mjs --render-only"
+    "concursos:render": "node scripts/update-concursos-abertos.mjs --render-only",
+    "artifacts:validate": "node scripts/validate-generated-artifacts.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

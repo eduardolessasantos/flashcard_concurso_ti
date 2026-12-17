@@ -28,20 +28,32 @@
   <meta name="twitter:description" content="Guia esquematizado da LGPD (Lei 13.709/2018) para concursos de TI: 10 bases legais, agentes de tratamento, sanções da ANPD e flashcards SRS." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png" />
 
+    <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) — declarado antes dos scripts do Google -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+      var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+      var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: adsState,
+        ad_user_data: adsState,
+        ad_personalization: adsState,
+        analytics_storage: analyticsState
+      });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+    <script>
+      gtag('js', new Date());
+      gtag('config', 'G-B91XT5E6VF');
+    </script>
+
     <!-- Google AdSense Oficial -->
     <meta name="google-adsense-account" content="ca-pub-1242153191500402">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402" crossorigin="anonymous"></script>
 
-    <!-- Google Analytics Oficial (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-B91XT5E6VF');
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static-pages.css" />
 
     <!-- Schema.org Article Structured Data -->
     <script type="application/ld+json">
@@ -53,7 +65,7 @@
       "inLanguage": "pt-BR",
       "url": "https://flashconcursoti.com.br/guias/lgpd-concursos/",
       "datePublished": "2026-11-10T10:00:00-03:00",
-      "dateModified": "2026-11-11T11:00:00-03:00",
+      "dateModified": "2026-12-17T11:00:00-03:00",
       "author": {
         "@type": "Person",
         "name": "Eduardo Lessa",
@@ -73,22 +85,33 @@
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
     <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-8 py-4 sticky top-0 z-40">
-      <div class="max-w-5xl mx-auto flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5 text-white font-bold text-lg hover:text-indigo-400 transition-colors">
-          <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white">FC</span>
-          <span>Flash Concurso TI</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300">
-          <a href="/" class="hover:text-indigo-400 transition-colors">Flashcards</a>
-          <a href="/concursos-abertos/" class="hover:text-indigo-400 transition-colors">Concursos Abertos</a>
-          <a href="/guia-carreira-ti/" class="hover:text-indigo-400 transition-colors">Guia de Carreira</a>
-          <a href="/guias/" class="text-indigo-400 font-semibold">Cadernos Teóricos</a>
-          <a href="/sobre/" class="hover:text-indigo-400 transition-colors">Sobre</a>
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-6 py-3 sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <a href="/" class="flex items-center gap-2.5 text-white font-bold text-base sm:text-lg hover:text-indigo-400 transition-colors">
+            <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
+            <span>Flash Concurso TI</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+            <a href="/" class="hover:text-white transition-colors">Início</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
+            <a href="/guias/" class="text-indigo-400 font-semibold">Cadernos Teóricos</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
+          </nav>
+          <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
+            Praticar Flashcards
+          </a>
+        </div>
+        <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
+          <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
+          <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/guias/" class="whitespace-nowrap text-indigo-400 font-semibold">Cadernos</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
-        <a href="/" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors shadow-lg shadow-indigo-600/20">
-          ← Praticar Flashcards
-        </a>
       </div>
     </header>
 
@@ -282,7 +305,7 @@
           Pratique dezenas de cartões ativos com prazos da ANPD, sanções administrativas, direitos dos titulares e transferência internacional de dados com o nosso simulador SRS.
         </p>
         <div>
-          <a href="/" class="inline-block px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-cyan-600/30 hover:scale-105">
+          <a href="/flashcards?topico=Legisla%C3%A7%C3%A3o%20%26%20Prote%C3%A7%C3%A3o%20de%20Dados" class="inline-block px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-cyan-600/30 hover:scale-105">
             Acessar Baralho de LGPD e Legislação de TI →
           </a>
         </div>
@@ -297,6 +320,7 @@
           <span class="font-bold text-slate-200">Flash Concurso TI</span> — Plataforma Pedagógica Especializada em Concursos de Tecnologia da Informação.
         </div>
         <div class="flex flex-wrap gap-4">
+          <a href="/blog/" class="hover:underline">Blog</a>
           <a href="/guias/" class="hover:underline">Cadernos Teóricos</a>
           <a href="/guia-carreira-ti/" class="hover:underline">Guia de Carreira</a>
           <a href="/concursos-abertos/" class="hover:underline">Concursos Abertos</a>
@@ -304,8 +328,10 @@
           <a href="/termos/" class="hover:underline">Termos</a>
           <a href="/privacidade/" class="hover:underline">Privacidade</a>
           <a href="/contato/" class="hover:underline">Contato</a>
+          <a href="#cookies" data-open-cookie-preferences class="hover:underline">Gerenciar cookies</a>
         </div>
       </div>
     </footer>
+    <script src="/cookie-banner.js" defer></script>
   </body>
 </html>

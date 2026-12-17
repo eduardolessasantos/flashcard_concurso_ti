@@ -60,7 +60,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
               2. Cookies, Google Analytics, AdSense e Afiliados
             </h3>
             <p>
-              Mediante sua escolha no banner de cookies (com opção de aceitar ou recusar cookies não essenciais), este site utiliza <strong>Google Analytics (GA4)</strong> para estatísticas de uso e <strong>Google AdSense</strong> para veiculação de anúncios.
+              Utilizamos <strong>Google Analytics (GA4)</strong> (com Google Consent Mode v2), <strong>Ahrefs Web Analytics</strong> (medição agregada sem cookies de rastreamento individual) e <strong>Google AdSense</strong> para veiculação de anúncios. Você pode aceitar ou recusar cookies não essenciais a qualquer momento no banner de cookies.
             </p>
             <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 text-xs space-y-2">
               <p>

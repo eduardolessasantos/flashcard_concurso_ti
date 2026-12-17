@@ -85,7 +85,7 @@ if (concursosHtml) {
   assert(/<h1[\s>]/i.test(concursosHtml), 'public/concursos-abertos/index.html sem <h1>');
   assert(!/\b(undefined|NaN)\b/.test(concursosHtml), 'public/concursos-abertos/index.html contém undefined ou NaN');
 
-  const cardMatches = concursosHtml.match(/<article class="card">/g) || [];
+  const cardMatches = concursosHtml.match(/<article class="card"[\s>]/g) || [];
   assert(
     cardMatches.length === concursosCount && concursosCount >= 4,
     `Contagem de cards HTML (${cardMatches.length}) difere do JSON (${concursosCount})`
@@ -97,6 +97,10 @@ if (concursosHtml) {
     try {
       const ld = JSON.parse(jsonLdMatch[1]);
       assert(ld['@type'] === 'CollectionPage', 'JSON-LD de concursos-abertos não é CollectionPage');
+      assert(
+        !jsonLdMatch[1].includes('news.google.com/rss/articles/'),
+        'JSON-LD de concursos-abertos não deve conter URLs de redirect do Google News'
+      );
     } catch (err) {
       errors.push(`JSON-LD inválido em public/concursos-abertos/index.html: ${err.message}`);
     }
@@ -145,6 +149,10 @@ if (rootIndexHtml) {
     'index.html perdeu os marcadores BLOG_LINKS_START / BLOG_LINKS_END'
   );
 }
+
+// 5. Validar assets compartilhados das páginas estáticas
+readText('public/static-pages.css');
+readText('public/cookie-banner.js');
 
 if (errors.length > 0) {
   console.error('[validate] Falhas encontradas na validação pós-geração:');

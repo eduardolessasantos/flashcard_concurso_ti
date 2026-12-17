@@ -26,9 +26,6 @@
   <meta name="twitter:title" content="Política de Privacidade e Cookies | Flash Concurso TI" />
   <meta name="twitter:description" content="Leia a Política de Privacidade e Cookies do Flash Concurso TI em conformidade com a LGPD e saiba como protegemos seus dados nos estudos diários." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png" />
-    <!-- Página institucional: sem injeção de anúncios AdSense -->
-    <meta name="google-adsense-account" content="ca-pub-1242153191500402">
-
     <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -49,25 +46,39 @@
       gtag('js', new Date());
       gtag('config', 'G-B91XT5E6VF');
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Página institucional: sem injeção de anúncios AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-1242153191500402">
+    <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased">
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 py-4 sticky top-0 z-10">
-      <div class="max-w-5xl mx-auto flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5 text-white font-bold text-lg hover:text-indigo-400 transition-colors">
-          <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white">FC</span>
-          <span>Flash Concurso TI</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 text-xs text-slate-300" aria-label="Navegação principal">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
-          <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-6 py-3 sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <a href="/" class="flex items-center gap-2.5 text-white font-bold text-base sm:text-lg hover:text-indigo-400 transition-colors">
+            <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
+            <span>Flash Concurso TI</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+            <a href="/" class="hover:text-white transition-colors">Início</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
+          </nav>
+          <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
+            Praticar Flashcards
+          </a>
+        </div>
+        <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
+          <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
+          <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
-        <a href="/blog/" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition-colors">
-          Ir para o Blog
-        </a>
       </div>
     </header>
 
@@ -75,7 +86,7 @@
       <div class="border-b border-slate-800 pb-6">
         <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">Conformidade Legal & LGPD</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Política de Privacidade e Termos de Cookies</h1>
-        <p class="text-xs text-slate-400 mt-1">Última atualização: Novembro de 2026</p>
+        <p class="text-xs text-slate-400 mt-1">Última atualização: Dezembro de 2026</p>
       </div>
 
       <article class="space-y-6 text-sm text-slate-300 leading-relaxed">
@@ -94,14 +105,14 @@
           <ul class="list-disc pl-6 space-y-2">
             <li><strong>Progresso de Estudos e Preferências (LocalStorage):</strong> As estatísticas de acertos, sequência diária (streak), intervalos de repetição espaçada e sua escolha no banner de cookies são salvos localmente no navegador.</li>
             <li><strong>Autenticação Opcional (Firebase Auth / Firestore):</strong> Caso você opte por criar conta ou entrar com Google, coletamos nome público e e-mail apenas para sincronizar seu progresso de estudo na nuvem.</li>
-            <li><strong>Análise de Navegação (Google Analytics 4):</strong> Mediante seu consentimento de cookies, coletamos dados agregados de navegação (páginas visitadas, tipo de dispositivo e IP anonimizado) para aprimorar a qualidade do site.</li>
+            <li><strong>Análise de Navegação (Google Analytics 4 e Ahrefs Web Analytics):</strong> Utilizamos o <strong>Google Analytics 4</strong> (com Google Consent Mode v2) e o <strong>Ahrefs Web Analytics</strong> (medição agregada sem cookies de rastreamento individual) para compreender o tráfego das páginas, melhorar o desempenho técnico e priorizar novos conteúdos de estudo.</li>
           </ul>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-xl font-bold text-white">3. Cookies, Publicidade (Google AdSense) e Programa de Afiliados</h2>
           <p>
-            Este site utiliza serviços de publicidade online providos pelo <strong>Google AdSense (Google LLC)</strong>, além de participar do <strong>Programa de Afiliados Mercado Livre</strong>. Você pode aceitar ou recusar cookies não essenciais no banner de consentimento e alterar sua escolha a qualquer momento pelo rodapé da página inicial.
+            Este site utiliza serviços de publicidade online providos pelo <strong>Google AdSense (Google LLC)</strong>, além de participar do <strong>Programa de Afiliados Mercado Livre</strong>. Você pode aceitar ou recusar cookies não essenciais no banner de consentimento e alterar sua escolha a qualquer momento pelo link <strong>"Gerenciar cookies"</strong> no rodapé de qualquer página.
           </p>
           <ul class="list-disc pl-6 space-y-2">
             <li>Com seu consentimento, o Google e seus parceiros podem utilizar cookies (incluindo o cookie DART) para veicular anúncios com base na navegação neste e em outros sites.</li>
@@ -124,14 +135,17 @@
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
           <a href="/blog/" class="hover:text-white">Blog de TI</a>
+          <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
           <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
           <a href="/privacidade/" class="text-indigo-400 font-bold">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
           <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
+          <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>
     </footer>
+    <script src="/cookie-banner.js" defer></script>
   </body>
 </html>

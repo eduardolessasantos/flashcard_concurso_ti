@@ -503,7 +503,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                 <a
                   href={prep.siteOficialUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 hover:shadow-indigo-600/40 group"
                 >
                   <span>Acessar Site Oficial</span>
@@ -560,7 +560,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                 <a
                   href="https://www.provasdeti.com.br/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 group-hover:underline"
                 >
                   <span>Conhecer</span>
@@ -595,7 +595,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                 <a
                   href="https://www.apostilasopcao.com.br/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:text-amber-300 group-hover:underline"
                 >
                   <span>Conhecer</span>
@@ -630,7 +630,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                 <a
                   href="https://www.editorajuspodivm.com.br/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 group-hover:underline"
                 >
                   <span>Conhecer</span>
@@ -665,7 +665,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                 <a
                   href="https://www.amazon.com.br/s?k=tanenbaum+redes+de+computadores"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 group-hover:underline"
                 >
                   <span>Ver Obras</span>
@@ -712,7 +712,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Cobertura exaustiva e Trilhas Estratégicas</td>
                   <td className="py-4 px-4 text-slate-300">Tribunais Federais, Fisco e Órgãos de Controle</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.estrategiaconcursos.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.estrategiaconcursos.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -727,7 +727,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Didática em vídeo e Gran Questões embutido</td>
                   <td className="py-4 px-4 text-slate-300">Candidatos que aprendem melhor ouvindo e assistindo</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.grancursosonline.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.grancursosonline.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -742,7 +742,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Comentários de professores especialistas de alto nível</td>
                   <td className="py-4 px-4 text-slate-300">Concurseiros em reta final e estudo reverso</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -757,7 +757,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Volume de questões e macetes da comunidade</td>
                   <td className="py-4 px-4 text-slate-300">Todos os níveis com ótimo custo-benefício</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.qconcursos.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.qconcursos.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -772,7 +772,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Objetividade e integração com Qconcursos</td>
                   <td className="py-4 px-4 text-slate-300">Candidatos que querem material conciso e focado</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.direcaoconcursos.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.direcaoconcursos.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>
@@ -787,7 +787,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
                   <td className="py-4 px-4 text-slate-300">Projetos práticos hands-on (Java, Cloud, Docker)</td>
                   <td className="py-4 px-4 text-slate-300">Candidatos a Desenvolvimento com prova prática/discursiva</td>
                   <td className="py-4 px-4 text-right">
-                    <a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
+                    <a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer nofollow" className="text-indigo-400 hover:text-indigo-300 font-semibold inline-flex items-center gap-1">
                       Acessar <ExternalLink className="w-3 h-3" />
                     </a>
                   </td>

@@ -107,55 +107,6 @@
         "ipv4-ipv6-calculo-mascara-subredes-concursos",
         "criptografia-simetrica-assimetrica-assinatura-digital"
       ]
-    },
-    {
-      "id": "dataprev-reserva-vagas-a-indigenas-e-quilombolas-em-concurso-tv",
-      "orgao": "Dataprev (Política de Cotas)",
-      "cargo": "Analista de TI",
-      "banca": "A definir",
-      "uf": "Nacional",
-      "salario": "Conforme edital",
-      "vagas": "Reserva de vagas",
-      "status": "Edital Publicado",
-      "prazoInscricao": "Ver edital",
-      "linkEdital": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcGs0UG56SWo0OHZ2RHJLNkpDOEEzWm1kZkVkeVkzOFQtRTNDNnBzajZnUDNkb3MxMmZ2dF9PcmtPVmZjVFZSRzA1Wjh6cC1KVmdGSHlXcE5FZ2dHbGlSVlNRRjI5ZTVOcjBIcjJSb09reTluQWhteXhueE5JSXctbnFfbjB6V2x5QUx6R1VWT1pjWENqZnhqR1hrcThWWmJUSnRfemtjZnBMdTV3WVM4MzlBUXc1cjQ?oc=5",
-      "fonteNome": "TV Sim Brasil (via Google News)",
-      "resumoEditorial": "Atualização importante sobre a reserva de vagas para indígenas e quilombolas no certame da Dataprev. Candidatos elegíveis devem conferir atentamente os requisitos documentais no edital.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Engenharia de Software",
-        "Bancos de Dados",
-        "Segurança da Informação"
-      ],
-      "artigosRelacionados": [
-        "revisao-caderno-de-erros-reta-final",
-        "por-onde-comecar-concursos-ti"
-      ]
-    },
-    {
-      "id": "concursos-ti-2027-editais-publicados-e-previstos-atualizado-estr",
-      "orgao": "Panorama Nacional de TI 2027",
-      "cargo": "Analista de TI",
-      "banca": "A definir",
-      "uf": "Nacional",
-      "salario": "Conforme edital",
-      "vagas": "A definir",
-      "status": "Previsto",
-      "prazoInscricao": "Ver edital",
-      "linkEdital": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14RmF2eXZzS3lHYTc5ZHF5MWxIak4tWXhyb3lvMjcyLWJ4eEFCLXVidEZrNDZuelJMelRSUTFQSHFaUk9PWHFrY1FKT3pqYTh4SHc5cXZMZWdpZzQ5Ny1hU1ZWNNIBaEFVX3lxTE1NbU04eEY2Nm1EZ1lpTFZyZV9TYWVlNGVrVWU5UDhvaXVWS0JhOHJGak54dDQxb3RRNEVjUkpOb2p3cEhHanB1WFpQaEhhMkx0LUJ4VHN0aURzNXFlcDJGNi04N1kxMl81?oc=5",
-      "fonteNome": "Estratégia Concursos (via Google News)",
-      "resumoEditorial": "Levantamento atualizado dos editais publicados e previstos para a área de tecnologia em 2027. Excelente guia para quem está montando o planejamento de longo prazo e definindo metas de estudo.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Engenharia de Software",
-        "Bancos de Dados",
-        "Arquitetura de Software"
-      ],
-      "artigosRelacionados": [
-        "por-onde-comecar-concursos-ti",
-        "nucleo-duro-ti-disciplinas-maior-peso",
-        "gof-3-padroes-fgv"
-      ]
     }
   ]
 }

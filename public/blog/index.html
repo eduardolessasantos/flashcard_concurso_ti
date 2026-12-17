@@ -42,15 +42,7 @@
     rel="stylesheet"
   />
 
-  <!-- Google AdSense Oficial -->
-  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
-    crossorigin="anonymous"
-  ></script>
-
-  <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) -->
+  <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) — declarado antes dos scripts do Google -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -70,6 +62,14 @@
     gtag('js', new Date());
     gtag('config', 'G-B91XT5E6VF');
   </script>
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Ahrefs Web Analytics -->
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
@@ -1862,12 +1862,15 @@
         </div>
         <nav class="footer-links" aria-label="Links institucionais">
           <a href="/">Início</a>
+          <a href="/concursos-abertos/">Concursos Abertos</a>
+          <a href="/guias/">Cadernos</a>
           <a href="/flashcards">Flashcards</a>
           <a href="/digitacao">Digitação</a>
           <a href="/sobre/">Sobre</a>
           <a href="/privacidade/">Privacidade</a>
           <a href="/termos/">Termos de Uso</a>
           <a href="/contato/">Contato</a>
+          <a href="#cookies" data-open-cookie-preferences>Cookies</a>
         </nav>
       </div>
     </div>
@@ -1927,5 +1930,6 @@
       });
     })();
   </script>
+  <script src="/cookie-banner.js" defer></script>
 </body>
 </html>

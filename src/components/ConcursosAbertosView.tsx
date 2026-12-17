@@ -334,7 +334,7 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
                 <a
                   href={concurso.linkEdital}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="min-h-[44px] inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white underline underline-offset-2 transition-colors"
                 >
                   <span>Fonte: {concurso.fonteNome}</span>
@@ -353,6 +353,19 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
           ))}
         </div>
       )}
+
+      {/* Orientação editorial de ciclo de estudos */}
+      <section className="p-5 sm:p-6 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-3 text-sm text-slate-300 leading-relaxed">
+        <h2 className="text-lg sm:text-xl font-bold text-white">
+          Como usar este radar no seu ciclo de estudos de TI
+        </h2>
+        <p>
+          Mais produtivo do que alternar entre dezenas de editais é consolidar o núcleo duro de TI que se repete na maioria das provas (Engenharia de Software, Bancos de Dados, Segurança da Informação, Redes e Governança). Combine a leitura do edital oficial com revisões diárias de 20 a 30 minutos nos flashcards com repetição espaçada.
+        </p>
+        <p className="text-xs text-slate-400">
+          Aviso editorial: os dados exibidos servem como referência de acompanhamento e orientação de estudos. Consulte sempre o edital oficial e eventuais retificações diretamente no portal da banca organizadora.
+        </p>
+      </section>
     </div>
   );
 };

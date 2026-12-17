@@ -427,15 +427,7 @@ ${article.continueStudying
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Google AdSense Oficial -->
-  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
-    crossorigin="anonymous"
-  ></script>
-
-  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) -->
+  <!-- Google Analytics (GA4) com Consent Mode v2 (LGPD) — declarado antes dos scripts do Google -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -453,6 +445,14 @@ ${article.continueStudying
     gtag('config', 'G-B91XT5E6VF');
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Ahrefs Web Analytics -->
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
@@ -521,30 +521,53 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       margin: 0 auto;
       padding: 8px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 14px;
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 40px;
       gap: 6px;
       color: var(--heading-blue);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .back-link:hover {
       text-decoration: underline;
     }
 
+    .topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+    }
+
+    .topbar-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--heading-blue);
+      text-decoration: underline;
+    }
+
     .brand-tag {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 40px;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -1263,7 +1286,12 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
   <header class="topbar">
     <div class="topbar-inner">
       <a href="/blog/" class="back-link">← Voltar ao Blog</a>
-      <a href="/" class="brand-tag">Flash Concurso TI</a>
+      <nav class="topbar-nav" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/concursos-abertos/">Concursos Abertos</a>
+        <a href="/guias/">Cadernos</a>
+        <a href="/flashcards">Flashcards</a>
+      </nav>
     </div>
   </header>
 
@@ -1385,12 +1413,15 @@ ${relatedCardsHtml}
     <p>
       <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
       <a href="/blog/">Blog</a>
+      <a href="/concursos-abertos/">Concursos Abertos</a>
+      <a href="/guias/">Cadernos</a>
       <a href="/flashcards">Flashcards</a>
       <a href="/digitacao">Digitação</a>
       <a href="/sobre/">Sobre</a>
       <a href="/privacidade/">Privacidade</a>
       <a href="/termos/">Termos</a>
       <a href="/contato/">Contato</a>
+      <a href="#cookies" data-open-cookie-preferences>Cookies</a>
     </p>
   </footer>
 
@@ -1431,6 +1462,7 @@ ${relatedCardsHtml}
       }
     })();
   </script>
+  <script src="/cookie-banner.js" defer></script>
 </body>
 </html>
 `;
@@ -1556,15 +1588,7 @@ function renderBlogIndexHtml(articles, categories, author) {
     rel="stylesheet"
   />
 
-  <!-- Google AdSense Oficial -->
-  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
-    crossorigin="anonymous"
-  ></script>
-
-  <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) -->
+  <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) — declarado antes dos scripts do Google -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -1584,6 +1608,14 @@ function renderBlogIndexHtml(articles, categories, author) {
     gtag('js', new Date());
     gtag('config', 'G-B91XT5E6VF');
   </script>
+
+  <!-- Google AdSense Oficial -->
+  <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Ahrefs Web Analytics -->
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
@@ -2326,12 +2358,15 @@ ${cardsHtml}
         </div>
         <nav class="footer-links" aria-label="Links institucionais">
           <a href="/">Início</a>
+          <a href="/concursos-abertos/">Concursos Abertos</a>
+          <a href="/guias/">Cadernos</a>
           <a href="/flashcards">Flashcards</a>
           <a href="/digitacao">Digitação</a>
           <a href="/sobre/">Sobre</a>
           <a href="/privacidade/">Privacidade</a>
           <a href="/termos/">Termos de Uso</a>
           <a href="/contato/">Contato</a>
+          <a href="#cookies" data-open-cookie-preferences>Cookies</a>
         </nav>
       </div>
     </div>
@@ -2391,6 +2426,7 @@ ${cardsHtml}
       });
     })();
   </script>
+  <script src="/cookie-banner.js" defer></script>
 </body>
 </html>
 `;
@@ -2473,25 +2509,25 @@ function renderSitemap(articles) {
 ${blogEntries}
   <url>
     <loc>https://flashconcursoti.com.br/guias/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/iso-27002-2022/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/lgpd-concursos/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/itil4-cobit2019/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2503,19 +2539,19 @@ ${blogEntries}
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/privacidade/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/termos/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/contato/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

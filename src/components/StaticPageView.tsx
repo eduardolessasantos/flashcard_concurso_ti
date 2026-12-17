@@ -137,7 +137,7 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
           </header>
 
           <div className="bg-indigo-950/30 border border-indigo-500/20 p-4 rounded-xl text-xs text-indigo-200">
-            <strong>Última atualização:</strong> Novembro de 2026. Seus dados e seu ritmo de estudo são tratados com transparência e segurança.
+            <strong>Última atualização:</strong> Dezembro de 2026. Seus dados e seu ritmo de estudo são tratados com transparência e segurança.
           </div>
 
           <section className="space-y-3">
@@ -148,7 +148,7 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
             <ul className="list-disc pl-5 space-y-2 text-sm text-slate-300">
               <li><strong>Armazenamento Local (LocalStorage):</strong> progresso de estudos, revisões SRS, preferências de interface e sua escolha de consentimento de cookies ficam gravados localmente no navegador.</li>
               <li><strong>Conta Opcional (Firebase Auth e Firestore):</strong> caso você escolha criar conta ou entrar com Google, coletamos nome público e e-mail exclusivamente para autenticar seu acesso e sincronizar suas estatísticas de estudo.</li>
-              <li><strong>Métricas de Navegação (Google Analytics 4):</strong> mediante seu consentimento no banner de cookies, coletamos dados agregados de tráfego, páginas acessadas, dispositivo e endereço IP anonimizado para melhorar a experiência e o conteúdo pedagógico.</li>
+              <li><strong>Métricas de Navegação (Google Analytics 4 e Ahrefs Web Analytics):</strong> utilizamos o Google Analytics 4 (com Google Consent Mode v2) e o Ahrefs Web Analytics (medição agregada sem cookies de rastreamento individual) para compreender o tráfego das páginas e melhorar a experiência e o conteúdo pedagógico.</li>
             </ul>
           </section>
 
@@ -241,11 +241,25 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-white">Temas Atendidos</h2>
             <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300">
-              <li>Envio de sugestões de novas questões ou temas para inclusão no acervo.</li>
-              <li>Reportar possíveis divergências de gabarito em questões de bancas.</li>
-              <li>Dúvidas sobre o funcionamento do algoritmo SRS de repetição espaçada.</li>
-              <li>Solicitações relacionadas à LGPD e exclusão de conta.</li>
+              <li>Envio de sugestões de novas questões, flashcards ou artigos técnicos para inclusão no acervo.</li>
+              <li>Reportar possíveis divergências de gabarito ou atualizações de normas (ISO/IEC 27002, ITIL 4, COBIT 2019, LGPD).</li>
+              <li>Dúvidas sobre o funcionamento do algoritmo SRS de repetição espaçada e sincronização de conta.</li>
+              <li>Solicitações relacionadas à LGPD (acesso, correção ou exclusão definitiva de conta) e indicação de novos editais de TI.</li>
             </ul>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-white">Perguntas Frequentes</h2>
+            <div className="space-y-2.5 text-xs text-slate-300">
+              <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <p className="font-bold text-white text-sm">O Flash Concurso TI é gratuito?</p>
+                <p className="text-slate-400">Sim. Todos os flashcards SRS, artigos do blog técnico, cadernos teóricos e treino de digitação são gratuitos e abertos.</p>
+              </div>
+              <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <p className="font-bold text-white text-sm">Preciso criar conta para estudar?</p>
+                <p className="text-slate-400">Não. O estudo funciona sem cadastro (salvo no navegador); o login é opcional para sincronizar seu progresso entre dispositivos.</p>
+              </div>
+            </div>
           </section>
         </article>
       )}

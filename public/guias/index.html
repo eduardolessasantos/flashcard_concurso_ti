@@ -27,20 +27,32 @@
   <meta name="twitter:description" content="Biblioteca gratuita de cadernos teóricos para concursos de TI com resumos de LGPD, ISO 27002, ITIL 4, COBIT 2019 e revisão com flashcards SRS." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png" />
 
+    <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) — declarado antes dos scripts do Google -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+      var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+      var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: adsState,
+        ad_user_data: adsState,
+        ad_personalization: adsState,
+        analytics_storage: analyticsState
+      });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
+    <script>
+      gtag('js', new Date());
+      gtag('config', 'G-B91XT5E6VF');
+    </script>
+
     <!-- Google AdSense Oficial -->
     <meta name="google-adsense-account" content="ca-pub-1242153191500402">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402" crossorigin="anonymous"></script>
 
-    <!-- Google Analytics Oficial (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-B91XT5E6VF');
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static-pages.css" />
 
     <!-- Schema.org LearningResource / CollectionPage -->
     <script type="application/ld+json">
@@ -64,17 +76,33 @@
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased">
     <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-8 py-4 sticky top-0 z-40">
-      <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5 text-white font-bold text-lg hover:text-indigo-400 transition-colors">
-          <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white">FC</span>
-          <span>Flash Concurso TI</span>
-        </a>
-        <div class="flex items-center gap-3">
-          <a href="/" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors shadow-lg shadow-indigo-600/20">
-            ← Praticar Flashcards (SRS)
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-6 py-3 sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <a href="/" class="flex items-center gap-2.5 text-white font-bold text-base sm:text-lg hover:text-indigo-400 transition-colors">
+            <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
+            <span>Flash Concurso TI</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+            <a href="/" class="hover:text-white transition-colors">Início</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
+            <a href="/guias/" class="text-indigo-400 font-semibold">Cadernos Teóricos</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
+          </nav>
+          <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
+            Praticar Flashcards
           </a>
         </div>
+        <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
+          <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
+          <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/guias/" class="whitespace-nowrap text-indigo-400 font-semibold">Cadernos</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
+        </nav>
       </div>
     </header>
 
@@ -282,7 +310,7 @@
           A leitura de resumos teóricos é apenas a primeira etapa do aprendizado. Para consolidar esses conceitos na memória de longo prazo e não errar pegadinhas de bancas, exercite os flashcards comentados com repetição espaçada.
         </p>
         <div class="pt-2">
-          <a href="/" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-indigo-600/30">
+          <a href="/flashcards" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-indigo-600/30">
             Acessar Flashcards Interativos Gratuitos →
           </a>
         </div>
@@ -292,7 +320,9 @@
     <!-- Footer -->
     <footer class="border-t border-slate-800 bg-slate-900/60 px-6 py-8 text-center text-xs text-slate-500 space-y-2">
       <div class="flex flex-wrap justify-center gap-4 text-slate-400 mb-2">
-        <a href="/" class="hover:text-indigo-400 transition-colors">Plataforma de Flashcards</a>
+        <a href="/flashcards" class="hover:text-indigo-400 transition-colors">Plataforma de Flashcards</a>
+        <span>•</span>
+        <a href="/blog/" class="hover:text-indigo-400 transition-colors">Blog de TI</a>
         <span>•</span>
         <a href="/concursos-abertos/" class="hover:text-indigo-400 transition-colors">Concursos Abertos</a>
         <span>•</span>
@@ -305,8 +335,11 @@
         <a href="/termos/" class="hover:text-indigo-400 transition-colors">Termos de Uso</a>
         <span>•</span>
         <a href="/contato/" class="hover:text-indigo-400 transition-colors">Contato</a>
+        <span>•</span>
+        <a href="#cookies" data-open-cookie-preferences class="hover:text-indigo-400 transition-colors">Gerenciar cookies</a>
       </div>
       <p>© 2026 Flash Concurso TI. Todos os direitos reservados. Plataforma educacional aberta.</p>
     </footer>
+    <script src="/cookie-banner.js" defer></script>
   </body>
 </html>

@@ -26,9 +26,6 @@
   <meta name="twitter:title" content="Termos de Uso da Plataforma | Flash Concurso TI" />
   <meta name="twitter:description" content="Consulte os Termos de Uso e condições gerais da plataforma educacional gratuita Flash Concurso TI para uso de flashcards, artigos técnicos e guias." />
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png" />
-    <!-- Página institucional: sem injeção de anúncios AdSense -->
-    <meta name="google-adsense-account" content="ca-pub-1242153191500402">
-
     <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -49,25 +46,39 @@
       gtag('js', new Date());
       gtag('config', 'G-B91XT5E6VF');
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Página institucional: sem injeção de anúncios AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-1242153191500402">
+    <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased">
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 py-4 sticky top-0 z-10">
-      <div class="max-w-5xl mx-auto flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5 text-white font-bold text-lg hover:text-indigo-400 transition-colors">
-          <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white">FC</span>
-          <span>Flash Concurso TI</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 text-xs text-slate-300" aria-label="Navegação principal">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
-          <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 sm:px-6 py-3 sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <a href="/" class="flex items-center gap-2.5 text-white font-bold text-base sm:text-lg hover:text-indigo-400 transition-colors">
+            <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
+            <span>Flash Concurso TI</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+            <a href="/" class="hover:text-white transition-colors">Início</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
+          </nav>
+          <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
+            Praticar Flashcards
+          </a>
+        </div>
+        <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
+          <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
+          <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
-        <a href="/blog/" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition-colors">
-          Ir para o Blog
-        </a>
       </div>
     </header>
 
@@ -75,31 +86,41 @@
       <div class="border-b border-slate-800 pb-6">
         <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">Contrato de Utilização</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Termos e Condições de Uso</h1>
-        <p class="text-xs text-slate-400 mt-1">Última atualização: Setembro de 2026</p>
+        <p class="text-xs text-slate-400 mt-1">Última atualização: Dezembro de 2026</p>
       </div>
 
       <article class="space-y-6 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-3">
           <h2 class="text-xl font-bold text-white">1. Aceitação dos Termos</h2>
           <p>
-            Ao acessar e utilizar a plataforma <strong>Flash Concurso TI</strong>, você declara ter lido, compreendido e concordado integralmente com as disposições estabelecidas neste instrumento. Caso não concorde, recomendamos a não utilização do portal.
+            Ao acessar e utilizar a plataforma <strong>Flash Concurso TI (https://flashconcursoti.com.br)</strong>, você declara ter lido, compreendido e concordado integralmente com as disposições estabelecidas neste instrumento. Caso não concorde com algum item, recomendamos interromper o uso do portal.
           </p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-xl font-bold text-white">2. Finalidade Educacional e Responsabilidade do Usuário</h2>
           <p>
-            O serviço destina-se exclusivamente a fins pedagógicos, de revisão ativa e preparação complementar para concursos públicos. O uso da plataforma <strong>não garante aprovação em concursos públicos</strong>; o planejamento, a validação dos editais vigentes e o desempenho nas provas são de inteira responsabilidade do estudante.
+            O serviço destina-se exclusivamente a fins pedagógicos, de revisão ativa (flashcards SRS, treino de digitação e cadernos teóricos) e preparação complementar para concursos públicos na área de Tecnologia da Informação. O uso da plataforma <strong>não garante aprovação em concursos públicos</strong>; o planejamento de estudos, a conferência dos editais oficiais vigentes e o desempenho nas provas são de inteira responsabilidade do estudante.
           </p>
         </section>
 
         <section class="space-y-3">
           <h2 class="text-xl font-bold text-white">3. Direitos Autorais, Ausência de Vínculo e Links de Afiliado</h2>
           <p>
-            Os flashcards, resumos e comentários são elaborados com redação autoral ou adaptados para fins didáticos e de estudo crítico (Art. 46 da Lei nº 9.610/1998). O <strong>Flash Concurso TI</strong> é uma plataforma independente, sem vínculo oficial com FGV, Cebraspe, Cesgranrio ou órgãos públicos.
+            Os flashcards, artigos do blog, resumos e comentários são elaborados com redação autoral ou adaptados para fins didáticos e de estudo crítico (Art. 46 da Lei nº 9.610/1998). O <strong>Flash Concurso TI</strong> é uma plataforma educacional independente, sem vínculo oficial, parceria institucional ou endosso de bancas examinadoras (como FGV, Cebraspe ou Cesgranrio) ou órgãos públicos.
           </p>
           <p>
-            Este site contém links de afiliado (Mercado Livre). Ao comprar por eles, podemos receber uma pequena comissão sem custo extra para você. É vedada a reprodução massiva, raspagem automatizada (scraping) ou revenda comercial do acervo disponibilizado no site.
+            Este site exibe publicidade via Google AdSense e contém links de afiliado (Mercado Livre). Ao comprar por eles, podemos receber uma pequena comissão sem custo extra para você. É vedada a reprodução massiva, raspagem automatizada (scraping) ou revenda comercial do acervo disponibilizado no site.
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-bold text-white">4. Atualizações de Conteúdo, Editais e Contato</h2>
+          <p>
+            Revisamos periodicamente nossos flashcards, guias técnicos e o radar de concursos abertos para acompanhar novas versões de normas (como ISO/IEC 27002, ITIL 4, COBIT 2019 e LGPD) e editais recentes. Ainda assim, o candidato deve sempre confirmar prazos, requisitos e conteúdos programáticos diretamente no site oficial da banca organizadora.
+          </p>
+          <p>
+            Estes Termos podem ser atualizados a qualquer momento para refletir melhorias da plataforma ou exigências legais. Em caso de dúvidas ou solicitações, consulte nossa <a href="/privacidade/" class="text-indigo-400 hover:underline">Política de Privacidade</a> ou fale conosco pela página de <a href="/contato/" class="text-indigo-400 hover:underline">Contato</a>.
           </p>
         </section>
       </article>
@@ -110,14 +131,17 @@
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
           <a href="/blog/" class="hover:text-white">Blog de TI</a>
+          <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
           <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="text-indigo-400 font-bold">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
           <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
+          <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>
     </footer>
+    <script src="/cookie-banner.js" defer></script>
   </body>
 </html>

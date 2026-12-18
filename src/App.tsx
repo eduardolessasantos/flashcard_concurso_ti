@@ -686,7 +686,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-950 text-slate-200 font-sans flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
       
       {/* ================= BARRA SUPERIOR DE GAMIFICAÇÃO (SOMENTE LOGADO) ================= */}
       {isAuthenticated && (

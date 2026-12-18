@@ -2,8 +2,8 @@ name: Atualizar Concursos Abertos de TI (Diário Grátis)
 
 on:
   schedule:
-    # Roda todo dia às 09:00 UTC (06:00 Horário de Brasília)
-    - cron: '0 9 * * *'
+    # Roda todo dia às 06:07 UTC (03:07 Horário de Brasília) — minuto fora do :00 para evitar fila no GitHub Actions
+    - cron: '7 6 * * *'
   workflow_dispatch:
     inputs:
       gemini_model:

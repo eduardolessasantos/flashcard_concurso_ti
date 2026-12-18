@@ -1,20 +1,21 @@
 {
-  "updatedAt": "2026-12-17",
-  "updatedAtLabel": "17/12/2026",
-  "fonteResumo": "Atualizado em 17/12/2026 a partir de monitoramento diário de fontes públicas (PCI Concursos — Informática & TI, Google News — Editais de TI, Google News — Órgãos Públicos de TI, Gran Cursos Blog — Feed RSS) com curadoria editorial para concursos de TI.",
+  "updatedAt": "2026-12-18",
+  "updatedAtLabel": "18/12/2026",
+  "fonteResumo": "Atualizado em 18/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI, Gran Cursos Blog — Feed RSS) com curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
-    "O cenário de concursos públicos para a área de Tecnologia da Informação em dezembro de 2026 mantém um ritmo intenso, destacando grandes oportunidades em órgãos federais e distritais.",
-    "Para obter sucesso, o candidato deve focar no núcleo duro da TI, intensificando revisões em engenharia de software, governança e infraestrutura em nuvem."
+    "O encerramento de 2026 mantém o mercado de concursos de Tecnologia da Informação aquecido, com destaque para a formação da comissão organizadora do Tribunal de Justiça do Espírito Santo (TJ ES) voltada especificamente para cargos efetivos de TIC.",
+    "Para quem busca ingresso imediato, a Defensoria Pública do Distrito Federal (DPDF) segue com inscrições abertas até janeiro de 2027, enquanto certames de grande porte como Dataprev, Associação das Pioneiras Sociais (APS) e Prefeitura de Contagem oferecem excelentes oportunidades com editais já publicados.",
+    "Na preparação, priorize o núcleo duro da área — Engenharia de Software, Bancos de Dados, Segurança da Informação e Governança de TI — ajustando a estratégia de resolução de questões conforme a banca definida para cada órgão."
   ],
   "concursos": [
     {
       "id": "dpdf-2026-ti",
-      "orgao": "Defensoria Pública do Distrito Federal (DPDF)",
+      "orgao": "Defensoria Pública do Distrito Federal (DPDF) - TI",
       "cargo": "Analista de Tecnologia da Informação",
       "banca": "Instituto ACCESS",
       "uf": "DF",
       "salario": "R$ 11.514,95",
-      "vagas": "707 vagas (gerais e TI)",
+      "vagas": "707 vagas (gerais e TI) + CR",
       "status": "Inscrições Abertas",
       "prazoInscricao": "07/01/2027",
       "linkEdital": "https://blog.grancursosonline.com.br/concurso-dpdf-atribuicoes/",
@@ -34,7 +35,7 @@
     },
     {
       "id": "associacao-das-pioneiras-sociais-abre-processo-seletivo-para-ana",
-      "orgao": "Associação das Pioneiras Sociais (APS)",
+      "orgao": "Associação das Pioneiras Sociais (APS) - TI",
       "cargo": "Analista de Tecnologia da Informação",
       "banca": "A definir",
       "uf": "Nacional",
@@ -59,7 +60,7 @@
     },
     {
       "id": "concurso-dataprev-1-8-mil-vagas-iniciais-de-ate-r-10-6-mil-estra",
-      "orgao": "Dataprev",
+      "orgao": "Dataprev - TI",
       "cargo": "Analista de TI",
       "banca": "A definir",
       "uf": "Nacional",
@@ -84,7 +85,7 @@
     },
     {
       "id": "analista-de-ti-da-prefeitura-de-contagem-mg-o-que-estudar-vagas",
-      "orgao": "Prefeitura de Contagem (MG)",
+      "orgao": "Prefeitura de Contagem (MG) - TI",
       "cargo": "Analista de TI",
       "banca": "A definir",
       "uf": "MG",
@@ -105,6 +106,31 @@
         "itil4-cadeia-de-valor",
         "ipv4-ipv6-calculo-mascara-subredes-concursos",
         "criptografia-simetrica-assimetrica-assinatura-digital"
+      ]
+    },
+    {
+      "id": "tj-es-2026-ti",
+      "orgao": "Tribunal de Justiça do Espírito Santo (TJ ES) - TI",
+      "cargo": "Analista de Tecnologia da Informação",
+      "banca": "A definir",
+      "uf": "ES",
+      "salario": "A definir",
+      "vagas": "A definir",
+      "status": "Previsto",
+      "prazoInscricao": "A definir",
+      "linkEdital": "https://blog.grancursosonline.com.br/concurso-tj-es-comissao-formada-2026/",
+      "fonteNome": "Gran Cursos Blog — Feed RSS",
+      "resumoEditorial": "O TJ ES oficializou a comissão organizadora para seu próximo concurso destinado a cargos efetivos de Tecnologia da Informação. O momento é ideal para iniciar a base teórica nas disciplinas tradicionais de tribunais antes da publicação do edital.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Governança de TI",
+        "Engenharia de Software",
+        "Segurança da Informação"
+      ],
+      "artigosRelacionados": [
+        "por-onde-comecar-concursos-ti",
+        "cobit-2019-governanca-vs-gestao-edm",
+        "iso-27002-2022-4-temas-93-controles"
       ]
     }
   ]

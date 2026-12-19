@@ -1,11 +1,10 @@
 {
-  "updatedAt": "2026-12-18",
-  "updatedAtLabel": "18/12/2026",
-  "fonteResumo": "Atualizado em 18/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI, Gran Cursos Blog — Feed RSS) com curadoria editorial para concursos de TI.",
+  "updatedAt": "2026-12-19",
+  "updatedAtLabel": "19/12/2026",
+  "fonteResumo": "Atualizado em 19/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI, Estratégia Concursos — Feed RSS) com curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
-    "O encerramento de 2026 mantém o mercado de concursos de Tecnologia da Informação aquecido, com destaque para a formação da comissão organizadora do Tribunal de Justiça do Espírito Santo (TJ ES) voltada especificamente para cargos efetivos de TIC.",
-    "Para quem busca ingresso imediato, a Defensoria Pública do Distrito Federal (DPDF) segue com inscrições abertas até janeiro de 2027, enquanto certames de grande porte como Dataprev, Associação das Pioneiras Sociais (APS) e Prefeitura de Contagem oferecem excelentes oportunidades com editais já publicados.",
-    "Na preparação, priorize o núcleo duro da área — Engenharia de Software, Bancos de Dados, Segurança da Informação e Governança de TI — ajustando a estratégia de resolução de questões conforme a banca definida para cada órgão."
+    "O cenário de concursos públicos para a área de Tecnologia da Informação mantém um ritmo forte, com editais de grande porte em âmbito nacional e excelentes oportunidades em tribunais e órgãos municipais.",
+    "Para se destacar em meio à concorrência crescente, o candidato deve focar no núcleo duro da TI, priorizando disciplinas como Engenharia de Software, Gestão e Governança, além de Banco de Dados."
   ],
   "concursos": [
     {
@@ -68,7 +67,7 @@
       "vagas": "1.800 vagas",
       "status": "Edital Publicado",
       "prazoInscricao": "Ver edital",
-      "linkEdital": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
+      "linkEdital": "https://www.pciconcursos.com.br/concursos/informatica/",
       "fonteNome": "Estratégia Concursos (via Google News)",
       "resumoEditorial": "Um dos maiores certames de tecnologia do país, oferecendo 1.800 oportunidades em âmbito nacional. A preparação deve priorizar bancos de dados, arquitetura de software e linguagens de programação.",
       "topicoRecomendado": "Engenharia de Software",
@@ -131,6 +130,31 @@
         "por-onde-comecar-concursos-ti",
         "cobit-2019-governanca-vs-gestao-edm",
         "iso-27002-2022-4-temas-93-controles"
+      ]
+    },
+    {
+      "id": "iss-sorocaba-2026-ti",
+      "orgao": "Prefeitura de Sorocaba (SP) - ISS",
+      "cargo": "Auditor Fiscal",
+      "banca": "A definir",
+      "uf": "SP",
+      "salario": "R$ 8.144,93",
+      "vagas": "1 vaga",
+      "status": "Edital Publicado",
+      "prazoInscricao": "Ver edital",
+      "linkEdital": "https://concursos.estrategia.com/portal/concurso-iss-sorocaba/",
+      "fonteNome": "Estratégia Concursos — Feed RSS",
+      "resumoEditorial": "Novo edital publicado para o ISS Sorocaba, contemplando exigência em conhecimentos de informática e microinformática para a carreira de Auditor Fiscal.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Microinformática",
+        "Legislação",
+        "Conhecimentos Básicos"
+      ],
+      "artigosRelacionados": [
+        "por-onde-comecar-concursos-ti",
+        "nucleo-duro-ti-disciplinas-maior-peso",
+        "revisao-caderno-de-erros-reta-final"
       ]
     }
   ]

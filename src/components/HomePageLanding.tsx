@@ -692,32 +692,43 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               </div>
             </div>
 
-            {/* Card oficial do player do YouTube (16:9 responsivo) */}
+            {/* Card de capa clicável levando para a página dedicada /tutorial/ (16:9 responsivo) */}
             <div className="lg:col-span-7">
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-3 shadow-2xl">
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/90">
-                  <iframe
-                    src="https://www.youtube-nocookie.com/embed/PxpO3M3OknQ?rel=0"
-                    title="Vídeo explicativo — Como funciona o Flash Concurso TI"
-                    className="absolute inset-0 w-full h-full border-0"
+                <a
+                  href="/tutorial/"
+                  aria-label="Assistir ao vídeo tutorial oficial do Flash Concurso TI"
+                  className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                >
+                  <img
+                    src="https://i.ytimg.com/vi/PxpO3M3OknQ/maxresdefault.jpg"
+                    alt="Capa do vídeo tutorial — Flash Concurso TI: estude 20 min por dia e lembre na prova"
                     loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
+                    decoding="async"
+                    width={1280}
+                    height={720}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-slate-950/15 transition-colors duration-300 group-hover:via-slate-950/20" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
+                    <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-indigo-600/95 text-white shadow-2xl shadow-indigo-600/50 ring-4 ring-white/15 transition-transform duration-300 group-hover:scale-110 group-hover:bg-indigo-500">
+                      <Play className="h-7 w-7 sm:h-8 sm:w-8 fill-white translate-x-0.5" />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-slate-700/80 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white shadow-lg">
+                      Assistir vídeo tutorial
+                    </span>
+                  </div>
+                </a>
                 <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1 text-xs text-slate-400">
                   <span className="truncate font-medium text-slate-300">
                     Tour Oficial · Flash Concurso TI
                   </span>
                   <a
-                    href="https://youtu.be/PxpO3M3OknQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/tutorial/"
                     className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-semibold whitespace-nowrap shrink-0 transition-colors"
                   >
-                    <span>Abrir vídeo</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <span>Abrir tutorial</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>

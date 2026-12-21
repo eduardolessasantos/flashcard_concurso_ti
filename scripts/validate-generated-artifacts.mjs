@@ -165,6 +165,10 @@ if (tutorialHtml) {
     tutorialHtml.includes('https://www.youtube.com/embed/PxpO3M3OknQ'),
     'public/tutorial/index.html sem iframe do vídeo tutorial'
   );
+  assert(
+    !tutorialHtml.includes('"contentUrl"'),
+    'public/tutorial/index.html não deve usar contentUrl para embed do YouTube (use apenas embedUrl)'
+  );
 }
 if (sitemapXml) {
   assert(

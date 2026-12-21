@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-20",
-  "updatedAtLabel": "20/12/2026",
-  "fonteResumo": "Atualizado em 20/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI) com curadoria editorial para concursos de TI.",
+  "updatedAt": "2026-12-21",
+  "updatedAtLabel": "21/12/2026",
+  "fonteResumo": "Atualizado em 21/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI) com curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
-    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) em dezembro de 2026 mantém um ritmo forte, impulsionado por grandes editais nacionais e oportunidades em tribunais e órgãos estaduais.",
-    "Com editais de peso como o da Dataprev e diversas vagas abertas em instâncias municipais e distritais, o candidato deve intensificar o estudo focado no núcleo duro da TI, priorizando engenharia de software, governança e segurança da informação."
+    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) mantém-se aquecido em dezembro de 2026, com oportunidades expressivas em órgãos federais, estaduais e municipais.",
+    "Para o concurseiro de TI, a recomendação é priorizar o núcleo duro da área — como Engenharia de Software, Bancos de Dados e Segurança da Informação — que costumam ter o maior peso nas provas, independentemente da banca organizadora."
   ],
   "concursos": [
     {
       "id": "dpdf-2026-ti",
-      "orgao": "Defensoria Pública do Distrito Federal (DPDF) - TI",
+      "orgao": "Defensoria Pública do Distrito Federal (DPDF)",
       "cargo": "Analista de Tecnologia da Informação",
       "banca": "Instituto ACCESS",
       "uf": "DF",
@@ -34,7 +34,7 @@
     },
     {
       "id": "associacao-das-pioneiras-sociais-abre-processo-seletivo-para-ana",
-      "orgao": "Associação das Pioneiras Sociais (APS) - TI",
+      "orgao": "Associação das Pioneiras Sociais (APS)",
       "cargo": "Analista de Tecnologia da Informação",
       "banca": "A definir",
       "uf": "Nacional",
@@ -59,7 +59,7 @@
     },
     {
       "id": "concurso-dataprev-1-8-mil-vagas-iniciais-de-ate-r-10-6-mil-estra",
-      "orgao": "Dataprev - TI",
+      "orgao": "Dataprev",
       "cargo": "Analista de TI",
       "banca": "A definir",
       "uf": "Nacional",
@@ -84,7 +84,7 @@
     },
     {
       "id": "analista-de-ti-da-prefeitura-de-contagem-mg-o-que-estudar-vagas",
-      "orgao": "Prefeitura de Contagem (MG) - TI",
+      "orgao": "Prefeitura de Contagem",
       "cargo": "Analista de TI",
       "banca": "A definir",
       "uf": "MG",
@@ -109,7 +109,7 @@
     },
     {
       "id": "tj-es-2026-ti",
-      "orgao": "Tribunal de Justiça do Espírito Santo (TJ ES) - TI",
+      "orgao": "Tribunal de Justiça do Espírito Santo (TJ ES)",
       "cargo": "Analista de Tecnologia da Informação",
       "banca": "A definir",
       "uf": "ES",
@@ -134,7 +134,7 @@
     },
     {
       "id": "iss-sorocaba-2026-ti",
-      "orgao": "Prefeitura de Sorocaba (SP) - ISS",
+      "orgao": "Prefeitura de Sorocaba",
       "cargo": "Auditor Fiscal",
       "banca": "A definir",
       "uf": "SP",

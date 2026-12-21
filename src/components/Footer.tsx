@@ -13,7 +13,8 @@ import {
   Briefcase,
   TrendingUp,
   ExternalLink,
-  ShoppingBag
+  ShoppingBag,
+  PlayCircle
 } from 'lucide-react';
 import { MERCADO_LIVRE_AFFILIATE } from '../config/affiliates';
 
@@ -177,6 +178,15 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
                 <span>Guia de Carreira & Tabela Salarial</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/tutorial/"
+                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
+              >
+                <PlayCircle className="w-3.5 h-3.5 text-rose-400" />
+                <span>Tutorial em Vídeo (20 min/dia)</span>
               </a>
             </li>
             <li>

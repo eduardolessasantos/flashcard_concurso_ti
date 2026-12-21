@@ -1415,6 +1415,7 @@ ${relatedCardsHtml}
       <a href="/blog/">Blog</a>
       <a href="/concursos-abertos/">Concursos Abertos</a>
       <a href="/guias/">Cadernos</a>
+      <a href="/tutorial/">Tutorial</a>
       <a href="/flashcards">Flashcards</a>
       <a href="/digitacao">Digitação</a>
       <a href="/sobre/">Sobre</a>
@@ -2360,6 +2361,7 @@ ${cardsHtml}
           <a href="/">Início</a>
           <a href="/concursos-abertos/">Concursos Abertos</a>
           <a href="/guias/">Cadernos</a>
+          <a href="/tutorial/">Tutorial</a>
           <a href="/flashcards">Flashcards</a>
           <a href="/digitacao">Digitação</a>
           <a href="/sobre/">Sobre</a>
@@ -2459,6 +2461,21 @@ function renderSitemap(articles) {
     }
   }
 
+  const blogLastMod = articles
+    .map((a) => a.updatedAt || '2026-12-04')
+    .sort()
+    .slice(-1)[0] || '2026-12-17';
+
+  // Datas reais de última alteração das páginas estáticas (evita alterar <lastmod> sem mudança real)
+  const STATIC_LASTMOD = {
+    tutorial: '2026-12-21',
+    guiaCarreira: '2026-12-17',
+    guias: '2026-12-21',
+    guiasSub: '2026-12-17',
+    sobre: '2026-12-21',
+    institucional: '2026-12-17',
+  };
+
   const blogEntries = articles
     .map(
       (a) => `  <url>
@@ -2481,7 +2498,7 @@ function renderSitemap(articles) {
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/tutorial/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.tutorial}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
@@ -2502,62 +2519,62 @@ function renderSitemap(articles) {
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guia-carreira-ti/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.guiaCarreira}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/blog/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${blogLastMod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 ${blogEntries}
   <url>
     <loc>https://flashconcursoti.com.br/guias/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.guias}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/iso-27002-2022/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>${STATIC_LASTMOD.guiasSub}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/lgpd-concursos/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>${STATIC_LASTMOD.guiasSub}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/itil4-cobit2019/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>${STATIC_LASTMOD.guiasSub}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/sobre/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.sobre}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/privacidade/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.institucional}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/termos/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.institucional}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/contato/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${STATIC_LASTMOD.institucional}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

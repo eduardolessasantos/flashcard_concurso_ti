@@ -1034,6 +1034,7 @@ ${cardsHtml}
       <div class="footer-links">
         <a href="/blog/">Blog</a>
         <a href="/guias/">Cadernos Teóricos</a>
+        <a href="/tutorial/">Tutorial em Vídeo</a>
         <a href="/guia-carreira-ti/">Guia de Carreira TI</a>
         <a href="/sobre/">Sobre Nós</a>
         <a href="/privacidade/">Privacidade</a>

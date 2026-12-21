@@ -32,6 +32,7 @@ interface HomePageLandingProps {
   onNavigateToDigitacao?: () => void;
   onNavigateToBlog?: () => void;
   onSelectBlogArticle?: (slug: string) => void;
+  onNavigateToTutorial?: () => void;
   onNavigateToStatic: (route: 'sobre' | 'privacidade' | 'termos' | 'contato') => void;
   onOpenAuthModal?: () => void;
 }
@@ -119,6 +120,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   onNavigateToDigitacao,
   onNavigateToBlog,
   onSelectBlogArticle,
+  onNavigateToTutorial,
 }) => {
   const [selectedSampleIndex, setSelectedSampleIndex] = useState(0);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
@@ -674,6 +676,12 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
                   href="/tutorial/"
+                  onClick={(e) => {
+                    if (onNavigateToTutorial) {
+                      e.preventDefault();
+                      onNavigateToTutorial();
+                    }
+                  }}
                   className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
                 >
                   <Play className="w-4 h-4" />
@@ -697,6 +705,12 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-3 shadow-2xl">
                 <a
                   href="/tutorial/"
+                  onClick={(e) => {
+                    if (onNavigateToTutorial) {
+                      e.preventDefault();
+                      onNavigateToTutorial();
+                    }
+                  }}
                   aria-label="Assistir ao vídeo tutorial oficial do Flash Concurso TI"
                   className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                 >
@@ -725,6 +739,12 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                   </span>
                   <a
                     href="/tutorial/"
+                    onClick={(e) => {
+                      if (onNavigateToTutorial) {
+                        e.preventDefault();
+                        onNavigateToTutorial();
+                      }
+                    }}
                     className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-semibold whitespace-nowrap shrink-0 transition-colors"
                   >
                     <span>Abrir tutorial</span>

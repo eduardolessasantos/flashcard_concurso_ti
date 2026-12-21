@@ -22,6 +22,7 @@ import { GuiaCarreiraView } from './components/GuiaCarreiraView';
 import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
 import { BlogView } from './components/BlogView';
+import { TutorialView } from './components/TutorialView';
 import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
@@ -60,13 +61,14 @@ import {
   Zap,
   Home,
   Keyboard,
-Rss
+  Rss,
+  PlayCircle
 } from 'lucide-react';
 
 const STORAGE_KEY_CARDS = 'flashcards_ti_cards_v2';
 const STORAGE_KEY_STATS = 'flashcards_ti_stats_v2';
 
-export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | StaticRoute;
+export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | 'tutorial' | StaticRoute;
 
 const VALID_TOPICOS_LIST: Topico[] = [
   'Engenharia de Software',
@@ -135,6 +137,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (path === 'blog' || path.startsWith('blog/')) return 'blog';
+      if (path === 'tutorial') return 'tutorial';
       if (path === 'sobre') return 'sobre';
       if (path === 'privacidade' || path === 'politica-de-privacidade') return 'privacidade';
       if (path === 'termos' || path === 'termos-de-uso') return 'termos';
@@ -157,7 +160,8 @@ export default function App() {
       if (path === 'blog' || path.startsWith('blog/')) {
         setActiveBlogSlug(parseBlogSlugFromPath(window.location.pathname));
         setCurrentView('blog');
-      } else if (path === 'sobre') setCurrentView('sobre');
+      } else if (path === 'tutorial') setCurrentView('tutorial');
+      else if (path === 'sobre') setCurrentView('sobre');
       else if (path === 'privacidade' || path === 'politica-de-privacidade') setCurrentView('privacidade');
       else if (path === 'termos' || path === 'termos-de-uso') setCurrentView('termos');
       else if (path === 'contato') setCurrentView('contato');
@@ -187,6 +191,7 @@ export default function App() {
     'guia-carreira-ti': '/guia-carreira-ti/',
     digitacao: '/digitacao',
     'aprenda-digitacao': '/digitacao',
+    tutorial: '/tutorial/',
     sobre: '/sobre/',
     privacidade: '/privacidade/',
     termos: '/termos/',
@@ -243,6 +248,12 @@ export default function App() {
         description:
           'Pratique digitação técnica em Java, Python, SQL, Linux e termos de concursos de TI para ganhar velocidade e memorizar junto com flashcards SRS.',
         canonicalUrl: `${SITE_ORIGIN}/digitacao`,
+      },
+      tutorial: {
+        title: 'Tutorial Flash Concurso TI: Como Estudar em 20 Min/Dia',
+        description:
+          'Assista ao vídeo tutorial do Flash Concurso TI e aprenda a estudar 20 minutos por dia com flashcards SRS, treino de código e cadernos para provas TI.',
+        canonicalUrl: `${SITE_ORIGIN}/tutorial/`,
       },
       sobre: {
         title: 'Sobre Nós e Metodologia SRS | Flash Concurso TI',
@@ -307,6 +318,7 @@ export default function App() {
   const navigateToConcursos = () => navigateToView('concursos-abertos');
   const navigateToCarreira = () => navigateToView('guia-carreira-ti');
   const navigateToDigitacao = () => navigateToView('digitacao');
+  const navigateToTutorial = () => navigateToView('tutorial');
 
   // Gamification state from localStorage: devconcursos_gamification_v2
   const [gamification, setGamification] = useState<GamificationState>(() => loadGamificationState());
@@ -736,7 +748,7 @@ export default function App() {
                   e.preventDefault();
                   navigateHome();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'home'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -752,7 +764,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToFlashcards();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'flashcards'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -768,7 +780,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToConcursos();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'concursos-abertos'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -784,7 +796,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToPreparatorios();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'preparatorios'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -800,7 +812,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToCarreira();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'guia-carreira-ti'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -816,7 +828,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToGuides();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'guides'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -832,7 +844,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToDigitacao();
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
                   currentView === 'digitacao' || currentView === 'aprenda-digitacao'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -848,7 +860,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToBlog(null);
                 }}
-                className={`flex items-center gap-1.5 px-2.5 2xl:px-3.5 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   currentView === 'blog'
                     ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
                     : 'text-slate-400 hover:text-slate-200'
@@ -856,6 +868,22 @@ export default function App() {
               >
                 <Rss className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                 <span>Blog</span>
+              </a>
+
+              <a
+                href="/tutorial/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToTutorial();
+                }}
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  currentView === 'tutorial'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <PlayCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                <span>Tutorial</span>
               </a>
             </nav>
           </div>
@@ -1016,6 +1044,19 @@ export default function App() {
         >
           Blog
         </a>
+        <a
+          href="/tutorial/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToTutorial();
+          }}
+          className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center gap-1.5 shrink-0 ${
+            currentView === 'tutorial' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          <PlayCircle className="w-3.5 h-3.5 text-rose-400" />
+          <span>Tutorial</span>
+        </a>
       </nav>
 
       {/* Gamification Floating Toast Notification (somente logado) */}
@@ -1043,8 +1084,18 @@ export default function App() {
           onNavigateToDigitacao={navigateToDigitacao}
           onNavigateToBlog={() => navigateToBlog(null)}
           onSelectBlogArticle={(slug) => navigateToBlog(slug)}
+          onNavigateToTutorial={navigateToTutorial}
           onNavigateToStatic={(route) => navigateToView(route as ExtendedViewMode)}
           onOpenAuthModal={() => setIsAuthModalOpen(true)}
+        />
+      ) : currentView === 'tutorial' ? (
+        <TutorialView
+          onNavigateHome={navigateHome}
+          onStartFlashcards={handleStartFlashcardTopic}
+          onNavigateToDigitacao={navigateToDigitacao}
+          onNavigateToBlog={(slug) => navigateToBlog(slug)}
+          onNavigateToGuides={navigateToGuides}
+          onNavigateToConcursos={navigateToConcursos}
         />
       ) : currentView === 'blog' ? (
         <BlogView

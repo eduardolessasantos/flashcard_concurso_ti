@@ -26,7 +26,7 @@ interface FooterProps {
   onOpenEducationalGuide?: () => void;
   onOpenCookiePreferences?: () => void;
   onNavigateRoute?: (route: 'sobre' | 'privacidade' | 'termos' | 'contato' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti') => void;
-  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'blog') => void;
+  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'blog' | 'tutorial') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -183,6 +183,12 @@ export const Footer: React.FC<FooterProps> = ({
             <li>
               <a
                 href="/tutorial/"
+                onClick={(e) => {
+                  if (onSelectView) {
+                    e.preventDefault();
+                    onSelectView('tutorial');
+                  }
+                }}
                 className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
               >
                 <PlayCircle className="w-3.5 h-3.5 text-rose-400" />

@@ -130,12 +130,13 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
             <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
             <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
             <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/tutorial/" aria-current="page" class="text-indigo-400 font-bold">Tutorial</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -148,30 +149,35 @@
           <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/tutorial/" aria-current="page" class="whitespace-nowrap text-indigo-400 font-bold">Tutorial</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-10 flex-1 space-y-8">
+    <main class="max-w-5xl mx-auto w-full min-w-0 px-4 sm:px-6 py-8 sm:py-10 flex-1 space-y-8">
       <!-- Breadcrumb & Título Principal -->
-      <div class="space-y-2">
+      <div class="space-y-3">
         <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex items-center gap-2">
           <a href="/" class="hover:text-white transition-colors">Início</a>
           <span aria-hidden="true">/</span>
           <span class="text-indigo-400 font-semibold">Tutorial em Vídeo</span>
         </nav>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Flash Concurso TI: estude 20 min por dia e lembre na prova
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          Tutorial Flash Concurso TI: como estudar 20 minutos por dia e lembrar na prova
         </h1>
-        <p class="text-sm text-slate-400">
-          Tour oficial pela plataforma gratuita de revisão ativa para concursos públicos de Tecnologia da Informação (FGV, Cebraspe e Cesgranrio).
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+          Assista ao tour oficial da plataforma e siga o guia completo abaixo para combinar
+          <strong class="text-white">flashcards com repetição espaçada (SRS)</strong>,
+          <strong class="text-white">treino de digitação de código</strong>,
+          <strong class="text-white">cadernos teóricos</strong> e
+          <strong class="text-white">macetes por banca</strong> (FGV, Cebraspe e Cesgranrio) em uma rotina sustentável e gratuita.
         </p>
       </div>
 
       <!-- Player Principal em Destaque (Acima da Dobra, sem lazy-loading) -->
       <section aria-label="Player do vídeo tutorial" class="space-y-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2 sm:p-3 shadow-2xl">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2.5 sm:p-4 shadow-2xl">
           <div class="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800">
             <iframe
               width="1280"
@@ -184,8 +190,8 @@
               allowfullscreen
             ></iframe>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1 text-xs text-slate-400">
-            <span>Publicado em 07/12/2026 · Tutorial Oficial do Flash Concurso TI</span>
+          <div class="flex flex-wrap items-center justify-between gap-3 px-1 pt-3 pb-1 text-xs text-slate-400">
+            <span>Publicado em 07/12/2026 · Tour Oficial do Flash Concurso TI</span>
             <a
               href="https://www.youtube.com/watch?v=PxpO3M3OknQ"
               target="_blank"
@@ -196,140 +202,360 @@
             </a>
           </div>
         </div>
-      </section>
 
-      <!-- Resumo e Guia do Vídeo -->
-      <article class="space-y-6 text-sm text-slate-300 leading-relaxed">
-        <section class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-4">
-          <h2 class="text-xl font-bold text-white">O que você vai aprender neste vídeo</h2>
-          <p>
-            Neste tutorial rápido, mostramos como estruturar uma rotina diária de apenas <strong>20 minutos</strong> no <strong>Flash Concurso TI</strong> para reter os conceitos que mais derrubam candidatos em provas de Analista e Técnico de TI.
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
-            <li>
-              <strong>Flashcards com Repetição Espaçada (SRS):</strong> como avaliar cada resposta (<em>Errei</em>, <em>Difícil</em>, <em>Bom</em> ou <em>Fácil</em>) para o algoritmo agendar revisões no momento exato antes do esquecimento.
-            </li>
-            <li>
-              <strong>Filtros por disciplina e banca:</strong> como focar no núcleo duro de TI — Engenharia de Software, Bancos de Dados, Segurança da Informação (ISO 27002 e LGPD), Governança (ITIL 4 e COBIT 2019), Redes e Programação (Java e Python).
-            </li>
-            <li>
-              <strong>Treino de Digitação de Código e Conceitos:</strong> como fixar sintaxe SQL, Java, Python e definições literais sem depender de autocomplete.
-            </li>
-            <li>
-              <strong>Blog Técnico e Cadernos Teóricos:</strong> como usar artigos rápidos de 5 minutos e resumos aprofundados para destravar tópicos que você errou nos cartões.
-            </li>
-          </ul>
-        </section>
-
-        <!-- Passo a Passo da Rotina de 20 Minutos -->
-        <section class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-5">
-          <div class="space-y-1.5">
-            <h2 class="text-xl font-bold text-white">Rotina prática de 20 minutos por dia (em 3 blocos)</h2>
-            <p class="text-slate-400">
-              Siga esta sequência todos os dias para transformar revisão ativa em hábito, mesmo trabalhando em tempo integral ou estudando em reta final.
-            </p>
-          </div>
-          <ol class="space-y-4">
-            <li class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-              <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Bloco 1 · 8 minutos</p>
-              <h3 class="text-base font-bold text-white">Zere os cartões pendentes de revisão (SRS)</h3>
-              <p class="text-slate-300">
-                Antes de abrir matéria nova, limpe a fila de revisão do dia em <a href="/flashcards" class="text-indigo-400 hover:underline font-semibold">Flashcards</a>. Tente formular a resposta mentalmente antes de virar o cartão e seja honesto ao marcar <em>Errei</em> ou <em>Difícil</em> — é esse sinal que protege sua memória de longo prazo contra a curva do esquecimento.
-              </p>
-            </li>
-            <li class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-              <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Bloco 2 · 7 minutos</p>
-              <h3 class="text-base font-bold text-white">Estude 10 a 15 novos cartões do núcleo duro de TI</h3>
-              <p class="text-slate-300">
-                Filtre uma disciplina por dia (por exemplo, Bancos de Dados na segunda, Segurança/ISO 27002 na terça, Engenharia de Software na quarta). Sempre que errar um conceito recorrente, consulte o resumo correspondente nos <a href="/guias/" class="text-indigo-400 hover:underline font-semibold">Cadernos Teóricos</a> para corrigir a lacuna na raiz.
-              </p>
-            </li>
-            <li class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
-              <p class="text-xs font-bold text-sky-400 uppercase tracking-wider">Bloco 3 · 5 minutos</p>
-              <h3 class="text-base font-bold text-white">Fixação prática: digitação de código ou artigo de macetes</h3>
-              <p class="text-slate-300">
-                Encerre os últimos 5 minutos alternando entre o <a href="/digitacao" class="text-indigo-400 hover:underline font-semibold">Treino de Digitação de Código</a> (SQL, Java, Python e comandos Docker/Linux) e um artigo objetivo do <a href="/blog/" class="text-indigo-400 hover:underline font-semibold">Blog de TI</a> para reconhecer pegadinhas clássicas de prova.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <!-- Estratégia por Banca -->
-        <section class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-4">
-          <h2 class="text-xl font-bold text-white">Como adaptar o tutorial para a sua banca</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
-              <h3 class="text-sm font-bold text-indigo-300">FGV</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Foque nos cartões situacionais de Engenharia de Software (Padrões GoF, Scrum, Arquitetura), ITIL 4, COBIT 2019 e análise de código Java/Python.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
-              <h3 class="text-sm font-bold text-emerald-300">Cebraspe (Cespe)</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Treine precisão conceitual em Certo/Errado: prazos e bases legais da LGPD, 4 temas da ISO/IEC 27002:2022, propriedades ACID, índices e redes TCP/IP.
-              </p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
-              <h3 class="text-sm font-bold text-sky-300">Cesgranrio</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Priorize Cloud Computing (IaaS/PaaS/SaaS), Docker e Kubernetes, SQL/Normalização, Desenvolvimento Web e Blockchain aplicado ao setor público.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Perguntas Frequentes -->
-        <section class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-4">
-          <h2 class="text-xl font-bold text-white">Perguntas frequentes sobre o estudo na plataforma</h2>
-          <div class="space-y-4">
-            <div class="space-y-1">
-              <h3 class="text-sm font-bold text-white">Preciso pagar ou criar conta para começar a estudar?</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Não. O acesso aos flashcards, artigos do blog, cadernos teóricos, treino de digitação e radar de <a href="/concursos-abertos/" class="text-indigo-400 hover:underline font-semibold">Concursos Abertos</a> é 100% gratuito. Criar conta gratuita é opcional e serve para salvar seu histórico, XP e ofensiva na nuvem entre dispositivos.
-              </p>
-            </div>
-            <div class="space-y-1">
-              <h3 class="text-sm font-bold text-white">20 minutos por dia realmente fazem diferença para concursos de TI?</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Sim, quando usados para revisão ativa com repetição espaçada. Em 30 dias contínuos, blocos curtos de 20 minutos somam 10 horas de recordação ativa direcionada exatamente aos pontos que você mais erra, complementando perfeitamente seu PDF, videoaula ou banco de questões.
-              </p>
-            </div>
-            <div class="space-y-1">
-              <h3 class="text-sm font-bold text-white">Por qual matéria devo começar se ainda não tenho edital aberto?</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Comece pelo núcleo duro que cai em quase todas as provas: Bancos de Dados (SQL e Normalização), Engenharia de Software, Segurança da Informação (ISO 27002 e Criptografia) e LGPD. Veja o guia completo em <a href="/blog/por-onde-comecar-concursos-ti/" class="text-indigo-400 hover:underline font-semibold">Por onde começar nos concursos de TI</a>.
-              </p>
-            </div>
-            <div class="space-y-1">
-              <h3 class="text-sm font-bold text-white">Posso usar no celular durante o deslocamento?</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Sim. Toda a plataforma é responsiva e pensada para sessões rápidas no celular ou tablet, permitindo revisar dezenas de cartões em intervalos de 5 a 10 minutos.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             href="/flashcards"
-            class="p-5 bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-500/40 rounded-2xl transition-colors space-y-1.5"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition-colors"
           >
-            <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Passo 1</p>
-            <h3 class="text-base font-bold text-white">Começar sua sessão de Flashcards →</h3>
-            <p class="text-xs text-slate-300">
-              Escolha sua disciplina prioritária e faça seu primeiro bloco de 10 a 20 minutos com repetição espaçada gratuita.
-            </p>
+            Começar Flashcards Agora →
+          </a>
+          <a
+            href="/digitacao"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors"
+          >
+            Treino de Digitação
           </a>
           <a
             href="/blog/"
-            class="p-5 bg-slate-900 hover:bg-slate-800/80 border border-slate-800 rounded-2xl transition-colors space-y-1.5"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors"
           >
-            <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Passo 2</p>
-            <h3 class="text-base font-bold text-white">Revisar macetes no Blog de TI →</h3>
-            <p class="text-xs text-slate-300">
-              Consulte artigos objetivos sobre Docker Compose, Maven, Padrões GoF, ACID, Normalização, ISO 27002 e LGPD.
+            Artigos e Macetes (Blog)
+          </a>
+        </div>
+      </section>
+
+      <!-- Guia Completo -->
+      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+        <!-- Seção 1: Fundamento do Método & Tabela SRS -->
+        <section class="p-5 sm:p-7 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-5">
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">1. Fundamento do Método</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">
+              Por que reler PDF falha em concursos de TI e como o SRS resolve
+            </h2>
+          </div>
+
+          <p>
+            Quem estuda para cargos de Analista de Sistemas, Auditor de TI ou Técnico de Informática costuma enfrentar o mesmo gargalo: o edital mistura normas extensas (como <strong class="text-white">ISO/IEC 27002:2022</strong>, <strong class="text-white">LGPD</strong>, <strong class="text-white">ITIL 4</strong> e <strong class="text-white">COBIT 2019</strong>) com detalhes técnicos precisos de <strong class="text-white">SQL, Java, Python, Redes, Cloud e Arquitetura</strong>. Quando o candidato apenas relê grifos ou assiste a videoaulas em sequência, o cérebro confunde <em>familiaridade visual</em> com domínio real — e o branco aparece justamente diante das alternativas parecidas da prova.
+          </p>
+
+          <p>
+            O <strong class="text-white">Flash Concurso TI</strong> combina dois princípios comprovados da ciência cognitiva: <strong class="text-white">Recordação Ativa (Active Recall)</strong> — forçar seu cérebro a puxar a resposta antes de ver o verso do cartão — e <strong class="text-white">Repetição Espaçada (SRS)</strong>, que calcula automaticamente quando você está prestes a esquecer um tópico segundo a curva do esquecimento de Ebbinghaus. Em vez de revisar o que você já sabe de cor, você investe cada minuto no que realmente gera pontos líquidos.
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <h3 class="text-base font-bold text-white">
+              Como calibrar os 4 botões de avaliação do SRS sem enganar o algoritmo
+            </h3>
+            <p class="text-xs text-slate-400">
+              A precisão do seu cronograma depende da sua sinceridade ao classificar cada cartão logo após conferir o gabarito:
             </p>
+            <div class="w-full overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70">
+              <table class="w-full min-w-[620px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
+                    <th class="py-3 px-4 font-bold">Botão</th>
+                    <th class="py-3 px-4 font-bold">Próxima revisão</th>
+                    <th class="py-3 px-4 font-bold">Quando clicar</th>
+                    <th class="py-3 px-4 font-bold">Impacto na memória</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80">
+                  <tr>
+                    <td class="py-3 px-4 align-top whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full border font-bold text-[11px] bg-rose-500/15 text-rose-300 border-rose-500/30">Errei</span>
+                    </td>
+                    <td class="py-3 px-4 align-top font-semibold text-slate-200">Retorna na mesma sessão (minutos)</td>
+                    <td class="py-3 px-4 align-top text-slate-300">Quando deu branco total, confundiu o conceito central ou caiu na pegadinha clássica da banca.</td>
+                    <td class="py-3 px-4 align-top text-slate-400">Reinicia o ciclo de consolidação e força uma nova tentativa ativa antes do fim do bloco.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 align-top whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full border font-bold text-[11px] bg-amber-500/15 text-amber-300 border-amber-500/30">Difícil</span>
+                    </td>
+                    <td class="py-3 px-4 align-top font-semibold text-slate-200">Intervalo curto (1 a 2 dias)</td>
+                    <td class="py-3 px-4 align-top text-slate-300">Quando você acertou no limite, hesitou demais ou lembrou apenas parte da regra/exceção.</td>
+                    <td class="py-3 px-4 align-top text-slate-400">Antecipa a revisão para transformar memória frágil em recordação rápida sob pressão de prova.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 align-top whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full border font-bold text-[11px] bg-emerald-500/15 text-emerald-300 border-emerald-500/30">Bom</span>
+                    </td>
+                    <td class="py-3 px-4 align-top font-semibold text-slate-200">Intervalo progressivo (3 a 7+ dias)</td>
+                    <td class="py-3 px-4 align-top text-slate-300">Quando recordou o conceito corretamente com clareza e conseguiria justificar o gabarito.</td>
+                    <td class="py-3 px-4 align-top text-slate-400">Expande gradualmente o espaçamento, mantendo alta retenção com o menor tempo de tela.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 align-top whitespace-nowrap">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full border font-bold text-[11px] bg-sky-500/15 text-sky-300 border-sky-500/30">Fácil</span>
+                    </td>
+                    <td class="py-3 px-4 align-top font-semibold text-slate-200">Intervalo longo (10 a 30+ dias)</td>
+                    <td class="py-3 px-4 align-top text-slate-300">Quando a resposta veio de forma instantânea, sem dúvida alguma, inclusive em pegadinhas.</td>
+                    <td class="py-3 px-4 align-top text-slate-400">Libera minutos da sua fila diária para concentrar energia nas matérias de maior peso e erro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 2: Rotina Prática de 20 Minutos + Ciclo Semanal -->
+        <section class="p-5 sm:p-7 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-6">
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. Execução Prática</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">
+              A rotina de 20 minutos por dia (em 3 blocos) e o ciclo semanal
+            </h2>
+            <p class="text-slate-400">
+              Estruture seus 20 minutos na mesma ordem todos os dias. Isso elimina a fadiga de decisão e garante avanço contínuo mesmo em semanas pesadas de trabalho ou faculdade.
+            </p>
+          </div>
+
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <li class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2">
+              <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Bloco 1 · 8 minutos</p>
+              <h3 class="text-base font-bold text-white">Zere as revisões pendentes (SRS)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Abra sempre pela fila acumulada em <a href="/flashcards" class="text-indigo-400 hover:underline font-semibold">Flashcards</a> antes de ver conteúdo novo. Formule a resposta mentalmente antes de virar o cartão e seja honesto ao marcar <em>Difícil</em> ou <em>Errei</em>.
+              </p>
+            </li>
+            <li class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2">
+              <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Bloco 2 · 7 minutos</p>
+              <h3 class="text-base font-bold text-white">10 a 15 novos cartões do núcleo duro</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Filtre uma única disciplina por dia conforme o ciclo abaixo. Sempre que errar dois cartões seguidos do mesmo subtópico, consulte o resumo correspondente nos <a href="/guias/" class="text-indigo-400 hover:underline font-semibold">Cadernos Teóricos</a> para corrigir a lacuna na raiz.
+              </p>
+            </li>
+            <li class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2">
+              <p class="text-xs font-bold text-sky-400 uppercase tracking-wider">Bloco 3 · 5 minutos</p>
+              <h3 class="text-base font-bold text-white">Digitação de código ou artigo de macetes</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Alterne os dias finais entre o <a href="/digitacao" class="text-indigo-400 hover:underline font-semibold">Treino de Digitação</a> (SQL, Java, Python e comandos Linux/Docker sem autocomplete) e um artigo objetivo do <a href="/blog/" class="text-indigo-400 hover:underline font-semibold">Blog de TI</a>.
+              </p>
+            </li>
+          </ol>
+
+          <div class="space-y-2 pt-2">
+            <h3 class="text-base font-bold text-white">
+              Sugestão de ciclo semanal equilibrado para o núcleo duro de TI
+            </h3>
+            <p class="text-xs text-slate-400">
+              Você pode seguir este ciclo pronto ou adaptar o tema do dia conforme o peso do seu edital alvo:
+            </p>
+            <div class="w-full overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70">
+              <table class="w-full min-w-[660px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
+                    <th class="py-3 px-4 font-bold">Dia</th>
+                    <th class="py-3 px-4 font-bold">Disciplina (Bloco 2)</th>
+                    <th class="py-3 px-4 font-bold">Fixação complementar (Bloco 3)</th>
+                    <th class="py-3 px-4 font-bold">Objetivo de prova</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80">
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Segunda-feira</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Bancos de Dados (SQL, Normalização e ACID)</td>
+                    <td class="py-3 px-4 text-slate-300">Digitação de consultas SQL (JOIN, GROUP BY, Window Functions)</td>
+                    <td class="py-3 px-4 text-slate-400">Dominar cláusulas e pegadinhas de integridade referencial</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Terça-feira</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Engenharia de Software (Scrum, GoF e Testes)</td>
+                    <td class="py-3 px-4 text-slate-300">Artigo de 5 min sobre Padrões de Projeto GoF ou Arquitetura</td>
+                    <td class="py-3 px-4 text-slate-400">Diferenciar papéis ágeis, artefatos e padrões criacionais/estruturais</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Quarta-feira</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Segurança da Informação (ISO 27002 e Criptografia)</td>
+                    <td class="py-3 px-4 text-slate-300">Resumo rápido nos Cadernos Teóricos de Segurança</td>
+                    <td class="py-3 px-4 text-slate-400">Fixar os 4 temas e 93 controles da ISO/IEC 27002:2022 e hash/assinatura</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Quinta-feira</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Linguagens (Java, Python e Estruturas de Dados)</td>
+                    <td class="py-3 px-4 text-slate-300">Digitação de trechos reais em Java (Collections) e Python</td>
+                    <td class="py-3 px-4 text-slate-400">Evitar erros bobos de sintaxe, mutabilidade e orientação a objetos</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Sexta-feira</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Governança de TI &amp; LGPD (ITIL 4, COBIT 2019 e Lei 13.709)</td>
+                    <td class="py-3 px-4 text-slate-300">Revisão de bases legais, prazos e papéis (Controlador/Operador/DPO)</td>
+                    <td class="py-3 px-4 text-slate-400">Garantir pontos certos em normas cobradas de forma literal</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Sábado</td>
+                    <td class="py-3 px-4 font-semibold text-indigo-300">Arquitetura, Cloud, Containers e BI</td>
+                    <td class="py-3 px-4 text-slate-300">Digitação de Dockerfile/Docker Compose e revisão de microsserviços</td>
+                    <td class="py-3 px-4 text-slate-400">Consolidar infraestrutura moderna exigida em editais de 2025/2026</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-white whitespace-nowrap">Domingo</td>
+                    <td class="py-3 px-4 font-semibold text-emerald-300">Revisão Geral + Caderno de Erros da Semana</td>
+                    <td class="py-3 px-4 text-slate-300">Zerar toda a fila pendente de SRS + leitura leve no Radar de Editais</td>
+                    <td class="py-3 px-4 text-slate-400">Fechar a semana sem dívida acumulada e ajustar a rota da próxima semana</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 3: Estratégia por Banca -->
+        <section class="p-5 sm:p-7 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-5">
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. Direcionamento por Banca</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">
+              Como adaptar os flashcards para FGV, Cebraspe e Cesgranrio
+            </h2>
+            <p class="text-slate-400">
+              Cada banca cobra a mesma ementa de TI com um estilo próprio. Use os filtros de banca e disciplina para treinar no formato exato da sua prova:
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+              <h3 class="text-base font-extrabold text-indigo-300">FGV</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Enunciados longos, cenários práticos de projetos e alternativas muito parecidas que exigem distinguir conceitos finos sob pressão.
+              </p>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-slate-300">
+                <li>Engenharia de Software: Padrões GoF, Scrum 2020, Requisitos e Métricas.</li>
+                <li>Governança: Cadeia de Valor do ITIL 4 e componentes do COBIT 2019.</li>
+                <li>Análise de saída de código em Java, Python e consultas SQL avançadas.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+              <h3 class="text-base font-extrabold text-emerald-300">Cebraspe (Cespe)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Itens de Certo ou Errado em que uma única palavra trocada inverte o gabarito e o erro anula um acerto na prova líquida.
+              </p>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-slate-300">
+                <li>Segurança da Informação: ISO/IEC 27002:2022, criptografia assimétrica e OWASP.</li>
+                <li>Legislação: hipóteses de tratamento, sanções e papéis na LGPD.</li>
+                <li>Bancos de Dados: ACID, níveis de isolamento, normalização e índices B-Tree.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+              <h3 class="text-base font-extrabold text-sky-300">Cesgranrio</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Questões diretas, alta cobrança de pilha moderna de desenvolvimento, nuvem, containers e fundamentos clássicos de bancos e redes.
+              </p>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-slate-300">
+                <li>Cloud Computing (IaaS/PaaS/SaaS), Docker, Kubernetes e CI/CD.</li>
+                <li>SQL (DDL/DML/DCL), modelagem relacional e desenvolvimento Web.</li>
+                <li>Linguagens modernas, APIs REST, Git e Blockchain aplicado a bancos.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seção 4: Mapa das Ferramentas -->
+        <section class="p-5 sm:p-7 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-5">
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">4. Ecossistema Completo</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">
+              Quando usar cada módulo do Flash Concurso TI
+            </h2>
+            <p class="text-slate-400">
+              Todos os módulos se conectam para que você saia da teoria direto para a fixação ativa sem perder tempo trocando de ferramenta:
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/flashcards" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-indigo-400">Flashcards SRS</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Núcleo diário de memorização ativa com filtros por banca, disciplina, barra de progresso, caderno de erros e criação dos seus próprios cartões.
+              </p>
+            </a>
+            <a href="/digitacao" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-cyan-400">Treino de Digitação</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Memória muscular para código SQL, Java, Python, comandos Linux/Docker e definições técnicas cobradas em provas objetivas e discursivas.
+              </p>
+            </a>
+            <a href="/blog/" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-orange-400">Blog de Macetes (5 min)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Artigos diretos ao ponto sobre temas campeões de erro: ACID vs BASE, Normalização, Docker Compose, Maven, Padrões GoF, ISO 27002 e LGPD.
+              </p>
+            </a>
+            <a href="/guias/" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-emerald-400">Cadernos Teóricos</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Resumos estruturados por disciplina para consulta rápida sempre que você perceber que precisa revisar a teoria antes de voltar aos cartões.
+              </p>
+            </a>
+            <a href="/concursos-abertos/" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-emerald-300">Radar de Concursos Abertos</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Painel atualizado diariamente com editais abertos e previstos para TI, bancas, salários, prazos de inscrição e links diretos para revisar a matéria certa.
+              </p>
+            </a>
+            <a href="/blog/por-onde-comecar-concursos-ti/" class="p-4 rounded-xl bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+              <h3 class="text-sm font-bold text-amber-300">Roteiro para Iniciantes</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Ainda sem edital escolhido? Leia nosso guia passo a passo de por onde começar em concursos de TI e quais matérias priorizar nos primeiros 90 dias.
+              </p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Seção 5: Perguntas Frequentes -->
+        <section class="p-5 sm:p-7 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Perguntas frequentes sobre o tutorial e o estudo diário
+          </h2>
+          <div class="divide-y divide-slate-800/80">
+            <div class="py-4 first:pt-1 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white">Preciso pagar ou criar conta para seguir o método do tutorial?</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Não. Todos os flashcards com repetição espaçada (SRS), o treino de digitação de código, os artigos técnicos do blog, os cadernos teóricos e o radar de <a href="/concursos-abertos/" class="text-indigo-400 hover:underline font-semibold">Concursos Abertos</a> são 100% gratuitos. Criar uma conta gratuita é opcional e serve para sincronizar seu progresso, XP e sequência diária na nuvem entre computador e celular.
+              </p>
+            </div>
+            <div class="py-4 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white">20 minutos por dia realmente bastam para passar em concurso de TI?</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Os 20 minutos diários do método são o seu núcleo blindado de revisão ativa — eles impedem que você esqueça o que estudou em PDFs, videoaulas e questões. Em 30 dias seguidos, são 10 horas de recordação ativa concentrada exatamente nos pontos em que você erra. Nos dias em que tiver mais tempo livre, basta somar resolução de questões e teoria ao seu bloco fixo de 20 minutos.
+              </p>
+            </div>
+            <div class="py-4 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white">Por qual disciplina devo começar se ainda não tenho um edital específico?</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Comece pelo núcleo duro que se repete em praticamente todos os editais de Analista e Técnico de TI (tribunais, bancos, fisco e executivo): Bancos de Dados, Engenharia de Software, Segurança da Informação (ISO 27002 e Criptografia) e LGPD. Veja o roteiro completo em <a href="/blog/por-onde-comecar-concursos-ti/" class="text-indigo-400 hover:underline font-semibold">Por onde começar nos concursos de TI</a>.
+              </p>
+            </div>
+            <div class="py-4 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white">Qual a diferença entre os Flashcards, os Cadernos Teóricos e o Blog?</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Os Flashcards servem para testar e agendar sua memória diariamente em segundos. Os Cadernos Teóricos funcionam como material de consulta estruturada quando você precisa revisar a base completa de uma norma ou disciplina. Já o Blog reúne artigos objetivos de 5 minutos focados em pegadinhas, comparativos e macetes de prova.
+              </p>
+            </div>
+            <div class="py-4 last:pb-1 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-white">Consigo cumprir o bloco diário pelo celular durante o deslocamento?</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Sim. Toda a interface foi projetada para funcionar com fluidez em telas pequenas, permitindo revisar cartões em intervalos de 5 a 10 minutos no transporte, no intervalo do trabalho ou antes de dormir, mantendo sua constância mesmo nas semanas mais corridas.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-slate-900 border border-indigo-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Coloque em prática hoje</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">
+              Faça seu primeiro bloco de 20 minutos agora mesmo
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+              Não espere o edital perfeito para criar o hábito da revisão ativa. Comece com 10 cartões do núcleo duro e deixe o algoritmo organizar suas próximas revisões.
+            </p>
+          </div>
+          <a
+            href="/flashcards"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 transition-colors whitespace-nowrap shrink-0"
+          >
+            Iniciar Flashcards Grátis →
           </a>
         </section>
       </article>
@@ -342,6 +568,7 @@
           <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
+          <a href="/tutorial/" class="text-indigo-400 font-semibold">Tutorial</a>
           <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>

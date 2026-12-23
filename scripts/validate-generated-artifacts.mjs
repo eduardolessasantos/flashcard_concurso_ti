@@ -179,6 +179,88 @@ if (sitemapXml) {
 readText('public/static-pages.css');
 readText('public/cookie-banner.js');
 
+// 6. Validar Web Stories AMP (manifesto, vitrine /stories/, arquivos AMP, capas 720x1280 e sitemap)
+let storiesCount = 0;
+const storiesManifestRaw = readText('public/data/web-stories.json');
+const storiesIndexHtml = readText('public/stories/index.html');
+assert(
+  fs.existsSync(path.join(ROOT, 'public/assets/stories/publisher-logo-192.png')),
+  'Logo AMP obrigatório ausente: public/assets/stories/publisher-logo-192.png'
+);
+
+if (storiesIndexHtml) {
+  assert(/^<!doctype html>/i.test(storiesIndexHtml.trim()), 'public/stories/index.html sem DOCTYPE');
+  assert(/<h1[\s>]/i.test(storiesIndexHtml), 'public/stories/index.html sem <h1>');
+  assert(
+    storiesIndexHtml.includes('"@type":"CollectionPage"'),
+    'public/stories/index.html sem schema CollectionPage'
+  );
+}
+
+if (storiesManifestRaw) {
+  try {
+    const manifest = JSON.parse(storiesManifestRaw);
+    assert(
+      Array.isArray(manifest.stories) && manifest.stories.length >= 10,
+      `public/data/web-stories.json deve listar ao menos 10 Web Stories (encontradas: ${manifest.stories?.length ?? 0})`
+    );
+    assert(
+      manifest.concursosCount === concursosCount,
+      `Web Stories de concursos (${manifest.concursosCount}) diferem de concursos-abertos.json (${concursosCount})`
+    );
+
+    if (Array.isArray(manifest.stories)) {
+      storiesCount = manifest.stories.length;
+      if (sitemapXml) {
+        assert(
+          sitemapXml.includes('<loc>https://flashconcursoti.com.br/stories/</loc>'),
+          'public/sitemap.xml não lista /stories/'
+        );
+      }
+
+      for (const story of manifest.stories) {
+        const relHtml = `public${story.url}`;
+        const relPoster = `public${story.poster}`;
+        assert(fs.existsSync(path.join(ROOT, relPoster)), `Poster ausente para Web Story ${story.slug}: ${relPoster}`);
+
+        const html = readText(relHtml);
+        if (html) {
+          assert(/<html\s+amp\s+lang="pt-BR">/i.test(html), `${relHtml} sem <html amp lang="pt-BR">`);
+          assert(html.includes('https://cdn.ampproject.org/v0.js'), `${relHtml} sem AMP runtime v0.js`);
+          assert(html.includes('https://cdn.ampproject.org/v0/amp-story-1.0.js'), `${relHtml} sem amp-story-1.0.js`);
+          assert(html.includes('style amp-boilerplate'), `${relHtml} sem style amp-boilerplate`);
+          assert(html.includes('style amp-custom'), `${relHtml} sem style amp-custom`);
+          assert(html.includes('poster-portrait-src="https://flashconcursoti.com.br/assets/stories/'), `${relHtml} sem poster-portrait-src absoluto`);
+          assert(html.includes('publisher-logo-src="https://flashconcursoti.com.br/assets/stories/publisher-logo-192.png"'), `${relHtml} sem publisher-logo-src`);
+          assert(html.includes('<amp-story-page-outlink'), `${relHtml} sem amp-story-page-outlink`);
+          assert(!html.includes('googletagmanager.com') && !html.includes('adsbygoogle.js') && !html.includes('cookie-banner.js'), `${relHtml} contém script proibido no formato AMP`);
+          assert(!/\b(undefined|NaN)\b/.test(html), `${relHtml} contém undefined ou NaN`);
+
+          const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+          assert(Boolean(ldMatch), `${relHtml} sem JSON-LD`);
+          if (ldMatch) {
+            try {
+              const ld = JSON.parse(ldMatch[1]);
+              assert(Boolean(ld.headline && ld.image && ld.publisher), `${relHtml} JSON-LD incompleto`);
+            } catch (err) {
+              errors.push(`JSON-LD inválido em ${relHtml}: ${err.message}`);
+            }
+          }
+        }
+
+        if (sitemapXml) {
+          assert(
+            sitemapXml.includes(`<loc>https://flashconcursoti.com.br${story.url}</loc>`),
+            `public/sitemap.xml não lista Web Story ${story.url}`
+          );
+        }
+      }
+    }
+  } catch (err) {
+    errors.push(`JSON inválido em public/data/web-stories.json: ${err.message}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error('[validate] Falhas encontradas na validação pós-geração:');
   for (const err of errors) {
@@ -188,5 +270,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[validate] Todos os artefatos validados com sucesso (${concursosCount} concursos, HTML estático, JSON-LD, sitemap.xml e blog OK).`
+  `[validate] Todos os artefatos validados com sucesso (${concursosCount} concursos, ${storiesCount} Web Stories AMP, HTML estático, JSON-LD, sitemap.xml e blog OK).`
 );

@@ -41,6 +41,9 @@ jobs:
           GEMINI_MODEL: ${{ inputs.gemini_model || vars.GEMINI_MODEL || '' }}
         run: node scripts/update-concursos-abertos.mjs --strict
 
+      - name: Gerar Web Stories AMP (Concursos Abertos + Blog) e vitrine /stories/
+        run: node scripts/generate-web-stories.mjs
+
       - name: Sincronizar páginas estáticas do blog e sitemap.xml
         run: node scripts/generate-static-blog.mjs
 
@@ -53,7 +56,10 @@ jobs:
         run: |
           GENERATED_PATHS=(
             public/data/concursos-abertos.json
+            public/data/web-stories.json
             public/concursos-abertos/index.html
+            public/stories
+            public/assets/stories
             public/sitemap.xml
             public/blog
             public/assets/blog-covers

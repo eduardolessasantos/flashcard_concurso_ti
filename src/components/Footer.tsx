@@ -14,7 +14,8 @@ import {
   TrendingUp,
   ExternalLink,
   ShoppingBag,
-  PlayCircle
+  PlayCircle,
+  Smartphone
 } from 'lucide-react';
 import { MERCADO_LIVRE_AFFILIATE } from '../config/affiliates';
 
@@ -26,7 +27,7 @@ interface FooterProps {
   onOpenEducationalGuide?: () => void;
   onOpenCookiePreferences?: () => void;
   onNavigateRoute?: (route: 'sobre' | 'privacidade' | 'termos' | 'contato' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti') => void;
-  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'blog' | 'tutorial') => void;
+  onSelectView?: (view: 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'blog' | 'tutorial' | 'stories') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -193,6 +194,21 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <PlayCircle className="w-3.5 h-3.5 text-rose-400" />
                 <span>Tutorial em Vídeo (20 min/dia)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/stories/"
+                onClick={(e) => {
+                  if (onSelectView) {
+                    e.preventDefault();
+                    onSelectView('stories');
+                  }
+                }}
+                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-sky-400" />
+                <span>Web Stories (Editais &amp; Macetes)</span>
               </a>
             </li>
             <li>

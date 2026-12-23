@@ -2487,6 +2487,32 @@ function renderSitemap(articles) {
     )
     .join('\n');
 
+  let storiesLastMod = TODAY;
+  let storiesEntries = '';
+  const storiesManifestPath = path.join(PUBLIC_DIR, 'data', 'web-stories.json');
+  if (fs.existsSync(storiesManifestPath)) {
+    try {
+      const parsedStories = JSON.parse(fs.readFileSync(storiesManifestPath, 'utf8'));
+      if (parsedStories?.updatedAt) storiesLastMod = parsedStories.updatedAt;
+      if (Array.isArray(parsedStories?.stories) && parsedStories.stories.length > 0) {
+        storiesEntries =
+          `  <url>\n    <loc>https://flashconcursoti.com.br/stories/</loc>\n    <lastmod>${storiesLastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n` +
+          parsedStories.stories
+            .map(
+              (s) => `  <url>
+    <loc>https://flashconcursoti.com.br${s.url}</loc>
+    <lastmod>${s.updatedAt || storiesLastMod}</lastmod>
+    <changefreq>${s.type === 'concurso' ? 'daily' : 'monthly'}</changefreq>
+    <priority>${s.type === 'concurso' ? '0.85' : '0.8'}</priority>
+  </url>`
+            )
+            .join('\n');
+      }
+    } catch {
+      // ignore invalid manifest
+    }
+  }
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
@@ -2530,6 +2556,7 @@ function renderSitemap(articles) {
     <priority>0.95</priority>
   </url>
 ${blogEntries}
+${storiesEntries}
   <url>
     <loc>https://flashconcursoti.com.br/guias/</loc>
     <lastmod>${STATIC_LASTMOD.guias}</lastmod>

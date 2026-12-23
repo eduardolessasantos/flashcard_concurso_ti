@@ -1,0 +1,372 @@
+<!doctype html>
+<html amp lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o…</title>
+  <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+  <meta name="description" content="Domine IPv4 e IPv6 em concursos de TI: octetos, hexadecimal, método do salto para máscara, VLSM e regras IPv6 e revise tudo com flashcards SRS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://flashconcursoti.com.br/stories/ipv4-ipv6-calculo-mascara-subredes-concursos.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Flash Concurso TI">
+  <meta property="og:title" content="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o…">
+  <meta property="og:description" content="Domine IPv4 e IPv6 em concursos de TI: octetos, hexadecimal, método do salto para máscara, VLSM e regras IPv6 e revise tudo com flashcards SRS.">
+  <meta property="og:url" content="https://flashconcursoti.com.br/stories/ipv4-ipv6-calculo-mascara-subredes-concursos.html">
+  <meta property="og:image" content="https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="Ilustração sobre endereçamento IPv4 em octetos binários, IPv6 em hextetos hexadecimais e cálculo de máscaras de sub-rede">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o…">
+  <meta name="twitter:description" content="Domine IPv4 e IPv6 em concursos de TI: octetos, hexadecimal, método do salto para máscara, VLSM e regras IPv6 e revise tudo com flashcards SRS.">
+  <meta name="twitter:image" content="https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg">
+  <script async src="https://cdn.ampproject.org/v0.js"></script>
+  <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo","description":"Domine IPv4 e IPv6 em concursos de TI: octetos, hexadecimal, método do salto para máscara, VLSM e regras IPv6 e revise tudo com flashcards SRS.","image":["https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg"],"datePublished":"2026-12-08T09:00:00-03:00","dateModified":"2026-12-08T09:00:00-03:00","inLanguage":"pt-BR","mainEntityOfPage":{"@type":"WebPage","@id":"https://flashconcursoti.com.br/stories/ipv4-ipv6-calculo-mascara-subredes-concursos.html"},"author":{"@type":"Organization","name":"Flash Concurso TI","url":"https://flashconcursoti.com.br/"},"publisher":{"@type":"Organization","name":"Flash Concurso TI","url":"https://flashconcursoti.com.br/","logo":{"@type":"ImageObject","url":"https://flashconcursoti.com.br/assets/stories/publisher-logo-192.png","width":192,"height":192}}}</script>
+  <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+  <style amp-custom>
+    amp-story {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+    }
+    amp-story-page {
+      background-color: #020617;
+    }
+    .bg-solid {
+      background: linear-gradient(155deg, #0f172a 0%, #091229 52%, #020617 100%);
+    }
+    .bg-accent {
+      background: radial-gradient(circle at 85% 12%, #10b98144 0%, transparent 45%),
+                  radial-gradient(circle at 12% 88%, #0ea5e933 0%, transparent 48%),
+                  linear-gradient(160deg, #0f172a 0%, #020617 100%);
+    }
+    .cover-layer {
+      align-content: end;
+      padding: 28px 24px 44px;
+    }
+    .content-layer {
+      align-content: center;
+      padding: 44px 22px 68px;
+    }
+    .top-bar {
+      align-content: start;
+      padding: 26px 22px 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10b981;
+      display: inline-block;
+    }
+    .slide-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #10b981;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .card-highlight {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #10b98166;
+      border-radius: 20px;
+      padding: 22px;
+    }
+    h1 {
+      font-size: 27px;
+      line-height: 1.18;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.22;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.48;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    .lead {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      display: inline-block;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .chip-accent {
+      background: #10b98126;
+      border: 1px solid #10b98166;
+      color: #f8fafc;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .fact-box {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .fact-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .fact-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .list-item {
+      background: rgba(2, 6, 23, 0.72);
+      border-left: 3px solid #10b981;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .list-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .list-desc {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+    .macete-box {
+      background: #10b98120;
+      border: 1px solid #10b98166;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+    .answer-box {
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .answer-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      margin-bottom: 4px;
+    }
+    .answer-text {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #ecfdf5;
+    }
+    .cta-note {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <amp-story standalone
+    title="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo"
+    publisher="Flash Concurso TI"
+    publisher-logo-src="https://flashconcursoti.com.br/assets/stories/publisher-logo-192.png"
+    poster-portrait-src="https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg">
+    <!-- Slide 1: Capa -->
+    <amp-story-page id="capa">
+      <amp-story-grid-layer template="fill">
+        <amp-img src="https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg" width="720" height="1280" layout="responsive" alt="Ilustração sobre endereçamento IPv4 em octetos binários, IPv6 em hextetos hexadecimais e cálculo de máscaras de sub-rede"></amp-img>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="top-bar">
+        <div class="brand-row">
+          <span class="brand-pill"><span class="brand-dot"></span>Banco de Dados &amp; Redes</span>
+          <span class="slide-num">1 / 5</span>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="cover-layer">
+        <div class="card-highlight" animate-in="fly-in-bottom" animate-in-duration="0.45s">
+          <span class="kicker">Macete de Prova · Intermediário</span>
+          <h1>Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o…</h1>
+          <p class="lead">IPv4 = 4 octetos (Salto = 256 − máscara; hosts = 2^h − 2). IPv6 = 32 algarismos hex (1 hex = 4 bits; sem Broadcast!).</p>
+          <div class="meta-strip">
+            <span class="chip chip-accent">13 min de leitura</span>
+          </div>
+        </div>
+      </amp-story-grid-layer>
+    </amp-story-page>
+
+    <!-- Slide 2: Regra de Ouro / Macete -->
+    <amp-story-page id="macete">
+      <amp-story-grid-layer template="fill"><div class="bg-accent"></div></amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="top-bar">
+        <div class="brand-row">
+          <span class="brand-pill"><span class="brand-dot"></span>Regra de Ouro</span>
+          <span class="slide-num">2 / 5</span>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="content-layer">
+        <div class="card" animate-in="fade-in" animate-in-duration="0.4s">
+          <span class="kicker">Guarde para a Prova</span>
+          <div class="macete-box">IPv4 (32 bits) usa 4 octetos decimais com pesos 128-64-32-16-8-4-2-1 e cálculo relâmpago pelo Salto (256 − octeto da…</div>
+          <p>Cálculo de sub-redes IPv4 (CIDR e VLSM) e interpretação de endereços IPv6 estão entre os temas mais rentáveis de Redes de Computadores em concursos públicos (FGV…</p>
+        </div>
+      </amp-story-grid-layer>
+    </amp-story-page>
+
+    <!-- Slide 3: Comparativo Rápido -->
+    <amp-story-page id="pontos">
+      <amp-story-grid-layer template="fill"><div class="bg-solid"></div></amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="top-bar">
+        <div class="brand-row">
+          <span class="brand-pill"><span class="brand-dot"></span>Resumo Visual</span>
+          <span class="slide-num">3 / 5</span>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="content-layer">
+        <div class="card" animate-in="fly-in-bottom" animate-in-duration="0.45s">
+          <span class="kicker">Pontos-Chave</span>
+          <h2>Tabela de Referência Rápida: Máscaras CIDR IPv4 Mais…</h2>
+          <div class="list-stack">
+          <div class="list-item">
+            <div class="list-title">/24</div>
+            <div class="list-desc">255.255.255.0 · 8 bits · 256 (1 rede) · 254 hosts</div>
+          </div>
+          <div class="list-item">
+            <div class="list-title">/25</div>
+            <div class="list-desc">255.255.255.128 · 7 bits · 128 (2 sub-redes) · 126 hosts</div>
+          </div>
+          <div class="list-item">
+            <div class="list-title">/26</div>
+            <div class="list-desc">255.255.255.192 · 6 bits · 64 (4 sub-redes) · 62 hosts</div>
+          </div>
+          </div>
+        </div>
+      </amp-story-grid-layer>
+    </amp-story-page>
+
+    <!-- Slide 4: Questão Comentada -->
+    <amp-story-page id="questao">
+      <amp-story-grid-layer template="fill"><div class="bg-accent"></div></amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="top-bar">
+        <div class="brand-row">
+          <span class="brand-pill"><span class="brand-dot"></span>Como cai na banca</span>
+          <span class="slide-num">4 / 5</span>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="content-layer">
+        <div class="card" animate-in="fade-in" animate-in-duration="0.4s">
+          <span class="kicker">Questão Autoral no Estilo FGV / Cebraspe ·…</span>
+          <p class="lead">Um analista de redes configurou uma estação de trabalho com o endereço IPv4 192.168.50.140/26 e também habilitou pilha dupla (dual-stack) com o…</p>
+          <div class="answer-box">
+            <div class="answer-title">Gabarito Comentado</div>
+            <div class="answer-text">A) No IPv4, a máscara correspondente a /26 é 255.255.255.192 (salto 64), o que posiciona o host 192.168.50.140 na…</div>
+          </div>
+        </div>
+      </amp-story-grid-layer>
+    </amp-story-page>
+
+    <!-- Slide 5: Ler Artigo Completo -->
+    <amp-story-page id="cta">
+      <amp-story-grid-layer template="fill">
+        <amp-img src="https://flashconcursoti.com.br/assets/stories/poster-ipv4-ipv6-calculo-mascara-subredes-concursos.jpg" width="720" height="1280" layout="responsive" alt="Endereçamento IPv4 e IPv6: Cálculo de Máscara IP, Sub-redes e o Significado de Cada Algarismo"></amp-img>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="top-bar">
+        <div class="brand-row">
+          <span class="brand-pill"><span class="brand-dot"></span>Flash Concurso TI</span>
+          <span class="slide-num">5 / 5</span>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-grid-layer template="vertical" class="cover-layer">
+        <div class="card-highlight" animate-in="fly-in-bottom" animate-in-duration="0.45s">
+          <span class="kicker">Aprofunde em 5 minutos</span>
+          <h2>Veja a tabela completa e a explicação passo a passo</h2>
+          <p>Aprendeu o que cada bit e algarismo representa no IPv4 e no IPv6 e como calcular qualquer máscara pelo método do salto? Fixe essas regras…</p>
+          <p class="cta-note">Toque abaixo para ler o artigo completo ↓</p>
+        </div>
+      </amp-story-grid-layer>
+      <amp-story-page-outlink layout="nodisplay" theme="light">
+        <a href="https://flashconcursoti.com.br/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/">Ler artigo completo</a>
+      </amp-story-page-outlink>
+    </amp-story-page>
+  </amp-story>
+</body>
+</html>

@@ -23,6 +23,7 @@ import { HomePageLanding } from './components/HomePageLanding';
 import { TypingPracticeView } from './components/TypingPracticeView';
 import { BlogView } from './components/BlogView';
 import { TutorialView } from './components/TutorialView';
+import { StoriesView } from './components/StoriesView';
 import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
@@ -62,13 +63,14 @@ import {
   Home,
   Keyboard,
   Rss,
-  PlayCircle
+  PlayCircle,
+  Smartphone
 } from 'lucide-react';
 
 const STORAGE_KEY_CARDS = 'flashcards_ti_cards_v2';
 const STORAGE_KEY_STATS = 'flashcards_ti_stats_v2';
 
-export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | 'tutorial' | StaticRoute;
+export type ExtendedViewMode = 'home' | 'flashcards' | 'guides' | 'preparatorios' | 'concursos-abertos' | 'guia-carreira-ti' | 'digitacao' | 'aprenda-digitacao' | 'blog' | 'tutorial' | 'stories' | StaticRoute;
 
 const VALID_TOPICOS_LIST: Topico[] = [
   'Engenharia de Software',
@@ -138,6 +140,7 @@ export default function App() {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (path === 'blog' || path.startsWith('blog/')) return 'blog';
       if (path === 'tutorial') return 'tutorial';
+      if (path === 'stories') return 'stories';
       if (path === 'sobre') return 'sobre';
       if (path === 'privacidade' || path === 'politica-de-privacidade') return 'privacidade';
       if (path === 'termos' || path === 'termos-de-uso') return 'termos';
@@ -161,6 +164,7 @@ export default function App() {
         setActiveBlogSlug(parseBlogSlugFromPath(window.location.pathname));
         setCurrentView('blog');
       } else if (path === 'tutorial') setCurrentView('tutorial');
+      else if (path === 'stories') setCurrentView('stories');
       else if (path === 'sobre') setCurrentView('sobre');
       else if (path === 'privacidade' || path === 'politica-de-privacidade') setCurrentView('privacidade');
       else if (path === 'termos' || path === 'termos-de-uso') setCurrentView('termos');
@@ -192,6 +196,7 @@ export default function App() {
     digitacao: '/digitacao',
     'aprenda-digitacao': '/digitacao',
     tutorial: '/tutorial/',
+    stories: '/stories/',
     sobre: '/sobre/',
     privacidade: '/privacidade/',
     termos: '/termos/',
@@ -254,6 +259,12 @@ export default function App() {
         description:
           'Assista ao vídeo tutorial do Flash Concurso TI e aprenda a estudar 20 minutos por dia com flashcards SRS, treino de código e cadernos para provas TI.',
         canonicalUrl: `${SITE_ORIGIN}/tutorial/`,
+      },
+      stories: {
+        title: 'Web Stories de Concursos de TI e Macetes | Flash Concurso TI',
+        description:
+          'Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular com o Flash Concurso TI.',
+        canonicalUrl: `${SITE_ORIGIN}/stories/`,
       },
       sobre: {
         title: 'Sobre Nós e Metodologia SRS | Flash Concurso TI',
@@ -319,6 +330,7 @@ export default function App() {
   const navigateToCarreira = () => navigateToView('guia-carreira-ti');
   const navigateToDigitacao = () => navigateToView('digitacao');
   const navigateToTutorial = () => navigateToView('tutorial');
+  const navigateToStories = () => navigateToView('stories');
 
   // Gamification state from localStorage: devconcursos_gamification_v2
   const [gamification, setGamification] = useState<GamificationState>(() => loadGamificationState());
@@ -885,6 +897,22 @@ export default function App() {
                 <PlayCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                 <span>Tutorial</span>
               </a>
+
+              <a
+                href="/stories/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToStories();
+                }}
+                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  currentView === 'stories'
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <span>Stories</span>
+              </a>
             </nav>
           </div>
 
@@ -1057,6 +1085,19 @@ export default function App() {
           <PlayCircle className="w-3.5 h-3.5 text-rose-400" />
           <span>Tutorial</span>
         </a>
+        <a
+          href="/stories/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToStories();
+          }}
+          className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center gap-1.5 shrink-0 ${
+            currentView === 'stories' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          <Smartphone className="w-3.5 h-3.5 text-sky-400" />
+          <span>Web Stories</span>
+        </a>
       </nav>
 
       {/* Gamification Floating Toast Notification (somente logado) */}
@@ -1087,6 +1128,13 @@ export default function App() {
           onNavigateToTutorial={navigateToTutorial}
           onNavigateToStatic={(route) => navigateToView(route as ExtendedViewMode)}
           onOpenAuthModal={() => setIsAuthModalOpen(true)}
+        />
+      ) : currentView === 'stories' ? (
+        <StoriesView
+          onNavigateHome={navigateHome}
+          onNavigateToConcursos={navigateToConcursos}
+          onNavigateToBlog={() => navigateToBlog(null)}
+          onStartFlashcards={() => navigateToFlashcards()}
         />
       ) : currentView === 'tutorial' ? (
         <TutorialView

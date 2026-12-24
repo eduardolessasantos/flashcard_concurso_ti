@@ -1,0 +1,73 @@
+﻿2026-12-24T14:04:44.1564425Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-24T14:04:44.1565330Z with:
+2026-12-24T14:04:44.1565991Z   repository: eduardolessasantos/flashcard_concurso_ti
+2026-12-24T14:04:44.1569829Z   token: ***
+2026-12-24T14:04:44.1570285Z   ssh-strict: true
+2026-12-24T14:04:44.1570754Z   ssh-user: git
+2026-12-24T14:04:44.1571256Z   persist-credentials: true
+2026-12-24T14:04:44.1571746Z   clean: true
+2026-12-24T14:04:44.1572212Z   sparse-checkout-cone-mode: true
+2026-12-24T14:04:44.1572746Z   fetch-depth: 1
+2026-12-24T14:04:44.1573163Z   fetch-tags: false
+2026-12-24T14:04:44.1573570Z   show-progress: true
+2026-12-24T14:04:44.1574182Z   lfs: false
+2026-12-24T14:04:44.1574593Z   submodules: false
+2026-12-24T14:04:44.1575033Z   set-safe-directory: true
+2026-12-24T14:04:44.1575553Z   allow-unsafe-pr-checkout: false
+2026-12-24T14:04:44.1576218Z ##[endgroup]
+2026-12-24T14:04:44.2536095Z Syncing repository: eduardolessasantos/flashcard_concurso_ti
+2026-12-24T14:04:44.2540063Z ##[group]Getting Git version info
+2026-12-24T14:04:44.2541971Z Working directory is '/home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti'
+2026-12-24T14:04:44.2543809Z [command]/usr/bin/git version
+2026-12-24T14:04:44.2544719Z git version 2.56.1
+2026-12-24T14:04:44.2547703Z ##[endgroup]
+2026-12-24T14:04:44.2553268Z Temporarily overriding HOME='/home/runner/work/_temp/8b4d7b4a-e0e8-4ed0-848a-9f85d777290b' before making global git config changes
+2026-12-24T14:04:44.2555157Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T14:04:44.2556691Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti
+2026-12-24T14:04:44.2607507Z Deleting the contents of '/home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti'
+2026-12-24T14:04:44.2610300Z ##[group]Initializing the repository
+2026-12-24T14:04:44.2614633Z [command]/usr/bin/git init /home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti
+2026-12-24T14:04:44.2720085Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T14:04:44.2721366Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T14:04:44.2722290Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T14:04:44.2723054Z hint: call:
+2026-12-24T14:04:44.2723589Z hint:
+2026-12-24T14:04:44.2724255Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T14:04:44.2724877Z hint:
+2026-12-24T14:04:44.2725471Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T14:04:44.2726364Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T14:04:44.2727109Z hint:
+2026-12-24T14:04:44.2727911Z hint: 	git branch -m <name>
+2026-12-24T14:04:44.2728457Z hint:
+2026-12-24T14:04:44.2729098Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T14:04:44.2732999Z Initialized empty Git repository in /home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti/.git/
+2026-12-24T14:04:44.2742568Z [command]/usr/bin/git remote add origin https://github.com/eduardolessasantos/flashcard_concurso_ti
+2026-12-24T14:04:44.2794591Z ##[endgroup]
+2026-12-24T14:04:44.2795961Z ##[group]Disabling automatic garbage collection
+2026-12-24T14:04:44.2808227Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T14:04:44.2842705Z ##[endgroup]
+2026-12-24T14:04:44.2843777Z ##[group]Setting up auth
+2026-12-24T14:04:44.2849473Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T14:04:44.2879964Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T14:04:44.3291460Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T14:04:44.3320448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T14:04:44.3534414Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T14:04:44.3562689Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T14:04:44.3753600Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T14:04:44.3790513Z ##[endgroup]
+2026-12-24T14:04:44.3791544Z ##[group]Fetching the repository
+2026-12-24T14:04:44.3799902Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dbededde4334ecda5d160f52bd52e80954da8f36:refs/remotes/origin/main
+2026-12-24T14:04:47.5348467Z From https://github.com/eduardolessasantos/flashcard_concurso_ti
+2026-12-24T14:04:47.5352125Z  * [new ref]         dbededde4334ecda5d160f52bd52e80954da8f36 -> origin/main
+2026-12-24T14:04:47.5359757Z ##[endgroup]
+2026-12-24T14:04:47.5362484Z ##[group]Determining the checkout info
+2026-12-24T14:04:47.5364993Z ##[endgroup]
+2026-12-24T14:04:47.5366635Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T14:04:47.5468775Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T14:04:47.5552960Z ##[group]Checking out the ref
+2026-12-24T14:04:47.5556339Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T14:04:47.7471548Z Switched to a new branch 'main'
+2026-12-24T14:04:47.7485331Z branch 'main' set up to track 'origin/main'.
+2026-12-24T14:04:47.7493117Z ##[endgroup]
+2026-12-24T14:04:47.7536728Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T14:04:47.7559475Z dbededde4334ecda5d160f52bd52e80954da8f36

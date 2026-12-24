@@ -1,0 +1,33 @@
+﻿2026-12-24T14:04:43.4594451Z Current runner version: '2.338.2'
+2026-12-24T14:04:43.4616592Z ##[group]Runner Image Provisioner
+2026-12-24T14:04:43.4617687Z Hosted Compute Agent
+2026-12-24T14:04:43.4618179Z Version: 20261207.648
+2026-12-24T14:04:43.4618666Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T14:04:43.4619270Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T14:04:43.4619838Z Worker ID: {dc3ba1f4-b7c1-45c3-908d-0f00a7c407bc}
+2026-12-24T14:04:43.4620401Z Region: centralus
+2026-12-24T14:04:43.4620877Z Cloud: Azure
+2026-12-24T14:04:43.4621285Z ##[endgroup]
+2026-12-24T14:04:43.4622399Z ##[group]Operating System
+2026-12-24T14:04:43.4622906Z Ubuntu
+2026-12-24T14:04:43.4623319Z 26.04.1
+2026-12-24T14:04:43.4623740Z LTS
+2026-12-24T14:04:43.4624168Z ##[endgroup]
+2026-12-24T14:04:43.4624691Z ##[group]Runner Image
+2026-12-24T14:04:43.4625197Z Image: ubuntu-26.04
+2026-12-24T14:04:43.4625640Z Version: 20261214.36.1
+2026-12-24T14:04:43.4626571Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T14:04:43.4628217Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T14:04:43.4628985Z ##[endgroup]
+2026-12-24T14:04:43.4629882Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T14:04:43.4631596Z Contents: write
+2026-12-24T14:04:43.4632471Z Metadata: read
+2026-12-24T14:04:43.4633017Z ##[endgroup]
+2026-12-24T14:04:43.4635483Z Secret source: Actions
+2026-12-24T14:04:43.4636261Z Cache mode: write
+2026-12-24T14:04:43.4636863Z Prepare workflow directory
+2026-12-24T14:04:43.4918794Z Prepare all required actions
+2026-12-24T14:04:43.4961519Z Getting action download info
+2026-12-24T14:04:43.8259188Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T14:04:43.9199012Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-24T14:04:44.0845134Z Complete job name: update-concursos

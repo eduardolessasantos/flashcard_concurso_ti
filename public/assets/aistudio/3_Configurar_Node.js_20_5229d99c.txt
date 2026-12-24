@@ -1,0 +1,30 @@
+﻿2026-12-24T14:04:47.7893201Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-24T14:04:47.7893945Z with:
+2026-12-24T14:04:47.7894329Z   node-version: 20
+2026-12-24T14:04:47.7894681Z   cache: npm
+2026-12-24T14:04:47.7894990Z   always-auth: false
+2026-12-24T14:04:47.7895357Z   check-latest: false
+2026-12-24T14:04:47.7897989Z   token: ***
+2026-12-24T14:04:47.7898303Z ##[endgroup]
+2026-12-24T14:04:47.9115255Z Attempting to download 20...
+2026-12-24T14:04:47.9208382Z (node:2109) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T14:04:47.9209351Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T14:04:48.6571594Z Acquiring 20.20.2 - x64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-linux-x64.tar.gz
+2026-12-24T14:04:49.1471926Z Extracting ...
+2026-12-24T14:04:49.1569077Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/50aa4c1b-7855-4615-8827-7bf508964543 -f /home/runner/work/_temp/bb1c788f-1be3-44ce-a5e9-0b82aa9b1cc3
+2026-12-24T14:04:49.7156511Z Adding to the cache ...
+2026-12-24T14:04:51.5548668Z ##[group]Environment details
+2026-12-24T14:04:51.7560719Z node: v20.20.2
+2026-12-24T14:04:51.7561614Z npm: 10.8.2
+2026-12-24T14:04:51.7562101Z yarn: 1.22.22
+2026-12-24T14:04:51.7563000Z ##[endgroup]
+2026-12-24T14:04:51.7576854Z [command]/opt/hostedtoolcache/node/20.20.2/x64/bin/npm config get cache
+2026-12-24T14:04:51.8469543Z /home/runner/.npm
+2026-12-24T14:04:51.9867438Z Cache hit for: node-cache-Linux-x64-npm-763d29e908ea59f057a9ebe4bc84ad94363ebf88e3d6539390f3542b51242df2
+2026-12-24T14:04:51.9951369Z (node:2109) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-24T14:04:53.1370220Z Received 125829120 of 156601255 (80.4%), 120.0 MBs/sec
+2026-12-24T14:04:53.3922482Z Received 156601255 of 156601255 (100.0%), 118.9 MBs/sec
+2026-12-24T14:04:53.3923443Z Cache Size: ~149 MB (156601255 B)
+2026-12-24T14:04:53.4057569Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8e0ec6ed-6e94-4186-b5ce-943ca25dca40/cache.tzst -P -C /home/runner/work/flashcard_concurso_ti/flashcard_concurso_ti --use-compress-program unzstd
+2026-12-24T14:04:53.7370991Z Cache restored successfully
+2026-12-24T14:04:53.7427673Z Cache restored from key: node-cache-Linux-x64-npm-763d29e908ea59f057a9ebe4bc84ad94363ebf88e3d6539390f3542b51242df2

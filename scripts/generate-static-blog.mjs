@@ -2585,25 +2585,29 @@ ${cardsHtml}
 }
 
 function renderRedirects() {
-  return `# Aliases e consolidação 301 (origem diferente do destino — sem risco de loop)
+  return `# Consolidação do subdomínio padrão Netlify para o domínio canônico (sem afetar Deploy Previews ou Branch Deploys)
+https://flashconcursoti.netlify.app/*   https://flashconcursoti.com.br/:splat   301!
+http://flashconcursoti.netlify.app/*    https://flashconcursoti.com.br/:splat   301!
+
+# Aliases e consolidação 301 (origem diferente do destino — sem risco de loop)
 /politica-de-privacidade   /privacidade/         301!
 /termos-de-uso             /termos/              301!
 /concursos                 /concursos-abertos/   301!
 /cadernos                  /guias/               301!
 /home                      /                     301!
+/estudar                   /flashcards           301!
+/praticar                  /flashcards           301!
+/aprenda-digitacao         /digitacao            301!
+/teclado                   /digitacao            301!
+/cursos                    /preparatorios        301!
 
 # Rotas interativas SPA com HTML inicial próprio gerado no build (status 200)
 /flashcards                /flashcards.html      200
 /flashcards/               /flashcards.html      200
-/estudar                   /flashcards.html      200
-/praticar                  /flashcards.html      200
 /digitacao                 /digitacao.html       200
 /digitacao/                /digitacao.html       200
-/aprenda-digitacao         /digitacao.html       200
-/teclado                   /digitacao.html       200
 /preparatorios             /preparatorios.html   200
 /preparatorios/            /preparatorios.html   200
-/cursos                    /preparatorios.html   200
 
 # Nota Netlify:
 # As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /concursos/<slug>/, /analise-provas/, /simulados/, /guia-carreira-ti/, /tutorial/, /stories/)
@@ -2637,7 +2641,8 @@ function renderSitemap(articles) {
     tutorial: '2026-12-21',
     guiaCarreira: '2026-12-26',
     guias: '2026-12-21',
-    guiasSub: '2026-12-17',
+    guiasSub: '2026-12-26',
+    spaPrerender: '2026-12-26',
     sobre: '2026-12-21',
     institucional: '2026-12-17',
   };
@@ -2684,7 +2689,7 @@ function renderSitemap(articles) {
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://flashconcursoti.com.br/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${concursosLastMod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -2750,6 +2755,24 @@ function renderSitemap(articles) {
     <lastmod>${STATIC_LASTMOD.guiaCarreira}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/flashcards</loc>
+    <lastmod>${STATIC_LASTMOD.spaPrerender}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/digitacao</loc>
+    <lastmod>${STATIC_LASTMOD.spaPrerender}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/preparatorios</loc>
+    <lastmod>${STATIC_LASTMOD.spaPrerender}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/blog/</loc>

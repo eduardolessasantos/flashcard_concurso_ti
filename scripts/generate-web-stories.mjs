@@ -916,15 +916,18 @@ function renderStoriesIndexHtml(manifest) {
     <meta property="og:title" content="Web Stories de Concursos de TI e Macetes | Flash Concurso TI" />
     <meta
       property="og:description"
-      content="Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular."
+      content="Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular com o Flash Concurso TI."
     />
     <meta property="og:url" content="${SITE_ORIGIN}/stories/" />
     <meta property="og:image" content="${SITE_ORIGIN}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Web Stories de Concursos de TI e Macetes | Flash Concurso TI" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Web Stories de Concursos de TI e Macetes | Flash Concurso TI" />
     <meta
       name="twitter:description"
-      content="Web Stories visuais sobre concursos abertos de TI e macetes rápidos para revisar no celular."
+      content="Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular com o Flash Concurso TI."
     />
     <meta name="twitter:image" content="${SITE_ORIGIN}/og-image.png" />
 
@@ -1206,9 +1209,9 @@ async function main() {
     });
 
     const metaTitle = truncateText(`${article.title} — Web Story | Flash Concurso TI`, 68);
-    const metaDescription =
-      article.seo?.description ||
-      `Web Story com macete de prova sobre ${article.title}: resumo em 5 telas e questão comentada para concursos de TI.`;
+    const metaDescription = article.seo?.description
+      ? truncateText(`Web Story (5 telas): ${article.seo.description}`, 158)
+      : `Web Story com macete de prova sobre ${article.title}: resumo em 5 telas e questão comentada para concursos de TI.`;
 
     const pagesHtml = renderBlogStoryPages(article, categoryMeta, posterPath);
     const html = renderAmpStoryDocument({

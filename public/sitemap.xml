@@ -71,6 +71,24 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://flashconcursoti.com.br/flashcards</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/digitacao</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/preparatorios</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://flashconcursoti.com.br/blog/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -294,7 +312,7 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/gof-3-padroes-fgv.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -318,19 +336,19 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/por-onde-comecar-concursos-ti.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/nucleo-duro-ti-disciplinas-maior-peso.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/revisao-caderno-de-erros-reta-final.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -384,7 +402,7 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/cloud-computing-iaas-paas-saas-modelos-servico.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -402,7 +420,7 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/java-estrutura-projeto-maven-pom-xml-camadas.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -420,7 +438,7 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/stories/docker-compose-yml-containers-principais-comandos.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -450,19 +468,19 @@
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/iso-27002-2022/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/lgpd-concursos/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/guias/itil4-cobit2019/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

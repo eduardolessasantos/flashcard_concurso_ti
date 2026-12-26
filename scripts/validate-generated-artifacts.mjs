@@ -138,6 +138,10 @@ if (blogIndexHtml) {
 
 const redirectsTxt = readText('public/_redirects');
 if (redirectsTxt) {
+  assert(
+    /https:\/\/flashconcursoti\.netlify\.app\/\*\s+https:\/\/flashconcursoti\.com\.br\/:splat\s+301!/.test(redirectsTxt),
+    'public/_redirects sem 301 canônico do host flashconcursoti.netlify.app para flashconcursoti.com.br'
+  );
   assert(/\/concursos\s+\/concursos-abertos\/\s+301!/.test(redirectsTxt), 'public/_redirects sem 301 de /concursos para /concursos-abertos/');
   assert(/\/flashcards\s+\/flashcards\.html\s+200/.test(redirectsTxt), 'public/_redirects sem rewrite 200 explícito para /flashcards');
   assert(/\/\*\s+\/404\.html\s+404/.test(redirectsTxt), 'public/_redirects sem fallback 404 real (/* /404.html 404)');
@@ -146,6 +150,7 @@ if (redirectsTxt) {
 const notFoundHtml = readText('public/404.html');
 if (notFoundHtml) {
   assert(/noindex/i.test(notFoundHtml), 'public/404.html sem meta robots noindex');
+  assert(!/<link\s+rel=["']canonical["']/i.test(notFoundHtml), 'public/404.html não deve declarar rel="canonical"');
   assert(/<h1[\s>]/i.test(notFoundHtml), 'public/404.html sem <h1>');
 }
 
@@ -295,6 +300,183 @@ if (storiesManifestRaw) {
   }
 }
 
+// 7. Auditoria técnica de SEO (canonicals, unicidade de title/description, JSON-LD, OG/Twitter, sitemap e links)
+{
+  const SITE_ORIGIN = 'https://flashconcursoti.com.br';
+  const decodeHtml = (value) =>
+    String(value ?? '')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const getAttr = (tag, attr) => {
+    const re = new RegExp(`\\b${attr}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i');
+    const match = tag.match(re);
+    return match ? decodeHtml(match[1] ?? match[2] ?? match[3] ?? '') : null;
+  };
+
+  const getMetaContent = (html, attrName, attrVal) => {
+    const tags = html.match(/<meta\b[^>]*>/gi) || [];
+    for (const tag of tags) {
+      const val = getAttr(tag, attrName);
+      if (val && val.toLowerCase() === attrVal.toLowerCase()) {
+        return getAttr(tag, 'content') || '';
+      }
+    }
+    return '';
+  };
+
+  const walkHtmlFiles = (dir, out = []) => {
+    if (!fs.existsSync(dir)) return out;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'assets') continue;
+        walkHtmlFiles(full, out);
+      } else if (entry.name.endsWith('.html')) {
+        out.push(full);
+      }
+    }
+    return out;
+  };
+
+  const htmlTargets = [{ file: path.join(ROOT, 'index.html'), route: '/' }];
+  for (const pubFile of walkHtmlFiles(path.join(ROOT, 'public'))) {
+    const rel = path.relative(path.join(ROOT, 'public'), pubFile).replace(/\\/g, '/');
+    const route =
+      rel === '404.html'
+        ? '/404.html'
+        : rel.endsWith('/index.html')
+          ? `/${rel.slice(0, -11)}/`
+          : `/${rel}`;
+    htmlTargets.push({ file: pubFile, route });
+  }
+  for (const spaFile of ['flashcards.html', 'digitacao.html', 'preparatorios.html']) {
+    const distSpa = path.join(ROOT, 'dist', spaFile);
+    if (fs.existsSync(distSpa)) {
+      htmlTargets.push({ file: distSpa, route: `/${spaFile.replace(/\.html$/, '')}` });
+    }
+  }
+
+  const robotsTxt = readText('public/robots.txt');
+  if (robotsTxt) {
+    assert(
+      robotsTxt.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`),
+      'public/robots.txt sem declaração absoluta do sitemap.xml'
+    );
+  }
+
+  const seenTitles = new Map();
+  const seenDescs = new Map();
+  const noindexRoutes = new Set();
+
+  for (const { file, route } of htmlTargets) {
+    const html = fs.readFileSync(file, 'utf8');
+    const relLabel = path.relative(ROOT, file);
+    const robots = getMetaContent(html, 'name', 'robots');
+    const isNoindex = /noindex/i.test(robots);
+    const canonicals = [...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)].map((m) =>
+      getAttr(m[0], 'href')
+    );
+
+    if (route === '/404.html') {
+      assert(canonicals.length === 0, `${relLabel} não deve ter canonical`);
+      noindexRoutes.add(`${SITE_ORIGIN}/404.html`);
+      continue;
+    }
+
+    const expectedCanonical = `${SITE_ORIGIN}${route}`;
+    assert(
+      canonicals.length === 1 && canonicals[0] === expectedCanonical,
+      `${relLabel} canonical inválido (${canonicals.join(', ') || 'ausente'}), esperado ${expectedCanonical}`
+    );
+
+    if (isNoindex) {
+      noindexRoutes.add(expectedCanonical);
+    } else {
+      const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      const title = titleMatch ? decodeHtml(titleMatch[1]) : '';
+      const desc = getMetaContent(html, 'name', 'description');
+      assert(title.length > 0, `${relLabel} sem <title>`);
+      assert(desc.length > 0, `${relLabel} sem meta description`);
+
+      if (seenTitles.has(title)) {
+        errors.push(`Title duplicado entre ${seenTitles.get(title)} e ${route}: "${title}"`);
+      } else {
+        seenTitles.set(title, route);
+      }
+
+      if (seenDescs.has(desc)) {
+        errors.push(`Meta description duplicada entre ${seenDescs.get(desc)} e ${route}: "${desc.slice(0, 70)}..."`);
+      } else {
+        seenDescs.set(desc, route);
+      }
+    }
+
+    const ogUrl = getMetaContent(html, 'property', 'og:url');
+    const ogImage = getMetaContent(html, 'property', 'og:image');
+    const twImage = getMetaContent(html, 'name', 'twitter:image');
+    assert(ogUrl === expectedCanonical, `${relLabel} og:url (${ogUrl || 'ausente'}) difere do canonical (${expectedCanonical})`);
+    assert(/^https:\/\//.test(ogImage), `${relLabel} og:image deve ser URL absoluta https://`);
+    assert(/^https:\/\//.test(twImage), `${relLabel} twitter:image deve ser URL absoluta https://`);
+
+    for (const imgUrl of [ogImage, twImage]) {
+      if (imgUrl.startsWith(`${SITE_ORIGIN}/`)) {
+        const localAsset = path.join(ROOT, 'public', imgUrl.slice(SITE_ORIGIN.length + 1));
+        assert(fs.existsSync(localAsset), `${relLabel} imagem social ausente em disco: ${imgUrl}`);
+      }
+    }
+
+    // Validar JSON-LD
+    const ldBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    for (let i = 0; i < ldBlocks.length; i++) {
+      try {
+        const parsed = JSON.parse(ldBlocks[i][1]);
+        const serialized = JSON.stringify(parsed);
+        assert(
+          !/www\.flashconcursoti\.com\.br|netlify\.app|http:\/\/flashconcursoti\.com\.br/i.test(serialized),
+          `${relLabel} JSON-LD #${i + 1} contém URL não-canônica`
+        );
+      } catch (err) {
+        errors.push(`${relLabel} JSON-LD #${i + 1} inválido: ${err.message}`);
+      }
+    }
+
+    // Validar links internos e recursos
+    const refs = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map((m) => m[1]);
+    for (const ref of refs) {
+      assert(!/www\.flashconcursoti\.com\.br|netlify\.app|http:\/\/flashconcursoti\.com\.br/i.test(ref), `${relLabel} contém referência não-canônica: ${ref}`);
+      assert(
+        !/^(?:https:\/\/flashconcursoti\.com\.br)?\/(?:concursos|cadernos|home|politica-de-privacidade|termos-de-uso|estudar|praticar|aprenda-digitacao|teclado|cursos)(?:\/)?(?:#|\?|$)/i.test(ref),
+        `${relLabel} contém link interno para rota de redirect: ${ref}`
+      );
+    }
+  }
+
+  if (sitemapXml) {
+    const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+    const uniqueLocs = new Set(locMatches);
+    assert(uniqueLocs.size === locMatches.length, `public/sitemap.xml contém URLs duplicadas (${locMatches.length - uniqueLocs.size})`);
+    for (const loc of locMatches) {
+      assert(
+        loc.startsWith(`${SITE_ORIGIN}/`) && !/www\.|netlify\.app|\?/.test(loc),
+        `public/sitemap.xml contém URL não-canônica: ${loc}`
+      );
+      assert(!noindexRoutes.has(loc), `public/sitemap.xml contém página noindex: ${loc}`);
+    }
+    for (const requiredRoute of ['/flashcards', '/digitacao', '/preparatorios']) {
+      assert(
+        uniqueLocs.has(`${SITE_ORIGIN}${requiredRoute}`),
+        `public/sitemap.xml não lista rota indexável ${requiredRoute}`
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('[validate] Falhas encontradas na validação pós-geração:');
   for (const err of errors) {
@@ -304,5 +486,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[validate] Todos os artefatos validados com sucesso (${concursosCount} concursos, ${storiesCount} Web Stories AMP, HTML estático, JSON-LD, sitemap.xml e blog OK).`
+  `[validate] Todos os artefatos validados com sucesso (${concursosCount} concursos, ${storiesCount} Web Stories AMP, HTML estático, JSON-LD, sitemap.xml, redirects e SEO técnico OK).`
 );

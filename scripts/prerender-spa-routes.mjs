@@ -140,8 +140,21 @@ function escapeText(value) {
     .replace(/>/g, '&gt;');
 }
 
-function renderBreadcrumbLdJson(route) {
-  const schema = {
+function renderRouteSchemasLdJson(route) {
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: route.title,
+    description: route.description,
+    url: route.canonical,
+    inLanguage: 'pt-BR',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Flash Concurso TI',
+      url: `${SITE_ORIGIN}/`,
+    },
+  };
+  const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -159,7 +172,10 @@ function renderBreadcrumbLdJson(route) {
       },
     ],
   };
-  return `  <script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n  </script>\n`;
+  return (
+    `  <script type="application/ld+json">\n${JSON.stringify(webPageSchema, null, 2)}\n  </script>\n` +
+    `  <script type="application/ld+json">\n${JSON.stringify(breadcrumbSchema, null, 2)}\n  </script>\n`
+  );
 }
 
 function renderRouteMain(route) {
@@ -251,7 +267,7 @@ function renderRouteHtml(template, route) {
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${safeDescAttr}" />`
   );
-  html = html.replace(/<\/head>/i, `${renderBreadcrumbLdJson(route)}</head>`);
+  html = html.replace(/<\/head>/i, `${renderRouteSchemasLdJson(route)}</head>`);
   html = html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, renderRouteMain(route));
 
   return html;

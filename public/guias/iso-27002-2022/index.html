@@ -81,6 +81,17 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://flashconcursoti.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Cadernos Teóricos", "item": "https://flashconcursoti.com.br/guias/" },
+        { "@type": "ListItem", "position": 3, "name": "ISO/IEC 27002:2022", "item": "https://flashconcursoti.com.br/guias/iso-27002-2022/" }
+      ]
+    }
+    </script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -120,12 +131,12 @@
       
       <!-- Breadcrumb & Metadados do Artigo -->
       <div class="space-y-4 border-b border-slate-800 pb-8">
-        <nav class="flex items-center gap-2 text-xs text-slate-400">
-          <a href="/" class="hover:underline">Início</a>
-          <span>›</span>
-          <a href="/guias/" class="hover:underline">Cadernos Teóricos</a>
-          <span>›</span>
-          <span class="text-indigo-400 font-medium">ISO/IEC 27002:2022</span>
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <a href="https://flashconcursoti.com.br/" class="hover:underline">Início</a>
+          <span aria-hidden="true">›</span>
+          <a href="https://flashconcursoti.com.br/guias/" class="hover:underline">Cadernos Teóricos</a>
+          <span aria-hidden="true">›</span>
+          <span class="text-indigo-400 font-medium" aria-current="page">ISO/IEC 27002:2022</span>
         </nav>
 
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold">
@@ -366,18 +377,30 @@
       <!-- Continue estudando -->
       <section aria-labelledby="continue-estudando" class="space-y-4">
         <h2 id="continue-estudando" class="text-2xl font-bold text-white tracking-tight">Continue estudando</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a href="/guias/lgpd-concursos/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://flashconcursoti.com.br/guias/lgpd-concursos/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
             <h3 class="text-sm font-bold text-indigo-400">LGPD para concursos de TI</h3>
             <p class="text-xs text-slate-300 leading-relaxed">Complemente Segurança da Informação com as 10 bases legais, agentes de tratamento e sanções da ANPD.</p>
           </a>
-          <a href="/guias/itil4-cobit2019/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+          <a href="https://flashconcursoti.com.br/guias/itil4-cobit2019/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
             <h3 class="text-sm font-bold text-indigo-400">ITIL 4 e COBIT 2019 para concursos</h3>
             <p class="text-xs text-slate-300 leading-relaxed">Compare Governança e Gestão de TI, SVS, Cadeia de Valor e os 5 domínios do COBIT 2019.</p>
           </a>
-          <a href="/guia-carreira-ti/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
-            <h3 class="text-sm font-bold text-indigo-400">Guia de carreira em TI</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Veja como começar em concursos de TI em 2026: cargos, matérias prioritárias e ordem de estudo.</p>
+          <a href="https://flashconcursoti.com.br/blog/iso-27002-2022-4-temas-93-controles/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Resumo rápido da ISO 27002:2022 no blog</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Revise os 4 temas e 93 controles com tabela direta e macete de prova antes de resolver questões.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/blog/criptografia-simetrica-assimetrica-assinatura-digital/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Criptografia e assinatura digital</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Domine chaves simétricas, assimétricas, hash e irretratabilidade cobrados por Cebraspe e FGV.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Guia de TI para Polícia Federal</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Segurança da informação e redes compõem o bloco de alto peso para Agente da PF.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Concursos de TI abertos e previstos</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Confira editais federais e de tribunais de 2026 onde Segurança da Informação é destaque.</p>
           </a>
         </div>
       </section>

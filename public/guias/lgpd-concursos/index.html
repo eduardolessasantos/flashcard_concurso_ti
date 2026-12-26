@@ -81,6 +81,17 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://flashconcursoti.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Cadernos Teóricos", "item": "https://flashconcursoti.com.br/guias/" },
+        { "@type": "ListItem", "position": 3, "name": "LGPD (Lei 13.709/2018)", "item": "https://flashconcursoti.com.br/guias/lgpd-concursos/" }
+      ]
+    }
+    </script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -120,12 +131,12 @@
       
       <!-- Breadcrumb & Metadados do Artigo -->
       <div class="space-y-4 border-b border-slate-800 pb-8">
-        <nav class="flex items-center gap-2 text-xs text-slate-400">
-          <a href="/" class="hover:underline">Início</a>
-          <span>›</span>
-          <a href="/guias/" class="hover:underline">Cadernos Teóricos</a>
-          <span>›</span>
-          <span class="text-indigo-400 font-medium">LGPD (Lei 13.709/2018)</span>
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <a href="https://flashconcursoti.com.br/" class="hover:underline">Início</a>
+          <span aria-hidden="true">›</span>
+          <a href="https://flashconcursoti.com.br/guias/" class="hover:underline">Cadernos Teóricos</a>
+          <span aria-hidden="true">›</span>
+          <span class="text-indigo-400 font-medium" aria-current="page">LGPD (Lei 13.709/2018)</span>
         </nav>
 
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
@@ -307,6 +318,29 @@
         <div>
           <a href="/flashcards?topico=Legisla%C3%A7%C3%A3o%20%26%20Prote%C3%A7%C3%A3o%20de%20Dados" class="inline-block px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-cyan-600/30 hover:scale-105">
             Acessar Baralho de LGPD e Legislação de TI →
+          </a>
+        </div>
+      </section>
+
+      <!-- Continue estudando -->
+      <section aria-labelledby="continue-estudando" class="space-y-4">
+        <h2 id="continue-estudando" class="text-2xl font-bold text-white tracking-tight">Continue estudando</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="https://flashconcursoti.com.br/blog/7-principios-da-lgpd/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-cyan-400">Princípios da LGPD com macetes rápidos</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Artigo objetivo com tabela comparativa e questão comentada para revisar os princípios do Art. 6º.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/guias/iso-27002-2022/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-cyan-400">Caderno ISO/IEC 27002:2022</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Conecte privacidade e exclusão de dados aos 93 controles e 4 temas de Segurança da Informação.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-cyan-400">Guia de estudo para TCU TI</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Veja como proteção de dados, auditoria e governança se encaixam na preparação para controle externo.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="block p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-cyan-400">Concursos de TI abertos e previstos em 2026</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Acompanhe o radar diário de editais federais, tribunais e bancos que cobram LGPD.</p>
           </a>
         </div>
       </section>

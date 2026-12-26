@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Por onde começar nos concursos de TI: editais, bancas e ciclo de estudos</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Estratégia &amp; Editais</span>
@@ -1021,9 +1052,9 @@
         </ul>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Consolide o núcleo duro da TI com escrita ativa no teclado</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Treinar escrita técnica sem autocomplete</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1117,10 +1148,10 @@
         <p>Definiu seu bloco de concursos e montou seu ciclo 60/40? Comece hoje mesmo a transformar teoria em memória ativa com blocos curtos de prática diária.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar conceitos-chave na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Agendar revisões nos Flashcards de TI →
           </a>
         </div>
       </section>
@@ -1173,6 +1204,30 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="mini-card">
+            <span class="mini-title">Concursos de TI abertos e previstos em 2026</span>
+            <p class="mini-macete">Consulte o radar atualizado de editais federais, tribunais, controle e bancos.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/guia-carreira-ti/" class="mini-card">
+            <span class="mini-title">Guia da carreira de TI no setor público</span>
+            <p class="mini-macete">Compare áreas de atuação, rotina dos órgãos e trilhas iniciais de estudo.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas FGV e Cebraspe em TI</span>
+            <p class="mini-macete">Entenda o perfil de cobrança das principais bancas antes de fechar seu ciclo.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados comentados para concursos de TI</span>
+            <p class="mini-macete">Valide seu nível inicial com baterias de questões por disciplina.</p>
+          </a>
         </div>
       </section>
     </article>

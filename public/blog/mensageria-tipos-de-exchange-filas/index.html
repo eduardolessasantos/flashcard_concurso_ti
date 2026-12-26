@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Mensageria e Tipos de Exchange no Concurso TI: Direct, Fanout, Topic e Headers</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Java / Python / Lógica</span>
@@ -1040,9 +1071,9 @@
         </figure>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Escreva sintaxe de código na prática sem depender de IDE</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar código na Digitação sem autocomplete</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1148,10 +1179,10 @@
         <p>Gravou o papel dos Exchanges Direct, Fanout, Topic (* e #), Headers e DLX? Agora leve esse raciocínio para o treino prático de Digitação e Flashcards para fixar de vez.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar sintaxe de código na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar programação e padrões nos Flashcards →
           </a>
         </div>
       </section>
@@ -1225,6 +1256,25 @@
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
             <span class="mini-title">List vs Set vs Map em Java: Tabela Visual e Macete para Concurso TI</span>
             <p class="mini-macete">Macete: Não pode repetir = Set</p>
+          </a>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="mini-card">
+            <span class="mini-title">Editais de TI 2026 para Desenvolvimento e Arquitetura</span>
+            <p class="mini-macete">Confira oportunidades monitoradas que cobram microsserviços e integração assíncrona.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas FGV e Cebraspe</span>
+            <p class="mini-macete">Entenda como filas, exchanges AMQP e eventos são cobrados em arquitetura.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados de Engenharia de Software e Arquitetura</span>
+            <p class="mini-macete">Revise integração entre serviços com questões objetivas comentadas.</p>
           </a>
         </div>
       </section>

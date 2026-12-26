@@ -47,6 +47,11 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
 
       {/* Main Title Header */}
       <header className="space-y-4">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <a href="https://flashconcursoti.com.br/" className="hover:text-white hover:underline">Início</a>
+          <span aria-hidden="true">›</span>
+          <span className="text-indigo-400 font-medium" aria-current="page">Guia de Carreira TI</span>
+        </nav>
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
           <GraduationCap className="w-4 h-4" />
           <span>Manual de Orientação Profissional & Estratégia de Aprovação</span>
@@ -322,16 +327,16 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
-            href="/concursos-abertos/"
+            href="https://flashconcursoti.com.br/concursos-abertos/"
             className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
           >
-            <h3 className="text-base font-bold text-indigo-400">Concursos Abertos de TI</h3>
+            <h3 className="text-base font-bold text-indigo-400">Concursos Abertos de TI em 2026</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Acompanhe editais abertos e previstos, salários, bancas e matérias prioritárias para Analista de TI.
+              Acompanhe editais abertos e previstos, bancas e guias por órgão para Analista e Técnico de TI.
             </p>
           </a>
           <a
-            href="/guias/lgpd-concursos/"
+            href="https://flashconcursoti.com.br/guias/lgpd-concursos/"
             className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
           >
             <h3 className="text-base font-bold text-indigo-400">LGPD para concursos de TI</h3>
@@ -340,7 +345,7 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
             </p>
           </a>
           <a
-            href="/guias/iso-27002-2022/"
+            href="https://flashconcursoti.com.br/guias/iso-27002-2022/"
             className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
           >
             <h3 className="text-base font-bold text-indigo-400">ISO/IEC 27002:2022 para concursos</h3>
@@ -348,7 +353,44 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
               Domine os 4 temas estruturais, os 93 controles e os 11 novos controles de Segurança da Informação.
             </p>
           </a>
+          <a
+            href="https://flashconcursoti.com.br/guias/itil4-cobit2019/"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">ITIL 4 e COBIT 2019 esquematizados</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Entenda Governança (EDM) vs Gestão e o Sistema de Valor de Serviço cobrados em tribunais e controle.
+            </p>
+          </a>
+          <a
+            href="https://flashconcursoti.com.br/analise-provas/"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">Análise de provas FGV e Cebraspe</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Compare o perfil das bancas e veja os padrões de cobrança nas disciplinas técnicas.
+            </p>
+          </a>
+          <a
+            href="https://flashconcursoti.com.br/preparatorios"
+            className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
+          >
+            <h3 className="text-base font-bold text-indigo-400">Cursos preparatórios de TI</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Veja opções para estruturar a base teórica em PDF e videoaulas junto aos flashcards SRS.
+            </p>
+          </a>
         </div>
+        <p className="text-xs text-slate-400">
+          Aprofunde sua estratégia inicial:{' '}
+          <a href="https://flashconcursoti.com.br/blog/por-onde-comecar-concursos-ti/" className="text-indigo-400 hover:underline font-semibold">
+            Por onde começar nos concursos de TI
+          </a>{' '}
+          ·{' '}
+          <a href="https://flashconcursoti.com.br/simulados/" className="text-indigo-400 hover:underline font-semibold">
+            Prática ativa e questões comentadas de TI
+          </a>
+        </p>
       </section>
 
     </div>

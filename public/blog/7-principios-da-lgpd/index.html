@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">7 Princípios da LGPD com exemplos de prova</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">LGPD &amp; Segurança</span>
@@ -1028,9 +1059,9 @@
         </ul>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Memorize termos de LGPD e Segurança escrevendo na prática</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar termos de Segurança na Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1140,10 +1171,10 @@
         <p>Guardou o trio Finalidade (porquê), Adequação (encaixe) e Necessidade (mínimo), somado a Livre Acesso, Qualidade, Transparência e Segurança? Você já resolve a maioria das questões da LGPD com tranquilidade.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Fixar conceitos de Segurança na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar LGPD e ISO 27002 nos Flashcards →
           </a>
         </div>
       </section>
@@ -1196,6 +1227,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/guias/lgpd-concursos/" class="mini-card">
+            <span class="mini-title">Caderno Teórico completo de LGPD (Lei 13.709/2018)</span>
+            <p class="mini-macete">Estude bases legais, direitos do titular, agentes de tratamento e sanções da ANPD.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/" class="mini-card">
+            <span class="mini-title">Guia de revisão para Técnico de TIC do MPU</span>
+            <p class="mini-macete">Proteção de dados e segurança da informação aparecem com peso nos editais de TIC.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/guias/iso-27002-2022/" class="mini-card">
+            <span class="mini-title">Caderno ISO/IEC 27002:2022</span>
+            <p class="mini-macete">Conecte os princípios da LGPD aos controles organizacionais e tecnológicos de segurança.</p>
+          </a>
         </div>
       </section>
     </article>

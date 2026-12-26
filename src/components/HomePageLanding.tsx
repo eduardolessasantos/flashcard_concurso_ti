@@ -115,6 +115,7 @@ const normalizeSearchText = (value: string) =>
 
 export const HomePageLanding: React.FC<HomePageLandingProps> = ({
   onStartStudy,
+  onNavigateToConcursos,
   onNavigateToCarreira,
   onNavigateToGuides,
   onNavigateToDigitacao,
@@ -223,7 +224,18 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               Flash Concurso TI: estude para concursos de TI com flashcards SRS
             </h1>
             <p className="text-base text-slate-300 leading-relaxed">
-              Retenha o que realmente cai em provas de Tecnologia da Informação estudando grátis com flashcards de repetição espaçada (SRS), artigos com questões comentadas, treino digitando código e acompanhamento de concursos abertos e previstos de TI.
+              Retenha o que realmente cai em provas de Tecnologia da Informação estudando grátis com flashcards de repetição espaçada (SRS), artigos com questões comentadas, treino digitando código e o radar de{' '}
+              <a
+                href="https://flashconcursoti.com.br/concursos-abertos/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToConcursos();
+                }}
+                className="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2"
+              >
+                concursos de TI abertos e previstos em 2026
+              </a>
+              .
             </p>
 
             {/* Campo de busca de artigos do blog por título */}
@@ -883,6 +895,76 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                   );
                 })}
             </div>
+          </div>
+
+          {/* Estude por órgão (MPU, TCU, TJ-PE e Polícia Federal) */}
+          <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-7 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="space-y-1">
+                <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                  Estude por órgão e acompanhe editais de TI
+                </h2>
+                <p className="text-sm text-slate-400">
+                  Acesse trilhas direcionadas por órgão ou acompanhe o radar diário de seleções de Tecnologia da Informação.
+                </p>
+              </div>
+              <a
+                href="https://flashconcursoti.com.br/concursos-abertos/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToConcursos();
+                }}
+                className="text-sm font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              >
+                <span>Ver concursos de TI abertos e previstos</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <a
+                href="https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/"
+                className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 transition-colors space-y-1.5 block"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">MPU TI</span>
+                <h3 className="text-sm font-bold text-white">Técnico em TI do MPU</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">Engenharia de Software, Banco de Dados, Redes e Segurança em flashcards SRS.</p>
+              </a>
+              <a
+                href="https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/"
+                className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 transition-colors space-y-1.5 block"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">TCU TI</span>
+                <h3 className="text-sm font-bold text-white">Auditor Federal de TI (TCU)</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">COBIT 2019, Governança de TI, LGPD, Python e SQL para controle externo.</p>
+              </a>
+              <a
+                href="https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/"
+                className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 transition-colors space-y-1.5 block"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">TJ-PE TI</span>
+                <h3 className="text-sm font-bold text-white">Técnico Judiciário de TI</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">Revisão do núcleo de TI cobrado em tribunais estaduais.</p>
+              </a>
+              <a
+                href="https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/"
+                className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-indigo-500/50 transition-colors space-y-1.5 block"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Polícia Federal</span>
+                <h3 className="text-sm font-bold text-white">TI para Agente da PF</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">Redes, IPv4/IPv6, Criptografia, Python e Banco de Dados no estilo Cebraspe.</p>
+              </a>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-400">
+              Aprofunde sua preparação com nossa{' '}
+              <a href="https://flashconcursoti.com.br/analise-provas/" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-2 font-semibold">
+                análise de provas e bancas de TI
+              </a>{' '}
+              e a página de{' '}
+              <a href="https://flashconcursoti.com.br/simulados/" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-2 font-semibold">
+                prática e questões comentadas
+              </a>
+              .
+            </p>
           </div>
 
           {/* Metodologia Resumida (Conteúdo Educacional Estruturado) */}

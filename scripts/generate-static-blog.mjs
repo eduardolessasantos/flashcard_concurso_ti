@@ -81,8 +81,19 @@ function toIso8601DateTime(dateStr) {
   return `${TODAY}T09:00:00-03:00`;
 }
 
-function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR, coverPublicPath) {
+function renderArticleHtml(
+  article,
+  allArticlesMap,
+  categories,
+  author,
+  formatBlogDateBR,
+  coverPublicPath,
+  getEffectiveContinueStudying,
+  getCategoryCtaLabels
+) {
   const cat = categories[article.category];
+  const ctaLabels = getCategoryCtaLabels(article.category, article.slug);
+  const continueStudyingItems = getEffectiveContinueStudying(article);
   const publishedRaw = article.publishedAt || '2026-12-01';
   const updatedRaw = article.updatedAt || '2026-12-04';
   const publishedIso = toIso8601DateTime(publishedRaw);
@@ -380,11 +391,11 @@ ${article.faqs
   };
 
   const continueStudyingSectionHtml =
-    article.continueStudying && article.continueStudying.length > 0
+    continueStudyingItems && continueStudyingItems.length > 0
       ? `\n      <section class="related-section" aria-labelledby="continue-estudando">
         <h2 id="continue-estudando">Continue estudando</h2>
         <div class="related-grid">
-${article.continueStudying
+${continueStudyingItems
   .map(
     (item) => `          <a href="${escapeHtml(normalizeFinalInternalUrl(item.href))}" class="mini-card">
             <span class="mini-title">${escapeHtml(item.label)}</span>
@@ -594,6 +605,30 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       width: 100%;
       margin: 0 auto;
       padding: 28px 16px 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
     }
 
     .article-meta {
@@ -1313,6 +1348,13 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">${escapeHtml(article.title)}</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">${escapeHtml(cat.label)}</span>
@@ -1339,9 +1381,9 @@ ${firstIntroParagraphHtml}
 ${explanationHtml}
 ${sectionsHtml}
 ${animatedGifHtml}
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>${escapeHtml(ctaLabels.mobileHeadline)}</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">${escapeHtml(ctaLabels.mobileCta)}</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1377,10 +1419,10 @@ ${optionsHtml}
         <p>${escapeHtml(article.conclusionText)}</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            ${escapeHtml(ctaLabels.bottomPrimaryCta)}
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            ${escapeHtml(ctaLabels.bottomSecondaryCta)}
           </a>
         </div>
       </section>
@@ -1533,6 +1575,25 @@ function renderBlogIndexHtml(articles, categories, author) {
     })),
   };
 
+  const blogBreadcrumbLdJson = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Início',
+        item: 'https://flashconcursoti.com.br/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog de TI',
+        item: 'https://flashconcursoti.com.br/blog/',
+      },
+    ],
+  };
+
   const cardsHtml = articles
     .map((article) => {
       const cat = categories[article.category];
@@ -1640,6 +1701,11 @@ function renderBlogIndexHtml(articles, categories, author) {
   <!-- Schema.org Structured Data (Blog + ${articles.length} BlogPostings) -->
   <script type="application/ld+json">
 ${JSON.stringify(blogLdJson, null, 2)}
+  </script>
+
+  <!-- Schema.org BreadcrumbList -->
+  <script type="application/ld+json">
+${JSON.stringify(blogBreadcrumbLdJson, null, 2)}
   </script>
 
   <style>
@@ -1857,6 +1923,44 @@ ${JSON.stringify(blogLdJson, null, 2)}
       color: var(--text-secondary);
       font-weight: 400;
       max-width: 62ch;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: #1e3a8a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-shortcuts {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    .hero-shortcuts a {
+      color: #1e3a8a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-shortcuts a:hover {
+      text-decoration: underline;
     }
 
     .filters-section {
@@ -2297,9 +2401,19 @@ ${JSON.stringify(blogLdJson, null, 2)}
     <section class="blog-hero">
       <div class="container">
         <div class="hero-content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="https://flashconcursoti.com.br/">Início</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Blog de TI</span>
+          </nav>
           <h1 class="hero-title">Blog Flash Concurso TI</h1>
           <p class="hero-subtitle">
             Artigos rápidos pra fixar antes da prova — com tabelas comparativas, macetes objetivos e questões comentadas no estilo FGV e Cebraspe.
+          </p>
+          <p class="hero-shortcuts">
+            <a href="https://flashconcursoti.com.br/concursos-abertos/">Concursos de TI abertos e previstos em 2026 →</a>
+            <a href="https://flashconcursoti.com.br/guias/">Cadernos teóricos de LGPD, ISO 27002 e ITIL 4 →</a>
+            <a href="https://flashconcursoti.com.br/analise-provas/">Análise de provas FGV e Cebraspe →</a>
           </p>
         </div>
       </div>
@@ -2721,7 +2835,14 @@ function syncHomeIndexBlogLinks(articles) {
 }
 
 async function main() {
-  const { BLOG_ARTICLES, BLOG_CATEGORIES, BLOG_AUTHOR, formatBlogDateBR } = await loadBlogModule();
+  const {
+    BLOG_ARTICLES,
+    BLOG_CATEGORIES,
+    BLOG_AUTHOR,
+    formatBlogDateBR,
+    getEffectiveContinueStudying,
+    getCategoryCtaLabels,
+  } = await loadBlogModule();
   const articlesMap = new Map(BLOG_ARTICLES.map((a) => [a.slug, a]));
 
   fs.mkdirSync(BLOG_DIR, { recursive: true });
@@ -2736,7 +2857,9 @@ async function main() {
       BLOG_CATEGORIES,
       BLOG_AUTHOR,
       formatBlogDateBR,
-      coverPublicPath
+      coverPublicPath,
+      getEffectiveContinueStudying,
+      getCategoryCtaLabels
     );
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
   }

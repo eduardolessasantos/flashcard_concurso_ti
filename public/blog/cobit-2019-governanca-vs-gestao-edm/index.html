@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">COBIT 2019: Governança vs Gestão e os 5 domínios que mais caem</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">ITIL / COBIT / Gestão</span>
@@ -1018,9 +1049,9 @@
         <p>No COBIT 5 eles se chamavam &quot;Habilitadores&quot;; no COBIT 2019 passaram a se chamar Componentes de um Sistema de Governança — e continuam sendo 7: Processos; Estruturas Organizacionais; Princípios, Políticas e Frameworks; Informação; Cultura, Ética e Comportamento; Pessoas, Habilidades e Competências; e Serviços, Infraestrutura e Aplicações.</p>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe termos de ITIL 4, COBIT 2019 e Cloud na prática</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar termos de Governança na Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1126,10 +1157,10 @@
         <p>Nunca caia na pegadinha do MEA: só EDM é Governança. APO, BAI, DSS e MEA formam os 4 domínios de Gestão, somando 40 objetivos no COBIT 2019.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar siglas de Gestão e Cloud na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar Governança de TI nos Flashcards SRS →
           </a>
         </div>
       </section>
@@ -1182,6 +1213,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/guias/itil4-cobit2019/" class="mini-card">
+            <span class="mini-title">Caderno Teórico ITIL 4 e COBIT 2019</span>
+            <p class="mini-macete">Compare EDM, APO, BAI, DSS e MEA em tabelas resumidas para revisão rápida.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/" class="mini-card">
+            <span class="mini-title">Revisão de Governança para TCU TI</span>
+            <p class="mini-macete">A separação entre Governança (EDM) e Gestão é cobrança recorrente em controle externo.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="mini-card">
+            <span class="mini-title">Concursos de TI abertos e previstos em 2026</span>
+            <p class="mini-macete">Acompanhe editais de tribunais, ministérios e controle que cobram governança de TI.</p>
+          </a>
         </div>
       </section>
     </article>

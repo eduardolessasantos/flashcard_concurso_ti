@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Python com Django: Arquitetura MVT, Estrutura e Tipos de Projetos na Prática</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Java / Python / Lógica</span>
@@ -1124,9 +1155,9 @@ pedidos_recentes = Pedido.objects.select_related(&quot;cliente&quot;).filter(val
         </figure>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Escreva sintaxe de código na prática sem depender de IDE</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar código na Digitação sem autocomplete</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1232,10 +1263,10 @@ pedidos_recentes = Pedido.objects.select_related(&quot;cliente&quot;).filter(val
         <p>Entendeu a arquitetura MVT, a organização em Apps e a versatilidade do Django para criar portais, APIs REST, SaaS e plataformas de IA? Pratique Python na Digitação de Código e revise as pegadinhas nos Flashcards!</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar sintaxe de código na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar programação e padrões nos Flashcards →
           </a>
         </div>
       </section>
@@ -1288,6 +1319,25 @@ pedidos_recentes = Pedido.objects.select_related(&quot;cliente&quot;).filter(val
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas em Desenvolvimento Python</span>
+            <p class="mini-macete">Confira a cobrança de arquitetura MTV, ORM e segurança web em questões de TI.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados comentados de Programação</span>
+            <p class="mini-macete">Valide sua compreensão sobre Python, frameworks web e APIs REST.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/guias/lgpd-concursos/" class="mini-card">
+            <span class="mini-title">Caderno de LGPD para sistemas web</span>
+            <p class="mini-macete">Relacione modelagem de dados em aplicações web aos requisitos de privacidade.</p>
+          </a>
         </div>
       </section>
     </article>

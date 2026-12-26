@@ -72,6 +72,16 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://flashconcursoti.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Cadernos Teóricos", "item": "https://flashconcursoti.com.br/guias/" }
+      ]
+    }
+    </script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased">
@@ -110,6 +120,11 @@
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex-1 space-y-12">
       <!-- Hero -->
       <section class="border-b border-slate-800 pb-8 space-y-3">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <a href="https://flashconcursoti.com.br/" class="hover:text-white hover:underline">Início</a>
+          <span aria-hidden="true">›</span>
+          <span class="text-indigo-400 font-medium" aria-current="page">Cadernos Teóricos</span>
+        </nav>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
           📚 Biblioteca Teórica Especializada
         </div>
@@ -303,6 +318,36 @@
 
       </div>
 
+      <!-- Continue estudando -->
+      <section aria-labelledby="continue-estudando-guias" class="space-y-4">
+        <h2 id="continue-estudando-guias" class="text-xl font-bold text-white">Conecte os cadernos teóricos aos editais e à prática</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Editais de TI abertos e previstos</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Veja quais concursos de 2026 cobram LGPD, ISO 27002, ITIL 4 e COBIT 2019.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Análise de bancas FGV e Cebraspe</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Compare como cada banca transforma normas e frameworks em questões.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/simulados/" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Prática ativa e questões comentadas</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Combine revisão de cadernos com baterias direcionadas e digitação técnica.</p>
+          </a>
+          <a href="https://flashconcursoti.com.br/guia-carreira-ti/" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-1.5">
+            <h3 class="text-sm font-bold text-indigo-400">Guia de carreira em TI pública</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Entenda por onde começar e como organizar o ciclo das disciplinas técnicas.</p>
+          </a>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Artigos rápidos complementares no blog:
+          <a href="https://flashconcursoti.com.br/blog/nucleo-duro-ti-disciplinas-maior-peso/" class="text-indigo-400 hover:underline font-semibold">Núcleo duro da TI</a> ·
+          <a href="https://flashconcursoti.com.br/blog/iso-27002-2022-4-temas-93-controles/" class="text-indigo-400 hover:underline font-semibold">4 temas e 93 controles da ISO 27002</a> ·
+          <a href="https://flashconcursoti.com.br/blog/7-principios-da-lgpd/" class="text-indigo-400 hover:underline font-semibold">Princípios da LGPD com macetes</a> ·
+          <a href="https://flashconcursoti.com.br/blog/cobit-2019-governanca-vs-gestao-edm/" class="text-indigo-400 hover:underline font-semibold">COBIT 2019: Governança vs Gestão</a>
+        </p>
+      </section>
+
       <!-- CTA de Estudo Ativo -->
       <section class="p-8 rounded-2xl bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 border border-indigo-500/30 text-center space-y-4">
         <h3 class="text-2xl font-bold text-white">Pronto para testar sua retenção na prática?</h3>
@@ -310,8 +355,8 @@
           A leitura de resumos teóricos é apenas a primeira etapa do aprendizado. Para consolidar esses conceitos na memória de longo prazo e não errar pegadinhas de bancas, exercite os flashcards comentados com repetição espaçada.
         </p>
         <div class="pt-2">
-          <a href="/flashcards" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-indigo-600/30">
-            Acessar Flashcards Interativos Gratuitos →
+          <a href="https://flashconcursoti.com.br/flashcards" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-indigo-600/30">
+            Revisar disciplinas nos Flashcards SRS →
           </a>
         </div>
       </section>

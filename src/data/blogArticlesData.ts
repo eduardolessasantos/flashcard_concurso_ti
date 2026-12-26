@@ -5545,3 +5545,511 @@ export function formatBlogDateBR(isoDate?: string): string {
   if (parts.length !== 3) return dateStr;
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
+
+export interface BlogContinueStudyingItem {
+  label: string;
+  description: string;
+  href: string;
+  slug?: string;
+}
+
+export interface BlogCtaLabels {
+  mobileHeadline: string;
+  mobileCta: string;
+  bottomPrimaryCta: string;
+  bottomSecondaryCta: string;
+}
+
+const CATEGORY_CTA_VARIANTS: Record<BlogCategoryId, [BlogCtaLabels, BlogCtaLabels]> = {
+  estrategia: [
+    {
+      mobileHeadline: 'Transforme o plano de estudos em prática ativa sem autocomplete',
+      mobileCta: 'Praticar comandos na Digitação de TI',
+      bottomPrimaryCta: 'Praticar termos e comandos na Digitação →',
+      bottomSecondaryCta: 'Revisar plano e núcleo duro nos Flashcards SRS →',
+    },
+    {
+      mobileHeadline: 'Consolide o núcleo duro da TI com escrita ativa no teclado',
+      mobileCta: 'Treinar escrita técnica sem autocomplete',
+      bottomPrimaryCta: 'Treinar conceitos-chave na Digitação →',
+      bottomSecondaryCta: 'Agendar revisões nos Flashcards de TI →',
+    },
+  ],
+  lgpd: [
+    {
+      mobileHeadline: 'Memorize termos de LGPD e Segurança escrevendo na prática',
+      mobileCta: 'Praticar termos de Segurança na Digitação',
+      bottomPrimaryCta: 'Fixar conceitos de Segurança na Digitação →',
+      bottomSecondaryCta: 'Revisar LGPD e ISO 27002 nos Flashcards →',
+    },
+    {
+      mobileHeadline: 'Fixe princípios, controles e criptografia com treino ativo',
+      mobileCta: 'Treinar vocabulário técnico de Segurança',
+      bottomPrimaryCta: 'Praticar segurança e privacidade na Digitação →',
+      bottomSecondaryCta: 'Testar memória de Segurança nos Flashcards →',
+    },
+  ],
+  bd: [
+    {
+      mobileHeadline: 'Pratique SQL, Redes e infraestrutura sem depender de autocomplete',
+      mobileCta: 'Praticar comandos SQL e Redes na Digitação',
+      bottomPrimaryCta: 'Treinar comandos de Banco e Redes na Digitação →',
+      bottomSecondaryCta: 'Revisar Banco de Dados e Redes nos Flashcards →',
+    },
+    {
+      mobileHeadline: 'Fixe sintaxe de consultas, protocolos e YAML digitando',
+      mobileCta: 'Treinar sintaxe técnica na Digitação',
+      bottomPrimaryCta: 'Escrever comandos e conceitos na Digitação →',
+      bottomSecondaryCta: 'Consolidar infraestrutura nos Flashcards SRS →',
+    },
+  ],
+  code: [
+    {
+      mobileHeadline: 'Escreva sintaxe de código na prática sem depender de IDE',
+      mobileCta: 'Praticar código na Digitação sem autocomplete',
+      bottomPrimaryCta: 'Treinar sintaxe de código na Digitação →',
+      bottomSecondaryCta: 'Revisar programação e padrões nos Flashcards →',
+    },
+    {
+      mobileHeadline: 'Fixe estruturas, bibliotecas e padrões digitando código real',
+      mobileCta: 'Treinar programação no modo Digitação',
+      bottomPrimaryCta: 'Praticar desenvolvimento na Digitação →',
+      bottomSecondaryCta: 'Memorizar conceitos de código nos Flashcards →',
+    },
+  ],
+  itil: [
+    {
+      mobileHeadline: 'Fixe termos de ITIL 4, COBIT 2019 e Cloud na prática',
+      mobileCta: 'Praticar termos de Governança na Digitação',
+      bottomPrimaryCta: 'Treinar siglas de Gestão e Cloud na Digitação →',
+      bottomSecondaryCta: 'Revisar Governança de TI nos Flashcards SRS →',
+    },
+    {
+      mobileHeadline: 'Consolide domínios de gestão e nuvem com prática ativa',
+      mobileCta: 'Treinar conceitos de Gestão na Digitação',
+      bottomPrimaryCta: 'Fixar frameworks de TI na Digitação →',
+      bottomSecondaryCta: 'Praticar ITIL e COBIT nos Flashcards →',
+    },
+  ],
+};
+
+export function getCategoryCtaLabels(category: BlogCategoryId, slug: string): BlogCtaLabels {
+  const variants = CATEGORY_CTA_VARIANTS[category] || CATEGORY_CTA_VARIANTS.code;
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash + slug.charCodeAt(i)) % 2;
+  }
+  return variants[hash] || variants[0];
+}
+
+const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
+  'por-onde-comecar-concursos-ti': [
+    {
+      label: 'Concursos de TI abertos e previstos em 2026',
+      description: 'Consulte o radar atualizado de editais federais, tribunais, controle e bancos.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+    {
+      label: 'Guia da carreira de TI no setor público',
+      description: 'Compare áreas de atuação, rotina dos órgãos e trilhas iniciais de estudo.',
+      href: 'https://flashconcursoti.com.br/guia-carreira-ti/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe em TI',
+      description: 'Entenda o perfil de cobrança das principais bancas antes de fechar seu ciclo.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados comentados para concursos de TI',
+      description: 'Valide seu nível inicial com baterias de questões por disciplina.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'nucleo-duro-ti-disciplinas-maior-peso': [
+    {
+      label: 'Guia de revisão para Auditor de TI do TCU',
+      description: 'Veja como governança, dados e segurança compõem o núcleo cobrado no controle externo.',
+      href: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Guia de estudo para Técnico de TIC do MPU',
+      description: 'Confira a trilha de revisão para redes, banco de dados, segurança e desenvolvimento.',
+      href: 'https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/',
+    },
+    {
+      label: 'Radar de editais de TI abertos e previstos',
+      description: 'Acompanhe os concursos monitorados que compartilham o núcleo duro de TI.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+    {
+      label: 'Cadernos teóricos de Segurança, LGPD e Governança',
+      description: 'Aprofunde a teoria das disciplinas com maior incidência nos editais recentes.',
+      href: 'https://flashconcursoti.com.br/guias/',
+    },
+  ],
+  'revisao-caderno-de-erros-reta-final': [
+    {
+      label: 'Simulados de TI para treino de reta final',
+      description: 'Aplique o caderno de erros em questões cronometradas no padrão FGV e Cebraspe.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe',
+      description: 'Mapeie pegadinhas recorrentes e direcione as últimas semanas de revisão.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Editais de TI abertos e previstos em 2026',
+      description: 'Veja quais concursos estão em andamento para alinhar sua revisão final.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+  ],
+  '7-principios-da-lgpd': [
+    {
+      label: 'Caderno Teórico completo de LGPD (Lei 13.709/2018)',
+      description: 'Estude bases legais, direitos do titular, agentes de tratamento e sanções da ANPD.',
+      href: 'https://flashconcursoti.com.br/guias/lgpd-concursos/',
+    },
+    {
+      label: 'Guia de revisão para Técnico de TIC do MPU',
+      description: 'Proteção de dados e segurança da informação aparecem com peso nos editais de TIC.',
+      href: 'https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/',
+    },
+    {
+      label: 'Caderno ISO/IEC 27002:2022',
+      description: 'Conecte os princípios da LGPD aos controles organizacionais e tecnológicos de segurança.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+  ],
+  'iso-27002-2022-4-temas-93-controles': [
+    {
+      label: 'Caderno Teórico ISO/IEC 27002:2022',
+      description: 'Revise os 4 temas, os 93 controles atualizados e os atributos cobrados em prova.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+    {
+      label: 'Guia de estudo TCU TI (Segurança e Governança)',
+      description: 'Normas da família ISO 27000 têm alta incidência em provas de auditoria de TI.',
+      href: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Caderno de LGPD para concursos de TI',
+      description: 'Integre os controles da ISO 27002 às obrigações da Lei Geral de Proteção de Dados.',
+      href: 'https://flashconcursoti.com.br/guias/lgpd-concursos/',
+    },
+  ],
+  'criptografia-simetrica-assimetrica-assinatura-digital': [
+    {
+      label: 'Guia de TI para Agente da Polícia Federal',
+      description: 'Criptografia, redes e segurança da informação compõem a base do bloco de Informática.',
+      href: 'https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/',
+    },
+    {
+      label: 'Caderno ISO/IEC 27002:2022 — Controles de Segurança',
+      description: 'Revise gestão de chaves, integridade e controles tecnológicos cobrados nas bancas.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+    {
+      label: 'Análise de provas em Segurança da Informação',
+      description: 'Veja como Cebraspe e FGV diferenciam confidencialidade, autenticidade e não repúdio.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+  ],
+  'blockchain-concursos-ti-conceitos-aplicacoes': [
+    {
+      label: 'Caderno ISO/IEC 27002:2022',
+      description: 'Aprofunde integridade, criptografia e controles de segurança em sistemas distribuídos.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe',
+      description: 'Confira o padrão de cobrança de temas emergentes em Segurança e Arquitetura.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados temáticos de TI',
+      description: 'Consolide hash criptográfico, consenso e registros imutáveis em questões comentadas.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'itil4-cadeia-de-valor': [
+    {
+      label: 'Caderno Teórico de ITIL 4 e COBIT 2019',
+      description: 'Revise SVS, 4 dimensões, práticas de gerenciamento e os domínios de governança.',
+      href: 'https://flashconcursoti.com.br/guias/itil4-cobit2019/',
+    },
+    {
+      label: 'Guia de revisão para Auditor de TI do TCU',
+      description: 'Gestão de serviços e governança de TI são pilares em concursos da área de controle.',
+      href: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Guia de estudo TJ-PE Técnico de TI',
+      description: 'Veja como gestão de serviços, incidentes e suporte aparecem nos editais de tribunais.',
+      href: 'https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/',
+    },
+  ],
+  'cobit-2019-governanca-vs-gestao-edm': [
+    {
+      label: 'Caderno Teórico ITIL 4 e COBIT 2019',
+      description: 'Compare EDM, APO, BAI, DSS e MEA em tabelas resumidas para revisão rápida.',
+      href: 'https://flashconcursoti.com.br/guias/itil4-cobit2019/',
+    },
+    {
+      label: 'Revisão de Governança para TCU TI',
+      description: 'A separação entre Governança (EDM) e Gestão é cobrança recorrente em controle externo.',
+      href: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Concursos de TI abertos e previstos em 2026',
+      description: 'Acompanhe editais de tribunais, ministérios e controle que cobram governança de TI.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+  ],
+  'hash-vs-arvore-b-mais': [
+    {
+      label: 'Análise de provas em Banco de Dados',
+      description: 'Veja como FGV e Cebraspe cobram índices, SGBDs e otimização de consultas.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados comentados de Banco de Dados e TI',
+      description: 'Pratique questões sobre índices, transações e modelagem relacional.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Cadernos Teóricos do Flash Concurso TI',
+      description: 'Combine revisão de bancos de dados com segurança, LGPD e governança.',
+      href: 'https://flashconcursoti.com.br/guias/',
+    },
+  ],
+  'normalizacao-banco-de-dados-1fn-2fn-3fn': [
+    {
+      label: 'Guia de TI para Agente da Polícia Federal',
+      description: 'Modelagem relacional, normalização e SQL estão entre os temas centrais do edital.',
+      href: 'https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe em Banco de Dados',
+      description: 'Revise pegadinhas frequentes entre dependência parcial (2FN) e transitiva (3FN).',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Banco de Dados e SQL',
+      description: 'Resolva baterias comentadas de modelagem relacional e integridade.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'propriedades-acid-niveis-isolamento-sql': [
+    {
+      label: 'Guia de estudo MPU Técnico de TIC',
+      description: 'Transações SQL, propriedades ACID e concorrência aparecem com frequência em provas de TIC.',
+      href: 'https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/',
+    },
+    {
+      label: 'Simulados comentados de Banco de Dados',
+      description: 'Pratique dirty read, non-repeatable read, phantom read e níveis de isolamento.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe',
+      description: 'Entenda como as bancas constroem cenários práticos de transações concorrentes.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+  ],
+  'modelo-osi-vs-tcp-ip-portas-protocolos': [
+    {
+      label: 'Guia de revisão TJ-PE Técnico de TI',
+      description: 'Redes de computadores, camadas TCP/IP e protocolos são base nos editais de tribunais.',
+      href: 'https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Guia de Informática e TI para Polícia Federal',
+      description: 'Revise redes, portas lógicas e segurança cobrados na prova de Agente.',
+      href: 'https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/',
+    },
+    {
+      label: 'Simulados de Redes e Protocolos',
+      description: 'Valide a memorização das camadas OSI e portas TCP/UDP em questões de prova.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'ipv4-ipv6-calculo-mascara-subredes-concursos': [
+    {
+      label: 'Guia de estudo para Técnico de TIC do MPU',
+      description: 'Endereçamento IPv4/IPv6 e sub-redes fazem parte do bloco de infraestrutura cobrado.',
+      href: 'https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/',
+    },
+    {
+      label: 'Revisão de Redes para o TJ-PE TI',
+      description: 'Consolide CIDR, máscaras e endereçamento para cargos técnicos em tribunais.',
+      href: 'https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/',
+    },
+    {
+      label: 'Análise de provas em Redes de Computadores',
+      description: 'Confira o nível de cálculo CIDR exigido por FGV e Cebraspe.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+  ],
+  'kubernetes-k8s-arquitetura-configuracao-funcionamento': [
+    {
+      label: 'Concursos de TI 2026 com cobrança de DevOps e Cloud',
+      description: 'Acompanhe editais abertos e previstos que exigem contêineres e orquestração.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+    {
+      label: 'Análise de provas em Arquitetura e Cloud',
+      description: 'Veja como Control Plane, Pods, Deployments e Services aparecem nas questões.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de TI com questões comentadas',
+      description: 'Teste seus conhecimentos de infraestrutura moderna e nuvem.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'python-list-dict-try-except': [
+    {
+      label: 'Guia de TI para Agente da Polícia Federal',
+      description: 'Python e estruturas de dados ganharam destaque nas provas recentes da PF.',
+      href: 'https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/',
+    },
+    {
+      label: 'Análise de provas de Programação em TI',
+      description: 'Veja como Cebraspe e FGV cobram leitura de código, coleções e exceções.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Lógica e Programação',
+      description: 'Pratique questões comentadas de algoritmos e estruturas de dados.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'mensageria-tipos-de-exchange-filas': [
+    {
+      label: 'Editais de TI 2026 para Desenvolvimento e Arquitetura',
+      description: 'Confira oportunidades monitoradas que cobram microsserviços e integração assíncrona.',
+      href: 'https://flashconcursoti.com.br/concursos-abertos/',
+    },
+    {
+      label: 'Análise de provas FGV e Cebraspe',
+      description: 'Entenda como filas, exchanges AMQP e eventos são cobrados em arquitetura.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Engenharia de Software e Arquitetura',
+      description: 'Revise integração entre serviços com questões objetivas comentadas.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+  ],
+  'list-vs-set-vs-map-java': [
+    {
+      label: 'Análise de provas em Desenvolvimento Java',
+      description: 'Veja como as bancas exploram coleções, complexidade e contratos de igualdade.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados comentados de Programação e TI',
+      description: 'Teste sua leitura de código Java em baterias por disciplina.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Guia da carreira de TI no setor público',
+      description: 'Entenda quais cargos públicos cobram desenvolvimento backend com Java.',
+      href: 'https://flashconcursoti.com.br/guia-carreira-ti/',
+    },
+  ],
+  'html5-css3-bootstrap-estilizacao-concursos': [
+    {
+      label: 'Análise de provas de Desenvolvimento Web',
+      description: 'Confira o estilo de questões sobre semântica HTML5, CSS e responsividade.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de TI com questões comentadas',
+      description: 'Pratique questões de desenvolvimento web, acessibilidade e frontend.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Cadernos Teóricos do Flash Concurso TI',
+      description: 'Equilibre o estudo de frontend com Segurança, LGPD e Governança de TI.',
+      href: 'https://flashconcursoti.com.br/guias/',
+    },
+  ],
+  'javascript-dinamizacao-sites-concursos-ti': [
+    {
+      label: 'Análise de provas em Programação Web',
+      description: 'Entenda como event loop, Promises, async/await e DOM aparecem nas bancas.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Desenvolvimento e Lógica',
+      description: 'Resolva questões comentadas para fixar assincronismo e manipulação do DOM.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Caderno ISO/IEC 27002:2022',
+      description: 'Conecte desenvolvimento web seguro a controles contra vulnerabilidades.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+  ],
+  'java-annotations-crud-jpa-spring-concursos': [
+    {
+      label: 'Análise de provas em Engenharia de Software e Java',
+      description: 'Veja como frameworks modernos, JPA e transações são cobrados em provas de TI.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Desenvolvimento Backend e Banco',
+      description: 'Pratique questões conectando ORM, SQL e arquitetura em camadas.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Guia da carreira de TI no setor público',
+      description: 'Explore órgãos que utilizam Java e Spring em seus sistemas corporativos.',
+      href: 'https://flashconcursoti.com.br/guia-carreira-ti/',
+    },
+  ],
+  'python-django-framework-arquitetura-tipos-de-projetos': [
+    {
+      label: 'Análise de provas em Desenvolvimento Python',
+      description: 'Confira a cobrança de arquitetura MTV, ORM e segurança web em questões de TI.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados comentados de Programação',
+      description: 'Valide sua compreensão sobre Python, frameworks web e APIs REST.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Caderno de LGPD para sistemas web',
+      description: 'Relacione modelagem de dados em aplicações web aos requisitos de privacidade.',
+      href: 'https://flashconcursoti.com.br/guias/lgpd-concursos/',
+    },
+  ],
+  'typescript-vs-javascript-tratamento-service-sanitizacao-lazy-load': [
+    {
+      label: 'Análise de provas em Desenvolvimento Frontend e Segurança',
+      description: 'Revise cobrança de tipagem estática, prevenção a XSS e performance em aplicações web.',
+      href: 'https://flashconcursoti.com.br/analise-provas/',
+    },
+    {
+      label: 'Simulados de Engenharia de Software e Web',
+      description: 'Pratique questões objetivas sobre arquitetura frontend e segurança de aplicações.',
+      href: 'https://flashconcursoti.com.br/simulados/',
+    },
+    {
+      label: 'Caderno ISO/IEC 27002:2022',
+      description: 'Aprofunde controles de codificação segura e validação de entrada em sistemas.',
+      href: 'https://flashconcursoti.com.br/guias/iso-27002-2022/',
+    },
+  ],
+};
+
+export function getEffectiveContinueStudying(article: BlogArticle): BlogContinueStudyingItem[] {
+  if (article.continueStudying && article.continueStudying.length > 0) {
+    return article.continueStudying;
+  }
+  return CURATED_CONTINUE_STUDYING[article.slug] || [];
+}
+

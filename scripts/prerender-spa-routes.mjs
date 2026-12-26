@@ -26,6 +26,7 @@ const baseHtml = fs.readFileSync(BASE_INDEX_PATH, 'utf8');
 const SPA_ROUTES = [
   {
     outputFile: 'flashcards.html',
+    breadcrumbLabel: 'Flashcards SRS',
     title: 'Flashcards de TI com Repetição Espaçada (SRS) Grátis',
     description:
       'Pratique com flashcards gratuitos de TI para concursos FGV, Cebraspe e Cesgranrio usando repetição espaçada (SRS) em LGPD, Cloud, SQL e Java.',
@@ -49,14 +50,16 @@ const SPA_ROUTES = [
       },
     ],
     links: [
-      { href: '/guias/', label: 'Cadernos Teóricos de TI' },
-      { href: '/blog/', label: 'Artigos com Macetes' },
-      { href: '/concursos-abertos/', label: 'Concursos Abertos de TI' },
-      { href: '/digitacao', label: 'Treinar Digitando Código' },
+      { href: `${SITE_ORIGIN}/concursos-abertos/`, label: 'Editais de TI abertos e previstos' },
+      { href: `${SITE_ORIGIN}/guias/`, label: 'Cadernos Teóricos de TI' },
+      { href: `${SITE_ORIGIN}/blog/`, label: 'Artigos rápidos com macetes' },
+      { href: `${SITE_ORIGIN}/digitacao`, label: 'Treinar digitando código' },
+      { href: `${SITE_ORIGIN}/simulados/`, label: 'Prática e questões comentadas' },
     ],
   },
   {
     outputFile: 'digitacao.html',
+    breadcrumbLabel: 'Treino de Digitação',
     title: 'Treinar Digitando Código e Conceitos para Concursos TI',
     description:
       'Pratique digitação técnica em Java, Python, SQL, Linux e termos de concursos de TI para ganhar velocidade e memorizar junto com flashcards SRS.',
@@ -80,14 +83,16 @@ const SPA_ROUTES = [
       },
     ],
     links: [
-      { href: '/flashcards', label: 'Praticar Flashcards SRS' },
-      { href: '/blog/', label: 'Artigos Técnicos de TI' },
-      { href: '/guias/', label: 'Cadernos Teóricos' },
-      { href: '/concursos-abertos/', label: 'Concursos Abertos de TI' },
+      { href: `${SITE_ORIGIN}/flashcards`, label: 'Revisar nos Flashcards SRS' },
+      { href: `${SITE_ORIGIN}/concursos-abertos/`, label: 'Radar de concursos de TI 2026' },
+      { href: `${SITE_ORIGIN}/blog/`, label: 'Artigos técnicos e macetes' },
+      { href: `${SITE_ORIGIN}/guias/`, label: 'Biblioteca de Cadernos Teóricos' },
+      { href: `${SITE_ORIGIN}/analise-provas/`, label: 'Análise de provas FGV e Cebraspe' },
     ],
   },
   {
     outputFile: 'preparatorios.html',
+    breadcrumbLabel: 'Cursos Preparatórios',
     title: 'Melhores Cursos Preparatórios para Concursos de TI',
     description:
       'Compare cursos preparatórios e materiais recomendados para concursos públicos de TI e combine teoria completa com revisão diária em flashcards.',
@@ -111,10 +116,11 @@ const SPA_ROUTES = [
       },
     ],
     links: [
-      { href: '/flashcards', label: 'Praticar Flashcards SRS' },
-      { href: '/concursos-abertos/', label: 'Concursos Abertos de TI' },
-      { href: '/guia-carreira-ti/', label: 'Guia de Carreira TI' },
-      { href: '/guias/', label: 'Cadernos Teóricos' },
+      { href: `${SITE_ORIGIN}/concursos-abertos/`, label: 'Concursos de TI abertos e previstos' },
+      { href: `${SITE_ORIGIN}/guia-carreira-ti/`, label: 'Guia da carreira de TI pública' },
+      { href: `${SITE_ORIGIN}/guias/`, label: 'Cadernos Teóricos gratuitos' },
+      { href: `${SITE_ORIGIN}/blog/`, label: 'Blog de artigos rápidos de TI' },
+      { href: `${SITE_ORIGIN}/flashcards`, label: 'Iniciar revisão em Flashcards SRS' },
     ],
   },
 ];
@@ -132,6 +138,28 @@ function escapeText(value) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+function renderBreadcrumbLdJson(route) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Início',
+        item: `${SITE_ORIGIN}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: route.breadcrumbLabel,
+        item: route.canonical,
+      },
+    ],
+  };
+  return `  <script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n  </script>\n`;
 }
 
 function renderRouteMain(route) {
@@ -156,6 +184,12 @@ function renderRouteMain(route) {
     .join('\n');
 
   return `<main class="space-y-10">
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <a href="${SITE_ORIGIN}/" class="hover:text-white hover:underline">Início</a>
+            <span aria-hidden="true">›</span>
+            <span class="text-indigo-400 font-medium" aria-current="page">${escapeText(route.breadcrumbLabel)}</span>
+          </nav>
+
           <section class="space-y-4">
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               ${escapeText(route.h1)}
@@ -217,6 +251,7 @@ function renderRouteHtml(template, route) {
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:description" content="${safeDescAttr}" />`
   );
+  html = html.replace(/<\/head>/i, `${renderBreadcrumbLdJson(route)}</head>`);
   html = html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, renderRouteMain(route));
 
   return html;

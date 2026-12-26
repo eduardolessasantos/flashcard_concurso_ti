@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">JavaScript na prática: dinamização de sites e o que cai em provas</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Java / Python / Lógica</span>
@@ -1041,9 +1072,9 @@
         </figure>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe estruturas, bibliotecas e padrões digitando código real</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Treinar programação no modo Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1149,10 +1180,10 @@
         <p>Fixou manipulação do DOM, Eventos, Fetch API, escopo let/const, closures e a ordem do Event Loop? Agora pratique completando códigos reais de JavaScript na Digitação e revise nos Flashcards!</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Praticar desenvolvimento na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Memorizar conceitos de código nos Flashcards →
           </a>
         </div>
       </section>
@@ -1205,6 +1236,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas em Programação Web</span>
+            <p class="mini-macete">Entenda como event loop, Promises, async/await e DOM aparecem nas bancas.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados de Desenvolvimento e Lógica</span>
+            <p class="mini-macete">Resolva questões comentadas para fixar assincronismo e manipulação do DOM.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/guias/iso-27002-2022/" class="mini-card">
+            <span class="mini-title">Caderno ISO/IEC 27002:2022</span>
+            <p class="mini-macete">Conecte desenvolvimento web seguro a controles contra vulnerabilidades.</p>
+          </a>
         </div>
       </section>
     </article>

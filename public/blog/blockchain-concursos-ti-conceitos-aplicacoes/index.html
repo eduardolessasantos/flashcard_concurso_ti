@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Blockchain para Concurso TI: Conceitos, Consenso e Aplicações</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">LGPD &amp; Segurança</span>
@@ -1049,9 +1080,9 @@
         </figure>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe princípios, controles e criptografia com treino ativo</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Treinar vocabulário técnico de Segurança</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1151,10 +1182,10 @@
         <p>Consolidou DLT, Merkle Tree, consenso (PoW/PoS/PBFT), Smart Contracts com Oráculos e a arquitetura off-chain para LGPD? Agora pratique nos Flashcards e na Digitação para fixar antes da prova.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Praticar segurança e privacidade na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Testar memória de Segurança nos Flashcards →
           </a>
         </div>
       </section>
@@ -1228,6 +1259,25 @@
             <span class="mini-cat" style="color:#EA580C;">Java / Python / Lógica</span>
             <span class="mini-title">Mensageria e Tipos de Exchange no Concurso TI: Direct, Fanout, Topic e Headers</span>
             <p class="mini-macete">Macete: Direct = exata / Fanout = broadcast / Topic = curingas (* e #)</p>
+          </a>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/guias/iso-27002-2022/" class="mini-card">
+            <span class="mini-title">Caderno ISO/IEC 27002:2022</span>
+            <p class="mini-macete">Aprofunde integridade, criptografia e controles de segurança em sistemas distribuídos.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas FGV e Cebraspe</span>
+            <p class="mini-macete">Confira o padrão de cobrança de temas emergentes em Segurança e Arquitetura.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados temáticos de TI</span>
+            <p class="mini-macete">Consolide hash criptográfico, consenso e registros imutáveis em questões comentadas.</p>
           </a>
         </div>
       </section>

@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">LGPD &amp; Segurança</span>
@@ -1017,9 +1048,9 @@
         <p>Além dos 4 temas, a ISO 27002:2022 introduziu 5 atributos para filtrar e agrupar controles conforme a necessidade da organização: Tipo de Controle (Preventivo, Detectivo, Corretivo), Propriedades de Segurança da Informação (Confidencialidade, Integridade, Disponibilidade), Conceitos de Cibersegurança (Identificar, Proteger, Detectar, Responder, Recuperar), Capacidades Operacionais e Domínios de Segurança.</p>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe princípios, controles e criptografia com treino ativo</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Treinar vocabulário técnico de Segurança</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1119,10 +1150,10 @@
         <p>Guardou OPFT (37 Organizacionais, 8 Pessoas, 14 Físicos, 34 Tecnológicos = 93 controles) e que certificação é na 27001? Esse é ponto rápido garantido na sua prova.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Praticar segurança e privacidade na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Testar memória de Segurança nos Flashcards →
           </a>
         </div>
       </section>
@@ -1175,6 +1206,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/guias/iso-27002-2022/" class="mini-card">
+            <span class="mini-title">Caderno Teórico ISO/IEC 27002:2022</span>
+            <p class="mini-macete">Revise os 4 temas, os 93 controles atualizados e os atributos cobrados em prova.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/" class="mini-card">
+            <span class="mini-title">Guia de estudo TCU TI (Segurança e Governança)</span>
+            <p class="mini-macete">Normas da família ISO 27000 têm alta incidência em provas de auditoria de TI.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/guias/lgpd-concursos/" class="mini-card">
+            <span class="mini-title">Caderno de LGPD para concursos de TI</span>
+            <p class="mini-macete">Integre os controles da ISO 27002 às obrigações da Lei Geral de Proteção de Dados.</p>
+          </a>
         </div>
       </section>
     </article>

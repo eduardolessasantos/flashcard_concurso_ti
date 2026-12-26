@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Kubernetes (K8s): Arquitetura, Configuração YAML e Funcionamento Completo</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
@@ -1177,9 +1208,9 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
         </figure>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Pratique SQL, Redes e infraestrutura sem depender de autocomplete</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar comandos SQL e Redes na Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1297,10 +1328,10 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
         <p>Entendeu a fundo o Control Plane, os Worker Nodes, os manifestos YAML e a auto-cura do Kubernetes? Consolide esse conhecimento nos Flashcards e revise também o artigo complementar sobre Docker!</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar comandos de Banco e Redes na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar Banco de Dados e Redes nos Flashcards →
           </a>
         </div>
       </section>
@@ -1353,6 +1384,25 @@ kubectl rollout undo deployment/pedidos-api   # Reverte imediatamente para a rev
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="mini-card">
+            <span class="mini-title">Concursos de TI 2026 com cobrança de DevOps e Cloud</span>
+            <p class="mini-macete">Acompanhe editais abertos e previstos que exigem contêineres e orquestração.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas em Arquitetura e Cloud</span>
+            <p class="mini-macete">Veja como Control Plane, Pods, Deployments e Services aparecem nas questões.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados de TI com questões comentadas</span>
+            <p class="mini-macete">Teste seus conhecimentos de infraestrutura moderna e nuvem.</p>
+          </a>
         </div>
       </section>
     </article>

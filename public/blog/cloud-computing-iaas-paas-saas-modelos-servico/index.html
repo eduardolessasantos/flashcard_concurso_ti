@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">IaaS, PaaS e SaaS: qual é a diferença?</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">ITIL / COBIT / Gestão</span>
@@ -1067,9 +1098,9 @@
         <p>A pegadinha número um das bancas está no Modelo de Responsabilidade Compartilhada: o provedor cuida da segurança DA nuvem (hardware físico, rede física, data center), enquanto a organização contratante cuida da segurança NA nuvem. Mesmo no SaaS — modelo mais gerenciado — a governança, a classificação dos dados, o controle de acesso (IAM/MFA) e a conformidade com a LGPD NUNCA deixam de ser responsabilidade da organização.</p>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe termos de ITIL 4, COBIT 2019 e Cloud na prática</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar termos de Governança na Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1181,10 +1212,10 @@
         <p>Dominou IaaS, PaaS, SaaS, FaaS, CaaS, DBaaS e o Modelo de Responsabilidade Compartilhada? Agora fixe as diferenças praticando nos Flashcards e no treino de Digitação.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Treinar siglas de Gestão e Cloud na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar Governança de TI nos Flashcards SRS →
           </a>
         </div>
       </section>

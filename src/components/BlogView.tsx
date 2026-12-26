@@ -24,6 +24,8 @@ import {
   BlogCategoryId,
   formatBlogDateBR,
   getBlogArticleBySlug,
+  getCategoryCtaLabels,
+  getEffectiveContinueStudying,
 } from '../data/blogArticlesData';
 import { applyPageSeo, DEFAULT_OG_IMAGE, SITE_ORIGIN } from '../services/seoHead';
 import { MercadoLivreShowcase } from './MercadoLivreShowcase';
@@ -129,6 +131,8 @@ export const BlogView: React.FC<BlogViewProps> = ({
   // ==================== ARTICLE PAGE (CLEAN WHITE, NO AD SIDEBAR) ====================
   if (activeArticle) {
     const cat = BLOG_CATEGORIES[activeArticle.category];
+    const ctaLabels = getCategoryCtaLabels(activeArticle.category, activeArticle.slug);
+    const continueStudyingItems = getEffectiveContinueStudying(activeArticle);
     const relatedArticles = activeArticle.relatedSlugs
       .map((slug) => getBlogArticleBySlug(slug))
       .filter((item): item is BlogArticle => Boolean(item));
@@ -137,19 +141,40 @@ export const BlogView: React.FC<BlogViewProps> = ({
       <div className="min-h-screen bg-white text-slate-900 overflow-x-clip">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 break-words">
           {/* Breadcrumb / Back to Blog */}
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => onSelectArticle(null)}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Voltar ao Blog</span>
-            </button>
+          <div className="space-y-3">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+              <a href="https://flashconcursoti.com.br/" className="font-semibold text-[#1E3A8A] hover:underline">
+                Início
+              </a>
+              <span aria-hidden="true">›</span>
+              <a
+                href="https://flashconcursoti.com.br/blog/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectArticle(null);
+                }}
+                className="font-semibold text-[#1E3A8A] hover:underline"
+              >
+                Blog de TI
+              </a>
+              <span aria-hidden="true">›</span>
+              <span aria-current="page" className="text-slate-600">{activeArticle.title}</span>
+            </nav>
 
-            <span className="text-xs font-medium text-slate-500 hidden sm:inline">
-              Flash Concurso TI · Artigo de Fixação
-            </span>
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => onSelectArticle(null)}
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] text-sm font-bold transition-colors inline-flex items-center gap-2 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Voltar ao Blog</span>
+              </button>
+
+              <span className="text-xs font-medium text-slate-500 hidden sm:inline">
+                Flash Concurso TI · Artigo de Fixação
+              </span>
+            </div>
           </div>
 
           {/* 1. Cabeçalho com categoria, tempo de leitura e nível */}
@@ -408,14 +433,14 @@ export const BlogView: React.FC<BlogViewProps> = ({
 
           {/* CTA intermediário mobile: Treinar digitando no meio do artigo */}
           <section
-            aria-label="Treinar digitando"
+            aria-label="Praticar na digitação"
             className="sm:hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-3"
           >
             <p className="text-base font-bold text-emerald-950 leading-snug">
-              Fixe este conteúdo na prática sem autocomplete
+              {ctaLabels.mobileHeadline}
             </p>
             <a
-              href="/digitacao"
+              href="https://flashconcursoti.com.br/digitacao"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateToDigitacao();
@@ -423,7 +448,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
               className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white font-extrabold text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
             >
               <Keyboard className="w-4 h-4 shrink-0" />
-              <span>Treinar digitando</span>
+              <span>{ctaLabels.mobileCta}</span>
             </a>
           </section>
 
@@ -584,7 +609,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 className="min-h-[48px] px-6 py-3 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Keyboard className="w-4 h-4" />
-                <span>Treinar isso agora na Digitação →</span>
+                <span>{ctaLabels.bottomPrimaryCta}</span>
               </button>
               <button
                 type="button"
@@ -592,7 +617,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 className="min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-emerald-100/60 text-emerald-900 border border-emerald-300 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Revisar nos Flashcards</span>
+                <span>{ctaLabels.bottomSecondaryCta}</span>
               </button>
             </div>
           </section>
@@ -791,7 +816,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
           )}
 
           {/* Seção "Continue estudando" com links internos descritivos */}
-          {activeArticle.continueStudying && activeArticle.continueStudying.length > 0 && (
+          {continueStudyingItems.length > 0 && (
             <section className="pt-4 border-t border-slate-200 space-y-4" aria-labelledby="continue-estudando">
               <h2
                 id="continue-estudando"
@@ -800,7 +825,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                 Continue estudando
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {activeArticle.continueStudying.map((item) => (
+                {continueStudyingItems.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
@@ -846,12 +871,30 @@ export const BlogView: React.FC<BlogViewProps> = ({
       {/* Topo do Blog */}
       <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80 py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-3">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+            <a href="https://flashconcursoti.com.br/" className="font-semibold text-[#1E3A8A] hover:underline">
+              Início
+            </a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page" className="text-slate-600">Blog de TI</span>
+          </nav>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#1E3A8A] tracking-tight text-balance">
             Blog Flash Concurso TI
           </h1>
           <p className="text-base sm:text-xl text-slate-600 max-w-2xl">
             Artigos rápidos pra fixar antes da prova
           </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm font-bold">
+            <a href="https://flashconcursoti.com.br/concursos-abertos/" className="text-[#1E3A8A] hover:underline">
+              Concursos de TI abertos e previstos em 2026 →
+            </a>
+            <a href="https://flashconcursoti.com.br/guias/" className="text-[#1E3A8A] hover:underline">
+              Cadernos teóricos de LGPD, ISO 27002 e ITIL 4 →
+            </a>
+            <a href="https://flashconcursoti.com.br/analise-provas/" className="text-[#1E3A8A] hover:underline">
+              Análise de provas FGV e Cebraspe →
+            </a>
+          </div>
         </div>
       </section>
 

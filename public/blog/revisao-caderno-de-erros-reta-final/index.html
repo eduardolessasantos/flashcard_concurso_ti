@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Revisão, caderno de erros e reta final: transformando teoria em pontos</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Estratégia &amp; Editais</span>
@@ -1014,9 +1045,9 @@
         </ul>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Transforme o plano de estudos em prática ativa sem autocomplete</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Praticar comandos na Digitação de TI</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1111,10 +1142,10 @@
         <p>Transforme seu caderno de erros em revisão ativa diária de 15 minutos: crie flashcards personalizados das suas lacunas e treine digitação técnica para fixar sem releitura passiva.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Praticar termos e comandos na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Revisar plano e núcleo duro nos Flashcards SRS →
           </a>
         </div>
       </section>
@@ -1167,6 +1198,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados de TI para treino de reta final</span>
+            <p class="mini-macete">Aplique o caderno de erros em questões cronometradas no padrão FGV e Cebraspe.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas FGV e Cebraspe</span>
+            <p class="mini-macete">Mapeie pegadinhas recorrentes e direcione as últimas semanas de revisão.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/concursos-abertos/" class="mini-card">
+            <span class="mini-title">Editais de TI abertos e previstos em 2026</span>
+            <p class="mini-macete">Veja quais concursos estão em andamento para alinhar sua revisão final.</p>
+          </a>
         </div>
       </section>
     </article>

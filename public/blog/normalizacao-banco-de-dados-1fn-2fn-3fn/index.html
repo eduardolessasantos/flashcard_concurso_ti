@@ -253,6 +253,30 @@
       padding: 28px 16px 64px;
     }
 
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--heading-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      color: #94a3b8;
+    }
+
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -970,6 +994,13 @@
 
   <main class="article-wrapper">
     <article>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://flashconcursoti.com.br/blog/">Blog de TI</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</span>
+      </nav>
       <header>
         <div class="article-meta">
           <span class="meta-badge meta-cat">Banco de Dados &amp; Redes</span>
@@ -1017,9 +1048,9 @@
         <p>Cebraspe e FGV também cobram o outro lado da moeda: normalizar reduz redundância e protege contra anomalias de escrita (ideal em sistemas transacionais OLTP), mas aumenta a quantidade de JOINs nas consultas. Por isso, em Data Warehouses (OLAP), é comum desnormalizar propositalmente — como ocorre no Esquema Estrela (Star Schema) — para acelerar leituras analíticas.</p>
       </section>
 
-      <aside class="mid-article-mobile-cta" aria-label="Treinar digitando">
-        <p>Fixe este conteúdo na prática sem autocomplete</p>
-        <a href="/digitacao" class="mid-article-cta-btn">Treinar digitando</a>
+      <aside class="mid-article-mobile-cta" aria-label="Praticar na digitação">
+        <p>Fixe sintaxe de consultas, protocolos e YAML digitando</p>
+        <a href="https://flashconcursoti.com.br/digitacao" class="mid-article-cta-btn">Treinar sintaxe técnica na Digitação</a>
       </aside>
 
       <section aria-labelledby="tabela-comparativa">
@@ -1119,10 +1150,10 @@
         <p>Antes de marcar 2FN na prova, cheque se a chave primária é composta. Chave simples em 1FN já está na 2FN; se um campo não-chave determina outro, o erro é na 3FN.</p>
         <div class="cta-actions">
           <a href="https://flashconcursoti.com.br/digitacao" class="cta-green-btn">
-            Treinar isso agora na Digitação →
+            Escrever comandos e conceitos na Digitação →
           </a>
           <a href="https://flashconcursoti.com.br/flashcards" class="cta-secondary-link">
-            Ou revisar nos Flashcards com repetição espaçada →
+            Consolidar infraestrutura nos Flashcards SRS →
           </a>
         </div>
       </section>
@@ -1175,6 +1206,25 @@
           <button type="button" id="share-copy-btn" class="share-btn">
             🔗 Copiar link
           </button>
+        </div>
+      </section>
+      <section class="related-section" aria-labelledby="continue-estudando">
+        <h2 id="continue-estudando">Continue estudando</h2>
+        <div class="related-grid">
+          <a href="https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/" class="mini-card">
+            <span class="mini-title">Guia de TI para Agente da Polícia Federal</span>
+            <p class="mini-macete">Modelagem relacional, normalização e SQL estão entre os temas centrais do edital.</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/analise-provas/" class="mini-card">
+            <span class="mini-title">Análise de provas FGV e Cebraspe em Banco de Dados</span>
+            <p class="mini-macete">Revise pegadinhas frequentes entre dependência parcial (2FN) e transitiva (3FN).</p>
+          </a>
+
+          <a href="https://flashconcursoti.com.br/simulados/" class="mini-card">
+            <span class="mini-title">Simulados de Banco de Dados e SQL</span>
+            <p class="mini-macete">Resolva baterias comentadas de modelagem relacional e integridade.</p>
+          </a>
         </div>
       </section>
     </article>

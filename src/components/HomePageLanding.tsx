@@ -223,7 +223,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               Flash Concurso TI: estude para concursos de TI com flashcards SRS
             </h1>
             <p className="text-base text-slate-300 leading-relaxed">
-              Plataforma gratuita de estudo para concursos de Tecnologia da Informação: revise com flashcards de repetição espaçada (SRS), leia artigos técnicos com questões comentadas, pratique digitando código e acompanhe concursos abertos de TI.
+              Retenha o que realmente cai em provas de Tecnologia da Informação estudando grátis com flashcards de repetição espaçada (SRS), artigos com questões comentadas, treino digitando código e acompanhamento de concursos abertos e previstos de TI.
             </p>
 
             {/* Campo de busca de artigos do blog por título */}

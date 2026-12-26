@@ -144,7 +144,7 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
 
         <div className="text-sm sm:text-base text-slate-300 leading-relaxed bg-slate-900/70 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800 space-y-3 break-words">
           <p>
-            Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em {yearLabel}. Para cada seleção monitorada, reunimos banca, remuneração, vagas, prazos, matérias prioritárias e links diretos para revisar os temas com flashcards SRS e artigos técnicos.
+            Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em {yearLabel}. Para cada seleção monitorada, reunimos banca, remuneração, vagas e prazos quando disponíveis, além de matérias prioritárias e trilhas de estudo com flashcards SRS e artigos técnicos.
           </p>
           {feed.panoramaEditorial.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>

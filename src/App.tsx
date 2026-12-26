@@ -207,9 +207,9 @@ export default function App() {
     if (currentView === 'blog') return;
     const seoByView: Record<Exclude<ExtendedViewMode, 'blog'>, PageSeoMetadata> = {
       home: {
-        title: 'Flash Concurso TI: Flashcards SRS, Artigos e Concursos de TI',
+        title: 'Flash Concurso TI: Estude Grátis para Concursos de TI (SRS)',
         description:
-          'Estude para concursos de TI grátis no Flash Concurso TI: flashcards SRS, artigos técnicos com questões comentadas, treino de código e radar de editais.',
+          'Estude grátis para concursos de TI e retenha mais conteúdo com flashcards SRS, artigos com questões comentadas e editais abertos e previstos.',
         canonicalUrl: `${SITE_ORIGIN}/`,
       },
       flashcards: {
@@ -231,9 +231,9 @@ export default function App() {
         canonicalUrl: `${SITE_ORIGIN}/preparatorios`,
       },
       'concursos-abertos': {
-        title: 'Concursos de TI 2026: Editais Abertos, Previstos e Bancas',
+        title: 'Concursos de TI 2026: Editais Abertos e Previstos',
         description:
-          'Lista atualizada de concursos de TI abertos e previstos em 2026: banca, remuneração, vagas, prazos, matérias prioritárias e flashcards para cada edital.',
+          'Acompanhe concursos de TI abertos e previstos em 2026 com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.',
         canonicalUrl: `${SITE_ORIGIN}/concursos-abertos/`,
       },
       'guia-carreira-ti': {

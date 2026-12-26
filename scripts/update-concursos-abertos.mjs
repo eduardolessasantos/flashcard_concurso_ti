@@ -761,9 +761,9 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Concursos de TI ${year}: Editais Abertos, Previstos e Bancas`,
+    name: `Concursos de TI ${year}: Editais Abertos e Previstos`,
     description:
-      `Lista atualizada de concursos de TI abertos e previstos em ${year}: banca, remuneração, vagas, prazos, matérias prioritárias e flashcards para cada edital.`,
+      `Acompanhe concursos de TI abertos e previstos em ${year} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.`,
     url: 'https://flashconcursoti.com.br/concursos-abertos/',
     dateModified: payload.updatedAt,
     inLanguage: 'pt-BR',
@@ -849,24 +849,24 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concursos de TI ${escapeHtml(year)}: Editais Abertos, Previstos e Bancas</title>
-  <meta name="description" content="Lista atualizada de concursos de TI abertos e previstos em ${escapeHtml(year)}: banca, remuneração, vagas, prazos, matérias prioritárias e flashcards para cada edital.">
+  <title>Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos</title>
+  <meta name="description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://flashconcursoti.com.br/concursos-abertos/">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Flash Concurso TI">
-  <meta property="og:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos, Previstos e Bancas">
-  <meta property="og:description" content="Lista atualizada de concursos de TI abertos e previstos em ${escapeHtml(year)}: banca, remuneração, vagas, prazos, matérias prioritárias e flashcards para cada edital.">
+  <meta property="og:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
+  <meta property="og:description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
   <meta property="og:url" content="https://flashconcursoti.com.br/concursos-abertos/">
   <meta property="og:image" content="https://flashconcursoti.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos, Previstos e Bancas">
+  <meta property="og:image:alt" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos, Previstos e Bancas">
-  <meta name="twitter:description" content="Lista atualizada de concursos de TI abertos e previstos em ${escapeHtml(year)}: banca, remuneração, vagas, prazos, matérias prioritárias e flashcards para cada edital.">
+  <meta name="twitter:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
+  <meta name="twitter:description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png">
   <meta name="google-adsense-account" content="ca-pub-1242153191500402">
   <!-- Google Consent Mode v2 + Google Analytics (GA4) — antes do AdSense -->
@@ -1001,7 +1001,7 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     <h1>Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos</h1>
 
     <section class="panorama" aria-label="Panorama editorial">
-        <p>Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em ${escapeHtml(year)}. Para cada seleção monitorada, reunimos banca, remuneração, vagas, prazos, matérias prioritárias e links diretos para revisar os temas com flashcards SRS e artigos técnicos.</p>
+        <p>Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em ${escapeHtml(year)}. Para cada seleção monitorada, reunimos banca, remuneração, vagas e prazos quando disponíveis, além de matérias prioritárias e trilhas de estudo com flashcards SRS e artigos técnicos.</p>
 ${panoramaHtml}
       <p class="source-note">${escapeHtml(payload.fonteResumo)}</p>
     </section>

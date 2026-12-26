@@ -26,6 +26,8 @@ const STATIC_HTML_FILES = [
   'public/stories/index.html',
   'public/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/index.html',
   'public/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/index.html',
+  'public/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/index.html',
+  'public/concursos/policia-federal-agente-policia-federal-2025/index.html',
   'public/analise-provas/index.html',
   'public/simulados/index.html',
   'public/404.html',

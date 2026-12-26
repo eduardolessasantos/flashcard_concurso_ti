@@ -154,6 +154,8 @@ for (const priorityPage of [
   'public/simulados/index.html',
   'public/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/index.html',
   'public/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/index.html',
+  'public/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/index.html',
+  'public/concursos/policia-federal-agente-policia-federal-2025/index.html',
 ]) {
   const html = readText(priorityPage);
   if (html) {
@@ -161,6 +163,16 @@ for (const priorityPage of [
     assert(/<link\s+rel="canonical"/i.test(html), `${priorityPage} sem canonical`);
     assert(/<h1[\s>]/i.test(html), `${priorityPage} sem <h1>`);
   }
+}
+if (sitemapXml) {
+  assert(
+    sitemapXml.includes('<loc>https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/</loc>'),
+    'public/sitemap.xml não lista /concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/'
+  );
+  assert(
+    sitemapXml.includes('<loc>https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/</loc>'),
+    'public/sitemap.xml não lista /concursos/policia-federal-agente-policia-federal-2025/'
+  );
 }
 
 const rootIndexHtml = readText('index.html');

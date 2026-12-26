@@ -2572,6 +2572,18 @@ function renderSitemap(articles) {
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://flashconcursoti.com.br/analise-provas/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>

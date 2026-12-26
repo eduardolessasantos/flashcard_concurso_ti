@@ -24,6 +24,11 @@ const STATIC_HTML_FILES = [
   'public/contato/index.html',
   'public/tutorial/index.html',
   'public/stories/index.html',
+  'public/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/index.html',
+  'public/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/index.html',
+  'public/analise-provas/index.html',
+  'public/simulados/index.html',
+  'public/404.html',
 ];
 
 const candidates = new Set();

@@ -1,11 +1,27 @@
-# Aliases antigos (origem diferente do destino — sem risco de loop)
-/politica-de-privacidade   /privacidade/   301!
-/termos-de-uso             /termos/        301!
+# Aliases e consolidação 301 (origem diferente do destino — sem risco de loop)
+/politica-de-privacidade   /privacidade/         301!
+/termos-de-uso             /termos/              301!
+/concursos                 /concursos-abertos/   301!
+/cadernos                  /guias/               301!
+/home                      /                     301!
+
+# Rotas interativas SPA com HTML inicial próprio gerado no build (status 200)
+/flashcards                /flashcards.html      200
+/flashcards/               /flashcards.html      200
+/estudar                   /flashcards.html      200
+/praticar                  /flashcards.html      200
+/digitacao                 /digitacao.html       200
+/digitacao/                /digitacao.html       200
+/aprenda-digitacao         /digitacao.html       200
+/teclado                   /digitacao.html       200
+/preparatorios             /preparatorios.html   200
+/preparatorios/            /preparatorios.html   200
+/cursos                    /preparatorios.html   200
 
 # Nota Netlify:
-# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /guia-carreira-ti/, /tutorial/)
-# possuem seus próprios arquivos index.html e são servidas nativamente com HTTP 200.
+# As páginas estáticas (/blog/, /blog/<slug>/, /guias/, /guias/<slug>/, /sobre/, /privacidade/, /termos/, /contato/, /concursos-abertos/, /concursos/<slug>/, /analise-provas/, /simulados/, /guia-carreira-ti/, /tutorial/, /stories/)
+# possuem seus próprios arquivos HTML e são servidas nativamente com HTTP 200.
 # Regras "/rota /rota/ 301!" causam loop infinito de redirecionamento no Netlify porque a correspondência ignora a barra final.
 
-# SPA fallback para rotas dinâmicas do React (sem "!", preserva todos os arquivos estáticos)
-/*                         /index.html     200
+# Página 404 real para rotas inexistentes (evita soft-404 com conteúdo da home)
+/*                         /404.html             404

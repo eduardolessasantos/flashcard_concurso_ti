@@ -138,7 +138,29 @@ if (blogIndexHtml) {
 
 const redirectsTxt = readText('public/_redirects');
 if (redirectsTxt) {
-  assert(/\/index\.html\s+200/.test(redirectsTxt), 'public/_redirects sem fallback SPA');
+  assert(/\/concursos\s+\/concursos-abertos\/\s+301!/.test(redirectsTxt), 'public/_redirects sem 301 de /concursos para /concursos-abertos/');
+  assert(/\/flashcards\s+\/flashcards\.html\s+200/.test(redirectsTxt), 'public/_redirects sem rewrite 200 explícito para /flashcards');
+  assert(/\/\*\s+\/404\.html\s+404/.test(redirectsTxt), 'public/_redirects sem fallback 404 real (/* /404.html 404)');
+}
+
+const notFoundHtml = readText('public/404.html');
+if (notFoundHtml) {
+  assert(/noindex/i.test(notFoundHtml), 'public/404.html sem meta robots noindex');
+  assert(/<h1[\s>]/i.test(notFoundHtml), 'public/404.html sem <h1>');
+}
+
+for (const priorityPage of [
+  'public/analise-provas/index.html',
+  'public/simulados/index.html',
+  'public/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/index.html',
+  'public/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/index.html',
+]) {
+  const html = readText(priorityPage);
+  if (html) {
+    assert(/<title>[\s\S]+?<\/title>/i.test(html), `${priorityPage} sem <title>`);
+    assert(/<link\s+rel="canonical"/i.test(html), `${priorityPage} sem canonical`);
+    assert(/<h1[\s>]/i.test(html), `${priorityPage} sem <h1>`);
+  }
 }
 
 const rootIndexHtml = readText('index.html');

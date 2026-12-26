@@ -139,10 +139,13 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
-          Concursos Abertos e Previstos de TI ({yearLabel})
+          Concursos de TI {yearLabel}: Editais Abertos e Previstos
         </h1>
 
         <div className="text-sm sm:text-base text-slate-300 leading-relaxed bg-slate-900/70 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800 space-y-3 break-words">
+          <p>
+            Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em {yearLabel}. Para cada seleção monitorada, reunimos banca, remuneração, vagas, prazos, matérias prioritárias e links diretos para revisar os temas com flashcards SRS e artigos técnicos.
+          </p>
           {feed.panoramaEditorial.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}

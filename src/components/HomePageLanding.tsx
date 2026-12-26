@@ -220,10 +220,10 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
               id="home-start-heading"
               className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight text-balance"
             >
-              Estudando pra concurso de TI? Começa por aqui 👇
+              Flash Concurso TI: estude para concursos de TI com flashcards SRS
             </h1>
             <p className="text-base text-slate-300 leading-relaxed">
-              Flashcards, artigos em 5 minutos e treino digitando código.
+              Plataforma gratuita de estudo para concursos de Tecnologia da Informação: revise com flashcards de repetição espaçada (SRS), leia artigos técnicos com questões comentadas, pratique digitando código e acompanhe concursos abertos de TI.
             </p>
 
             {/* Campo de busca de artigos do blog por título */}

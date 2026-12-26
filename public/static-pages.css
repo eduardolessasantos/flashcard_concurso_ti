@@ -1054,6 +1054,9 @@
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
+  .py-16 {
+    padding-block: calc(var(--spacing) * 16);
+  }
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -1402,6 +1405,9 @@
       .hover\:border-emerald-500\/40:hover {
         border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
       }
+    }
+    .hover\:border-indigo-500:hover {
+      border-color: var(--color-indigo-500);
     }
     .hover\:border-indigo-500\/30:hover {
       border-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 30%, transparent);

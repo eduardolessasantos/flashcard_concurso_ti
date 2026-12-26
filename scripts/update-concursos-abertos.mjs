@@ -755,15 +755,238 @@ function getStatusPillCss(status) {
   }
 }
 
+const ORGAN_GUIDE_LINKS = [
+  {
+    key: 'mpu',
+    matchRegex: /\bmpu\b|minist[eé]rio p[úu]blico da uni[aã]o/i,
+    sigla: 'MPU TI',
+    title: 'Concurso MPU TI — Técnico em Tecnologia da Informação e Comunicação',
+    description: 'Guia de revisão com núcleo de Engenharia de Software, Bancos de Dados, Redes, Segurança e Governança em flashcards SRS.',
+    url: 'https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/',
+  },
+  {
+    key: 'tcu',
+    matchRegex: /\btcu\b|tribunal de contas da uni[aã]o/i,
+    sigla: 'TCU TI',
+    title: 'Concurso TCU TI — Auditor Federal de Controle Externo (TI)',
+    description: 'Trilha focada em COBIT 2019, Governança de TI, LGPD, Python, SQL e Bancos de Dados com artigos comentados.',
+    url: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
+  },
+  {
+    key: 'tj-pe',
+    matchRegex: /\btj-?pe\b|tribunal de justi[cç]a de pernambuco/i,
+    sigla: 'TJ-PE TI',
+    title: 'Concurso TJ-PE TI — Técnico Judiciário (Tecnologia da Informação)',
+    description: 'Revisão direcionada do núcleo de TI cobrado em tribunais estaduais com flashcards gratuitos e cadernos teóricos.',
+    url: 'https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/',
+  },
+  {
+    key: 'policia-federal',
+    matchRegex: /\bpol[ií]cia federal\b|\bpf\b/i,
+    sigla: 'Polícia Federal TI',
+    title: 'Concurso Polícia Federal — Revisão de TI para Agente e Informática',
+    description: 'Estudo ativo em Redes, Segurança da Informação, Banco de Dados, Python e legislação aplicada às provas do Cebraspe.',
+    url: 'https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/',
+  },
+];
+
+const OFFICIAL_SOURCE_DOMAINS = [
+  '.gov.br',
+  '.jus.br',
+  '.mp.br',
+  '.leg.br',
+  '.def.br',
+  '.tc.br',
+  'fgv.br',
+  'cebraspe.org.br',
+  'cesgranrio.org.br',
+  'fcc.org.br',
+  'vunesp.com.br',
+  'ibfc.org.br',
+  'idecan.org.br',
+  'quadrix.org.br',
+  'institutoaccess.org.br',
+  'aocp.com.br',
+  'fundatec.org.br',
+  'selecon.org.br',
+  'iades.com.br',
+  'consulplan.net',
+];
+
+function classifySourceUrl(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || ''));
+    const host = parsed.hostname.toLowerCase();
+    const isOfficial = OFFICIAL_SOURCE_DOMAINS.some((d) =>
+      d.startsWith('.') ? host.endsWith(d) : host === d || host.endsWith(`.${d}`)
+    );
+    return {
+      isOfficial,
+      host,
+      badge: isOfficial ? 'Fonte oficial' : 'Notícia / fonte secundária',
+    };
+  } catch {
+    return { isOfficial: false, host: '', badge: 'Notícia / fonte secundária' };
+  }
+}
+
+function formatEditorialField(value, fallback = 'A confirmar no edital') {
+  const clean = String(value || '').trim();
+  if (!clean) return fallback;
+  if (/^(a definir|ver edital|conforme edital|n[aã]o informado|a confirmar|-|—)$/i.test(clean)) {
+    return fallback;
+  }
+  return clean;
+}
+
+function parseDeadlineTimestamp(prazo) {
+  const str = String(prazo || '').trim();
+  const match = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!match) return Number.POSITIVE_INFINITY;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const ts = Date.UTC(year, month - 1, day);
+  return Number.isNaN(ts) ? Number.POSITIVE_INFINITY : ts;
+}
+
+function computeTiRelevanceScore(item) {
+  const cargo = String(item.cargo || '').toLowerCase();
+  const materias = (item.materiasDestaque || []).join(' ').toLowerCase();
+  if (
+    /tecnologia da informa|analista de ti|sistemas|desenvolv|software|dados|redes|seguran[cç]a|inform[aá]tica|computa[cç][aã]o|infraestrutura|perito/.test(
+      cargo
+    )
+  ) {
+    return 2;
+  }
+  if (/engenharia de software|bancos de dados|cloud|governan[cç]a|seguran[cç]a|itil|cobit|lgpd/.test(materias)) {
+    return 1;
+  }
+  return 0;
+}
+
+function getStatusGroupKey(status) {
+  if (status === 'Inscrições Abertas') return 'abertas';
+  if (status === 'Edital Publicado') return 'publicado';
+  return 'previsto';
+}
+
+function findMatchingOrganGuide(item) {
+  const haystack = `${item.orgao || ''} ${item.cargo || ''} ${item.id || ''}`;
+  return ORGAN_GUIDE_LINKS.find((g) => g.matchRegex.test(haystack)) || null;
+}
+
+function normalizeDisplayText(text) {
+  return String(text || '').replace(/Tecnologia da Information/g, 'Tecnologia da Informação');
+}
+
 function renderStaticConcursosHtml(payload, blogTitleMap) {
   const year = payload.updatedAt ? payload.updatedAt.slice(0, 4) : '2026';
+  const metaDescription = `Concursos de TI ${year} com inscrições abertas, editais publicados e previstos: banca, vagas, salários, prazos, guias por órgão e flashcards SRS grátis.`;
+
+  // Deduplicação defensiva por órgão+cargo e ordenação por situação -> prazo -> relevância TI
+  const deduped = [];
+  const seenKeys = new Set();
+  for (const item of payload.concursos || []) {
+    const key = `${normalizeOrganBaseKey(item.orgao || '')}::${slugifyId(item.cargo || '')}`;
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    deduped.push(item);
+  }
+
+  const groupPriority = { abertas: 0, publicado: 1, previsto: 2 };
+  const sortedConcursos = [...deduped].sort((a, b) => {
+    const ga = groupPriority[getStatusGroupKey(a.status)] ?? 2;
+    const gb = groupPriority[getStatusGroupKey(b.status)] ?? 2;
+    if (ga !== gb) return ga - gb;
+    const da = parseDeadlineTimestamp(a.prazoInscricao);
+    const db = parseDeadlineTimestamp(b.prazoInscricao);
+    if (da !== db) return da - db;
+    const ra = computeTiRelevanceScore(a);
+    const rb = computeTiRelevanceScore(b);
+    if (ra !== rb) return rb - ra;
+    return String(a.orgao || '').localeCompare(String(b.orgao || ''), 'pt-BR');
+  });
+
+  const groups = [
+    {
+      key: 'abertas',
+      id: 'inscricoes-abertas',
+      title: 'Inscrições abertas',
+      subtitle: 'Seleções com período de inscrição ativo — confira o prazo final e os requisitos diretamente no edital oficial.',
+      items: sortedConcursos.filter((c) => getStatusGroupKey(c.status) === 'abertas'),
+    },
+    {
+      key: 'publicado',
+      id: 'edital-publicado',
+      title: 'Edital publicado',
+      subtitle: 'Editais já divulgados para cargos de TI ou carreiras com cobrança técnica — priorize o núcleo de maior peso da banca.',
+      items: sortedConcursos.filter((c) => getStatusGroupKey(c.status) === 'publicado'),
+    },
+    {
+      key: 'previsto',
+      id: 'autorizados-previstos',
+      title: 'Autorizados e previstos',
+      subtitle: 'Certames com comissão formada, autorização ou previsão — fase ideal para construir base teórica antes do edital.',
+      items: sortedConcursos.filter((c) => getStatusGroupKey(c.status) === 'previsto'),
+    },
+  ];
+
+  const openCount = groups[0].items.length;
+  const publishedCount = groups[1].items.length;
+  const predictedCount = groups[2].items.length;
+  const totalCount = sortedConcursos.length;
+
+  const uniqueBancas = Array.from(
+    new Set(
+      sortedConcursos
+        .map((c) => formatEditorialField(c.banca, ''))
+        .filter(Boolean)
+    )
+  ).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  const openOrgansText =
+    openCount > 0
+      ? groups[0].items.map((c) => `${c.orgao} (${c.cargo})`).join('; ')
+      : 'nenhum certame com período de inscrição confirmado no radar de hoje';
+  const publishedOrgansText =
+    publishedCount > 0
+      ? groups[1].items.map((c) => `${c.orgao} (${c.cargo})`).join('; ')
+      : 'nenhum edital publicado listado no momento';
+  const predictedOrgansText =
+    predictedCount > 0
+      ? groups[2].items.map((c) => `${c.orgao} (${c.cargo})`).join('; ')
+      : 'nenhum certame previsto listado no radar de hoje';
+
+  const faqItems = [
+    {
+      question: `Quais concursos de TI estão abertos em ${year}?`,
+      answer: `Na atualização de ${payload.updatedAtLabel}, o radar monitora ${totalCount} seleções: ${openCount} com inscrições abertas (${openOrgansText}) e ${publishedCount} com edital publicado (${publishedOrgansText}). Antes de se inscrever, confirme datas, requisitos e eventuais retificações no edital oficial da banca.`,
+    },
+    {
+      question: `Quais concursos de TI estão previstos ou autorizados para ${year}?`,
+      answer: `No radar diário atual há ${predictedCount} seleção classificada como autorizada ou prevista (${predictedOrgansText}). Além disso, mantemos guias de revisão dedicados para órgãos de referência em TI como MPU, TCU, TJ-PE e Polícia Federal, que podem ser acessados na seção de guias por órgão desta página.`,
+    },
+    {
+      question: 'O que estudar primeiro para concursos de TI?',
+      answer: 'Comece pelo núcleo comum que se repete na maioria dos editais de Analista e Técnico de TI: Engenharia de Software, Bancos de Dados (SQL e modelagem), Segurança da Informação (ISO/IEC 27002 e LGPD), Redes de Computadores e Governança de TI (ITIL 4 e COBIT 2019). Combine teoria objetiva nos cadernos teóricos com sessões curtas diárias nos flashcards SRS.',
+    },
+    {
+      question: 'Como acompanhar retificações e mudanças de cronograma nos editais?',
+      answer: 'Retificações de prazo, conteúdo programático, vagas ou critérios de avaliação são publicadas oficialmente no Diário Oficial correspondente e na página do concurso no site da banca organizadora. Use este radar como triagem editorial diária e salve a página oficial da banca para checagem semanal até a data da prova.',
+    },
+    {
+      question: 'Onde confirmar banca, vagas, remuneração e datas oficiais?',
+      answer: 'A confirmação definitiva deve ser feita sempre no edital de abertura e nas retificações publicadas pelo órgão ou pela banca organizadora. Em cada card deste radar identificamos claramente quando o link externo aponta para uma fonte oficial ou para uma notícia/fonte secundária, e marcamos campos ainda não confirmados como "A confirmar no edital".',
+    },
+  ];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `Concursos de TI ${year}: Editais Abertos e Previstos`,
-    description:
-      `Acompanhe concursos de TI abertos e previstos em ${year} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.`,
+    description: metaDescription,
     url: 'https://flashconcursoti.com.br/concursos-abertos/',
     dateModified: payload.updatedAt,
     inLanguage: 'pt-BR',
@@ -774,8 +997,8 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     },
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: payload.concursos.length,
-      itemListElement: payload.concursos.map((c, idx) => ({
+      numberOfItems: sortedConcursos.length,
+      itemListElement: sortedConcursos.map((c, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         name: `${c.orgao} — ${c.cargo}`,
@@ -785,64 +1008,170 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     },
   };
 
-  const cardsHtml = payload.concursos
-    .map((c) => {
-      const materiasHtml = (c.materiasDestaque || [])
-        .map((m) => `<span class="tag">${escapeHtml(m)}</span>`)
-        .join('');
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Início',
+        item: 'https://flashconcursoti.com.br/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Concursos Abertos de TI',
+        item: 'https://flashconcursoti.com.br/concursos-abertos/',
+      },
+    ],
+  };
 
-      const articlesHtml =
-        Array.isArray(c.artigosRelacionados) && c.artigosRelacionados.length > 0
-          ? `<div class="related-articles">
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
+  const renderCardHtml = (c) => {
+    const bancaDisplay = formatEditorialField(c.banca);
+    const ufDisplay = formatEditorialField(c.uf, 'Abrangência a confirmar');
+    const salarioDisplay = formatEditorialField(c.salario);
+    const vagasDisplay = formatEditorialField(c.vagas);
+    const prazoDisplay = formatEditorialField(c.prazoInscricao);
+    const sourceInfo = classifySourceUrl(c.linkEdital);
+    const tiScore = computeTiRelevanceScore(c);
+    const organGuide = findMatchingOrganGuide(c);
+    const groupKey = getStatusGroupKey(c.status);
+
+    const materiasHtml = (c.materiasDestaque || [])
+      .map((m) => `<span class="tag">${escapeHtml(m)}</span>`)
+      .join('');
+
+    const articlesHtml =
+      Array.isArray(c.artigosRelacionados) && c.artigosRelacionados.length > 0
+        ? `<div class="related-articles">
               <span class="related-label">Artigos recomendados para este edital:</span>
               <ul>
                 ${c.artigosRelacionados
                   .map((slug) => {
                     const title = blogTitleMap.get(slug) || slug;
-                    return `<li><a href="/blog/${escapeHtml(slug)}/">${escapeHtml(title)}</a></li>`;
+                    return `<li><a href="https://flashconcursoti.com.br/blog/${escapeHtml(slug)}/">${escapeHtml(title)}</a></li>`;
                   })
                   .join('\n                ')}
               </ul>
             </div>`
-          : '';
+        : '';
 
-      const topicUrl = `/flashcards?topico=${encodeURIComponent(c.topicoRecomendado)}`;
+    const organGuideHtml = organGuide
+      ? `<div class="organ-guide-callout">
+              <a href="${escapeHtml(organGuide.url)}">Ver guia dedicado de revisão para ${escapeHtml(organGuide.sigla)} →</a>
+            </div>`
+      : '';
 
-      return `        <article class="card" id="concurso-${escapeHtml(c.id)}">
+    const scopeNoteHtml =
+      tiScore === 0
+        ? `<p class="scope-note">Seleção de carreira geral com cobrança de Informática/TI no edital — verifique o peso das questões técnicas antes de priorizar.</p>`
+        : '';
+
+    const topicUrl = `https://flashconcursoti.com.br/flashcards?topico=${encodeURIComponent(c.topicoRecomendado)}`;
+
+    return `        <article class="card" id="concurso-${escapeHtml(c.id)}" data-status-group="${escapeHtml(groupKey)}" data-banca="${escapeHtml(bancaDisplay.toLowerCase())}">
           <div class="card-top">
             <div>
-              <span class="banca">${escapeHtml(c.banca)} · ${escapeHtml(c.uf)}</span>
+              <span class="banca">${escapeHtml(bancaDisplay)} · ${escapeHtml(ufDisplay)}</span>
               <h3>${escapeHtml(c.orgao)}</h3>
             </div>
             <span class="status-pill" style="${getStatusPillCss(c.status)}">${escapeHtml(c.status)}</span>
           </div>
 
           <p class="cargo">${escapeHtml(c.cargo)}</p>
+          ${scopeNoteHtml}
 
           <dl class="meta-box">
-            <div><dt>Remuneração</dt><dd class="salary">${escapeHtml(c.salario)}</dd></div>
-            <div><dt>Vagas</dt><dd>${escapeHtml(c.vagas)}</dd></div>
-            <div><dt>Inscrições / Prazo</dt><dd>${escapeHtml(c.prazoInscricao)}</dd></div>
+            <div><dt>Situação</dt><dd>${escapeHtml(c.status)}</dd></div>
+            <div><dt>Banca</dt><dd>${escapeHtml(bancaDisplay)}</dd></div>
+            <div><dt>Local / Abrangência</dt><dd>${escapeHtml(ufDisplay)}</dd></div>
+            <div><dt>Remuneração</dt><dd class="${salarioDisplay === 'A confirmar no edital' ? '' : 'salary'}">${escapeHtml(salarioDisplay)}</dd></div>
+            <div><dt>Vagas</dt><dd>${escapeHtml(vagasDisplay)}</dd></div>
+            <div><dt>Inscrições / Prazo</dt><dd>${escapeHtml(prazoDisplay)}</dd></div>
           </dl>
 
-          <p class="editorial">${escapeHtml(c.resumoEditorial)}</p>
+          <p class="editorial">${escapeHtml(normalizeDisplayText(c.resumoEditorial))}</p>
 
           <div class="tags-wrap">
             <span class="tags-label">Matérias prioritárias:</span>
             <div class="tags">${materiasHtml}</div>
           </div>
+          ${organGuideHtml}
           ${articlesHtml}
           <div class="card-actions">
-            <a href="${escapeHtml(c.linkEdital)}" target="_blank" rel="noopener noreferrer nofollow" class="link-source">Fonte: ${escapeHtml(c.fonteNome)} ↗</a>
+            <div class="source-wrap">
+              <span class="source-kind ${sourceInfo.isOfficial ? 'source-official' : 'source-secondary'}">${escapeHtml(sourceInfo.badge)}</span>
+              <a href="${escapeHtml(c.linkEdital)}" target="_blank" rel="noopener noreferrer nofollow" class="link-source">${escapeHtml(c.fonteNome)} ↗</a>
+            </div>
             <a href="${escapeHtml(topicUrl)}" class="btn-primary">Treinar ${escapeHtml(c.topicoRecomendado)} →</a>
           </div>
         </article>`;
-    })
+  };
+
+  const groupsHtml = groups
+    .filter((g) => g.items.length > 0)
+    .map(
+      (g) => `    <section class="status-group" id="${escapeHtml(g.id)}" data-group-section="${escapeHtml(g.key)}" aria-labelledby="heading-${escapeHtml(g.id)}">
+      <div class="group-header">
+        <h2 id="heading-${escapeHtml(g.id)}">${escapeHtml(g.title)} (${g.items.length})</h2>
+        <p class="group-subtitle">${escapeHtml(g.subtitle)}</p>
+      </div>
+      <div class="grid">
+${g.items.map(renderCardHtml).join('\n\n')}
+      </div>
+    </section>`
+    )
     .join('\n\n');
 
   const panoramaHtml = (payload.panoramaEditorial || [])
-    .map((p) => `        <p>${escapeHtml(p)}</p>`)
+    .map((p) => `        <p>${escapeHtml(normalizeDisplayText(p))}</p>`)
     .join('\n');
+
+  const organGuidesHtml = ORGAN_GUIDE_LINKS.map(
+    (g) => `        <a href="${escapeHtml(g.url)}" class="guide-link-card">
+          <span class="guide-sigla">${escapeHtml(g.sigla)}</span>
+          <h3>${escapeHtml(g.title)}</h3>
+          <p>${escapeHtml(g.description)}</p>
+          <span class="guide-cta">Abrir guia de revisão ${escapeHtml(g.sigla)} →</span>
+        </a>`
+  ).join('\n');
+
+  const faqHtml = faqItems
+    .map(
+      (item, idx) => `        <details class="faq-item"${idx === 0 ? ' open' : ''}>
+          <summary>${escapeHtml(item.question)}</summary>
+          <p>${escapeHtml(item.answer)}</p>
+        </details>`
+    )
+    .join('\n');
+
+  const bancaFilterButtonsHtml =
+    uniqueBancas.length > 0
+      ? `<div class="filter-row" role="group" aria-label="Filtrar por banca confirmada">
+          <span class="filter-label">Banca:</span>
+          <button type="button" class="filter-btn is-active" data-filter-banca="all" aria-pressed="true">Todas as bancas</button>
+          ${uniqueBancas
+            .map(
+              (b) =>
+                `<button type="button" class="filter-btn" data-filter-banca="${escapeHtml(b.toLowerCase())}" aria-pressed="false">${escapeHtml(b)}</button>`
+            )
+            .join('\n          ')}
+        </div>`
+      : '';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -850,7 +1179,7 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos</title>
-  <meta name="description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
+  <meta name="description" content="${escapeHtml(metaDescription)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://flashconcursoti.com.br/concursos-abertos/">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -858,7 +1187,7 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Flash Concurso TI">
   <meta property="og:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
-  <meta property="og:description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
+  <meta property="og:description" content="${escapeHtml(metaDescription)}">
   <meta property="og:url" content="https://flashconcursoti.com.br/concursos-abertos/">
   <meta property="og:image" content="https://flashconcursoti.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -866,7 +1195,7 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
   <meta property="og:image:alt" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos">
-  <meta name="twitter:description" content="Acompanhe concursos de TI abertos e previstos em ${escapeHtml(year)} com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.">
+  <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
   <meta name="twitter:image" content="https://flashconcursoti.com.br/og-image.png">
   <meta name="google-adsense-account" content="ca-pub-1242153191500402">
   <!-- Google Consent Mode v2 + Google Analytics (GA4) — antes do AdSense -->
@@ -896,6 +1225,8 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402" crossorigin="anonymous"></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd)}</script>
+  <script type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; background: #020617; color: #e2e8f0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.65; }
@@ -910,48 +1241,94 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     .top-nav a:hover, .top-nav a[aria-current="page"] { color: #fff; background: #1e293b; }
     .header-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 12px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0; }
     .header-cta:hover { background: #6366f1; }
-    main { padding: 28px 0 56px; }
+    main { padding: 24px 0 56px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; color: #94a3b8; margin-bottom: 14px; }
+    .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+    .breadcrumb span[aria-current="page"] { color: #a5b4fc; font-weight: 600; }
     .badge-update { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; padding: 6px 14px; border-radius: 999px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; font-size: 0.82rem; font-weight: 700; line-height: 1.4; }
-    h1 { margin: 16px 0 18px; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.2; color: #fff; font-weight: 800; overflow-wrap: break-word; }
-    .panorama { background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 22px; margin-bottom: 32px; max-width: 100%; overflow-wrap: break-word; }
-    .panorama p { margin: 0 0 14px; color: #cbd5e1; }
+    h1 { margin: 14px 0 16px; font-size: clamp(1.65rem, 3.6vw, 2.65rem); line-height: 1.2; color: #fff; font-weight: 800; overflow-wrap: break-word; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; }
+    .summary-tile { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .summary-tile strong { font-size: 1.5rem; line-height: 1.15; color: #fff; font-weight: 800; }
+    .summary-tile span { font-size: 0.82rem; color: #94a3b8; font-weight: 600; }
+    .summary-tile.is-open strong { color: #34d399; }
+    .summary-tile.is-published strong { color: #38bdf8; }
+    .summary-tile.is-predicted strong { color: #a5b4fc; }
+    .panorama { background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 22px; margin-bottom: 24px; max-width: 100%; overflow-wrap: break-word; }
+    .panorama p { margin: 0 0 12px; color: #cbd5e1; }
     .panorama p:last-child { margin-bottom: 0; }
     .source-note { font-size: 0.86rem; color: #94a3b8; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; }
-    h2 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); color: #fff; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; overflow-wrap: break-word; }
+    .quick-nav { background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 16px 18px; margin-bottom: 28px; display: grid; gap: 12px; }
+    .anchor-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .anchor-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 12px; border-radius: 10px; background: #1e293b; color: #e2e8f0; font-size: 0.84rem; font-weight: 600; border: 1px solid #334155; }
+    .anchor-pill:hover { border-color: #6366f1; color: #fff; }
+    .filter-controls { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #1e293b; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .filter-label { font-size: 0.8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+    .filter-btn { min-height: 36px; padding: 6px 12px; border-radius: 10px; border: 1px solid #334155; background: #020617; color: #cbd5e1; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .filter-btn:hover { border-color: #6366f1; color: #fff; }
+    .filter-btn.is-active { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    .filter-status { margin: 0; font-size: 0.82rem; color: #94a3b8; }
+    .status-group { margin-bottom: 36px; scroll-margin-top: 84px; }
+    .group-header { margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+    h2 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); color: #fff; margin: 0 0 6px; overflow-wrap: break-word; }
+    .group-subtitle { margin: 0; font-size: 0.92rem; color: #94a3b8; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; }
     .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .card.is-filtered-out, .status-group.is-filtered-out { display: none; }
     .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 12px; }
     .card-top > div { min-width: 0; flex: 1 1 200px; }
     .banca { display: block; font-size: 0.78rem; font-weight: 700; color: #818cf8; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; overflow-wrap: break-word; }
     .card h3 { margin: 0; font-size: 1.15rem; color: #fff; line-height: 1.3; overflow-wrap: break-word; }
     .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid transparent; white-space: nowrap; flex-shrink: 0; }
     .cargo { margin: 0; color: #cbd5e1; font-weight: 600; font-size: 0.95rem; overflow-wrap: break-word; }
+    .scope-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); color: #fde68a; font-size: 0.82rem; line-height: 1.45; }
     .meta-box { margin: 0; padding: 14px; border-radius: 14px; background: #020617; border: 1px solid #1e293b; display: grid; gap: 8px; max-width: 100%; }
-    .meta-box > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; font-size: 0.9rem; flex-wrap: wrap; min-width: 0; }
+    .meta-box > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; font-size: 0.88rem; flex-wrap: wrap; min-width: 0; }
     .meta-box dt { color: #94a3b8; flex-shrink: 0; }
     .meta-box dd { margin: 0; color: #f1f5f9; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: break-word; }
     .meta-box dd.salary { color: #34d399; font-weight: 700; }
-    .editorial { margin: 0; color: #cbd5e1; font-size: 0.96rem; overflow-wrap: break-word; }
+    .editorial { margin: 0; color: #cbd5e1; font-size: 0.95rem; overflow-wrap: break-word; }
     .tags-wrap { display: grid; gap: 8px; min-width: 0; }
     .tags-label, .related-label { font-size: 0.84rem; color: #94a3b8; font-weight: 700; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { padding: 4px 10px; border-radius: 8px; background: #1e293b; color: #e2e8f0; font-size: 0.82rem; font-weight: 600; max-width: 100%; overflow-wrap: break-word; }
+    .organ-guide-callout { padding: 10px 12px; border-radius: 12px; background: rgba(79,70,229,0.12); border: 1px solid rgba(99,102,241,0.35); }
+    .organ-guide-callout a { color: #a5b4fc; font-size: 0.88rem; font-weight: 700; text-decoration: underline; }
     .related-articles { padding-top: 10px; border-top: 1px dashed #1e293b; min-width: 0; }
     .related-articles ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
     .related-articles li { min-width: 0; }
     .related-articles a { color: #818cf8; font-size: 0.9rem; font-weight: 600; overflow-wrap: break-word; }
     .related-articles a:hover { text-decoration: underline; color: #a5b4fc; }
     .card-actions { margin-top: auto; padding-top: 14px; border-top: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
-    .link-source { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: 0.88rem; color: #94a3b8; text-decoration: underline; line-height: 1.35; overflow-wrap: anywhere; }
+    .source-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 100%; }
+    .source-kind { display: inline-flex; align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.02em; }
+    .source-official { background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+    .source-secondary { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
+    .link-source { display: inline-flex; align-items: center; min-height: 36px; max-width: 100%; font-size: 0.86rem; color: #94a3b8; text-decoration: underline; line-height: 1.35; overflow-wrap: anywhere; }
     .link-source:hover { color: #fff; }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 10px 16px; border-radius: 12px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 0.88rem; line-height: 1.3; text-align: center; }
     .btn-primary:hover { background: #6366f1; }
-    .methodology { margin-top: 36px; background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 22px; max-width: 100%; overflow-wrap: break-word; }
-    .methodology h2 { font-size: 1.25rem; margin-bottom: 14px; }
-    .methodology p { margin: 0 0 12px; color: #cbd5e1; font-size: 0.95rem; }
-    .methodology ul { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; color: #cbd5e1; font-size: 0.94rem; }
-    .methodology strong { color: #fff; }
-    .methodology a { color: #818cf8; text-decoration: underline; font-weight: 600; }
+    .pillar-section { margin-top: 36px; background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 24px; max-width: 100%; overflow-wrap: break-word; scroll-margin-top: 84px; }
+    .pillar-section h2 { padding-bottom: 10px; border-bottom: 1px solid #1e293b; margin-bottom: 14px; }
+    .pillar-section p { margin: 0 0 12px; color: #cbd5e1; font-size: 0.95rem; }
+    .pillar-section ul { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; color: #cbd5e1; font-size: 0.94rem; }
+    .pillar-section strong { color: #fff; }
+    .pillar-section a { color: #818cf8; text-decoration: underline; font-weight: 600; }
+    .organ-guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 16px; }
+    .guide-link-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; background: #020617; border: 1px solid #1e293b; text-decoration: none !important; transition: border-color .15s ease; }
+    .guide-link-card:hover { border-color: #6366f1; }
+    .guide-sigla { font-size: 0.74rem; font-weight: 800; color: #818cf8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .guide-link-card h3 { margin: 0; font-size: 1rem; color: #fff; line-height: 1.35; }
+    .guide-link-card p { margin: 0; font-size: 0.86rem; color: #94a3b8; line-height: 1.5; }
+    .guide-cta { margin-top: auto; padding-top: 6px; font-size: 0.84rem; font-weight: 700; color: #a5b4fc; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .resource-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 12px; background: #020617; border: 1px solid #334155; color: #e2e8f0 !important; text-decoration: none !important; font-size: 0.86rem; font-weight: 700; }
+    .resource-link:hover { border-color: #6366f1; color: #fff !important; }
+    .faq-list { display: grid; gap: 12px; margin-top: 14px; }
+    .faq-item { background: #020617; border: 1px solid #1e293b; border-radius: 14px; padding: 14px 16px; }
+    .faq-item summary { font-weight: 700; color: #fff; cursor: pointer; font-size: 0.96rem; line-height: 1.4; }
+    .faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
     .verse-banner { background: #1E3A8A; color: #ffffff; font-style: italic; font-size: 14px; text-align: center; padding: 10px 16px; border-radius: 8px; margin: 0 auto 20px; max-width: 1120px; }
     .site-footer { border-top: 1px solid #1e293b; background: #0f172a; padding: 28px 16px; font-size: 0.88rem; color: #94a3b8; }
     .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
@@ -959,19 +1336,20 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     .footer-links a:hover { color: #fff; }
     @media (min-width: 640px) {
       .container { padding: 0 20px; }
-      main { padding: 36px 0 56px; }
+      main { padding: 32px 0 56px; }
       .card { padding: 22px; }
-      .panorama, .methodology { padding: 26px; }
+      .panorama, .pillar-section { padding: 26px; }
     }
     @media (max-width: 767px) {
       .header-inner { gap: 8px; padding: 10px 0; }
       .top-nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #1e293b; padding-top: 8px; padding-bottom: 2px; gap: 4px; }
       .top-nav a { min-height: 36px; padding: 0 10px; font-size: 0.82rem; }
       .header-cta { padding: 0 12px; font-size: 0.8rem; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .grid { grid-template-columns: 1fr; gap: 16px; }
-      .card, .panorama, .methodology { padding: 18px; border-radius: 16px; }
+      .card, .panorama, .pillar-section { padding: 18px; border-radius: 16px; }
       .card-actions { flex-direction: column; align-items: stretch; }
       .btn-primary { width: 100%; }
     }
@@ -980,49 +1358,106 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand">
+      <a href="https://flashconcursoti.com.br/" class="brand">
         <span class="brand-mark" aria-hidden="true">FC</span>
         <span>Flash Concurso TI</span>
       </a>
       <nav class="top-nav" aria-label="Navegação principal">
-        <a href="/">Início</a>
-        <a href="/blog/">Blog</a>
-        <a href="/concursos-abertos/" aria-current="page">Concursos Abertos</a>
-        <a href="/guias/">Cadernos Teóricos</a>
-        <a href="/guia-carreira-ti/">Guia de Carreira</a>
-        <a href="/sobre/">Sobre</a>
+        <a href="https://flashconcursoti.com.br/">Início</a>
+        <a href="https://flashconcursoti.com.br/blog/">Blog</a>
+        <a href="https://flashconcursoti.com.br/concursos-abertos/" aria-current="page">Concursos Abertos</a>
+        <a href="https://flashconcursoti.com.br/guias/">Cadernos Teóricos</a>
+        <a href="https://flashconcursoti.com.br/guia-carreira-ti/">Guia de Carreira</a>
+        <a href="https://flashconcursoti.com.br/sobre/">Sobre</a>
       </nav>
-      <a href="/flashcards" class="header-cta">Praticar Flashcards →</a>
+      <a href="https://flashconcursoti.com.br/flashcards" class="header-cta">Praticar Flashcards →</a>
     </div>
   </header>
 
   <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://flashconcursoti.com.br/">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Concursos Abertos de TI</span>
+    </nav>
+
     <div class="badge-update">Radar Diário de TI · Atualizado em ${escapeHtml(payload.updatedAtLabel)}</div>
     <h1>Concursos de TI ${escapeHtml(year)}: Editais Abertos e Previstos</h1>
 
-    <section class="panorama" aria-label="Panorama editorial">
-        <p>Confira os principais concursos de Tecnologia da Informação com inscrições abertas, edital publicado ou previstos em ${escapeHtml(year)}. Para cada seleção monitorada, reunimos banca, remuneração, vagas e prazos quando disponíveis, além de matérias prioritárias e trilhas de estudo com flashcards SRS e artigos técnicos.</p>
+    <section class="panorama" aria-label="Resumo rápido do radar">
+      <p>
+        Hoje (<strong>${escapeHtml(payload.updatedAtLabel)}</strong>), o radar acompanha <strong>${totalCount} concursos de TI</strong>: <strong>${openCount} com inscrições abertas</strong>, <strong>${publishedCount} com edital publicado</strong> e <strong>${predictedCount} autorizados ou previstos</strong>. Use este painel para filtrar por situação, conferir banca, vagas, remuneração e prazo quando disponíveis e iniciar sua revisão nas matérias prioritárias com flashcards SRS e artigos comentados. Antes de se inscrever, valide sempre prazos e retificações diretamente no edital oficial da banca organizadora.
+      </p>
+      <div class="summary-grid" aria-label="Contagem atual por situação">
+        <div class="summary-tile"><strong>${totalCount}</strong><span>Concursos monitorados</span></div>
+        <div class="summary-tile is-open"><strong>${openCount}</strong><span>Inscrições abertas</span></div>
+        <div class="summary-tile is-published"><strong>${publishedCount}</strong><span>Edital publicado</span></div>
+        <div class="summary-tile is-predicted"><strong>${predictedCount}</strong><span>Autorizados / previstos</span></div>
+      </div>
 ${panoramaHtml}
       <p class="source-note">${escapeHtml(payload.fonteResumo)}</p>
     </section>
 
-    <section aria-label="Lista de concursos monitorados">
-      <h2>Principais Concursos de TI Monitorados (${payload.concursos.length})</h2>
-      <div class="grid">
-${cardsHtml}
+    <section class="quick-nav" aria-label="Navegação rápida e filtros do radar">
+      <div class="anchor-links">
+        ${openCount > 0 ? `<a href="#inscricoes-abertas" class="anchor-pill">Inscrições abertas (${openCount})</a>` : ''}
+        ${publishedCount > 0 ? `<a href="#edital-publicado" class="anchor-pill">Edital publicado (${publishedCount})</a>` : ''}
+        ${predictedCount > 0 ? `<a href="#autorizados-previstos" class="anchor-pill">Autorizados e previstos (${predictedCount})</a>` : ''}
+        <a href="#guias-por-orgao" class="anchor-pill">Guias por órgão (MPU, TCU, TJ-PE e PF)</a>
+        <a href="#como-escolher" class="anchor-pill">Como escolher seu concurso</a>
+        <a href="#perguntas-frequentes" class="anchor-pill">Perguntas frequentes</a>
+      </div>
+      <div class="filter-controls" id="radar-filters">
+        <div class="filter-row" role="group" aria-label="Filtrar concursos por situação">
+          <span class="filter-label">Situação:</span>
+          <button type="button" class="filter-btn is-active" data-filter-status="all" aria-pressed="true">Todas (${totalCount})</button>
+          ${openCount > 0 ? `<button type="button" class="filter-btn" data-filter-status="abertas" aria-pressed="false">Inscrições abertas (${openCount})</button>` : ''}
+          ${publishedCount > 0 ? `<button type="button" class="filter-btn" data-filter-status="publicado" aria-pressed="false">Edital publicado (${publishedCount})</button>` : ''}
+          ${predictedCount > 0 ? `<button type="button" class="filter-btn" data-filter-status="previsto" aria-pressed="false">Autorizados e previstos (${predictedCount})</button>` : ''}
+        </div>
+        ${bancaFilterButtonsHtml}
+        <p id="radar-filter-status" class="filter-status" aria-live="polite">Exibindo todos os ${totalCount} concursos monitorados no radar.</p>
       </div>
     </section>
 
-    <section class="methodology" aria-label="Metodologia de estudo para editais de TI">
-      <h2>Como usar este radar no seu ciclo de estudos de TI</h2>
+${groupsHtml}
+
+    <section class="pillar-section" id="guias-por-orgao" aria-labelledby="heading-guias-orgao">
+      <h2 id="heading-guias-orgao">Guias de revisão por órgão (MPU, TCU, TJ-PE e Polícia Federal)</h2>
       <p>
-        Mais importante do que acompanhar todos os editais simultaneamente é escolher um <strong>núcleo duro de disciplinas</strong> que se repete em mais de 80% das provas de Analista e Técnico de TI: Engenharia de Software, Bancos de Dados (SQL e modelagem), Segurança da Informação (ISO 27002 e LGPD), Redes de Computadores e Governança (ITIL 4 e COBIT 2019).
+        Além das seleções monitoradas diariamente acima, mantemos páginas dedicadas de revisão técnica para grandes órgãos de referência em Tecnologia da Informação. Use estes guias para mapear o núcleo de disciplinas e praticar com flashcards SRS mesmo antes da abertura de um novo edital:
+      </p>
+      <div class="organ-guides-grid">
+${organGuidesHtml}
+      </div>
+    </section>
+
+    <section class="pillar-section" id="como-escolher" aria-labelledby="heading-como-escolher">
+      <h2 id="heading-como-escolher">Como escolher seu próximo concurso de TI</h2>
+      <p>
+        Tentar estudar para todos os editais ao mesmo tempo dilui a retenção e gera atraso nas matérias de maior peso. Para decidir qual concurso de TI priorizar em ${escapeHtml(year)}, cruze cinco critérios práticos:
       </p>
       <ul>
-        <li><strong>Edital publicado ou inscrições abertas:</strong> priorize os tópicos de maior peso da banca e faça sessões diárias de 20 a 30 minutos nos <a href="/flashcards">flashcards com repetição espaçada</a> para blindar os conceitos que mais geram pegadinhas.</li>
-        <li><strong>Certame autorizado ou previsto:</strong> construa base teórica nos nossos <a href="/guias/">cadernos teóricos</a> e nos <a href="/blog/">artigos rápidos do blog</a>, reservando tempo semanal para resolver questões comentadas da banca provável.</li>
-        <li><strong>Validação oficial:</strong> os dados exibidos neste radar são curados a partir de fontes públicas e servem como referência editorial de estudo; antes de se inscrever, confira sempre retificações, requisitos de formação e prazos diretamente no edital oficial da banca organizadora.</li>
+        <li><strong>Prazo até a prova:</strong> editais com inscrições abertas ou publicação recente pedem foco em revisão ativa, questões comentadas da banca e fechamento de lacunas; seleções autorizadas ou previstas permitem construir base sólida antes da publicação do edital.</li>
+        <li><strong>Perfil da banca examinadora:</strong> FGV costuma cobrar estudos de caso situacionais em Engenharia de Software e Governança; Cebraspe cobra literalidade técnica e detalhe conceitual no formato Certo/Errado; Cesgranrio valoriza fundamentos diretos de Banco de Dados, Redes, Cloud e Desenvolvimento.</li>
+        <li><strong>Cargo e requisito de formação:</strong> diferencie vagas específicas de Analista ou Técnico de TI de concursos gerais que cobram apenas noções de informática, conferindo sempre a escolaridade exigida no edital oficial.</li>
+        <li><strong>Núcleo comum de matérias de TI:</strong> mais de 80% das provas recorrem ao mesmo eixo — Engenharia de Software, Bancos de Dados (SQL e modelagem), Segurança da Informação (ISO/IEC 27002 e LGPD), Redes e Governança (ITIL 4 e COBIT 2019).</li>
+        <li><strong>Rotina sustentável de revisão:</strong> reserve 20 a 30 minutos diários para revisão espaçada (SRS), alterne leitura objetiva com questões e mantenha um caderno de erros enxuto até a semana da prova.</li>
       </ul>
+      <div class="resource-links">
+        <a href="https://flashconcursoti.com.br/guia-carreira-ti/" class="resource-link">Guia de Carreira de TI (cargos e plano inicial) →</a>
+        <a href="https://flashconcursoti.com.br/analise-provas/" class="resource-link">Análise de provas e bancas de TI →</a>
+        <a href="https://flashconcursoti.com.br/simulados/" class="resource-link">Simulados e prática cronometrada de TI →</a>
+        <a href="https://flashconcursoti.com.br/flashcards" class="resource-link">Praticar Flashcards SRS gratuitos →</a>
+        <a href="https://flashconcursoti.com.br/guias/" class="resource-link">Cadernos teóricos (LGPD, ISO 27002, ITIL e COBIT) →</a>
+      </div>
+    </section>
+
+    <section class="pillar-section" id="perguntas-frequentes" aria-labelledby="heading-faq">
+      <h2 id="heading-faq">Perguntas frequentes sobre concursos de TI em ${escapeHtml(year)}</h2>
+      <div class="faq-list">
+${faqHtml}
+      </div>
     </section>
   </main>
 
@@ -1033,18 +1468,80 @@ ${cardsHtml}
     <div class="footer-inner">
       <p style="margin:0;">© ${escapeHtml(year)} Flash Concurso TI. Plataforma educacional independente. Consulte sempre o edital oficial publicado pela banca.</p>
       <div class="footer-links">
-        <a href="/blog/">Blog</a>
-        <a href="/guias/">Cadernos Teóricos</a>
-        <a href="/tutorial/">Tutorial em Vídeo</a>
-        <a href="/guia-carreira-ti/">Guia de Carreira TI</a>
-        <a href="/sobre/">Sobre Nós</a>
-        <a href="/privacidade/">Privacidade</a>
-        <a href="/termos/">Termos</a>
-        <a href="/contato/">Contato</a>
+        <a href="https://flashconcursoti.com.br/blog/">Blog</a>
+        <a href="https://flashconcursoti.com.br/guias/">Cadernos Teóricos</a>
+        <a href="https://flashconcursoti.com.br/tutorial/">Tutorial em Vídeo</a>
+        <a href="https://flashconcursoti.com.br/guia-carreira-ti/">Guia de Carreira TI</a>
+        <a href="https://flashconcursoti.com.br/sobre/">Sobre Nós</a>
+        <a href="https://flashconcursoti.com.br/privacidade/">Privacidade</a>
+        <a href="https://flashconcursoti.com.br/termos/">Termos</a>
+        <a href="https://flashconcursoti.com.br/contato/">Contato</a>
         <a href="#cookies" data-open-cookie-preferences>Gerenciar cookies</a>
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('article.card[data-status-group]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-group-section]'));
+      var statusBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-status]'));
+      var bancaBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-banca]'));
+      var statusLabel = document.getElementById('radar-filter-status');
+      if (!cards.length || !statusBtns.length) return;
+
+      var activeStatus = 'all';
+      var activeBanca = 'all';
+
+      function applyFilters() {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var matchStatus = activeStatus === 'all' || card.getAttribute('data-status-group') === activeStatus;
+          var matchBanca = activeBanca === 'all' || card.getAttribute('data-banca') === activeBanca;
+          var show = matchStatus && matchBanca;
+          card.classList.toggle('is-filtered-out', !show);
+          if (show) visible += 1;
+        });
+
+        sections.forEach(function (sec) {
+          var hasVisibleCard = !!sec.querySelector('article.card:not(.is-filtered-out)');
+          sec.classList.toggle('is-filtered-out', !hasVisibleCard);
+        });
+
+        statusBtns.forEach(function (btn) {
+          var isOn = btn.getAttribute('data-filter-status') === activeStatus;
+          btn.classList.toggle('is-active', isOn);
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+
+        bancaBtns.forEach(function (btn) {
+          var isOn = btn.getAttribute('data-filter-banca') === activeBanca;
+          btn.classList.toggle('is-active', isOn);
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+
+        if (statusLabel) {
+          statusLabel.textContent =
+            visible === cards.length
+              ? 'Exibindo todos os ' + cards.length + ' concursos monitorados no radar.'
+              : 'Exibindo ' + visible + ' de ' + cards.length + ' concursos para o filtro selecionado.';
+        }
+      }
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-filter-status') || 'all';
+          applyFilters();
+        });
+      });
+
+      bancaBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeBanca = btn.getAttribute('data-filter-banca') || 'all';
+          applyFilters();
+        });
+      });
+    })();
+  </script>
   <script src="/cookie-banner.js" defer></script>
 </body>
 </html>

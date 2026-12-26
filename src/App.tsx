@@ -233,7 +233,7 @@ export default function App() {
       'concursos-abertos': {
         title: 'Concursos de TI 2026: Editais Abertos e Previstos',
         description:
-          'Acompanhe concursos de TI abertos e previstos em 2026 com banca, vagas, remuneração e prazos quando disponíveis, além de trilhas com flashcards SRS e artigos.',
+          'Concursos de TI 2026 com inscrições abertas, editais publicados e previstos: banca, vagas, salários, prazos, guias por órgão e flashcards SRS grátis.',
         canonicalUrl: `${SITE_ORIGIN}/concursos-abertos/`,
       },
       'guia-carreira-ti': {

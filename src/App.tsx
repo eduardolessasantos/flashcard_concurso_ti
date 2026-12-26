@@ -1173,6 +1173,7 @@ export default function App() {
         <GuiaCarreiraView
           onSelectTopicForStudy={handleStartFlashcardTopic}
           onNavigateHome={navigateHome}
+          onStartFlashcards={() => navigateToFlashcards()}
         />
       ) : currentView === 'guides' ? (
         <StudyGuidesView onStartFlashcardTopic={handleStartFlashcardTopic} />

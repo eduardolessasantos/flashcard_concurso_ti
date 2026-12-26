@@ -84,7 +84,7 @@ function toIso8601DateTime(dateStr) {
 function renderArticleHtml(article, allArticlesMap, categories, author, formatBlogDateBR, coverPublicPath) {
   const cat = categories[article.category];
   const publishedRaw = article.publishedAt || '2026-12-01';
-  const updatedRaw = article.updatedAt || TODAY;
+  const updatedRaw = article.updatedAt || '2026-12-04';
   const publishedIso = toIso8601DateTime(publishedRaw);
   const updatedIso = toIso8601DateTime(updatedRaw);
   const formattedUpdated = formatBlogDateBR(updatedRaw);
@@ -364,6 +364,21 @@ ${article.faqs
       </section>`
       : '';
 
+  const normalizeFinalInternalUrl = (rawHref) => {
+    const clean = String(rawHref || '').trim();
+    if (!clean) return 'https://flashconcursoti.com.br/';
+    if (/^https?:\/\//i.test(clean)) return clean.replace(/^http:\/\//i, 'https://');
+    const pathPart = clean.startsWith('/') ? clean : `/${clean}`;
+    const noSlashRoutes = ['/flashcards', '/digitacao', '/preparatorios'];
+    const isNoSlashRoute = noSlashRoutes.some((r) => pathPart === r || pathPart === `${r}/`);
+    const finalPath = isNoSlashRoute
+      ? pathPart.replace(/\/+$/, '')
+      : pathPart.endsWith('/') || pathPart.includes('#') || pathPart.includes('?') || /\.[a-z0-9]+$/i.test(pathPart)
+        ? pathPart
+        : `${pathPart}/`;
+    return `https://flashconcursoti.com.br${finalPath}`;
+  };
+
   const continueStudyingSectionHtml =
     article.continueStudying && article.continueStudying.length > 0
       ? `\n      <section class="related-section" aria-labelledby="continue-estudando">
@@ -371,7 +386,7 @@ ${article.faqs
         <div class="related-grid">
 ${article.continueStudying
   .map(
-    (item) => `          <a href="${escapeHtml(item.href)}" class="mini-card">
+    (item) => `          <a href="${escapeHtml(normalizeFinalInternalUrl(item.href))}" class="mini-card">
             <span class="mini-title">${escapeHtml(item.label)}</span>
             <p class="mini-macete">${escapeHtml(item.description)}</p>
           </a>`
@@ -1289,8 +1304,9 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       <nav class="topbar-nav" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/concursos-abertos/">Concursos Abertos</a>
-        <a href="/guias/">Cadernos</a>
+        <a href="/guias/">Guias</a>
         <a href="/flashcards">Flashcards</a>
+        <a href="/sobre/">Sobre</a>
       </nav>
     </div>
   </header>
@@ -1422,7 +1438,7 @@ ${relatedCardsHtml}
       <a href="/privacidade/">Privacidade</a>
       <a href="/termos/">Termos</a>
       <a href="/contato/">Contato</a>
-      <a href="#cookies" data-open-cookie-preferences>Cookies</a>
+      <a href="#cookies" data-open-cookie-preferences>Gerenciar cookies</a>
     </p>
   </footer>
 
@@ -1506,7 +1522,7 @@ function renderBlogIndexHtml(articles, categories, author) {
       timeRequired: parseMinutesToISO(a.readingTime),
       educationalLevel: a.level,
       datePublished: toIso8601DateTime(a.publishedAt || '2026-12-01'),
-      dateModified: toIso8601DateTime(a.updatedAt || TODAY),
+      dateModified: toIso8601DateTime(a.updatedAt || '2026-12-04'),
       description: a.seo.description,
       image: `https://flashconcursoti.com.br/assets/blog-covers/${a.slug}.jpg`,
       author: {
@@ -1729,10 +1745,11 @@ ${JSON.stringify(blogLdJson, null, 2)}
 
     .header-inner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
+      gap: 8px 16px;
+      padding: 10px 0;
     }
 
     .brand {
@@ -1763,9 +1780,16 @@ ${JSON.stringify(blogLdJson, null, 2)}
     }
 
     .top-nav {
-      display: none;
+      display: flex;
+      order: 3;
+      width: 100%;
       align-items: center;
-      gap: 24px;
+      gap: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border-light);
+      padding-top: 8px;
+      padding-bottom: 2px;
     }
 
     .top-nav a {
@@ -2212,8 +2236,20 @@ ${JSON.stringify(blogLdJson, null, 2)}
         padding: 0 24px;
       }
 
+      .header-inner {
+        flex-wrap: nowrap;
+        padding: 0;
+        min-height: 64px;
+      }
+
       .top-nav {
         display: flex;
+        order: 0;
+        width: auto;
+        gap: 24px;
+        overflow-x: visible;
+        border-top: none;
+        padding: 0;
       }
 
       .cards-grid {
@@ -2247,10 +2283,10 @@ ${JSON.stringify(blogLdJson, null, 2)}
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/blog/" aria-current="page">Blog</a>
-        <a href="/flashcards">Flashcards</a>
-        <a href="/digitacao">Digitação</a>
-        <a href="/concursos-abertos/">Concursos</a>
+        <a href="/concursos-abertos/">Concursos Abertos</a>
         <a href="/guias/">Guias</a>
+        <a href="/flashcards">Flashcards</a>
+        <a href="/sobre/">Sobre</a>
       </nav>
 
       <a href="/flashcards" class="header-cta">Treinar Agora →</a>
@@ -2368,7 +2404,7 @@ ${cardsHtml}
           <a href="/privacidade/">Privacidade</a>
           <a href="/termos/">Termos de Uso</a>
           <a href="/contato/">Contato</a>
-          <a href="#cookies" data-open-cookie-preferences>Cookies</a>
+          <a href="#cookies" data-open-cookie-preferences>Gerenciar cookies</a>
         </nav>
       </div>
     </div>
@@ -2485,7 +2521,7 @@ function renderSitemap(articles) {
   // Datas reais de última alteração das páginas estáticas (evita alterar <lastmod> sem mudança real)
   const STATIC_LASTMOD = {
     tutorial: '2026-12-21',
-    guiaCarreira: '2026-12-17',
+    guiaCarreira: '2026-12-26',
     guias: '2026-12-21',
     guiasSub: '2026-12-17',
     sobre: '2026-12-21',

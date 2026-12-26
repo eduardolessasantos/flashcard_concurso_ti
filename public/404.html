@@ -11,6 +11,24 @@
     <meta name="description" content="A página solicitada não foi encontrada no Flash Concurso TI. Navegue pelos flashcards SRS, concursos abertos de TI, blog técnico e cadernos teóricos." />
     <meta name="robots" content="noindex, follow" />
     <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
+    <!-- Google Consent Mode v2 (LGPD) & Analytics (GA4) — sem script de anúncios em página 404 -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('flashconcursoti_cookie_consent_v1'); } catch (e) {}
+      var analyticsState = savedConsent === 'rejected' ? 'denied' : 'granted';
+      var adsState = savedConsent === 'accepted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: adsState,
+        ad_user_data: adsState,
+        ad_personalization: adsState,
+        analytics_storage: analyticsState
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-B91XT5E6VF');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B91XT5E6VF"></script>
     <link rel="stylesheet" href="/static-pages.css" />
   </head>
   <body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col antialiased">
@@ -33,6 +51,14 @@
             Praticar Flashcards
           </a>
         </div>
+        <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
+          <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
+          <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
+        </nav>
       </div>
     </header>
 
@@ -74,6 +100,7 @@
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
+          <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>
     </footer>

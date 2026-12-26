@@ -19,11 +19,13 @@ import { Topico } from '../types';
 interface GuiaCarreiraViewProps {
   onSelectTopicForStudy: (topic: Topico) => void;
   onNavigateHome: () => void;
+  onStartFlashcards?: () => void;
 }
 
 export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
   onSelectTopicForStudy,
-  onNavigateHome
+  onNavigateHome,
+  onStartFlashcards
 }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 animate-in fade-in duration-300">
@@ -305,7 +307,7 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
           Não adie sua aprovação. Pratique agora os flashcards gratuitos das disciplinas mais cobradas e domine cada detalhe exigido pelas bancas.
         </p>
         <button
-          onClick={onNavigateHome}
+          onClick={onStartFlashcards || onNavigateHome}
           className="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
         >
           <span>Acessar Flashcards Gratuitos</span>

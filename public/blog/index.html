@@ -143,7 +143,7 @@
       "timeRequired": "PT6M",
       "educationalLevel": "Intermediário",
       "datePublished": "2026-12-01T09:00:00-03:00",
-      "dateModified": "2026-12-17T09:00:00-03:00",
+      "dateModified": "2026-12-26T09:00:00-03:00",
       "description": "Entenda os padrões GOF que mais caem em concurso de TI, com exemplos em Java e macetes para diferenciar Singleton, Factory e Observer na prova.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/gof-3-padroes-fgv.jpg",
       "author": {
@@ -211,7 +211,7 @@
       "timeRequired": "PT6M",
       "educationalLevel": "Básico",
       "datePublished": "2026-12-01T09:00:00-03:00",
-      "dateModified": "2026-12-26T09:00:00-03:00",
+      "dateModified": "2026-12-04T09:00:00-03:00",
       "description": "Guia direto para iniciar nos concursos públicos de TI: escolha de foco, perfil das bancas, ciclo 60/40 e como estudar grátis com flashcards.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/por-onde-comecar-concursos-ti.jpg",
       "author": {
@@ -228,7 +228,7 @@
       "timeRequired": "PT7M",
       "educationalLevel": "Intermediário",
       "datePublished": "2026-12-01T09:00:00-03:00",
-      "dateModified": "2026-12-26T09:00:00-03:00",
+      "dateModified": "2026-12-04T09:00:00-03:00",
       "description": "Descubra os pilares que concentram 70% das provas de TI: Engenharia, Governança, Banco de Dados, Redes, Segurança e revisão com flashcards SRS.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/nucleo-duro-ti-disciplinas-maior-peso.jpg",
       "author": {
@@ -245,7 +245,7 @@
       "timeRequired": "PT6M",
       "educationalLevel": "Intermediário",
       "datePublished": "2026-12-01T09:00:00-03:00",
-      "dateModified": "2026-12-26T09:00:00-03:00",
+      "dateModified": "2026-12-04T09:00:00-03:00",
       "description": "Aprenda a usar caderno de erros em 1 linha, revisões espaçadas de 15 minutos e simulados para fixar a teoria com flashcards SRS na reta final.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/revisao-caderno-de-erros-reta-final.jpg",
       "author": {
@@ -398,7 +398,7 @@
       "timeRequired": "PT7M",
       "educationalLevel": "Básico",
       "datePublished": "2026-12-05T09:00:00-03:00",
-      "dateModified": "2026-12-17T09:00:00-03:00",
+      "dateModified": "2026-12-26T09:00:00-03:00",
       "description": "Entenda a diferença entre IaaS, PaaS e SaaS para concurso de TI, com exemplos, responsabilidades de cada modelo e macete para não errar na prova.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/cloud-computing-iaas-paas-saas-modelos-servico.jpg",
       "author": {
@@ -449,7 +449,7 @@
       "timeRequired": "PT8M",
       "educationalLevel": "Intermediário",
       "datePublished": "2026-12-07T09:00:00-03:00",
-      "dateModified": "2026-12-17T09:00:00-03:00",
+      "dateModified": "2026-12-26T09:00:00-03:00",
       "description": "Veja um pom.xml do Maven comentado, entenda groupId, artifactId, dependencies e plugins e aprenda a estrutura de um projeto Java para concurso.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/java-estrutura-projeto-maven-pom-xml-camadas.jpg",
       "author": {
@@ -500,7 +500,7 @@
       "timeRequired": "PT12M",
       "educationalLevel": "Intermediário",
       "datePublished": "2026-12-07T09:00:00-03:00",
-      "dateModified": "2026-12-17T09:00:00-03:00",
+      "dateModified": "2026-12-26T09:00:00-03:00",
       "description": "Aprenda Docker Compose para concurso de TI: exemplo de docker-compose.yml comentado e comandos up, ps, down, logs e build explicados sem enrolação.",
       "image": "https://flashconcursoti.com.br/assets/blog-covers/docker-compose-yml-containers-principais-comandos.jpg",
       "author": {
@@ -667,10 +667,11 @@
 
     .header-inner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
+      gap: 8px 16px;
+      padding: 10px 0;
     }
 
     .brand {
@@ -701,9 +702,16 @@
     }
 
     .top-nav {
-      display: none;
+      display: flex;
+      order: 3;
+      width: 100%;
       align-items: center;
-      gap: 24px;
+      gap: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border-light);
+      padding-top: 8px;
+      padding-bottom: 2px;
     }
 
     .top-nav a {
@@ -1150,8 +1158,20 @@
         padding: 0 24px;
       }
 
+      .header-inner {
+        flex-wrap: nowrap;
+        padding: 0;
+        min-height: 64px;
+      }
+
       .top-nav {
         display: flex;
+        order: 0;
+        width: auto;
+        gap: 24px;
+        overflow-x: visible;
+        border-top: none;
+        padding: 0;
       }
 
       .cards-grid {
@@ -1185,10 +1205,10 @@
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/blog/" aria-current="page">Blog</a>
-        <a href="/flashcards">Flashcards</a>
-        <a href="/digitacao">Digitação</a>
-        <a href="/concursos-abertos/">Concursos</a>
+        <a href="/concursos-abertos/">Concursos Abertos</a>
         <a href="/guias/">Guias</a>
+        <a href="/flashcards">Flashcards</a>
+        <a href="/sobre/">Sobre</a>
       </nav>
 
       <a href="/flashcards" class="header-cta">Treinar Agora →</a>
@@ -1871,7 +1891,7 @@
           <a href="/privacidade/">Privacidade</a>
           <a href="/termos/">Termos de Uso</a>
           <a href="/contato/">Contato</a>
-          <a href="#cookies" data-open-cookie-preferences>Cookies</a>
+          <a href="#cookies" data-open-cookie-preferences>Gerenciar cookies</a>
         </nav>
       </div>
     </div>

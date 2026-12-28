@@ -115,10 +115,52 @@ function classifySourceUrl(rawUrl: string): { isOfficial: boolean; badge: string
     );
     return {
       isOfficial,
-      badge: isOfficial ? 'Fonte oficial' : 'Notícia / fonte secundária',
+      badge: isOfficial ? 'Confirmado em fonte oficial' : 'A confirmar no edital oficial',
     };
   } catch {
-    return { isOfficial: false, badge: 'Notícia / fonte secundária' };
+    return { isOfficial: false, badge: 'A confirmar no edital oficial' };
+  }
+}
+
+function getVerificationDisplay(concurso: ConcursoItem): {
+  tier: 'official' | 'banca' | 'unconfirmed';
+  badge: string;
+} {
+  if (concurso.verificationStatus === 'confirmed_official') {
+    return { tier: 'official', badge: 'Confirmado em fonte oficial' };
+  }
+  if (concurso.verificationStatus === 'confirmed_banca') {
+    return { tier: 'banca', badge: 'Confirmado na banca' };
+  }
+  if (concurso.verificationStatus === 'unconfirmed') {
+    return { tier: 'unconfirmed', badge: 'A confirmar no edital oficial' };
+  }
+  const fallback = classifySourceUrl(concurso.officialUrl || concurso.linkEdital);
+  return {
+    tier: fallback.isOfficial ? 'official' : 'unconfirmed',
+    badge: fallback.badge,
+  };
+}
+
+function formatLastCheckedLabel(iso?: string): string {
+  if (!iso) return '';
+  try {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return '';
+    const datePart = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(dt);
+    const timePart = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(dt);
+    return `${datePart} às ${timePart}`;
+  } catch {
+    return '';
   }
 }
 
@@ -576,7 +618,15 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
                   const salarioDisplay = formatEditorialField(concurso.salario);
                   const vagasDisplay = formatEditorialField(concurso.vagas);
                   const prazoDisplay = formatEditorialField(concurso.prazoInscricao);
-                  const sourceInfo = classifySourceUrl(concurso.linkEdital);
+                  const verification = getVerificationDisplay(concurso);
+                  const primaryLink = concurso.officialUrl || concurso.linkEdital;
+                  const secondaryDiscoveryLink =
+                    concurso.officialUrl &&
+                    concurso.sourceUrl &&
+                    concurso.sourceUrl !== concurso.officialUrl
+                      ? concurso.sourceUrl
+                      : '';
+                  const lastCheckedLabel = formatLastCheckedLabel(concurso.lastCheckedAt || feed.lastCheckedAt);
                   const tiScore = computeTiRelevanceScore(concurso);
                   const organGuide = findMatchingOrganGuide(concurso);
 
@@ -745,16 +795,18 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
                         <div className="flex flex-col gap-1 min-w-0">
                           <span
                             className={`inline-flex items-center gap-1 self-start text-[11px] font-bold px-2 py-0.5 rounded-md border ${
-                              sourceInfo.isOfficial
+                              verification.tier === 'official'
                                 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                                : 'bg-slate-800 text-slate-300 border-slate-700'
+                                : verification.tier === 'banca'
+                                  ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                                  : 'bg-slate-800 text-slate-300 border-slate-700'
                             }`}
                           >
                             <ShieldCheck className="w-3 h-3 shrink-0" />
-                            {sourceInfo.badge}
+                            {verification.badge}
                           </span>
                           <a
-                            href={concurso.linkEdital}
+                            href={primaryLink}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className="min-h-[36px] min-w-0 inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white underline underline-offset-2 transition-colors break-words"
@@ -762,6 +814,21 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
                             <span className="break-words">{concurso.fonteNome}</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                           </a>
+                          {secondaryDiscoveryLink && (
+                            <a
+                              href={secondaryDiscoveryLink}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="text-xs text-slate-500 hover:text-slate-300 underline underline-offset-2 break-words"
+                            >
+                              Notícia de referência ({concurso.sourceName || 'fonte secundária'}) ↗
+                            </a>
+                          )}
+                          {lastCheckedLabel && (
+                            <span className="text-[11px] text-slate-500">
+                              Verificado em {lastCheckedLabel}
+                            </span>
+                          )}
                         </div>
 
                         <button

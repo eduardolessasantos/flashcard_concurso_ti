@@ -70,6 +70,38 @@ if (concursosJsonRaw) {
         } catch {
           errors.push(`linkEdital malformado em concurso #${idx + 1}: ${item.linkEdital}`);
         }
+
+        if (item.verificationStatus !== undefined) {
+          assert(
+            ['confirmed_official', 'confirmed_banca', 'unconfirmed'].includes(item.verificationStatus),
+            `verificationStatus inválido em concurso #${idx + 1}: ${item.verificationStatus}`
+          );
+        }
+        if (item.confidence !== undefined) {
+          assert(
+            typeof item.confidence === 'number' && item.confidence >= 0 && item.confidence <= 100,
+            `confidence inválido em concurso #${idx + 1}: ${item.confidence}`
+          );
+        }
+        for (const optUrlField of ['officialUrl', 'sourceUrl', 'evidenceUrl']) {
+          if (item[optUrlField]) {
+            try {
+              const u = new URL(item[optUrlField]);
+              assert(
+                u.protocol === 'https:' || u.protocol === 'http:',
+                `${optUrlField} inválido em concurso #${idx + 1}: ${item[optUrlField]}`
+              );
+            } catch {
+              errors.push(`${optUrlField} malformado em concurso #${idx + 1}: ${item[optUrlField]}`);
+            }
+          }
+        }
+        if (item.dataQualityWarnings !== undefined) {
+          assert(
+            Array.isArray(item.dataQualityWarnings),
+            `dataQualityWarnings deve ser array em concurso #${idx + 1}`
+          );
+        }
       }
     }
   } catch (err) {

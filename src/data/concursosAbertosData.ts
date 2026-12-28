@@ -7,6 +7,11 @@ export type ConcursoStatus =
   | 'Autorizado'
   | 'Previsto';
 
+export type VerificationStatus =
+  | 'confirmed_official'
+  | 'confirmed_banca'
+  | 'unconfirmed';
+
 export interface ConcursoItem {
   id: string;
   orgao: string;
@@ -23,11 +28,22 @@ export interface ConcursoItem {
   topicoRecomendado: Topico;
   materiasDestaque: string[];
   artigosRelacionados?: string[];
+  sourceName?: string;
+  sourceUrl?: string;
+  officialUrl?: string;
+  evidenceUrl?: string;
+  confidence?: number;
+  verificationStatus?: VerificationStatus;
+  lastCheckedAt?: string;
+  firstSeenAt?: string;
+  statusEvidence?: string;
+  dataQualityWarnings?: string[];
 }
 
 export interface ConcursosFeedPayload {
   updatedAt: string;
   updatedAtLabel: string;
+  lastCheckedAt?: string;
   fonteResumo: string;
   panoramaEditorial: string[];
   concursos: ConcursoItem[];

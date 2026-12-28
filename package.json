@@ -12,7 +12,9 @@
     "blog:generate": "node scripts/generate-static-blog.mjs",
     "stories:generate": "node scripts/generate-web-stories.mjs",
     "concursos:update": "node scripts/update-concursos-abertos.mjs",
+    "concursos:dry-run": "node scripts/update-concursos-abertos.mjs --dry-run",
     "concursos:render": "node scripts/update-concursos-abertos.mjs --render-only",
+    "test:concursos": "node --test scripts/concursos/__tests__/pipeline.test.mjs",
     "artifacts:validate": "node scripts/validate-generated-artifacts.mjs"
   },
   "dependencies": {

@@ -27,6 +27,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
+import { PUBLIC_SOURCES as STRUCTURED_PUBLIC_SOURCES } from './concursos/sources.mjs';
+import { collectLayeredSignals } from './concursos/adapters.mjs';
+import {
+  reconcileConcursosList,
+  selectSafePublishPayload,
+  buildDedupKey,
+} from './concursos/reconcile.mjs';
 
 const ROOT = process.cwd();
 const DATA_JSON_PATH = path.join(ROOT, 'public/data/concursos-abertos.json');
@@ -35,8 +42,12 @@ const BLOG_DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
 
 const RENDER_ONLY = process.argv.includes('--render-only');
 const COLLECT_ONLY = process.argv.includes('--collect-only');
+const DRY_RUN = process.argv.includes('--dry-run');
 const STRICT_CI = process.argv.includes('--strict');
 const ALLOW_RULE_FALLBACK = process.argv.includes('--allow-rule-fallback');
+const USE_PIPELINE_V2 = !['false', '0'].includes(
+  String(process.env.CONCURSOS_PIPELINE_V2 ?? 'true').trim().toLowerCase()
+);
 
 const DEPRECATED_MODELS = new Set([
   'gemini-1.5-flash',
@@ -76,43 +87,14 @@ const VALID_STATUSES = [
   'Previsto',
 ];
 
-const PUBLIC_SOURCES = [
-  {
-    name: 'PCI Concursos — Informática & TI',
-    url: 'https://www.pciconcursos.com.br/concursos/informatica/',
-    type: 'html-pci',
-  },
-  {
-    name: 'Google News — Editais de TI',
-    url: 'https://news.google.com/rss/search?q=concurso+%22tecnologia+da+informa%C3%A7%C3%A3o%22+OR+%22analista+de+TI%22+OR+%22analista+de+sistemas%22+edital+when:21d&hl=pt-BR&gl=BR&ceid=BR:pt-419',
-    type: 'rss-google-news',
-  },
-  {
-    name: 'Google News — Órgãos Públicos de TI',
-    url: 'https://news.google.com/rss/search?q=concurso+(dataprev+OR+serpro+OR+prodesp+OR+prodam+OR+celepar+OR+procergs+OR+prodemge+OR+%22perito+criminal%22+informatica)+when:30d&hl=pt-BR&gl=BR&ceid=BR:pt-419',
-    type: 'rss-google-news',
-  },
-  {
-    name: 'Gran Cursos Blog — Feed RSS',
-    url: 'https://blog.grancursosonline.com.br/feed/',
-    type: 'rss',
-  },
-  {
-    name: 'Estratégia Concursos — Feed RSS',
-    url: 'https://www.estrategiaconcursos.com.br/blog/feed/',
-    type: 'rss',
-  },
-  {
-    name: 'Concursos no Brasil — Feed RSS',
-    url: 'https://www.concursosnobrasil.com/feed/',
-    type: 'rss',
-  },
-];
+const PUBLIC_SOURCES = STRUCTURED_PUBLIC_SOURCES;
 
 // Hosts seguros para enriquecimento leve de detalhes (salário, vagas, prazo)
 const ENRICHABLE_HOSTS = new Set([
   'www.pciconcursos.com.br',
   'pciconcursos.com.br',
+  'www.acheconcursos.com.br',
+  'acheconcursos.com.br',
   'blog.grancursosonline.com.br',
   'www.estrategiaconcursos.com.br',
   'www.concursosnobrasil.com',
@@ -403,10 +385,47 @@ async function enrichDirectTiSignals(items) {
 }
 
 async function collectPublicSignals() {
+  if (USE_PIPELINE_V2) {
+    const layered = await collectLayeredSignals({
+      sources: PUBLIC_SOURCES,
+      bypassCache: process.argv.includes('--no-cache'),
+      logger: console,
+    });
+
+    const activeSources = layered.sourceStats
+      .filter((s) => s.ok && s.count > 0)
+      .map((s) => s.name);
+
+    // Prioriza confirmações oficiais e fontes diretas antes de Google News
+    const prioritized = [...layered.allSignals].sort((a, b) => {
+      const trustDiff = (b.sourceTrust || 0) - (a.sourceTrust || 0);
+      if (trustDiff !== 0) return trustDiff;
+      const aAgg = String(a.source || '').includes('Google News') ? 1 : 0;
+      const bAgg = String(b.source || '').includes('Google News') ? 1 : 0;
+      return aAgg - bAgg;
+    });
+
+    const topSignals = prioritized.slice(0, 35);
+    await enrichDirectTiSignals(topSignals);
+
+    return {
+      items: topSignals,
+      activeSources,
+      confirmationSignals: layered.confirmationSignals,
+      discoverySignals: layered.discoverySignals,
+      sourceStats: layered.sourceStats,
+      checkedAt: layered.checkedAt,
+    };
+  }
+
+  // Caminho legado (rollback imediato via CONCURSOS_PIPELINE_V2=false)
   const collected = [];
   const activeSources = [];
+  const legacySources = PUBLIC_SOURCES.filter((s) =>
+    ['pci-informatica', 'google-news-editais-ti', 'google-news-orgaos-ti', 'gran-cursos-rss', 'estrategia-rss', 'concursos-brasil-rss'].includes(s.id)
+  );
 
-  for (const src of PUBLIC_SOURCES) {
+  for (const src of legacySources) {
     try {
       const body = await fetchWithTimeout(src.url);
       let parsed = [];
@@ -428,7 +447,6 @@ async function collectPublicSignals() {
     }
   }
 
-  // Deduplica por URL normalizada e título normalizado
   const seenUrls = new Set();
   const seenTitles = new Set();
   const unique = [];
@@ -445,7 +463,6 @@ async function collectPublicSignals() {
     unique.push(item);
   }
 
-  // Prioriza fontes diretas de concursos antes de agregadores Google News
   unique.sort((a, b) => {
     const aAgg = a.source.includes('Google News') ? 1 : 0;
     const bAgg = b.source.includes('Google News') ? 1 : 0;
@@ -455,7 +472,14 @@ async function collectPublicSignals() {
   const topSignals = unique.slice(0, 30);
   await enrichDirectTiSignals(topSignals);
 
-  return { items: topSignals, activeSources };
+  return {
+    items: topSignals,
+    activeSources,
+    confirmationSignals: [],
+    discoverySignals: topSignals,
+    sourceStats: [],
+    checkedAt: new Date().toISOString(),
+  };
 }
 
 function buildResponseSchema(validBlogSlugs) {
@@ -597,36 +621,51 @@ async function curateWithGeminiFreeTier({ signals, previousFeed, blogCatalog, to
   throw lastError;
 }
 
-function buildAllowedUrlMap(signals, previousFeed) {
+function buildAllowedUrlMap(signals, previousFeed, confirmationSignals = []) {
   const map = new Map();
-  for (const s of signals || []) {
-    if (s?.link) {
-      const clean = sanitizeUrl(s.link, '');
-      if (clean) map.set(normalizeUrlKey(clean), clean);
+  for (const s of [...(signals || []), ...(confirmationSignals || [])]) {
+    for (const candidate of [s?.link, s?.officialUrl, s?.evidenceUrl]) {
+      if (candidate) {
+        const clean = sanitizeUrl(candidate, '');
+        if (clean) map.set(normalizeUrlKey(clean), clean);
+      }
     }
   }
   for (const prev of previousFeed?.concursos || []) {
-    if (prev?.linkEdital) {
-      const clean = sanitizeUrl(prev.linkEdital, '');
-      if (clean) map.set(normalizeUrlKey(clean), clean);
+    for (const candidate of [prev?.linkEdital, prev?.officialUrl, prev?.sourceUrl, prev?.evidenceUrl]) {
+      if (candidate) {
+        const clean = sanitizeUrl(candidate, '');
+        if (clean) map.set(normalizeUrlKey(clean), clean);
+      }
     }
   }
   map.set(normalizeUrlKey(DEFAULT_FALLBACK_URL), DEFAULT_FALLBACK_URL);
   return map;
 }
 
-function validateAndNormalizePayload(curated, { today, activeSources, blogCatalog, signals, previousFeed }) {
+function validateAndNormalizePayload(
+  curated,
+  {
+    today,
+    activeSources,
+    blogCatalog,
+    signals,
+    confirmationSignals = [],
+    previousFeed,
+    checkedAt,
+  }
+) {
   const validSlugSet = new Set(blogCatalog.map((b) => b.slug));
   const validTopicSet = new Set(VALID_TOPICOS);
   const validStatusSet = new Set(VALID_STATUSES);
-  const allowedUrlMap = buildAllowedUrlMap(signals, previousFeed);
+  const allowedUrlMap = buildAllowedUrlMap(signals, previousFeed, confirmationSignals);
 
   if (!curated || !Array.isArray(curated.concursos) || curated.concursos.length < 4) {
     throw new Error('Resposta curada contém menos de 4 concursos válidos.');
   }
 
   const seenIds = new Set();
-  const seenOrgans = new Set();
+  const seenDedupKeys = new Set();
   const normalizedConcursos = [];
   let rejectedUrlsCount = 0;
 
@@ -636,23 +675,25 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
     const resumoEditorial = String(item.resumoEditorial || '').trim();
     if (!orgao || !cargo || resumoEditorial.length < 30) continue;
 
-    // Rejeita panoramas genéricos e subnotícias duplicadas do mesmo órgão
+    // Rejeita panoramas genéricos e subnotícias duplicadas
     const combinedTitle = `${orgao} ${cargo}`;
     if (GENERIC_ROUNDUP_REGEX.test(combinedTitle)) {
       console.warn(`[validacao] Panorama genérico descartado: ${orgao}`);
       continue;
     }
 
-    const organKey = normalizeOrganBaseKey(orgao);
-    if (organKey && seenOrgans.has(organKey)) {
-      console.warn(`[validacao] Órgão duplicado descartado: ${orgao}`);
+    const dedupKey = USE_PIPELINE_V2
+      ? buildDedupKey({ orgao, cargo })
+      : normalizeOrganBaseKey(orgao);
+    if (dedupKey && seenDedupKeys.has(dedupKey)) {
+      console.warn(`[validacao] Concurso duplicado descartado: ${orgao} — ${cargo}`);
       continue;
     }
-    if (AUXILIARY_SUBNEWS_REGEX.test(orgao) && organKey) {
+    if (AUXILIARY_SUBNEWS_REGEX.test(orgao) && dedupKey) {
       console.warn(`[validacao] Subnotícia auxiliar descartada como card separado: ${orgao}`);
       continue;
     }
-    if (organKey) seenOrgans.add(organKey);
+    if (dedupKey) seenDedupKeys.add(dedupKey);
 
     let id = slugifyId(item.id || `${orgao}-${cargo}`);
     if (seenIds.has(id)) {
@@ -698,11 +739,11 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
       banca: String(item.banca || 'A definir').trim(),
       uf: String(item.uf || 'Nacional').trim(),
       salario: String(item.salario || 'Conforme edital').trim(),
-      vagas: String(item.vagas || 'Cadastro Reserva').trim(),
+      vagas: String(item.vagas || 'A confirmar no edital').trim(),
       status,
       prazoInscricao: String(item.prazoInscricao || 'A definir').trim(),
       linkEdital: finalLink,
-      fonteNome: String(item.fonteNome || 'Portal Oficial').trim(),
+      fonteNome: String(item.fonteNome || 'Fonte secundária').trim(),
       resumoEditorial,
       topicoRecomendado,
       materiasDestaque,
@@ -710,8 +751,30 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
     });
   }
 
-  if (normalizedConcursos.length < 4) {
-    throw new Error('Menos de 4 concursos passaram na validação rigorosa.');
+  let finalConcursos = normalizedConcursos;
+  const checkedAtIso = checkedAt || new Date().toISOString();
+
+  if (USE_PIPELINE_V2) {
+    const reconciled = reconcileConcursosList(normalizedConcursos, {
+      confirmationSignals,
+      previousConcursos: previousFeed?.concursos || [],
+      referenceIsoDate: today.iso,
+      checkedAtIso,
+      dropExpired: true,
+    });
+    if (reconciled.droppedExpired.length > 0) {
+      console.warn(
+        `[reconciliacao] ${reconciled.droppedExpired.length} concurso(s) vencido(s) removido(s): ` +
+          reconciled.droppedExpired.map((d) => `${d.orgao} (${d.prazoInscricao})`).join('; ')
+      );
+    }
+    finalConcursos = reconciled.concursos;
+  }
+
+  if (finalConcursos.length < 4) {
+    throw new Error(
+      `Menos de 4 concursos passaram na validação e reconciliação (${finalConcursos.length}).`
+    );
   }
 
   if (rejectedUrlsCount > 0) {
@@ -728,15 +791,16 @@ function validateAndNormalizePayload(curated, { today, activeSources, blogCatalo
 
   const fonteResumo =
     activeSources.length > 0
-      ? `Atualizado em ${today.br} a partir de monitoramento diário de fontes públicas (${activeSources.join(', ')}) com curadoria editorial para concursos de TI.`
+      ? `Atualizado em ${today.br} com checagem em camadas (descoberta e confirmação em fontes públicas: ${activeSources.slice(0, 6).join(', ')}) e curadoria editorial para concursos de TI.`
       : `Atualizado em ${today.br} com curadoria editorial voltada para concursos públicos de Tecnologia da Informação.`;
 
   return {
     updatedAt: today.iso,
     updatedAtLabel: today.br,
+    lastCheckedAt: checkedAtIso,
     fonteResumo,
     panoramaEditorial,
-    concursos: normalizedConcursos,
+    concursos: finalConcursos,
   };
 }
 
@@ -823,10 +887,49 @@ function classifySourceUrl(rawUrl) {
     return {
       isOfficial,
       host,
-      badge: isOfficial ? 'Fonte oficial' : 'Notícia / fonte secundária',
+      badge: isOfficial ? 'Confirmado em fonte oficial' : 'A confirmar no edital oficial',
     };
   } catch {
-    return { isOfficial: false, host: '', badge: 'Notícia / fonte secundária' };
+    return { isOfficial: false, host: '', badge: 'A confirmar no edital oficial' };
+  }
+}
+
+function getVerificationDisplayStatic(concurso) {
+  if (concurso.verificationStatus === 'confirmed_official') {
+    return { cssClass: 'source-official', badge: 'Confirmado em fonte oficial' };
+  }
+  if (concurso.verificationStatus === 'confirmed_banca') {
+    return { cssClass: 'source-banca', badge: 'Confirmado na banca' };
+  }
+  if (concurso.verificationStatus === 'unconfirmed') {
+    return { cssClass: 'source-secondary', badge: 'A confirmar no edital oficial' };
+  }
+  const fallback = classifySourceUrl(concurso.officialUrl || concurso.linkEdital);
+  return {
+    cssClass: fallback.isOfficial ? 'source-official' : 'source-secondary',
+    badge: fallback.badge,
+  };
+}
+
+function formatLastCheckedStatic(iso) {
+  if (!iso) return '';
+  try {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return '';
+    const d = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(dt);
+    const t = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(dt);
+    return `${d} às ${t}`;
+  } catch {
+    return '';
   }
 }
 
@@ -1046,7 +1149,11 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
     const salarioDisplay = formatEditorialField(c.salario);
     const vagasDisplay = formatEditorialField(c.vagas);
     const prazoDisplay = formatEditorialField(c.prazoInscricao);
-    const sourceInfo = classifySourceUrl(c.linkEdital);
+    const verification = getVerificationDisplayStatic(c);
+    const primaryLink = c.officialUrl || c.linkEdital;
+    const secondaryLink =
+      c.officialUrl && c.sourceUrl && c.sourceUrl !== c.officialUrl ? c.sourceUrl : '';
+    const lastCheckedLabel = formatLastCheckedStatic(c.lastCheckedAt || payload.lastCheckedAt);
     const tiScore = computeTiRelevanceScore(c);
     const organGuide = findMatchingOrganGuide(c);
     const groupKey = getStatusGroupKey(c.status);
@@ -1081,6 +1188,14 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
         ? `<p class="scope-note">Seleção de carreira geral com cobrança de Informática/TI no edital — verifique o peso das questões técnicas antes de priorizar.</p>`
         : '';
 
+    const secondaryLinkHtml = secondaryLink
+      ? `<a href="${escapeHtml(secondaryLink)}" target="_blank" rel="noopener noreferrer nofollow" class="link-secondary-ref">Notícia de referência (${escapeHtml(c.sourceName || 'fonte secundária')}) ↗</a>`
+      : '';
+
+    const lastCheckedHtml = lastCheckedLabel
+      ? `<span class="last-checked">Verificado em ${escapeHtml(lastCheckedLabel)}</span>`
+      : '';
+
     const topicUrl = `https://flashconcursoti.com.br/flashcards?topico=${encodeURIComponent(c.topicoRecomendado)}`;
 
     return `        <article class="card" id="concurso-${escapeHtml(c.id)}" data-status-group="${escapeHtml(groupKey)}" data-banca="${escapeHtml(bancaDisplay.toLowerCase())}">
@@ -1114,8 +1229,10 @@ function renderStaticConcursosHtml(payload, blogTitleMap) {
           ${articlesHtml}
           <div class="card-actions">
             <div class="source-wrap">
-              <span class="source-kind ${sourceInfo.isOfficial ? 'source-official' : 'source-secondary'}">${escapeHtml(sourceInfo.badge)}</span>
-              <a href="${escapeHtml(c.linkEdital)}" target="_blank" rel="noopener noreferrer nofollow" class="link-source">${escapeHtml(c.fonteNome)} ↗</a>
+              <span class="source-kind ${verification.cssClass}">${escapeHtml(verification.badge)}</span>
+              <a href="${escapeHtml(primaryLink)}" target="_blank" rel="noopener noreferrer nofollow" class="link-source">${escapeHtml(c.fonteNome)} ↗</a>
+              ${secondaryLinkHtml}
+              ${lastCheckedHtml}
             </div>
             <a href="${escapeHtml(topicUrl)}" class="btn-primary">Treinar ${escapeHtml(c.topicoRecomendado)} →</a>
           </div>
@@ -1304,9 +1421,13 @@ ${g.items.map(renderCardHtml).join('\n\n')}
     .source-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 100%; }
     .source-kind { display: inline-flex; align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.02em; }
     .source-official { background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+    .source-banca { background: rgba(14,165,233,0.14); color: #7dd3fc; border: 1px solid rgba(14,165,233,0.32); }
     .source-secondary { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
     .link-source { display: inline-flex; align-items: center; min-height: 36px; max-width: 100%; font-size: 0.86rem; color: #94a3b8; text-decoration: underline; line-height: 1.35; overflow-wrap: anywhere; }
     .link-source:hover { color: #fff; }
+    .link-secondary-ref { font-size: 0.78rem; color: #64748b; text-decoration: underline; line-height: 1.35; overflow-wrap: anywhere; }
+    .link-secondary-ref:hover { color: #cbd5e1; }
+    .last-checked { font-size: 0.72rem; color: #64748b; line-height: 1.3; }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 10px 16px; border-radius: 12px; background: #4f46e5; color: #fff; font-weight: 700; font-size: 0.88rem; line-height: 1.3; text-align: center; }
     .btn-primary:hover { background: #6366f1; }
     .pillar-section { margin-top: 36px; background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 24px; max-width: 100%; overflow-wrap: break-word; scroll-margin-top: 84px; }
@@ -1565,14 +1686,63 @@ async function main() {
   let finalPayload = previousFeed;
 
   if (!RENDER_ONLY) {
-    console.log(`[concursos] Iniciando atualização diária (${today.br})...`);
-    const { items: signals, activeSources } = await collectPublicSignals();
+    console.log(
+      `[concursos] Iniciando atualização diária (${today.br}) [pipeline=${USE_PIPELINE_V2 ? 'v2-3camadas' : 'v1-legado'}${DRY_RUN ? ', dry-run' : ''}]...`
+    );
+    const {
+      items: signals,
+      activeSources,
+      confirmationSignals,
+      discoverySignals,
+      sourceStats,
+      checkedAt,
+    } = await collectPublicSignals();
 
     if (COLLECT_ONLY) {
-      console.log(`[concursos] --collect-only: ${signals.length} sinais únicos de TI coletados.`);
-      for (const s of signals.slice(0, 15)) {
-        console.log(`  - [${s.source}] ${s.title}\n    ${s.link}\n    ${s.snippet.slice(0, 140)}...`);
+      console.log(
+        `[concursos] --collect-only: ${signals.length} sinais únicos (${confirmationSignals.length} confirmação oficial/banca, ${discoverySignals.length} descoberta).`
+      );
+      for (const s of signals.slice(0, 18)) {
+        console.log(
+          `  - [${s.sourceRole || 'discover'}|trust:${s.sourceTrust ?? 50}|${s.source}] ${s.title}\n    ${s.link}`
+        );
       }
+      return;
+    }
+
+    if (DRY_RUN) {
+      console.log(
+        `[dry-run] Fontes executadas: ${sourceStats.filter((s) => s.ok).length}/${sourceStats.length} OK | ` +
+          `Descoberta: ${discoverySignals.length} | Confirmação oficial/banca: ${confirmationSignals.length}`
+      );
+      if (previousFeed?.concursos?.length) {
+        const preview = reconcileConcursosList(previousFeed.concursos, {
+          confirmationSignals,
+          previousConcursos: previousFeed.concursos,
+          referenceIsoDate: today.iso,
+          checkedAtIso: checkedAt,
+          dropExpired: true,
+        });
+        const safeDecision = selectSafePublishPayload({
+          candidatePayload: { ...previousFeed, concursos: preview.concursos },
+          previousPayload: previousFeed,
+          minItems: 4,
+        });
+        console.log('[dry-run] Comparação antes x depois (sem sobrescrever arquivos publicados):');
+        console.log(`  - Antes: ${previousFeed.concursos.length} concursos`);
+        console.log(
+          `  - Após reconciliação: ${preview.concursos.length} concursos (expirados removidos: ${preview.droppedExpired.length}, fallback seguro acionado: ${safeDecision.preservedPrevious})`
+        );
+        for (const item of preview.concursos) {
+          const prev = previousFeed.concursos.find((p) => p.id === item.id);
+          const statusDiff =
+            prev && prev.status !== item.status ? `${prev.status} -> ${item.status}` : item.status;
+          console.log(
+            `    * ${item.orgao} | ${statusDiff} | ${item.verificationStatus} (conf:${item.confidence}) | fonte: ${item.fonteNome} | avisos: ${item.dataQualityWarnings.length}`
+          );
+        }
+      }
+      console.log('[dry-run] Concluído sem alterar public/data/concursos-abertos.json nem public/concursos-abertos/index.html.');
       return;
     }
 
@@ -1600,18 +1770,30 @@ async function main() {
           blogCatalog,
           today,
         });
-        finalPayload = validateAndNormalizePayload(curated, {
+        const candidatePayload = validateAndNormalizePayload(curated, {
           today,
           activeSources,
           blogCatalog,
           signals,
+          confirmationSignals,
           previousFeed,
+          checkedAt,
         });
-        fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
-        fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
-        console.log(
-          `[concursos] JSON atualizado com ${finalPayload.concursos.length} concursos via ${usedModel} (${today.br}).`
-        );
+        const safeDecision = selectSafePublishPayload({
+          candidatePayload,
+          previousPayload: previousFeed,
+          minItems: 4,
+        });
+        finalPayload = safeDecision.payload;
+        if (safeDecision.preservedPrevious) {
+          console.warn(`[concursos] ${safeDecision.reason}`);
+        } else {
+          fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
+          fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
+          console.log(
+            `[concursos] JSON atualizado com ${finalPayload.concursos.length} concursos via ${usedModel} (${today.br}).`
+          );
+        }
       } catch (err) {
         const safeErr = String(err?.message || err).replace(/key=[^&\s]+/gi, 'key=***');
         if (STRICT_CI) {
@@ -1628,30 +1810,38 @@ async function main() {
           );
           const concursosFallback = signals.slice(0, 6).map((s) => ({
             id: slugifyId(s.title),
-            orgao: s.title.split('-')[0].trim() || s.source,
+            orgao: s.orgaoHint || s.title.split('-')[0].trim() || s.source,
             cargo: 'Analista de TI',
-            banca: 'A definir',
-            uf: 'Nacional',
+            banca: s.bancaHint || 'A definir',
+            uf: s.ufHint || 'Nacional',
             salario: 'Conforme edital',
-            vagas: 'A definir',
-            status: 'Edital Publicado',
-            prazoInscricao: 'Ver edital',
-            linkEdital: s.link,
+            vagas: 'A confirmar no edital',
+            status: s.statusHint || 'Previsto',
+            prazoInscricao: s.deadlineHint || 'A definir',
+            linkEdital: s.officialUrl || s.link,
             fonteNome: s.source,
-            resumoEditorial: s.snippet.slice(0, 280),
+            resumoEditorial: (s.snippet || s.title).slice(0, 280),
             topicoRecomendado: 'Engenharia de Software',
             materiasDestaque: ['Engenharia de Software', 'Bancos de Dados', 'Segurança da Informação'],
             artigosRelacionados: [],
           }));
-          finalPayload = validateAndNormalizePayload(
+          const candidateFallback = validateAndNormalizePayload(
             { panoramaEditorial: previousFeed?.panoramaEditorial || [], concursos: concursosFallback },
-            { today, activeSources, blogCatalog, signals, previousFeed }
+            { today, activeSources, blogCatalog, signals, confirmationSignals, previousFeed, checkedAt }
           );
-          fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
-          fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
-          console.log(
-            `[concursos] JSON atualizado por regras com ${finalPayload.concursos.length} concursos.`
-          );
+          const safeDecision = selectSafePublishPayload({
+            candidatePayload: candidateFallback,
+            previousPayload: previousFeed,
+            minItems: 4,
+          });
+          finalPayload = safeDecision.payload;
+          if (!safeDecision.preservedPrevious) {
+            fs.mkdirSync(path.dirname(DATA_JSON_PATH), { recursive: true });
+            fs.writeFileSync(DATA_JSON_PATH, `${JSON.stringify(finalPayload, null, 2)}\n`, 'utf8');
+            console.log(
+              `[concursos] JSON atualizado por regras com ${finalPayload.concursos.length} concursos.`
+            );
+          }
         } else {
           console.warn(
             `[concursos] Curadoria via Gemini falhou (${safeErr}). Preservando public/data/concursos-abertos.json anterior intacto.`

@@ -1,10 +1,11 @@
 {
-  "updatedAt": "2026-12-27",
-  "updatedAtLabel": "27/12/2026",
-  "fonteResumo": "Atualizado em 27/12/2026 a partir de monitoramento diário de fontes públicas (Google News — Editais de TI, Google News — Órgãos Públicos de TI, Gran Cursos Blog — Feed RSS, Estratégia Concursos — Feed RSS) com curadoria editorial para concursos de TI.",
+  "updatedAt": "2026-12-28",
+  "updatedAtLabel": "28/12/2026",
+  "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+  "fonteResumo": "Atualizado em 28/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: PCI Concursos — Informática & TI, Google News — Editais de TI, Google News — Órgãos Públicos de TI, Google News — Cargos Especialistas de TI, Google News — Status e Retificações de TI, Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos)) e curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
-    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) mantém-se aquecido no final de 2026, com editais importantes publicados e grandes perspectivas para o próximo ano em âmbito federal, estadual e municipal.",
-    "Para alcançar a aprovação, o candidato deve focar no núcleo duro da TI—como Engenharia de Software, Bancos de Dados e Segurança da Informação—enquanto mantém constância na resolução de questões específicas das principais bancas organizadoras do país."
+    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) mantém-se aquecido no final de 2026, com editais importantes publicados e bancas como a FGV assumindo papéis de destaque em grandes órgãos federais e municipais.",
+    "Para o candidato que busca uma vaga no setor público de TI, o momento exige foco total no núcleo duro da disciplina — como Engenharia de Software, Bancos de Dados e Governança —, garantindo uma base sólida para enfrentar editais de alta exigência."
   ],
   "concursos": [
     {
@@ -15,10 +16,10 @@
       "uf": "DF",
       "salario": "R$ 11.514,95",
       "vagas": "707 vagas (gerais e TI) + CR",
-      "status": "Inscrições Abertas",
+      "status": "Previsto",
       "prazoInscricao": "07/01/2027",
       "linkEdital": "https://blog.grancursosonline.com.br/concurso-dpdf-atribuicoes/",
-      "fonteNome": "Gran Cursos Blog — Feed RSS",
+      "fonteNome": "Gran Cursos Blog",
       "resumoEditorial": "Excelente oportunidade no Distrito Federal com inscrições abertas até janeiro de 2027. A seleção contempla profissionais de TI com remuneração inicial atrativa e exige preparação direcionada ao estilo do Instituto ACCESS.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
@@ -30,6 +31,164 @@
         "iso-27002-2022-4-temas-93-controles",
         "cobit-2019-governanca-vs-gestao-edm",
         "7-principios-da-lgpd"
+      ],
+      "sourceName": "Gran Cursos Blog",
+      "sourceUrl": "https://blog.grancursosonline.com.br/concurso-dpdf-atribuicoes/",
+      "confidence": 45,
+      "verificationStatus": "unconfirmed",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "Descoberto apenas em fonte secundária (Gran Cursos Blog); aguardando confirmação em diário oficial, portal do órgão ou banca.",
+      "dataQualityWarnings": [
+        "Status \"Inscrições Abertas\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
+      ]
+    },
+    {
+      "id": "banco-central-do-brasil-fgv-2026",
+      "orgao": "Banco Central do Brasil",
+      "cargo": "Analista / Técnico em TI",
+      "banca": "FGV",
+      "uf": "Nacional",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/bcb26",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "O Banco Central do Brasil traz grandes expectativas para a área de tecnologia sob a organização da banca FGV. É fundamental intensificar os estudos em arquitetura de sistemas, segurança da informação e redes.",
+      "topicoRecomendado": "Segurança da Informação",
+      "materiasDestaque": [
+        "Segurança da Informação",
+        "Redes de Computadores",
+        "Governança de TI"
+      ],
+      "artigosRelacionados": [
+        "iso-27002-2022-4-temas-93-controles",
+        "modelo-osi-vs-tcp-ip-portas-protocolos",
+        "criptografia-simetrica-assimetrica-assinatura-digital"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/bcb26",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/bcb26",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/bcb26",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para o Banco Central do Brasil",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "receita-federal-do-brasil-fgv-2026",
+      "orgao": "Receita Federal do Brasil",
+      "cargo": "Auditor / Analista de TI",
+      "banca": "FGV",
+      "uf": "Nacional",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/rfb26",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "A Receita Federal conta com certame organizado pela FGV, exigindo domínio aprofundado em banco de dados, análise de dados e legislações específicas de TI aplicadas ao setor fiscal.",
+      "topicoRecomendado": "Bancos de Dados",
+      "materiasDestaque": [
+        "Bancos de Dados",
+        "Engenharia de Software",
+        "Legislação"
+      ],
+      "artigosRelacionados": [
+        "normalizacao-banco-de-dados-1fn-2fn-3fn",
+        "propriedades-acid-niveis-isolamento-sql",
+        "por-onde-comecar-concursos-ti"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/rfb26",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/rfb26",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/rfb26",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para a Receita Federal do Brasil",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "tjpb-fgv-2026",
+      "orgao": "Tribunal de Justiça do Estado da Paraíba",
+      "cargo": "Analista de Tecnologia da Informação",
+      "banca": "FGV",
+      "uf": "PB",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/tjpb26",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "O Tribunal de Justiça da Paraíba publicou edital com forte cobrança em padrões de projeto, frameworks modernos de desenvolvimento e gestão de serviços voltados ao ambiente judiciário.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Engenharia de Software",
+        "ITIL 4",
+        "Governança de TI"
+      ],
+      "artigosRelacionados": [
+        "gof-3-padroes-fgv",
+        "itil4-cadeia-de-valor",
+        "cobit-2019-governanca-vs-gestao-edm"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/tjpb26",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/tjpb26",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/tjpb26",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para Tribunal de Justiça do Estado da Paraíba",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "seplag-rj-fgv-2026",
+      "orgao": "Secretaria de Planejamento e Gestão do Estado do Rio de Janeiro",
+      "cargo": "Analista de TI",
+      "banca": "FGV",
+      "uf": "RJ",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/seplagrj",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "A SEPLAG do Rio de Janeiro oferece excelentes perspectivas para analistas de TI sob a batuta da FGV. O foco recai sobre infraestrutura em nuvem, metodologias ágeis e segurança da informação.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Cloud Computing",
+        "Segurança da Informação",
+        "Engenharia de Software"
+      ],
+      "artigosRelacionados": [
+        "cloud-computing-iaas-paas-saas-modelos-servico",
+        "docker-compose-yml-containers-principais-comandos",
+        "iso-27002-2022-4-temas-93-controles"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/seplagrj",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/seplagrj",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/seplagrj",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para Secretaria de Planejamento e Gestão do Estado do Rio de Janeiro – SEPLAG/RJ",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
       ]
     },
     {
@@ -40,10 +199,10 @@
       "uf": "Nacional",
       "salario": "R$ 14.972,56",
       "vagas": "11 vagas + CR",
-      "status": "Edital Publicado",
-      "prazoInscricao": "Ver edital",
+      "status": "Previsto",
+      "prazoInscricao": "A definir",
       "linkEdital": "https://www.pciconcursos.com.br/noticias/associacao-das-pioneiras-sociais-abre-processo-seletivo-para-analista-de-tecnologia-da-informacao",
-      "fonteNome": "PCI Concursos — Informática & TI",
+      "fonteNome": "PCI Concursos",
       "resumoEditorial": "Processo seletivo de destaque nacional com salário inicial próximo de R$ 15 mil para atuação presencial em desenvolvimento e infraestrutura. Ideal para candidatos com graduação completa que buscam rápida inserção.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
@@ -55,6 +214,16 @@
         "cloud-computing-iaas-paas-saas-modelos-servico",
         "docker-compose-yml-containers-principais-comandos",
         "modelo-osi-vs-tcp-ip-portas-protocolos"
+      ],
+      "sourceName": "PCI Concursos",
+      "sourceUrl": "https://www.pciconcursos.com.br/noticias/associacao-das-pioneiras-sociais-abre-processo-seletivo-para-analista-de-tecnologia-da-informacao",
+      "confidence": 45,
+      "verificationStatus": "unconfirmed",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "Descoberto apenas em fonte secundária (PCI Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
+      "dataQualityWarnings": [
+        "Status \"Edital Publicado\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
       ]
     },
     {
@@ -65,10 +234,10 @@
       "uf": "Nacional",
       "salario": "Até R$ 10.600,00",
       "vagas": "1.800 vagas",
-      "status": "Edital Publicado",
-      "prazoInscricao": "Ver edital",
+      "status": "Previsto",
+      "prazoInscricao": "A definir",
       "linkEdital": "https://www.pciconcursos.com.br/concursos/informatica/",
-      "fonteNome": "Estratégia Concursos (via Google News)",
+      "fonteNome": "PCI Concursos",
       "resumoEditorial": "Um dos maiores certames de tecnologia do país, oferecendo 1.800 oportunidades em âmbito nacional. A preparação deve priorizar bancos de dados, arquitetura de software e linguagens de programação.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
@@ -80,81 +249,16 @@
         "normalizacao-banco-de-dados-1fn-2fn-3fn",
         "propriedades-acid-niveis-isolamento-sql",
         "nucleo-duro-ti-disciplinas-maior-peso"
-      ]
-    },
-    {
-      "id": "analista-de-ti-da-prefeitura-de-contagem-mg-o-que-estudar-vagas",
-      "orgao": "Prefeitura de Contagem",
-      "cargo": "Analista de TI",
-      "banca": "A definir",
-      "uf": "MG",
-      "salario": "Conforme edital",
-      "vagas": "A definir",
-      "status": "Edital Publicado",
-      "prazoInscricao": "Ver edital",
-      "linkEdital": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUo4eFhnTldhNVFxZVhTdmRLX0pvSWh4anBQU3NuM0tYZm5iMWM3a2NiV08tNFkxbVZqRkxlcVNxTzBnZVdnUHJFZndwSkRrWGhWb2k1Rk90YnpRWWdPU091WmhQODJIUVZLQmpKMVNCb0pXMzd4SVk4a0ZJdFlOdHpTUUFtNDgxdGJnWHo3bzYxOHFZNzdfWkN4VUZNUHZXbUxjWTlnaWNIQkNBcFN6OXkxaFc3QQ?oc=5",
-      "fonteNome": "Meu Preparatório (via Google News)",
-      "resumoEditorial": "Oportunidade municipal em Minas Gerais voltada para profissionais de tecnologia. Vale a pena estruturar a revisão com foco em gestão de serviços de TI, redes e segurança.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "ITIL 4",
-        "Redes de Computadores",
-        "Segurança da Informação"
       ],
-      "artigosRelacionados": [
-        "itil4-cadeia-de-valor",
-        "ipv4-ipv6-calculo-mascara-subredes-concursos",
-        "criptografia-simetrica-assimetrica-assinatura-digital"
-      ]
-    },
-    {
-      "id": "tj-es-2026-ti",
-      "orgao": "Tribunal de Justiça do Espírito Santo (TJ ES)",
-      "cargo": "Analista de Tecnologia da Informação",
-      "banca": "A definir",
-      "uf": "ES",
-      "salario": "A definir",
-      "vagas": "A definir",
-      "status": "Previsto",
-      "prazoInscricao": "A definir",
-      "linkEdital": "https://blog.grancursosonline.com.br/concurso-tj-es-comissao-formada-2026/",
-      "fonteNome": "Gran Cursos Blog — Feed RSS",
-      "resumoEditorial": "O TJ ES oficializou a comissão organizadora para seu próximo concurso destinado a cargos efetivos de Tecnologia da Informação. O momento é ideal para iniciar a base teórica nas disciplinas tradicionais de tribunais antes da publicação do edital.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Governança de TI",
-        "Engenharia de Software",
-        "Segurança da Informação"
-      ],
-      "artigosRelacionados": [
-        "por-onde-comecar-concursos-ti",
-        "cobit-2019-governanca-vs-gestao-edm",
-        "iso-27002-2022-4-temas-93-controles"
-      ]
-    },
-    {
-      "id": "iss-sorocaba-2026-ti",
-      "orgao": "Prefeitura de Sorocaba",
-      "cargo": "Auditor Fiscal",
-      "banca": "A definir",
-      "uf": "SP",
-      "salario": "R$ 8.144,93",
-      "vagas": "1 vaga",
-      "status": "Edital Publicado",
-      "prazoInscricao": "Ver edital",
-      "linkEdital": "https://concursos.estrategia.com/portal/concurso-iss-sorocaba/",
-      "fonteNome": "Estratégia Concursos — Feed RSS",
-      "resumoEditorial": "Novo edital publicado para o ISS Sorocaba, contemplando exigência em conhecimentos de informática e microinformática para a carreira de Auditor Fiscal.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Microinformática",
-        "Legislação",
-        "Conhecimentos Básicos"
-      ],
-      "artigosRelacionados": [
-        "por-onde-comecar-concursos-ti",
-        "nucleo-duro-ti-disciplinas-maior-peso",
-        "revisao-caderno-de-erros-reta-final"
+      "sourceName": "PCI Concursos",
+      "sourceUrl": "https://www.pciconcursos.com.br/concursos/informatica/",
+      "confidence": 45,
+      "verificationStatus": "unconfirmed",
+      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "firstSeenAt": "2026-12-28T15:07:44.719Z",
+      "statusEvidence": "Descoberto apenas em fonte secundária (PCI Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
+      "dataQualityWarnings": [
+        "Status \"Edital Publicado\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
       ]
     }
   ]

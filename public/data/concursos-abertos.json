@@ -1,48 +1,13 @@
 {
   "updatedAt": "2026-12-28",
   "updatedAtLabel": "28/12/2026",
-  "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+  "lastCheckedAt": "2026-12-28T16:23:26.870Z",
   "fonteResumo": "Atualizado em 28/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: PCI Concursos — Informática & TI, Google News — Editais de TI, Google News — Órgãos Públicos de TI, Google News — Cargos Especialistas de TI, Google News — Status e Retificações de TI, Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos)) e curadoria editorial para concursos de TI.",
   "panoramaEditorial": [
-    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) mantém-se aquecido no final de 2026, com editais importantes publicados e bancas como a FGV assumindo papéis de destaque em grandes órgãos federais e municipais.",
-    "Para o candidato que busca uma vaga no setor público de TI, o momento exige foco total no núcleo duro da disciplina — como Engenharia de Software, Bancos de Dados e Governança —, garantindo uma base sólida para enfrentar editais de alta exigência."
+    "O cenário de concursos públicos para a área de Tecnologia da Information (TI) no final de 2026 apresenta excelentes oportunidades em órgãos federais, estaduais e municipais de grande relevância.",
+    "Bancas tradicionais como a FGV continuam liderando a organização de certames de alto nível para cargos de analista e desenvolvedor, exigindo foco máximo em disciplinas do núcleo duro, como engenharia de software, segurança da informação e governança."
   ],
   "concursos": [
-    {
-      "id": "dpdf-2026-ti",
-      "orgao": "Defensoria Pública do Distrito Federal (DPDF)",
-      "cargo": "Analista de Tecnologia da Informação",
-      "banca": "Instituto ACCESS",
-      "uf": "DF",
-      "salario": "R$ 11.514,95",
-      "vagas": "707 vagas (gerais e TI) + CR",
-      "status": "Previsto",
-      "prazoInscricao": "07/01/2027",
-      "linkEdital": "https://blog.grancursosonline.com.br/concurso-dpdf-atribuicoes/",
-      "fonteNome": "Gran Cursos Blog",
-      "resumoEditorial": "Excelente oportunidade no Distrito Federal com inscrições abertas até janeiro de 2027. A seleção contempla profissionais de TI com remuneração inicial atrativa e exige preparação direcionada ao estilo do Instituto ACCESS.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Engenharia de Software",
-        "Segurança da Informação",
-        "Governança de TI"
-      ],
-      "artigosRelacionados": [
-        "iso-27002-2022-4-temas-93-controles",
-        "cobit-2019-governanca-vs-gestao-edm",
-        "7-principios-da-lgpd"
-      ],
-      "sourceName": "Gran Cursos Blog",
-      "sourceUrl": "https://blog.grancursosonline.com.br/concurso-dpdf-atribuicoes/",
-      "confidence": 45,
-      "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
-      "firstSeenAt": "2026-12-28T15:07:44.719Z",
-      "statusEvidence": "Descoberto apenas em fonte secundária (Gran Cursos Blog); aguardando confirmação em diário oficial, portal do órgão ou banca.",
-      "dataQualityWarnings": [
-        "Status \"Inscrições Abertas\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
-      ]
-    },
     {
       "id": "banco-central-do-brasil-fgv-2026",
       "orgao": "Banco Central do Brasil",
@@ -73,7 +38,7 @@
       "evidenceUrl": "https://conhecimento.fgv.br/concursos/bcb26",
       "confidence": 85,
       "verificationStatus": "confirmed_banca",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
       "firstSeenAt": "2026-12-28T15:07:44.719Z",
       "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para o Banco Central do Brasil",
       "dataQualityWarnings": [
@@ -110,7 +75,7 @@
       "evidenceUrl": "https://conhecimento.fgv.br/concursos/rfb26",
       "confidence": 85,
       "verificationStatus": "confirmed_banca",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
       "firstSeenAt": "2026-12-28T15:07:44.719Z",
       "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para a Receita Federal do Brasil",
       "dataQualityWarnings": [
@@ -147,7 +112,7 @@
       "evidenceUrl": "https://conhecimento.fgv.br/concursos/tjpb26",
       "confidence": 85,
       "verificationStatus": "confirmed_banca",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
       "firstSeenAt": "2026-12-28T15:07:44.719Z",
       "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para Tribunal de Justiça do Estado da Paraíba",
       "dataQualityWarnings": [
@@ -184,7 +149,7 @@
       "evidenceUrl": "https://conhecimento.fgv.br/concursos/seplagrj",
       "confidence": 85,
       "verificationStatus": "confirmed_banca",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
       "firstSeenAt": "2026-12-28T15:07:44.719Z",
       "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para Secretaria de Planejamento e Gestão do Estado do Rio de Janeiro – SEPLAG/RJ",
       "dataQualityWarnings": [
@@ -192,73 +157,151 @@
       ]
     },
     {
-      "id": "associacao-das-pioneiras-sociais-abre-processo-seletivo-para-ana",
-      "orgao": "Associação das Pioneiras Sociais (APS)",
-      "cargo": "Analista de Tecnologia da Informação",
-      "banca": "A definir",
-      "uf": "Nacional",
-      "salario": "R$ 14.972,56",
-      "vagas": "11 vagas + CR",
-      "status": "Previsto",
-      "prazoInscricao": "A definir",
-      "linkEdital": "https://www.pciconcursos.com.br/noticias/associacao-das-pioneiras-sociais-abre-processo-seletivo-para-analista-de-tecnologia-da-informacao",
-      "fonteNome": "PCI Concursos",
-      "resumoEditorial": "Processo seletivo de destaque nacional com salário inicial próximo de R$ 15 mil para atuação presencial em desenvolvimento e infraestrutura. Ideal para candidatos com graduação completa que buscam rápida inserção.",
-      "topicoRecomendado": "Engenharia de Software",
-      "materiasDestaque": [
-        "Engenharia de Software",
-        "Redes de Computadores",
-        "Cloud Computing"
-      ],
-      "artigosRelacionados": [
-        "cloud-computing-iaas-paas-saas-modelos-servico",
-        "docker-compose-yml-containers-principais-comandos",
-        "modelo-osi-vs-tcp-ip-portas-protocolos"
-      ],
-      "sourceName": "PCI Concursos",
-      "sourceUrl": "https://www.pciconcursos.com.br/noticias/associacao-das-pioneiras-sociais-abre-processo-seletivo-para-analista-de-tecnologia-da-informacao",
-      "confidence": 45,
-      "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
-      "firstSeenAt": "2026-12-28T15:07:44.719Z",
-      "statusEvidence": "Descoberto apenas em fonte secundária (PCI Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
-      "dataQualityWarnings": [
-        "Status \"Edital Publicado\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
-      ]
-    },
-    {
-      "id": "concurso-dataprev-1-8-mil-vagas-iniciais-de-ate-r-10-6-mil-estra",
-      "orgao": "Dataprev",
-      "cargo": "Analista de TI",
-      "banca": "A definir",
-      "uf": "Nacional",
-      "salario": "Até R$ 10.600,00",
-      "vagas": "1.800 vagas",
-      "status": "Previsto",
-      "prazoInscricao": "A definir",
-      "linkEdital": "https://www.pciconcursos.com.br/concursos/informatica/",
-      "fonteNome": "PCI Concursos",
-      "resumoEditorial": "Um dos maiores certames de tecnologia do país, oferecendo 1.800 oportunidades em âmbito nacional. A preparação deve priorizar bancos de dados, arquitetura de software e linguagens de programação.",
-      "topicoRecomendado": "Engenharia de Software",
+      "id": "prefeitura-macae-fgv-2026",
+      "orgao": "Prefeitura de Macaé",
+      "cargo": "Analista de Sistemas / TI",
+      "banca": "FGV",
+      "uf": "RJ",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/prefeiturademacae24",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "A Prefeitura de Macaé traz oportunidades para profissionais de tecnologia estruturarem os sistemas municipais. A prova organizada pela FGV costuma exigir conhecimentos sólidos em redes e modelagem de dados.",
+      "topicoRecomendado": "Bancos de Dados",
       "materiasDestaque": [
         "Bancos de Dados",
-        "Engenharia de Software",
-        "Programação"
+        "Redes de Computadores",
+        "Gestão de Projetos"
       ],
       "artigosRelacionados": [
         "normalizacao-banco-de-dados-1fn-2fn-3fn",
-        "propriedades-acid-niveis-isolamento-sql",
-        "nucleo-duro-ti-disciplinas-maior-peso"
+        "modelo-osi-vs-tcp-ip-portas-protocolos",
+        "por-onde-comecar-concursos-ti"
       ],
-      "sourceName": "PCI Concursos",
-      "sourceUrl": "https://www.pciconcursos.com.br/concursos/informatica/",
-      "confidence": 45,
-      "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-28T15:07:44.719Z",
-      "firstSeenAt": "2026-12-28T15:07:44.719Z",
-      "statusEvidence": "Descoberto apenas em fonte secundária (PCI Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/prefeiturademacae24",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/prefeiturademacae24",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/prefeiturademacae24",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
+      "firstSeenAt": "2026-12-28T16:23:26.870Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para a Prefeitura de Macaé",
       "dataQualityWarnings": [
-        "Status \"Edital Publicado\" informado apenas em fonte secundária; rebaixado automaticamente para \"Previsto\" até confirmação em fonte oficial ou banca."
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "prefeitura-parintins-fgv-2026",
+      "orgao": "Prefeitura Municipal de Parintins",
+      "cargo": "Analista de Tecnologia da Informação",
+      "banca": "FGV",
+      "uf": "AM",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/prefparintins",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "Certame municipal importante na Região Norte organizado pela FGV. Ótima oportunidade para candidatos que buscam estabilidade e vagas em prefeituras com exigências técnicas moderadas.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Engenharia de Software",
+        "Noções de Informática",
+        "Governança de TI"
+      ],
+      "artigosRelacionados": [
+        "por-onde-comecar-concursos-ti",
+        "7-principios-da-lgpd",
+        "cloud-computing-iaas-paas-saas-modelos-servico"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/prefparintins",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/prefparintins",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/prefparintins",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
+      "firstSeenAt": "2026-12-28T16:23:26.870Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para Prefeitura Municipal de Parintins",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "seduc-sp-fgv-2027",
+      "orgao": "Secretaria da Educação do Estado de São Paulo",
+      "cargo": "Analista de Suporte e TI",
+      "banca": "FGV",
+      "uf": "SP",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/concursoseducsp27",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "A Secretaria da Educação de SP demanda suporte tecnológico robusto para sua rede de ensino. O edital sob a tutela da FGV exige conhecimentos em infraestrutura, redes e atendimento a chamados.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Infraestrutura de TI",
+        "Redes de Computadores",
+        "Segurança da Informação"
+      ],
+      "artigosRelacionados": [
+        "modelo-osi-vs-tcp-ip-portas-protocolos",
+        "iso-27002-2022-4-temas-93-controles",
+        "docker-compose-yml-containers-principais-comandos"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/concursoseducsp27",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/concursoseducsp27",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/concursoseducsp27",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
+      "firstSeenAt": "2026-12-28T16:23:26.870Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para a Secretaria da Educação do Estado de São Paulo",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
+      ]
+    },
+    {
+      "id": "seduc-pa-fgv-2026",
+      "orgao": "Secretaria de Estado de Planejamento e Administração e Secretaria de Educação do Pará",
+      "cargo": "Técnico em Tecnologia da Informação",
+      "banca": "FGV",
+      "uf": "PA",
+      "salario": "Conforme edital",
+      "vagas": "Cadastro de Reserva e Vagas",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://conhecimento.fgv.br/concursos/seducpa26",
+      "fonteNome": "FGV Conhecimento — Portal Oficial de Concursos",
+      "resumoEditorial": "Concurso unificado no Pará envolvendo planejamento e educação. Excelente chance para profissionais de TI que desejam atuar no setor público estadual com provas aplicadas pela FGV.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Engenharia de Software",
+        "Banco de Dados",
+        "Governança de TI"
+      ],
+      "artigosRelacionados": [
+        "por-onde-comecar-concursos-ti",
+        "normalizacao-banco-de-dados-1fn-2fn-3fn",
+        "cobit-2019-governanca-vs-gestao-edm"
+      ],
+      "sourceName": "FGV Conhecimento — Portal Oficial de Concursos",
+      "sourceUrl": "https://conhecimento.fgv.br/concursos/seducpa26",
+      "officialUrl": "https://conhecimento.fgv.br/concursos/seducpa26",
+      "evidenceUrl": "https://conhecimento.fgv.br/concursos/seducpa26",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-28T16:23:26.870Z",
+      "firstSeenAt": "2026-12-28T16:23:26.870Z",
+      "statusEvidence": "FGV Conhecimento — Portal Oficial de Concursos: Concurso Público para a Secretaria de Estado de Planejamento e Administração e a Secretaria de Estado de Educação do Pará",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial."
       ]
     }
   ]

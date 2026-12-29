@@ -54,6 +54,12 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .guide-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      .guide-table th, .guide-table td { border-bottom: 1px solid #1e293b; padding: 0.7rem; text-align: left; vertical-align: top; }
+      .guide-table th { color: #f8fafc; font-weight: 700; background-color: #0f172a; }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,12 +95,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="text-indigo-400 font-semibold">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -103,9 +111,11 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap text-indigo-400 font-semibold">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
@@ -122,29 +132,145 @@
       </nav>
 
       <div class="border-b border-slate-800 pb-6 space-y-4">
-        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia de Revisão de TI</p>
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia Técnico de Revisão · Controle Externo Federal</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Concurso TCU — Auditor Federal de Controle Externo (TI)
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Prepare-se para o cargo de Auditor Federal de Controle Externo na área de Tecnologia da Informação do TCU revisando temas recorrentes no núcleo de TI — como COBIT 2019, Governança de TI, LGPD, Python e bancos de dados relacionais — com flashcards SRS gratuitos e artigos técnicos comentados.
+          A área de Tecnologia da Informação do Tribunal de Contas da União (TCU) tem foco distinto de cargos puramente operacionais: além de sustentar plataformas analíticas internas, o Auditor de TI avalia governança pública digital, fiscaliza grandes contratações de soluções de TI na Administração Federal e conduz auditorias baseadas em cruzamento massivo de dados. Este guia detalha os blocos críticos de estudo, estratégia para prova objetiva e discursiva, e 3 questões comentadas no nível de exigência do controle externo.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="https://flashconcursoti.com.br/flashcards?topico=Governan%C3%A7a%20%26%20Gest%C3%A3o%20de%20TI" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
             Treinar Governança &amp; Gestão de TI
           </a>
+          <a href="https://flashconcursoti.com.br/simulados/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
+            Fazer Mini-Simulado de TI
+          </a>
           <a href="https://flashconcursoti.com.br/concursos-abertos/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
-            Ver editais abertos e previstos de TI
+            Ver Editais de TI em 2026
           </a>
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <article class="space-y-10 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Trilhas de Flashcards SRS Recomendadas</h2>
+          <h2 class="text-xl font-bold text-white">1. O Que Diferencia a Prova de TI do TCU de Outros Editais</h2>
           <p>
-            Acesse os baralhos com repetição espaçada (SRS) disponíveis gratuitamente no Flash Concurso TI para revisar os eixos centrais cobrados em auditoria e tecnologia da informação:
+            Em concursos do TCU (organizados historicamente por <strong>FGV</strong> ou <strong>Cebraspe</strong>), o nível de profundidade técnica costuma ser o mais alto entre os certames federais de TI. A banca raramente se limita a perguntar "o que significa a sigla X"; ela apresenta um caso concreto de auditoria ou contratação pública e exige que o candidato diagnostique riscos, controles ausentes ou falhas de modelagem de dados.
           </p>
+          <p>
+            Outro diferencial determinante é a <strong>prova discursiva técnica</strong> (estudo de caso ou questões dissertativas). Dominar a terminologia exata de frameworks como <strong>COBIT 2019</strong>, <strong>ITIL 4</strong>, <strong>ISO/IEC 27002:2022</strong>, <strong>LGPD (Lei nº 13.709/2018)</strong> e da <strong>Lei de Licitações (Lei nº 14.133/2021 aplicada à contratação de soluções de TI)</strong> permite escrever respostas objetivas e aderentes ao espelho de correção.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Eixos Críticos de Estudo para Auditoria de TI</h2>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Bloco Técnico</th>
+                  <th>Temas centrais em controle externo</th>
+                  <th>Como a banca costuma cobrar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">Governança &amp; Contratações de TI</td>
+                  <td>COBIT 2019 (EDM vs APO/BAI/DSS/MEA, cascata de metas, fatores de design), ITIL 4, Gestão de Riscos (ISO 31000) e planejamento de contratação de TI (Estudo Técnico Preliminar, Termo de Referência, métricas e ANS/SLA).</td>
+                  <td>Estudos de caso apontando ausência de segregação de funções, pagamento sem critério objetivo de resultado ou falha de alinhamento estratégico.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Análise de Dados, BI &amp; SQL</td>
+                  <td>SQL analítico (<code>GROUP BY</code>, <code>HAVING</code>, subconsultas, window functions), Modelagem Dimensional (Star/Snowflake, fatos e dimensões), ETL/ELT, Data Warehouse e Python para dados.</td>
+                  <td>Interpretação de consultas de cruzamento de bases públicas, detecção de anomalias e propriedades ACID/isolamento.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Segurança &amp; Proteção de Dados</td>
+                  <td>ABNT NBR ISO/IEC 27002:2022 (93 controles em 4 temas), ISO 27001, LGPD (governança, RIPD, bases legais no setor público, responsabilidade de agentes), gestão de identidades e criptografia.</td>
+                  <td>Avaliação de conformidade de órgãos públicos frente a vazamentos, classificação de controles e papéis de controlador/operador/encarregado.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Engenharia de Software &amp; Cloud</td>
+                  <td>Arquitetura de microsserviços, DevSecOps, APIs REST, computação em nuvem (IaaS/PaaS/SaaS, responsabilidade compartilhada), métricas de software e metodologias ágeis em contratos públicos.</td>
+                  <td>Riscos de aprisionamento tecnológico (<em>vendor lock-in</em>), medição de entregas ágeis e qualidade de código.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">3. Plano de Revisão em 8 Semanas (Objetiva + Discursiva)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Fase 1 (Semanas 1 a 4) — Consolidação Normativa e Analítica</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li>Estude os textos-base: COBIT 2019 (domínios e objetivos), ITIL 4 (SVS e práticas) e LGPD (arts. 1º a 32º).</li>
+                <li>Pratique SQL e Python semanalmente no <a href="/digitacao" class="text-indigo-400 underline">treino digitando código</a> para ganhar fluência em leitura de scripts.</li>
+                <li>Revise os 4 temas da ISO/IEC 27002:2022 e os modelos de arquitetura dimensional (OLTP vs OLAP).</li>
+              </ul>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Fase 2 (Semanas 5 a 8) — Treino de Caso e Revisão SRS</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li>Produza 1 resposta discursiva estruturada por semana (introdução objetiva + critérios normativos + recomendações de auditoria).</li>
+                <li>Resolva baterias cronometradas de provas de Controle (TCU, CGU, TCEs) alternando FGV e Cebraspe.</li>
+                <li>Mantenha 20 minutos diários de flashcards SRS focados em COBIT, LGPD, BI e Segurança.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">4. Três Questões Comentadas no Nível Auditoria de TI (TCU)</h2>
+          <div class="space-y-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 01 · COBIT 2019 (Governança vs Gestão)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Em uma auditoria de governança de TI, verificou-se que a diretoria executiva monitorava o desempenho de projetos de software por meio de indicadores operacionais (domínio MEA), mas o Conselho/Alta Administração não possuía mecanismos formais para avaliar necessidades das partes interessadas, definir direção estratégica e monitorar a realização de benefícios. No COBIT 2019, a lacuna encontrada pela auditoria concentra-se primariamente no domínio:
+              </p>
+              <p class="text-xs text-slate-400">A) APO &nbsp;|&nbsp; B) BAI &nbsp;|&nbsp; C) EDM &nbsp;|&nbsp; D) DSS</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: C.</strong> O domínio <strong>EDM (Evaluate, Direct and Monitor)</strong> concentra os 5 objetivos de <strong>Governança</strong> no COBIT 2019, incluindo garantir a entrega de benefícios (EDM02), otimização de riscos (EDM03) e otimização de recursos (EDM04). APO, BAI, DSS e MEA são domínios de <strong>Gestão</strong>.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 02 · Business Intelligence (Modelagem Dimensional)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Ao projetar um Data Warehouse para cruzar pagamentos de contratos públicos por órgão, exercício financeiro e fornecedor, a equipe optou por um Esquema Estrela (<em>Star Schema</em>). Uma característica estrutural típica desse modelo em comparação ao Floco de Neve (<em>Snowflake</em>) é:
+              </p>
+              <p class="text-xs text-slate-400">A) Dimensões desnormalizadas ligadas diretamente à tabela fato, reduzindo o número de junções (JOINs) nas consultas analíticas &nbsp;|&nbsp; B) Eliminação completa de chaves estrangeiras na tabela fato &nbsp;|&nbsp; C) Normalização obrigatória de todas as tabelas de dimensão até a BCNF &nbsp;|&nbsp; D) Armazenamento exclusivo de transações OLTP em tempo real sem histórico</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: A.</strong> No <strong>Star Schema</strong>, as tabelas de dimensão permanecem intencionalmente <strong>desnormalizadas</strong> em torno da tabela fato central, priorizando simplicidade e desempenho de leitura (menos <code>JOINs</code>) em consultas OLAP. Já o <em>Snowflake</em> normaliza as dimensões em sub-hierarquias, economizando espaço ao custo de mais junções.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 03 · LGPD na Administração Pública</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Segundo a Lei nº 13.709/2018 (LGPD), quando uma empresa contratada por um órgão federal processa bases de dados pessoais seguindo estritamente as finalidades e instruções determinadas pelo órgão contratante, o órgão público e a empresa contratada atuam, respectivamente, como:
+              </p>
+              <p class="text-xs text-slate-400">A) Operador e Controlador &nbsp;|&nbsp; B) Controlador e Operador &nbsp;|&nbsp; C) Encarregado e Titular &nbsp;|&nbsp; D) Autoridade Nacional e Operador</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: B.</strong> Conforme o art. 5º, VI e VII da LGPD, o <strong>Controlador</strong> é quem toma as decisões referentes ao tratamento de dados pessoais (no caso, o órgão público contratante), enquanto o <strong>Operador</strong> é quem realiza o tratamento em nome do controlador (a empresa contratada).
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">5. Trilhas de Flashcards SRS e Artigos Comentados</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a href="/flashcards?topico=Governan%C3%A7a%20%26%20Gest%C3%A3o%20de%20TI" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Governança &amp; Gestão de TI</h3>
@@ -154,44 +280,26 @@
               <h3 class="text-base font-bold text-white">Legislação &amp; Proteção de Dados</h3>
               <p class="text-xs text-slate-400">Princípios da LGPD, bases legais, governança e responsabilidade de agentes.</p>
             </a>
-            <a href="/flashcards?topico=Linguagens%20(Java%2FPython)" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Linguagens (Java/Python)</h3>
-              <p class="text-xs text-slate-400">Estruturas de dados em Python, coleções, tratamento de exceções e lógica.</p>
-            </a>
-            <a href="/flashcards?topico=Bancos%20de%20Dados" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Bancos de Dados</h3>
-              <p class="text-xs text-slate-400">Normalização (1FN a BCNF), propriedades ACID, níveis de isolamento e SQL.</p>
-            </a>
-            <a href="/flashcards?topico=Seguran%C3%A7a%20da%20Informa%C3%A7%C3%A3o" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Segurança da Informação</h3>
-              <p class="text-xs text-slate-400">ISO/IEC 27002:2022, controles organizacionais, criptografia e auditoria.</p>
-            </a>
             <a href="/flashcards?topico=Intelig%C3%AAncia%20de%20Neg%C3%B3cios%20(BI)" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Inteligência de Negócios (BI)</h3>
               <p class="text-xs text-slate-400">Data Warehouse, ETL/ELT, modelagem dimensional e análise de dados.</p>
             </a>
+            <a href="/flashcards?topico=Linguagens%20(Java%2FPython)" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
+              <h3 class="text-base font-bold text-white">Linguagens (Java/Python)</h3>
+              <p class="text-xs text-slate-400">Estruturas de dados em Python, coleções, tratamento de exceções e lógica.</p>
+            </a>
           </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Artigos Comentados e Cadernos Teóricos</h2>
-          <p>
-            Aprofunde os tópicos mais cobrados com nossos artigos técnicos comentados e cadernos teóricos gratuitos:
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
+          <ul class="list-disc pl-6 space-y-2 text-slate-300 pt-2">
             <li><a href="/blog/cobit-2019-governanca-vs-gestao-edm/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">COBIT 2019: Governança vs Gestão e os 5 domínios que mais caem</a></li>
             <li><a href="/blog/python-list-dict-try-except/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Python: List, Dict e Try/Except</a></li>
             <li><a href="/blog/7-principios-da-lgpd/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">7 Princípios da LGPD com exemplos de prova</a></li>
-            <li><a href="/blog/normalizacao-banco-de-dados-1fn-2fn-3fn/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</a></li>
             <li><a href="/blog/propriedades-acid-niveis-isolamento-sql/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Transações ACID e Níveis de Isolamento SQL: guia de prova</a></li>
             <li><a href="/guias/itil4-cobit2019/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ITIL 4 e COBIT 2019</a></li>
-            <li><a href="/guias/lgpd-concursos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: LGPD para Concursos</a></li>
-            <li><a href="/guias/iso-27002-2022/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ISO/IEC 27002:2022</a></li>
           </ul>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">3. Próximos Passos e Outros Guias por Órgão</h2>
+          <h2 class="text-xl font-bold text-white">6. Outros Guias de Revisão por Órgão</h2>
           <p>
             Acompanhe também o <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">radar diário de concursos de TI em 2026</a>, estude o perfil das bancas em nossa <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">análise de provas de TI</a> e teste seu ritmo nos <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">simulados e questões comentadas</a>.
           </p>
@@ -214,7 +322,7 @@
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
           <h2 class="text-lg font-bold text-white">Transparência sobre dados do edital</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Esta página reúne exclusivamente materiais de revisão de Tecnologia da Informação disponíveis no Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pelo órgão e pela banca.
+            Esta página tem caráter educacional e reúne análise técnica e materiais gratuitos de revisão de Tecnologia da Informação do Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, requisitos e conteúdo programático vigente, consulte sempre o edital oficial publicado pelo TCU e pela banca organizadora.
           </p>
         </section>
       </article>
@@ -224,15 +332,17 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>

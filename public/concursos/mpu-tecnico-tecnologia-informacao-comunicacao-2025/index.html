@@ -54,6 +54,12 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .guide-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      .guide-table th, .guide-table td { border-bottom: 1px solid #1e293b; padding: 0.7rem; text-align: left; vertical-align: top; }
+      .guide-table th { color: #f8fafc; font-weight: 700; background-color: #0f172a; }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,12 +95,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="text-indigo-400 font-semibold">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -103,9 +111,11 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap text-indigo-400 font-semibold">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
@@ -122,29 +132,158 @@
       </nav>
 
       <div class="border-b border-slate-800 pb-6 space-y-4">
-        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia de Revisão de TI</p>
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia Técnico de Revisão · Ministério Público da União</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Concurso MPU — Técnico em Tecnologia da Informação e Comunicação
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Organize sua preparação para o cargo de Técnico em Tecnologia da Informação e Comunicação do MPU revisando os fundamentos cobrados em provas de TI — como Engenharia de Software, Bancos de Dados, Redes, Segurança da Informação e Governança — com flashcards de repetição espaçada (SRS), artigos comentados e cadernos teóricos gratuitos.
+          O cargo de Técnico em Tecnologia da Informação e Comunicação do Ministério Público da União (MPU) atua na sustentação dos quatro ramos do órgão (MPF, MPT, MPM e MPDFT), combinando suporte à infraestrutura, segurança de sistemas finalísticos, bancos de dados corporativos e apoio à engenharia de software. Este guia organiza o núcleo técnico cobrado no perfil do MPU com ciclo de revisão de 8 semanas, questões comentadas e trilhas de flashcards SRS.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="https://flashconcursoti.com.br/flashcards" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
             Abrir Flashcards SRS Grátis
           </a>
+          <a href="https://flashconcursoti.com.br/simulados/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
+            Fazer Mini-Simulado de TI
+          </a>
           <a href="https://flashconcursoti.com.br/concursos-abertos/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
-            Acompanhar concursos de TI abertos em 2026
+            Ver Concursos Abertos 2026
           </a>
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <article class="space-y-10 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Trilhas de Flashcards SRS para o Núcleo de TI</h2>
+          <h2 class="text-xl font-bold text-white">1. Perfil do Cargo e Estilo de Prova no MPU</h2>
           <p>
-            Escolha abaixo os baralhos de repetição espaçada disponíveis gratuitamente no Flash Concurso TI para revisar os eixos centrais de Tecnologia da Informação em sessões diárias:
+            Diferentemente de seleções puramente voltadas a desenvolvimento web ou apenas a suporte de microinformática, os editais de TIC do MPU costumam exigir <strong>perfil híbrido</strong>: o candidato precisa transitar com segurança entre arquitetura de sistemas (Engenharia de Software, Java/Python, SQL), operação segura (Redes TCP/IP, Linux, ISO/IEC 27002:2022, LGPD) e práticas de gestão de serviços (ITIL 4 e COBIT 2019).
           </p>
+          <p>
+            Historicamente, seleções do MPU alternaram entre bancas de alta exigência conceitual como <strong>FGV</strong> e <strong>Cebraspe</strong>. Na prática, isso significa que decorar siglas não basta: as questões situacionais descrevem cenários de falha em banco de dados, incidentes de segurança ou decisões de requisitos e pedem a aplicação exata da norma ou padrão técnico. Por isso, o estudo deve equilibrar teoria primária com resolução frequente de itens comentados.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Mapa de Prioridades por Eixo Técnico</h2>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Eixo do Edital</th>
+                  <th>Subtemas com maior recorrência</th>
+                  <th>Foco de revisão prática</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">Engenharia de Software</td>
+                  <td>Scrum Guide 2020, Kanban, Engenharia de Requisitos, Testes (unitário, integração, regressão), Padrões GoF e APIs REST.</td>
+                  <td>Diferenciar artefatos e papéis ágeis; identificar padrões criacionais, estruturais e comportamentais em cenários curtos.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Bancos de Dados &amp; SQL</td>
+                  <td>Modelagem ER, Normalização (1FN, 2FN, 3FN, BCNF), SQL (<code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code>), ACID e níveis de isolamento.</td>
+                  <td>Ler tabelas desnormalizadas e apontar a anomalia; escrever e interpretar consultas agregadas sem confundir <code>WHERE</code> e <code>HAVING</code>.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Segurança &amp; LGPD</td>
+                  <td>ISO/IEC 27002:2022 (4 temas e 93 controles), criptografia simétrica/assimétrica, assinatura digital, TLS, ataques web (OWASP) e Lei 13.709/2018.</td>
+                  <td>Dominar a matriz de chaves (confidencialidade vs autenticidade) e as bases legais da LGPD aplicáveis ao poder público.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Redes &amp; Infraestrutura</td>
+                  <td>Modelo OSI vs TCP/IP, portas padrão, DNS/DHCP/HTTP/HTTPS, IPv4/CIDR, IPv6, Linux e virtualização/containers.</td>
+                  <td>Mapear protocolo → camada → porta e distinguir serviços com conexão (TCP) vs sem conexão (UDP).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Governança &amp; Serviços</td>
+                  <td>ITIL 4 (SVS, Cadeia de Valor, incidentes, problemas, mudanças) e COBIT 2019 (Governança EDM vs Gestão APO/BAI/DSS/MEA).</td>
+                  <td>Evitar a confusão clássica entre gestão de incidentes e de problemas e entre governança (EDM) e monitoramento de gestão (MEA).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">3. Ciclo Sugerido de 8 Semanas para Pré e Pós-Edital</h2>
+          <p>
+            Se você dispõe de 2 a 3 horas por dia, divida o preparo em dois blocos de 4 semanas para garantir contato contínuo com todo o núcleo técnico sem abandonar a revisão acumulada:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Semanas 1 a 4 — Base e Mapeamento</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li><strong>Seg/Qua:</strong> Engenharia de Software + Programação (Java/Python) com 20 minutos de <a href="/digitacao" class="text-indigo-400 underline">digitação de código</a>.</li>
+                <li><strong>Ter/Qui:</strong> Bancos de Dados/SQL + Redes de Computadores (camadas, portas e sub-redes).</li>
+                <li><strong>Sex:</strong> Segurança da Informação (ISO 27002:2022 + Criptografia) e LGPD.</li>
+                <li><strong>Sáb:</strong> Governança (ITIL 4 + COBIT 2019) + revisão semanal de 30 flashcards SRS.</li>
+              </ul>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Semanas 5 a 8 — Simulados e Caderno de Erros</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li>Reduza leitura passiva e aumente a proporção de baterias cronometradas no perfil FGV/Cebraspe.</li>
+                <li>Registre cada erro em frases curtas no caderno de erros (conceito confundido + regra correta).</li>
+                <li>Faça revisão diária dos flashcards vencidos (15 a 25 minutos) para impedir o esquecimento de normas.</li>
+                <li>Reserve os domingos para 1 simulado completo e correção alternativa por alternativa.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">4. Três Questões Comentadas no Perfil MPU (TIC)</h2>
+          <p>
+            Teste seu domínio nos três tópicos de maior cobrança em cargos técnicos de TIC do Ministério Público:
+          </p>
+          <div class="space-y-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 01 · Engenharia de Software (Requisitos)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Na especificação de um novo sistema de acompanhamento processual do órgão, a equipe registrou a seguinte cláusula: <em>"O sistema deve responder a 95% das consultas de processos em até 2 segundos, suportando 1.500 acessos simultâneos com disponibilidade mínima de 99,5%."</em> Essa especificação caracteriza um requisito:
+              </p>
+              <p class="text-xs text-slate-400">A) Funcional de negócio &nbsp;|&nbsp; B) Não funcional de desempenho e disponibilidade &nbsp;|&nbsp; C) Funcional de interface externa &nbsp;|&nbsp; D) De domínio jurídico exclusivo</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: B.</strong> Requisitos <strong>funcionais</strong> descrevem <em>o que</em> o sistema deve fazer (ex.: consultar processo por número). Restrições mensuráveis de tempo de resposta, carga simultânea e disponibilidade descrevem <em>como / com qual qualidade</em> o serviço opera — ou seja, <strong>requisitos não funcionais</strong>.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 02 · Bancos de Dados (Transações ACID)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Durante a migração de registros entre duas tabelas relacionais, ocorre uma queda de energia após a gravação do débito na primeira tabela e antes da confirmação na segunda. Ao reiniciar, o SGBD desfaz automaticamente a operação incompleta, impedindo estado parcial inconsistente. Qual propriedade ACID garante esse comportamento "tudo ou nada"?
+              </p>
+              <p class="text-xs text-slate-400">A) Isolamento &nbsp;|&nbsp; B) Durabilidade &nbsp;|&nbsp; C) Atomicidade &nbsp;|&nbsp; D) Serializabilidade</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: C.</strong> A <strong>Atomicidade</strong> assegura que todas as operações de uma transação sejam efetivadas em conjunto (<code>COMMIT</code>) ou nenhuma delas permaneça aplicada em caso de falha (<code>ROLLBACK</code>). Durabilidade refere-se à persistência <em>após</em> o commit; Isolamento controla a interferência entre transações concorrentes.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 03 · Segurança da Informação (Controles ISO 27002:2022)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Na estrutura da ABNT NBR ISO/IEC 27002:2022, controles relacionados à proteção de perímetro físico, segurança de cabos e armazenamento seguro de mídias em salas de servidores pertencem a qual dos quatro temas da norma?
+              </p>
+              <p class="text-xs text-slate-400">A) Controles Organizacionais &nbsp;|&nbsp; B) Controles de Pessoas &nbsp;|&nbsp; C) Controles Físicos &nbsp;|&nbsp; D) Controles Tecnológicos</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: C.</strong> A ISO/IEC 27002:2022 agrupa seus 93 controles em 4 temas: Organizacionais (seção 5 — 37 controles), Pessoas (seção 6 — 8 controles), <strong>Físicos (seção 7 — 14 controles)</strong> e Tecnológicos (seção 8 — 34 controles). Perímetro físico, segurança de cabeamento e proteção de áreas seguras integram a seção 7.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">5. Trilhas de Flashcards SRS e Artigos Recomendados</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a href="/flashcards?topico=Engenharia%20de%20Software" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Engenharia de Software</h3>
@@ -162,38 +301,20 @@
               <h3 class="text-base font-bold text-white">Governança &amp; Gestão de TI</h3>
               <p class="text-xs text-slate-400">ITIL 4, COBIT 2019, práticas de serviço e governança corporativa de TI.</p>
             </a>
-            <a href="/flashcards?topico=Linguagens%20(Java%2FPython)" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Linguagens (Java/Python)</h3>
-              <p class="text-xs text-slate-400">Estruturas de dados, orientação a objetos, coleções e tratamento de exceções.</p>
-            </a>
-            <a href="/flashcards?topico=Legisla%C3%A7%C3%A3o%20%26%20Prote%C3%A7%C3%A3o%20de%20Dados" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Legislação &amp; Proteção de Dados</h3>
-              <p class="text-xs text-slate-400">LGPD, princípios, bases legais, direitos dos titulares e normas aplicáveis.</p>
-            </a>
           </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Artigos Técnicos e Cadernos Recomendados</h2>
-          <p>
-            Combine a revisão ativa por flashcards com artigos objetivos com questões comentadas e cadernos teóricos organizados por tema:
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
+          <ul class="list-disc pl-6 space-y-2 text-slate-300 pt-2">
             <li><a href="/blog/nucleo-duro-ti-disciplinas-maior-peso/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">O núcleo duro da TI: como dominar as disciplinas de maior peso</a></li>
             <li><a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</a></li>
             <li><a href="/blog/normalizacao-banco-de-dados-1fn-2fn-3fn/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</a></li>
-            <li><a href="/blog/iso-27002-2022-4-temas-93-controles/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</a></li>
-            <li><a href="/blog/revisao-caderno-de-erros-reta-final/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Revisão, caderno de erros e reta final: transformando teoria em pontos</a></li>
             <li><a href="/guias/iso-27002-2022/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ISO/IEC 27002:2022</a></li>
-            <li><a href="/guias/itil4-cobit2019/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ITIL 4 e COBIT 2019</a></li>
             <li><a href="/guias/lgpd-concursos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: LGPD para Concursos</a></li>
           </ul>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">3. Próximos Passos e Outros Guias por Órgão</h2>
+          <h2 class="text-xl font-bold text-white">6. Outros Guias de Revisão por Órgão</h2>
           <p>
-            Se você está estruturando sua estratégia de médio prazo para carreiras de TI, combine este guia com nossa <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">análise de provas e bancas de TI</a>, a área de <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">prática e questões comentadas</a> e o painel completo de <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">editais de TI abertos e previstos</a>.
+            Se você está estruturando sua estratégia de médio prazo para carreiras de TI, combine este guia com nossa <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">análise de provas e bancas de TI</a>, o <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">mini-simulado comentado</a> e o painel completo de <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">editais de TI abertos e previstos</a>.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <a href="https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/" class="p-4 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-xl transition-colors block space-y-1">
@@ -214,7 +335,7 @@
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
           <h2 class="text-lg font-bold text-white">Transparência sobre dados do edital</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Esta página reúne exclusivamente materiais de revisão de Tecnologia da Informação disponíveis no Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pelo órgão e pela banca.
+            Esta página tem finalidade estritamente educacional e reúne análise técnica e materiais gratuitos de revisão de Tecnologia da Informação do Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, requisitos de escolaridade e conteúdo programático vigente, consulte sempre o edital oficial publicado pelo MPU e pela banca responsável.
           </p>
         </section>
       </article>
@@ -224,15 +345,17 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>

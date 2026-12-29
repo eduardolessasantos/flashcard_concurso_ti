@@ -24,7 +24,6 @@ import { TypingPracticeView } from './components/TypingPracticeView';
 import { BlogView } from './components/BlogView';
 import { TutorialView } from './components/TutorialView';
 import { StoriesView } from './components/StoriesView';
-import { MercadoLivreShowcase } from './components/MercadoLivreShowcase';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { trackPageView } from './services/cookieConsent';
 import { GamificationDashboardModal } from './components/GamificationDashboardModal';
@@ -225,10 +224,11 @@ export default function App() {
         canonicalUrl: `${SITE_ORIGIN}/guias/`,
       },
       preparatorios: {
-        title: 'Melhores Cursos Preparatórios para Concursos de TI',
+        title: 'Referência de Materiais e Cursos Preparatórios de TI | Flash Concurso TI',
         description:
-          'Compare cursos preparatórios e materiais recomendados para concursos públicos de TI e combine teoria completa com revisão diária em flashcards.',
+          'Página auxiliar de referência sobre como combinar estudo teórico com revisão ativa em flashcards SRS.',
         canonicalUrl: `${SITE_ORIGIN}/preparatorios`,
+        robots: 'noindex, follow',
       },
       'concursos-abertos': {
         title: 'Concursos de TI 2026: Editais Abertos e Previstos',
@@ -263,8 +263,9 @@ export default function App() {
       stories: {
         title: 'Web Stories de Concursos de TI e Macetes | Flash Concurso TI',
         description:
-          'Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular com o Flash Concurso TI.',
+          'Acompanhe Web Stories visuais sobre temas técnicos e macetes de TI em 5 telas para revisar no celular com o Flash Concurso TI.',
         canonicalUrl: `${SITE_ORIGIN}/stories/`,
+        robots: 'noindex, follow',
       },
       sobre: {
         title: 'Sobre Nós e Metodologia SRS | Flash Concurso TI',
@@ -803,19 +804,11 @@ export default function App() {
               </a>
 
               <a
-                href="/preparatorios"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToPreparatorios();
-                }}
-                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap ${
-                  currentView === 'preparatorios'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                href="/simulados/"
+                className="flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-slate-200"
               >
                 <GraduationCap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Preparatórios</span>
+                <span>Simulados</span>
               </a>
 
               <a
@@ -899,19 +892,11 @@ export default function App() {
               </a>
 
               <a
-                href="/stories/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToStories();
-                }}
-                className={`flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                  currentView === 'stories'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                href="/analise-provas/"
+                className="flex items-center gap-1.5 px-2 2xl:px-3 py-1.5 rounded-full font-semibold transition-all whitespace-nowrap cursor-pointer text-slate-400 hover:text-slate-200"
               >
                 <Smartphone className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                <span>Stories</span>
+                <span>Análise</span>
               </a>
             </nav>
           </div>
@@ -1011,16 +996,10 @@ export default function App() {
           Concursos Abertos
         </a>
         <a
-          href="/preparatorios"
-          onClick={(e) => {
-            e.preventDefault();
-            navigateToPreparatorios();
-          }}
-          className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 ${
-            currentView === 'preparatorios' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
-          }`}
+          href="/simulados/"
+          className="min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center shrink-0 text-slate-400 hover:text-white"
         >
-          Preparatórios de TI
+          Simulados TI
         </a>
         <a
           href="/guia-carreira-ti/"
@@ -1086,17 +1065,11 @@ export default function App() {
           <span>Tutorial</span>
         </a>
         <a
-          href="/stories/"
-          onClick={(e) => {
-            e.preventDefault();
-            navigateToStories();
-          }}
-          className={`min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center gap-1.5 shrink-0 ${
-            currentView === 'stories' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
-          }`}
+          href="/analise-provas/"
+          className="min-h-[44px] px-3.5 py-2 rounded-full whitespace-nowrap font-medium inline-flex items-center gap-1.5 shrink-0 text-slate-400 hover:text-white"
         >
           <Smartphone className="w-3.5 h-3.5 text-sky-400" />
-          <span>Web Stories</span>
+          <span>Análise de Provas</span>
         </a>
       </nav>
 
@@ -1354,21 +1327,21 @@ export default function App() {
                 </div>
               </section>
 
-              {/* Promo Banners for New Sections */}
+              {/* Links Complementares de Estudo */}
               <div className="space-y-2">
-                <button
-                  onClick={navigateToPreparatorios}
+                <a
+                  href="/simulados/"
                   className="w-full p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-left hover:border-amber-500/40 transition-colors flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-2">
                     <GraduationCap className="w-4 h-4 text-amber-400 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-white group-hover:text-amber-300">Preparatórios de TI</div>
-                      <div className="text-[10px] text-slate-400">Estratégia, Gran, TEC e QC</div>
+                      <div className="text-xs font-bold text-white group-hover:text-amber-300">Simulado Comentado de TI</div>
+                      <div className="text-[10px] text-slate-400">Questões estilo FGV e Cebraspe</div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
-                </button>
+                </a>
 
                 <button
                   onClick={navigateToCarreira}
@@ -1377,8 +1350,8 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-indigo-400 shrink-0" />
                     <div>
-                      <div className="text-xs font-bold text-white group-hover:text-indigo-300">Guia de Carreira & Salários</div>
-                      <div className="text-[10px] text-slate-400">Tabela salarial até R$ 35 mil</div>
+                      <div className="text-xs font-bold text-white group-hover:text-indigo-300">Guia de Carreira em TI</div>
+                      <div className="text-[10px] text-slate-400">Cargos, rotina e plano de 6 meses</div>
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
@@ -1497,9 +1470,6 @@ export default function App() {
               </div>
             )}
             </main>
-            <div className="w-full xl:w-[304px] shrink-0 p-4 sm:p-6 xl:py-8 xl:px-4 border-t xl:border-t-0 xl:border-l border-slate-800/80 bg-slate-950/70">
-              <MercadoLivreShowcase variant="vertical" context="flashcards" />
-            </div>
           </div>
         </div>
       )}

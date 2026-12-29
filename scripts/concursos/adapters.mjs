@@ -26,7 +26,7 @@ export const CONCURSO_KEYWORDS_REGEX =
   /\b(concurso|edital|inscri[cç][oõ]es|banca|vagas|processo seletivo|retifica[cç][aã]o|prorroga[cç][aã]o|comiss[aã]o formada|autorizado|sele[cç][aã]o p[uú]blica|homologa[cç][aã]o)\b/i;
 
 export const GENERIC_ROUNDUP_REGEX =
-  /(concursos abertos|concursos previstos|concursos p[uú]blicos \d{4}|concursos de ti|editais previstos|calend[aá]rio de concursos|confira os editais|lista de concursos|melhores concursos|concursos em \w+ com \d+|oportunidades nesta semana|edital hoje|concursos com inscri[cç][oõ]es abertas|ranking de concursos|panorama de concursos|saiba quais concursos|veja os concursos|vagas em todo o pa[ií]s|diversos [oó]rg[aã]os|v[aá]rios [oó]rg[aã]os|estados e prefeituras|guia completo de concursos)/i;
+  /(concursos abertos|concursos previstos|concursos p[uú]blicos \d{4}|concursos(?: de)? ti(?: \d{4})?|editais previstos|calend[aá]rio de concursos|confira os editais|lista de concursos|melhores concursos|concursos em \w+ com \d+|oportunidades nesta semana|edital hoje|concursos com inscri[cç][oõ]es abertas|ranking de concursos|panorama de concursos|saiba quais concursos|veja os concursos|vagas em todo o pa[ií]s|diversos [oó]rg[aã]os|v[aá]rios [oó]rg[aã]os|estados e prefeituras|guia completo de concursos)/i;
 
 export const AUXILIARY_SUBNEWS_REGEX =
   /\b(gabarito|gabaritos|resultado preliminar|resultado final|homologa[cç][aã]o final|locais? de prova|local de prova|cart[aã]o de confirma[cç][aã]o|caderno de provas|cadernos? de quest[oõ]es|prova comentada|corre[cç][aã]o da prova|nota de corte|classifica[cç][aã]o preliminar|recursos? contra o gabarito|curso de forma[cç][aã]o|heteroidentifica[cç][aã]o|nomea[cç][aã]o|convoca[cç][aã]o para posse)\b/i;
@@ -158,6 +158,10 @@ function makeBaseSignal(source, overrides) {
     deadlineHint: String(overrides.deadlineHint || '').trim(),
     statusHint: String(overrides.statusHint || '').trim(),
     isRectification: Boolean(overrides.isRectification),
+    hasExplicitTiEvidence:
+      typeof overrides.hasExplicitTiEvidence === 'boolean'
+        ? overrides.hasExplicitTiEvidence
+        : TI_KEYWORDS_REGEX.test(`${overrides.title || ''} ${overrides.snippet || ''}`),
     verificationTier:
       overrides.verificationTier ||
       (tierInfo.tier === 'official'
@@ -217,8 +221,12 @@ export function parsePciInformaticaHtml(html, source) {
 
     const snippet = (titleAttr || title).slice(0, 420);
     const combined = `${title} ${snippet}`;
-    seen.add(link);
     const organMatch = matchesTargetOrgan(combined);
+    const hasTiSignal =
+      TI_KEYWORDS_REGEX.test(combined) || Boolean(organMatch && organMatch.scope === 'empresa-ti');
+    if (!hasTiSignal) continue;
+
+    seen.add(link);
     items.push(
       makeBaseSignal(source, {
         title,
@@ -227,6 +235,7 @@ export function parsePciInformaticaHtml(html, source) {
         orgaoHint: organMatch?.name || title.split(/[-–:]/)[0].trim(),
         deadlineHint: extractDeadlineHint(combined),
         statusHint: inferStatusHint(combined),
+        hasExplicitTiEvidence: true,
         verificationTier: 'unconfirmed',
       })
     );
@@ -413,7 +422,9 @@ export function parseFgvConcursosHtml(html, source) {
     if (AUXILIARY_SUBNEWS_REGEX.test(title)) continue;
 
     const organMatch = matchesTargetOrgan(title);
-    const isRelevant = TI_KEYWORDS_REGEX.test(title) || Boolean(organMatch) || /tribunal|fazenda|sefaz|controladoria|defensoria|minist[eé]rio p[uú]blico|prefeitura|secretaria|banco|pol[ií]cia|assembleia|c[aâ]mara/i.test(title);
+    const hasExplicitTi =
+      TI_KEYWORDS_REGEX.test(title) || Boolean(organMatch && organMatch.scope === 'empresa-ti');
+    const isRelevant = hasExplicitTi || Boolean(organMatch) || /tribunal|fazenda|sefaz|controladoria|defensoria|minist[eé]rio p[uú]blico|prefeitura|secretaria|banco|pol[ií]cia|assembleia|c[aâ]mara/i.test(title);
     if (!isRelevant) continue;
 
     seen.add(link);
@@ -429,6 +440,7 @@ export function parseFgvConcursosHtml(html, source) {
         deadlineHint: extractDeadlineHint(title),
         statusHint: 'Edital Publicado',
         isRectification: /\bretifica[cç][aã]o\b/i.test(title),
+        hasExplicitTiEvidence: hasExplicitTi,
         verificationTier: 'confirmed_banca',
       })
     );
@@ -455,6 +467,8 @@ export function parseFccConcursosHtml(html, source) {
     if (AUXILIARY_SUBNEWS_REGEX.test(title)) continue;
 
     const organMatch = matchesTargetOrgan(title);
+    const hasExplicitTi =
+      TI_KEYWORDS_REGEX.test(title) || Boolean(organMatch && organMatch.scope === 'empresa-ti');
     seen.add(link);
     items.push(
       makeBaseSignal(source, {
@@ -468,6 +482,7 @@ export function parseFccConcursosHtml(html, source) {
         deadlineHint: extractDeadlineHint(title),
         statusHint: 'Edital Publicado',
         isRectification: /\bretifica[cç][aã]o\b/i.test(title),
+        hasExplicitTiEvidence: hasExplicitTi,
         verificationTier: 'confirmed_banca',
       })
     );

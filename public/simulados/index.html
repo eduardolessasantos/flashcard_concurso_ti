@@ -54,6 +54,100 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .sim-opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem 0.9rem;
+        border-radius: 0.75rem;
+        border: 1px solid #334155;
+        background-color: #020617;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .sim-opt:hover {
+        border-color: #6366f1;
+        background-color: #0f172a;
+        color: #ffffff;
+      }
+      .sim-opt[data-selected="true"] {
+        border-color: #818cf8;
+        background-color: rgba(79, 70, 229, 0.22);
+        color: #ffffff;
+      }
+      .sim-opt[data-state="correct"] {
+        border-color: #10b981;
+        background-color: rgba(16, 185, 129, 0.16);
+        color: #ecfdf5;
+      }
+      .sim-opt[data-state="wrong"] {
+        border-color: #f43f5e;
+        background-color: rgba(244, 63, 94, 0.16);
+        color: #fff1f2;
+      }
+      .sim-key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.375rem;
+        background-color: #1e293b;
+        color: #e2e8f0;
+        font-weight: 700;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+      }
+      .sim-opt[data-selected="true"] .sim-key {
+        background-color: #4f46e5;
+        color: #ffffff;
+      }
+      .sim-opt[data-state="correct"] .sim-key {
+        background-color: #059669;
+        color: #ffffff;
+      }
+      .sim-opt[data-state="wrong"] .sim-key {
+        background-color: #e11d48;
+        color: #ffffff;
+      }
+      .sim-badge {
+        display: inline-block;
+        padding: 0.15rem 0.55rem;
+        border-radius: 0.375rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .sim-summary-box {
+        border-radius: 1rem;
+        border: 1px solid #334155;
+        background-color: #0f172a;
+        padding: 1.25rem;
+      }
+      .sim-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+      .sim-table th,
+      .sim-table td {
+        border-bottom: 1px solid #1e293b;
+        padding: 0.65rem 0.75rem;
+        text-align: left;
+      }
+      .sim-table th {
+        color: #f8fafc;
+        font-weight: 700;
+        background-color: #0f172a;
+      }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,12 +182,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="text-indigo-400 font-semibold">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -102,16 +198,18 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap text-indigo-400 font-semibold">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-6 py-12 flex-1 space-y-8">
+    <main class="max-w-4xl mx-auto px-6 py-12 flex-1 space-y-10">
       <nav aria-label="Breadcrumb" class="text-xs text-slate-400 flex flex-wrap items-center gap-2">
         <a href="https://flashconcursoti.com.br/" class="hover:text-white">Início</a>
         <span aria-hidden="true">›</span>
@@ -119,16 +217,19 @@
       </nav>
 
       <div class="border-b border-slate-800 pb-6 space-y-4">
-        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Treino Ativo para Provas de TI</p>
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Mini-Simulado Comentado &amp; Guia de Prática Ativa</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Prática Ativa e Questões Comentadas para Concursos de TI
+          Simulado Comentado de TI: 12 Questões no Padrão FGV e Cebraspe
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Teste seus conhecimentos para provas de Tecnologia da Informação combinando baterias de flashcards com repetição espaçada (SRS) filtráveis por banca e disciplina, treino de digitação de código e questões comentadas nos artigos técnicos do Flash Concurso TI.
+          Resolva abaixo um mini-simulado diagnóstico com 12 questões inéditas comentadas cobrindo o núcleo duro das provas de Tecnologia da Informação (Engenharia de Software, Bancos de Dados, SQL, ISO/IEC 27002:2022, LGPD, Redes, Criptografia, COBIT 2019, ITIL 4, Cloud/Containers e Python/Java). Ao finalizar, corrija automaticamente para identificar suas lacunas por disciplina e transforme cada erro em revisão ativa com flashcards SRS.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="/flashcards" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
-            Iniciar Bateria de Flashcards SRS
+          <a href="#mini-simulado" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
+            Resolver as 12 Questões Agora
+          </a>
+          <a href="/flashcards" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
+            Abrir Flashcards SRS
           </a>
           <a href="/digitacao" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
             Treinar Digitando Código
@@ -136,47 +237,408 @@
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <!-- Barra interativa do Simulado -->
+      <section id="mini-simulado" class="space-y-6">
+        <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-xl font-bold text-white">Mini-Simulado Diagnóstico de TI (12 Questões)</h2>
+            <p class="text-xs text-slate-400">
+              Tempo sugerido: 20 a 25 minutos · Questões 1 a 8 no formato múltipla escolha (estilo FGV) e Questões 9 a 12 no formato Certo/Errado (estilo Cebraspe).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="sim-progress" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 font-semibold text-slate-200">
+              0 / 12 respondidas
+            </span>
+            <button type="button" id="sim-timer-btn" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 hover:border-indigo-500 text-slate-200 font-semibold cursor-pointer">
+              Cronômetro: <span id="sim-timer-display">00:00</span> (Iniciar)
+            </button>
+          </div>
+        </div>
+
+        <div id="sim-questions" class="space-y-6">
+          <!-- Questão 1 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="1" data-answer="C" data-discipline="Engenharia de Software" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 01 · Engenharia de Software</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              De acordo com o Guia do Scrum (Scrum Guide 2020), durante uma Sprint em andamento, o Product Owner percebe que uma mudança regulatória tornou o Objetivo da Sprint (Sprint Goal) completamente obsoleto. Nessa situação, quem detém autoridade exclusiva para cancelar a Sprint?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 1">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>O Scrum Master, após validar o impacto na velocidade média da equipe com os Developers.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>Os Developers, por maioria simples durante a Daily Scrum, desde que o Incremento já tenha passado nos testes.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Apenas o Product Owner, que é a única pessoa com autoridade para cancelar uma Sprint quando o Objetivo da Sprint se torna obsoleto.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>Qualquer stakeholder patrocinador do projeto, mediante registro formal na Sprint Review.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: C.</strong> Pelo <em>Scrum Guide 2020</em>, uma Sprint só pode ser cancelada se o Objetivo da Sprint (<em>Sprint Goal</em>) se tornar obsoleto, e <strong>apenas o Product Owner tem autoridade para cancelar a Sprint</strong>.</p>
+                <p class="text-slate-400"><strong>Armadilha clássica:</strong> Bancas frequentemente tentam atribuir o cancelamento ao Scrum Master (que apenas facilita o framework e remove impedimentos) ou aos Developers (que gerenciam o Sprint Backlog e o trabalho técnico, mas não definem o valor do produto).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 2 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="2" data-answer="B" data-discipline="Engenharia de Software" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 02 · Padrões de Projeto (GoF)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Um órgão público precisa integrar um módulo moderno de emissão de guias a uma biblioteca legada cuja interface de métodos é incompatível com o contrato esperado pelo novo sistema, sem poder alterar o código-fonte da biblioteca antiga. Qual padrão de projeto estrutural da Gang of Four (GoF) resolve diretamente esse problema?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 2">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>Singleton, garantindo uma única instância global da biblioteca legada na memória.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>Adapter, convertendo a interface da biblioteca legada para a interface esperada pelo cliente.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Strategy, encapsulando algoritmos intercambiáveis de cálculo de taxas em tempo de execução.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>Observer, notificando automaticamente módulos interessados sempre que o estado do objeto legado mudar.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: B.</strong> O <strong>Adapter</strong> é um padrão <em>estrutural</em> cuja intenção exata é converter a interface de uma classe em outra interface esperada pelos clientes, permitindo que classes com interfaces incompatíveis trabalhem juntas.</p>
+                <p class="text-slate-400"><strong>Eliminação rápida:</strong> Singleton é criacional; Strategy e Observer são comportamentais. Em provas da FGV, observar a categoria pedida ("estrutural") já elimina alternativas antes mesmo de reler o cenário.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 3 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="3" data-answer="D" data-discipline="Bancos de Dados" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 03 · Bancos de Dados (Normalização)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Considere uma tabela <code>SERVIDOR(cpf, nome, cod_lotacao, nome_lotacao)</code> em que <code>cpf</code> é a chave primária, todos os atributos são atômicos e o atributo <code>nome_lotacao</code> depende funcionalmente de <code>cod_lotacao</code> (que não é chave candidata). Essa tabela viola diretamente qual forma normal?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 3">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>Primeira Forma Normal (1FN), pois existem atributos multivalorados no esquema.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>Segunda Forma Normal (2FN), pois há dependência funcional parcial em relação à chave primária simples.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Quarta Forma Normal (4FN), pois existem dependências multivaloradas independentes.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>Terceira Forma Normal (3FN), pois existe dependência funcional transitiva entre atributos não-chave.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: D.</strong> A tabela está na 1FN (atributos atômicos) e automaticamente na 2FN (pois a chave primária <code>cpf</code> é simples, impossibilitando dependência parcial). Porém, <code>cpf → cod_lotacao → nome_lotacao</code> configura uma <strong>dependência transitiva</strong> de um atributo não-primo sobre outro não-primo, violando a <strong>3FN</strong>.</p>
+                <p class="text-slate-400"><strong>Regra de prova:</strong> Dependência parcial = viola 2FN (só ocorre com chave composta); dependência transitiva entre atributos não-chave = viola 3FN.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 4 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="4" data-answer="A" data-discipline="Bancos de Dados" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 04 · SQL e Agregação</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Em uma consulta SQL padrão ANSI sobre a tabela <code>CONTRATOS(id, orgao, valor)</code>, deseja-se listar apenas os órgãos cujo somatório de contratos ultrapasse R$ 1.000.000, considerando somente contratos com <code>valor &gt; 0</code>. Qual estrutura utiliza corretamente as cláusulas <code>WHERE</code> e <code>HAVING</code>?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 4">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span><code>SELECT orgao, SUM(valor) FROM CONTRATOS WHERE valor &gt; 0 GROUP BY orgao HAVING SUM(valor) &gt; 1000000;</code></span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span><code>SELECT orgao, SUM(valor) FROM CONTRATOS WHERE SUM(valor) &gt; 1000000 GROUP BY orgao HAVING valor &gt; 0;</code></span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span><code>SELECT orgao, SUM(valor) FROM CONTRATOS GROUP BY orgao WHERE valor &gt; 0 AND SUM(valor) &gt; 1000000;</code></span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span><code>SELECT orgao, valor FROM CONTRATOS HAVING SUM(valor) &gt; 1000000 ORDER BY orgao;</code></span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: A.</strong> A ordem lógica de avaliação no SQL é <code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code>. A cláusula <code>WHERE</code> filtra <strong>linhas individuais antes do agrupamento</strong> (não aceita funções de agregação como <code>SUM</code>), enquanto <code>HAVING</code> filtra <strong>grupos após o <code>GROUP BY</code></strong>.</p>
+                <p class="text-slate-400"><strong>Dica de revisão:</strong> Pratique consultas SQL reais na ferramenta de <a href="/digitacao" class="text-indigo-400 underline">Treino Digitando Código</a> para fixar a ordem sintática sem hesitação.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 5 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="5" data-answer="C" data-discipline="Segurança & LGPD" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 05 · Segurança da Informação (ISO/IEC 27002:2022)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              A revisão de 2022 da norma ABNT NBR ISO/IEC 27002 reorganizou sua estrutura em relação à versão de 2013. Na versão 2022, os controles de segurança da informação passaram a ser agrupados em:
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 5">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>14 seções e 114 controles distribuídos em objetivos de controle fixos.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>5 domínios (EDM, APO, BAI, DSS e MEA) e 40 objetivos de governança.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>4 temas (Organizacionais, Pessoas, Físicos e Tecnológicos) totalizando 93 controles com atributos de classificação.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>3 camadas (Preventivos, Detectivos e Corretivos) com 120 controles obrigatórios para certificação.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: C.</strong> A <strong>ISO/IEC 27002:2022</strong> consolidou os 114 controles em 14 seções da versão 2013 em <strong>93 controles organizados em 4 temas</strong>: Organizacionais (37), Pessoas (8), Físicos (14) e Tecnológicos (34), além de introduzir 5 tipos de atributos (como tipo de controle e propriedades de segurança).</p>
+                <p class="text-slate-400"><strong>Atenção:</strong> A alternativa A descreve a versão antiga (2013), a B descreve o COBIT 2019 e a D confunde atributos com estrutura principal (além de a norma certificável ser a ISO/IEC 27001, não a 27002).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 6 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="6" data-answer="B" data-discipline="Segurança & LGPD" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 06 · Criptografia &amp; Assinatura Digital</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Alice deseja assinar digitalmente um documento eletrônico enviado a Bob utilizando criptografia assimétrica e função de hash, de modo a assegurar autenticidade, integridade e não repúdio (sem exigir confidencialidade do conteúdo). Qual procedimento Alice deve executar?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 6">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>Calcular o hash do documento e cifrar o resumo com a chave pública de Bob.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>Calcular o hash do documento e cifrar o resumo com a própria chave privada de Alice.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Cifrar o documento inteiro com uma chave simétrica AES e enviar a chave em texto claro no cabeçalho.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>Calcular o hash do documento e cifrar o resumo com a chave pública de Alice.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: B.</strong> Na <strong>assinatura digital</strong>, o remetente (Alice) gera o resumo criptográfico (<em>hash</em>) da mensagem e o cifra com a <strong>própria chave privada</strong>. Qualquer destinatário (Bob) verifica a assinatura decifrando o resumo com a <strong>chave pública de Alice</strong> e comparando-o com o hash recalculado do documento recebido.</p>
+                <p class="text-slate-400"><strong>Mnemônico de ouro:</strong> Assinar = chave <em>privada do remetente</em> (autenticidade, integridade e não repúdio); garantir confidencialidade = chave <em>pública do destinatário</em>.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 7 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="7" data-answer="A" data-discipline="Governança de TI" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 07 · Governança de TI (COBIT 2019)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              No modelo de referência do COBIT 2019, há uma distinção explícita entre objetivos de <strong>Governança</strong> e objetivos de <strong>Gestão</strong>. Qual domínio concentra exclusivamente os objetivos de Governança, tradicionalmente sob responsabilidade do Conselho de Administração?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 7">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>EDM — Avaliar, Dirigir e Monitorar (Evaluate, Direct and Monitor).</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>APO — Alinhar, Planejar e Organizar (Align, Plan and Organize).</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>DSS — Entregar, Servir e Suportar (Deliver, Service and Support).</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>MEA — Monitorar, Avaliar e Analisar (Monitor, Evaluate and Assess).</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: A.</strong> O COBIT 2019 organiza seus 40 objetivos em 5 domínios: <strong>1 domínio de Governança (EDM — 5 objetivos)</strong> e <strong>4 domínios de Gestão (APO, BAI, DSS e MEA — 35 objetivos)</strong>.</p>
+                <p class="text-slate-400"><strong>Pegadinha clássica:</strong> Muitos candidatos confundem <em>MEA</em> (Monitorar, Avaliar e Analisar) com Governança por conter "Monitorar" e "Avaliar". Lembre-se: MEA é domínio de <strong>Gestão</strong> (PBRM: Planejar, Construir, Executar e Monitorar); somente <strong>EDM</strong> é Governança.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 8 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="8" data-answer="D" data-discipline="Redes & Infraestrutura" data-style="FGV">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 08 · Redes de Computadores (TCP/IP)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão FGV (Múltipla Escolha)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Um administrador de redes precisa configurar regras em um firewall de borda para permitir acesso administrativo remoto seguro via SSH, consultas web cifradas via HTTPS e resolução de nomes padrão via DNS. Quais portas padrão correspondem, respectivamente, a SSH, HTTPS e DNS?
+            </p>
+            <div class="space-y-2" role="group" aria-label="Alternativas da questão 8">
+              <button type="button" class="sim-opt" data-choice="A"><span class="sim-key">A</span><span>23, 80 e 25.</span></button>
+              <button type="button" class="sim-opt" data-choice="B"><span class="sim-key">B</span><span>21, 443 e 110.</span></button>
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>22, 8080 e 161.</span></button>
+              <button type="button" class="sim-opt" data-choice="D"><span class="sim-key">D</span><span>22, 443 e 53.</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: D.</strong> As portas bem conhecidas (<em>well-known ports</em>) são: <strong>SSH = 22 (TCP)</strong>, <strong>HTTPS = 443 (TCP)</strong> e <strong>DNS = 53 (UDP para consultas usuais e TCP para transferência de zona / respostas grandes)</strong>.</p>
+                <p class="text-slate-400"><strong>Revisão das demais portas citadas:</strong> 21 = FTP controle; 23 = Telnet (sem criptografia); 25 = SMTP; 80 = HTTP; 110 = POP3; 161 = SNMP.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 9 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="9" data-answer="E" data-discipline="Segurança & LGPD" data-style="Cebraspe">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 09 · LGPD (Lei nº 13.709/2018)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão Cebraspe (Certo / Errado)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Julgue o item a seguir à luz da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018): <em>"O consentimento do titular é condição obrigatória e indispensável em todas as hipóteses de tratamento de dados pessoais realizadas pela Administração Pública, inclusive para o cumprimento de obrigação legal ou execução de políticas públicas previstas em lei."</em>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Alternativas da questão 9">
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Certo</span></button>
+              <button type="button" class="sim-opt" data-choice="E"><span class="sim-key">E</span><span>Errado</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: ERRADO.</strong> O consentimento é apenas <strong>uma das 10 bases legais</strong> previstas no art. 7º da LGPD (sem hierarquia entre elas). O tratamento pode ocorrer independentemente de consentimento, por exemplo, para cumprimento de obrigação legal ou regulatória (art. 7º, II) e pela Administração Pública para execução de políticas públicas previstas em leis e regulamentos (art. 7º, III e art. 23).</p>
+                <p class="text-slate-400"><strong>Sinal de alerta Cebraspe:</strong> Expressões absolutistas como <em>"em todas as hipóteses"</em> e <em>"condição indispensável"</em> em legislação merecem desconfiança redobrada.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 10 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="10" data-answer="C" data-discipline="Governança de TI" data-style="Cebraspe">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 10 · ITIL 4 (Gerenciamento de Serviços)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão Cebraspe (Certo / Errado)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Julgue o item a seguir com base nos conceitos da ITIL 4: <em>"Enquanto a prática de Gerenciamento de Incidentes tem como foco restaurar a operação normal do serviço o mais rápido possível para minimizar o impacto no negócio, o Gerenciamento de Problemas busca identificar e gerenciar as causas-raiz de incidentes reais ou potenciais, reduzindo a probabilidade e o impacto de recorrências."</em>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Alternativas da questão 10">
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Certo</span></button>
+              <button type="button" class="sim-opt" data-choice="E"><span class="sim-key">E</span><span>Errado</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: CERTO.</strong> A definição reproduz fielmente a separação de propósitos na ITIL 4: <strong>Incidente</strong> é uma interrupção não planejada ou redução na qualidade de um serviço (objetivo: restaurar rápido, mesmo via <em>workaround</em>); <strong>Problema</strong> é a causa real ou potencial de um ou mais incidentes (objetivo: investigar causa-raiz e registrar erros conhecidos).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 11 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="11" data-answer="E" data-discipline="Redes & Infraestrutura" data-style="Cebraspe">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 11 · Cloud Computing &amp; Containers</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão Cebraspe (Certo / Errado)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Julgue o item a seguir sobre virtualização e containers: <em>"Assim como máquinas virtuais tradicionais executadas sobre um hypervisor, cada container Docker inclui obrigatoriamente um kernel completo e isolado de sistema operacional convidado (guest OS), o que explica seu tempo elevado de inicialização."</em>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Alternativas da questão 11">
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Certo</span></button>
+              <button type="button" class="sim-opt" data-choice="E"><span class="sim-key">E</span><span>Errado</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: ERRADO.</strong> Essa é exatamente a diferença central cobrada em provas: máquinas virtuais emulam hardware via <em>hypervisor</em> e executam um <strong>kernel de sistema operacional convidado completo</strong> por VM; já os <strong>containers compartilham o kernel do sistema operacional hospedeiro</strong> (isolando processos com recursos como <em>namespaces</em> e <em>cgroups</em> no Linux), o que os torna muito mais leves e rápidos na inicialização.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Questão 12 -->
+          <article class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4" data-question="12" data-answer="C" data-discipline="Programação" data-style="Cebraspe">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Questão 12 · Programação (Python)</span>
+              <span class="sim-badge bg-slate-800 text-slate-300">Padrão Cebraspe (Certo / Errado)</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed font-medium">
+              Julgue o item a seguir acerca de estruturas de dados na linguagem Python 3: <em>"Em Python, listas (<code>list</code>) são coleções ordenadas e mutáveis, ao passo que tuplas (<code>tuple</code>) são coleções ordenadas e imutáveis; por esse motivo, uma tupla contendo apenas elementos imutáveis pode ser utilizada como chave de um dicionário (<code>dict</code>), enquanto uma lista não pode."</em>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Alternativas da questão 12">
+              <button type="button" class="sim-opt" data-choice="C"><span class="sim-key">C</span><span>Certo</span></button>
+              <button type="button" class="sim-opt" data-choice="E"><span class="sim-key">E</span><span>Errado</span></button>
+            </div>
+            <details class="pt-2 border-t border-slate-800/80 text-xs text-slate-300">
+              <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e comentário técnico</summary>
+              <div class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 leading-relaxed">
+                <p><strong class="text-emerald-400">Gabarito: CERTO.</strong> Chaves de dicionários (<code>dict</code>) em Python precisam ser objetos <em>hashable</em> (imutáveis em seu valor de hash). Listas são mutáveis e não implementam hash (geram <code>TypeError: unhashable type: 'list'</code>), enquanto tuplas compostas apenas por elementos imutáveis (como strings e inteiros) são <em>hashable</em> e podem atuar como chaves.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- Botões de ação e Painel de Resultado -->
+        <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="sim-grade-btn" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors cursor-pointer">
+              Corrigir Simulado e Ver Diagnóstico
+            </button>
+            <button type="button" id="sim-reveal-btn" class="px-4 py-3 bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-xl font-semibold text-xs transition-colors cursor-pointer">
+              Abrir Todos os Comentários
+            </button>
+            <button type="button" id="sim-reset-btn" class="px-4 py-3 bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition-colors cursor-pointer">
+              Reiniciar Simulado
+            </button>
+          </div>
+          <div id="sim-result" class="hidden sim-summary-box space-y-4" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Guia Metodológico Editorial -->
+      <article class="space-y-8 text-sm text-slate-300 leading-relaxed border-t border-slate-800 pt-8">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Modos de Prática Disponíveis Gratuitamente</h2>
+          <h2 class="text-xl font-bold text-white">1. Como Usar Simulados Cronometrados na Preparação para TI</h2>
+          <p>
+            Resolver questões soltas sem relógio cria uma falsa sensação de domínio. Na prova real, o candidato precisa gerenciar simultaneamente o tempo de leitura de cenários extensos (típicos da FGV) ou a calibração de risco em itens de Certo/Errado (típicos do Cebraspe, em que um erro anula um acerto). Por isso, o simulado cumpre três funções complementares ao estudo teórico:
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-slate-300">
+            <li><strong>Diagnóstico honesto de lacunas:</strong> revela exatamente quais eixos (ex.: SQL, ISO 27002 ou COBIT) estão derrubando sua nota líquida, evitando desperdiçar horas revisando o que já está consolidado.</li>
+            <li><strong>Treino de resistência e gestão de tempo:</strong> permite medir quantos minutos você leva em questões de código e leitura de logs sem comprometer o restante do caderno de prova.</li>
+            <li><strong>Alimentação do Caderno de Erros e Flashcards SRS:</strong> cada questão errada — ou acertada no chute — deve virar uma nota objetiva explicando <em>por que a alternativa correta vence e qual pegadinha induziu ao erro</em>.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Critério de Correção e Estratégia por Banca</h2>
+          <p>
+            Antes de realizar um simulado completo de prova anterior, ajuste sua estratégia ao critério de pontuação da organizadora do seu edital:
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Banca</th>
+                  <th>Formato usual</th>
+                  <th>Regra de risco</th>
+                  <th>Postura recomendada no simulado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">FGV</td>
+                  <td>Múltipla escolha (A–E ou A–D)</td>
+                  <td>Sem penalidade por erro</td>
+                  <td>Nunca deixe em branco; elimine alternativas pela categoria conceitual e releia o verbo central do comando.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Cebraspe</td>
+                  <td>Certo / Errado (120 itens)</td>
+                  <td>1 errada anula 1 certa (na maioria dos editais)</td>
+                  <td>Registre no simulado sua margem de certeza; só marque quando identificar o núcleo técnico ou a restrição normativa que valida/invalida o item.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Cesgranrio</td>
+                  <td>Múltipla escolha direta (A–E)</td>
+                  <td>Sem penalidade por erro</td>
+                  <td>Resolva em duas passadas: garanta rapidamente os itens diretos de SQL, redes e programação antes de voltar às contas ou cenários mais longos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-400">
+            Quer comparar em detalhes como cada organizadora cobra Engenharia de Software, Bancos de Dados, Segurança e Governança? Leia nossa <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Análise de Provas e Bancas de TI</a>.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">3. Continue sua Rotina de Prática Ativa</h2>
+          <p>
+            Depois de corrigir este mini-simulado, transforme os temas com menor aproveitamento em revisões curtas e frequentes ao longo da semana:
+          </p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <a href="/flashcards" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-2">
-              <h3 class="text-base font-bold text-white">Baterias de Flashcards SRS</h3>
+              <h3 class="text-base font-bold text-white">Flashcards SRS por Disciplina</h3>
               <p class="text-xs text-slate-400">
-                Filtre por tópico do edital ou banca (FGV, Cebraspe, Cesgranrio), responda ativamente e registre Errei, Difícil, Bom ou Fácil para agendar revisões.
+                Filtre os cartões pelo tema em que você errou e use Errei, Difícil, Bom ou Fácil para programar a próxima revisão automática.
               </p>
             </a>
             <a href="/digitacao" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-2">
               <h3 class="text-base font-bold text-white">Treino Digitando Código</h3>
               <p class="text-xs text-slate-400">
-                Pratique sintaxe e comandos de SQL, Python, Java, Linux, Docker, Kubernetes e conceitos de edital com digitação guiada.
+                Consolide sintaxe de SQL, Python, Java, comandos Linux e manifestos Docker/Kubernetes com memória ativa.
               </p>
             </a>
-            <a href="/blog/" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-2">
-              <h3 class="text-base font-bold text-white">Questões Comentadas no Blog</h3>
+            <a href="/blog/revisao-caderno-de-erros-reta-final/" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-2">
+              <h3 class="text-base font-bold text-white">Guia de Caderno de Erros</h3>
               <p class="text-xs text-slate-400">
-                Cada artigo técnico traz explicação direta, tabelas comparativas e questão comentada alternativa por alternativa no padrão das bancas.
+                Veja como catalogar erros de simulados e revisar semanalmente sem acumular material impossível de reler.
               </p>
             </a>
           </div>
         </section>
 
-        <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Como Usar Simulados e Caderno de Erros na Reta Final</h2>
-          <p>
-            Para estruturar simulados cronometrados com eficiência e transformar erros em pontos antes da prova, conecte seu treino aos <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">concursos de TI abertos e previstos em 2026</a> e confira os materiais de apoio:
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
-            <li><a href="https://flashconcursoti.com.br/blog/revisao-caderno-de-erros-reta-final/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Revisão, caderno de erros e reta final: transformando teoria em pontos</a></li>
-            <li><a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Análise de provas e perfil das bancas FGV, Cebraspe e Cesgranrio</a></li>
-            <li><a href="https://flashconcursoti.com.br/guias/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Cadernos Teóricos com questões comentadas de ISO 27002, LGPD, ITIL 4 e COBIT 2019</a></li>
-          </ul>
-        </section>
-
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
-          <h2 class="text-lg font-bold text-white">Direcione sua prática por órgão</h2>
+          <h2 class="text-lg font-bold text-white">Direcione seus simulados por órgão</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Escolha a trilha de revisão conforme o cargo e o perfil de cobrança do órgão:
+            Acompanhe os <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">concursos de TI abertos e previstos em 2026</a> ou acesse o plano de revisão específico do cargo que você está preparando:
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <a href="https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/40 transition-colors font-semibold text-indigo-300 hover:text-indigo-200">
@@ -200,19 +662,197 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#sim-questions [data-question]'));
+        var progressEl = document.getElementById('sim-progress');
+        var gradeBtn = document.getElementById('sim-grade-btn');
+        var revealBtn = document.getElementById('sim-reveal-btn');
+        var resetBtn = document.getElementById('sim-reset-btn');
+        var resultEl = document.getElementById('sim-result');
+        var timerBtn = document.getElementById('sim-timer-btn');
+        var timerDisplay = document.getElementById('sim-timer-display');
+        var selections = {};
+        var seconds = 0;
+        var timerId = null;
+
+        function formatTime(sec) {
+          var m = Math.floor(sec / 60);
+          var s = sec % 60;
+          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function updateProgress() {
+          var count = Object.keys(selections).length;
+          if (progressEl) {
+            progressEl.textContent = count + ' / ' + cards.length + ' respondidas';
+          }
+        }
+
+        if (timerBtn && timerDisplay) {
+          timerBtn.addEventListener('click', function () {
+            if (timerId) {
+              clearInterval(timerId);
+              timerId = null;
+              timerBtn.innerHTML = 'Cronômetro: <span id="sim-timer-display">' + formatTime(seconds) + '</span> (Retomar)';
+              timerDisplay = document.getElementById('sim-timer-display');
+            } else {
+              timerBtn.innerHTML = 'Cronômetro: <span id="sim-timer-display">' + formatTime(seconds) + '</span> (Pausar)';
+              timerDisplay = document.getElementById('sim-timer-display');
+              timerId = setInterval(function () {
+                seconds += 1;
+                if (timerDisplay) timerDisplay.textContent = formatTime(seconds);
+              }, 1000);
+            }
+          });
+        }
+
+        cards.forEach(function (card) {
+          var qId = card.getAttribute('data-question');
+          var buttons = Array.prototype.slice.call(card.querySelectorAll('.sim-opt'));
+          buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              buttons.forEach(function (b) {
+                b.removeAttribute('data-selected');
+                b.removeAttribute('data-state');
+              });
+              btn.setAttribute('data-selected', 'true');
+              selections[qId] = btn.getAttribute('data-choice');
+              updateProgress();
+            });
+          });
+        });
+
+        if (gradeBtn) {
+          gradeBtn.addEventListener('click', function () {
+            if (timerId) {
+              clearInterval(timerId);
+              timerId = null;
+            }
+            var correct = 0;
+            var wrong = 0;
+            var blank = 0;
+            var byDiscipline = {};
+
+            cards.forEach(function (card) {
+              var qId = card.getAttribute('data-question');
+              var ans = card.getAttribute('data-answer');
+              var disc = card.getAttribute('data-discipline') || 'Geral';
+              var chosen = selections[qId];
+              if (!byDiscipline[disc]) byDiscipline[disc] = { ok: 0, total: 0 };
+              byDiscipline[disc].total += 1;
+
+              var buttons = Array.prototype.slice.call(card.querySelectorAll('.sim-opt'));
+              buttons.forEach(function (b) {
+                b.removeAttribute('data-state');
+                var choice = b.getAttribute('data-choice');
+                if (choice === ans) {
+                  b.setAttribute('data-state', 'correct');
+                } else if (chosen && choice === chosen && chosen !== ans) {
+                  b.setAttribute('data-state', 'wrong');
+                }
+              });
+
+              var details = card.querySelector('details');
+              if (details) details.open = true;
+
+              if (!chosen) {
+                blank += 1;
+              } else if (chosen === ans) {
+                correct += 1;
+                byDiscipline[disc].ok += 1;
+              } else {
+                wrong += 1;
+              }
+            });
+
+            var pct = Math.round((correct / cards.length) * 100);
+            var rowsHtml = Object.keys(byDiscipline)
+              .map(function (disc) {
+                var stat = byDiscipline[disc];
+                var dpct = Math.round((stat.ok / stat.total) * 100);
+                return '<tr><td class="text-slate-200 font-medium">' + disc + '</td><td>' + stat.ok + ' / ' + stat.total + '</td><td>' + dpct + '%</td></tr>';
+              })
+              .join('');
+
+            var guidance =
+              pct >= 80
+                ? 'Excelente domínio do núcleo básico. Mantenha revisões curtas nos flashcards SRS e avance para provas completas da sua banca.'
+                : pct >= 55
+                  ? 'Boa base inicial, mas ainda há pontos perdidos em definições de banca. Abra os comentários das questões erradas e revise esses tópicos nos flashcards SRS.'
+                  : 'Momento ideal para consolidar os fundamentos antes de acelerar o ritmo. Comece pelos Cadernos Teóricos e faça blocos curtos de 15 flashcards por dia.';
+
+            if (resultEl) {
+              resultEl.classList.remove('hidden');
+              resultEl.innerHTML =
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<h3 class="text-base font-bold text-white">Resultado do Mini-Simulado: ' + correct + ' / ' + cards.length + ' (' + pct + '%)</h3>' +
+                  '<span class="text-xs text-slate-400">Acertos: ' + correct + ' · Erros: ' + wrong + ' · Em branco: ' + blank + (seconds > 0 ? ' · Tempo: ' + formatTime(seconds) : '') + '</span>' +
+                '</div>' +
+                '<p class="text-xs text-slate-300 leading-relaxed">' + guidance + '</p>' +
+                '<div class="overflow-x-auto rounded-lg border border-slate-800">' +
+                  '<table class="sim-table"><thead><tr><th>Eixo Técnico</th><th>Acertos</th><th>Aproveitamento</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+                '</div>';
+              resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
+
+        if (revealBtn) {
+          revealBtn.addEventListener('click', function () {
+            cards.forEach(function (card) {
+              var details = card.querySelector('details');
+              if (details) details.open = true;
+            });
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            if (timerId) {
+              clearInterval(timerId);
+              timerId = null;
+            }
+            seconds = 0;
+            if (timerBtn) {
+              timerBtn.innerHTML = 'Cronômetro: <span id="sim-timer-display">00:00</span> (Iniciar)';
+              timerDisplay = document.getElementById('sim-timer-display');
+            }
+            selections = {};
+            cards.forEach(function (card) {
+              var buttons = Array.prototype.slice.call(card.querySelectorAll('.sim-opt'));
+              buttons.forEach(function (b) {
+                b.removeAttribute('data-selected');
+                b.removeAttribute('data-state');
+              });
+              var details = card.querySelector('details');
+              if (details) details.open = false;
+            });
+            if (resultEl) {
+              resultEl.classList.add('hidden');
+              resultEl.innerHTML = '';
+            }
+            updateProgress();
+          });
+        }
+      })();
+    </script>
     <script src="/cookie-banner.js" defer></script>
   </body>
 </html>

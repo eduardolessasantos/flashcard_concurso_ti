@@ -43,13 +43,11 @@ export interface PreparatorioItem {
   categoriaLabel: string;
   slogan: string;
   descricao: string;
-  notaAvaliacao: number;
   pontosFortes: string[];
   recursosPrincipais: string[];
   indicadoPara: string;
   planos: PlanoItem[];
   siteOficialUrl: string;
-  badgeDestaque?: string;
   corBorda: string;
   corGradiente: string;
 }
@@ -57,208 +55,156 @@ export interface PreparatorioItem {
 export const PREPARATORIOS_LISTA: PreparatorioItem[] = [
   {
     id: 'estrategia-concursos',
-    nome: 'Estratégia Concursos (Estratégia TI)',
+    nome: 'Estratégia Concursos',
     categoria: 'CURSINHOS_COMPLETOS',
-    categoriaLabel: 'Cursinho Completo (Foco em PDF)',
-    slogan: 'Líder histórico em aprovações de alto rendimento para TI e Carreiras Fiscais',
-    descricao: 'Reconhecido no mercado pelos seus Livros Digitais (PDFs) densos, exaustivos e altamente direcionados. Ideal para concurseiros de TI que absorvem melhor o conteúdo através de leitura estruturada, teoria e questões comentadas no próprio material.',
-    notaAvaliacao: 4.9,
-    badgeDestaque: 'Mais Tradicional em TI',
+    categoriaLabel: 'Curso Completo (Foco em PDF)',
+    slogan: 'Ênfase em livros digitais (PDFs) extensos e questões comentadas',
+    descricao: 'Conhecido por livros digitais (PDFs) detalhados voltados à leitura estruturada de teoria e resolução de questões por disciplina de TI.',
     corBorda: 'border-blue-500/40 hover:border-blue-500/70',
     corGradiente: 'from-blue-950/40 to-slate-900',
     pontosFortes: [
-      'PDFs teóricos extremamente aprofundados com teoria completa e questões de bancas',
-      'Trilhas Estratégicas semanais guiando o que estudar dia a dia',
-      'Passo Estratégico (resumos com foco no que mais cai segundo estatísticas da banca)',
-      'Bizu Estratégico de TI para revisões rápidas na véspera da prova'
+      'PDFs teóricos extensos com questões comentadas no próprio material',
+      'Trilhas de estudo por área para organizar a sequência das disciplinas',
+      'Materiais sintéticos voltados à revisão de pontos recorrentes',
+      'Fórum de dúvidas vinculado às aulas'
     ],
-    recursosPrincipais: ['Livros Digitais (PDF)', 'Videoaulas', 'Fórum de Dúvidas', 'Trilha Estratégica', 'Passo Estratégico'],
-    indicadoPara: 'Candidatos a Tribunais (TRT, TRE, STJ), Carreiras Fiscais (Receita Federal/SEFAZ), Bacen e TCU que estudam prioritariamente por leitura de PDFs.',
+    recursosPrincipais: ['Livros Digitais (PDF)', 'Videoaulas', 'Fórum de Dúvidas', 'Trilhas de Estudo'],
+    indicadoPara: 'Candidatos a Tribunais, Carreiras Fiscais e Controle que preferem estudar prioritariamente por leitura de PDFs.',
     planos: [
       {
-        nome: 'Assinatura Básica',
-        precoEstimado: 'A partir de 12x de ~R$ 89',
-        caracteristicas: ['Cursos completos em PDF e vídeo', 'Fórum de dúvidas ilimitado', 'Monitorias e simulados']
-      },
-      {
-        nome: 'Assinatura Premium',
-        precoEstimado: 'A partir de 12x de ~R$ 149',
-        destaque: true,
-        caracteristicas: ['Tudo da Básica', 'Trilhas Estratégicas guiadas', 'Passo Estratégico', 'Monitorias exclusivas']
-      },
-      {
-        nome: 'Assinatura Platinum',
-        precoEstimado: 'Mensalidade recorrente (~R$ 500/mês)',
-        caracteristicas: ['Tudo da Premium', 'Acompanhamento com Coach especialista', 'Correções de discursivas']
+        nome: 'Assinaturas Básica, Premium e Platinum',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Cursos em PDF e vídeo', 'Fórum de dúvidas e simulados', 'Recursos extras conforme modalidade contratada']
       }
     ],
     siteOficialUrl: 'https://www.estrategiaconcursos.com.br/'
   },
   {
     id: 'gran-cursos',
-    nome: 'Gran Cursos Online (Gran Tecnologia)',
+    nome: 'Gran Cursos Online',
     categoria: 'CURSINHOS_COMPLETOS',
-    categoriaLabel: 'Cursinho Completo (Foco em Vídeo & App)',
-    slogan: 'A plataforma com a melhor infraestrutura de videoaulas e recursos tecnológicos do país',
-    descricao: 'Destaque absoluto em tecnologia educacional, aplicativo móvel com download de aulas, cronograma automatizado por inteligência artificial e corpo docente com referências consagradas no ensino de Redes, Segurança da Informação e Governança de TI.',
-    notaAvaliacao: 4.8,
-    badgeDestaque: 'Melhor App & Videoaulas',
+    categoriaLabel: 'Curso Completo (Foco em Vídeo & App)',
+    slogan: 'Ênfase em videoaulas, aplicativo móvel e banco de questões integrado',
+    descricao: 'Plataforma com foco em videoaulas, aplicativo com modo offline e banco de questões integrado cobrindo disciplinas de Redes, Segurança, Banco de Dados e Governança de TI.',
     corBorda: 'border-red-500/40 hover:border-red-500/70',
     corGradiente: 'from-red-950/40 to-slate-900',
     pontosFortes: [
-      'Videoaulas de altíssima qualidade com professores renomados de TI',
-      'Gran Questões com milhões de itens e comentários de professores integrados',
-      'Cronograma de estudos dinâmico gerado com base no edital',
-      'App premiado com modo offline e audiobooks de legislação'
+      'Videoaulas organizadas por tópico do edital de TI',
+      'Banco de questões integrado na própria plataforma',
+      'Ferramentas de cronograma e estudo offline em aplicativo',
+      'PDFs sintéticos de apoio para acompanhamento das aulas'
     ],
-    recursosPrincipais: ['Videoaulas HD', 'PDFs Sintéticos', 'Gran Questões', 'Audiobooks', 'Gerenciador de Estudos IA'],
-    indicadoPara: 'Quem prefere aprender assistindo videoaulas didáticas e dinâmicas, além de concurseiros que precisam estudar em trânsito pelo celular.',
+    recursosPrincipais: ['Videoaulas', 'PDFs Sintéticos', 'Banco de Questões', 'App Offline'],
+    indicadoPara: 'Quem prefere iniciar a base teórica por videoaulas e precisa estudar também pelo celular.',
     planos: [
       {
-        nome: 'Assinatura Ilimitada Individual',
-        precoEstimado: 'A partir de 12x de ~R$ 99',
-        caracteristicas: ['Acesso a mais de 35.000 cursos', 'Gran Questões ilimitado', 'Download de aulas offline', 'Garantia de atualização pós-edital']
-      },
-      {
-        nome: 'Ilimitada Social / Mulher',
-        precoEstimado: 'A partir de 12x de ~R$ 59',
-        destaque: true,
-        caracteristicas: ['Todas as funcionalidades da Ilimitada com desconto social especial para elegíveis']
-      },
-      {
-        nome: 'Ilimitada Dupla / Amigos',
-        precoEstimado: 'Planos divididos em até 4 pessoas',
-        caracteristicas: ['Acessos individuais independentes com valor reduzido por usuário']
+        nome: 'Assinatura Ilimitada (Individual / Social / Compartilhada)',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Catálogo de cursos e videoaulas', 'Banco de questões integrado', 'Condições e elegibilidade verificadas no portal oficial']
       }
     ],
     siteOficialUrl: 'https://www.grancursosonline.com.br/'
   },
   {
     id: 'tec-concursos',
-    nome: 'TEC Concursos (Plataforma Especializada)',
+    nome: 'TEC Concursos',
     categoria: 'QUESTOES',
-    categoriaLabel: 'Sistema Especializado de Questões',
-    slogan: 'O sistema de questões preferido pelos concurseiros de alta performance em TI',
-    descricao: 'Considerado pelos estudantes experientes como a ferramenta mais refinada para resolução de questões. Destaca-se pelos comentários teóricos profundos de professores engenheiros e auditores em praticamente todas as questões de TI, além de filtros cirúrgicos por assunto e subtema.',
-    notaAvaliacao: 4.9,
-    badgeDestaque: 'Favorito dos Aprovados em TI',
+    categoriaLabel: 'Sistema de Questões',
+    slogan: 'Sistema focado em filtros granulares de questões e comentários técnicos',
+    descricao: 'Ferramenta voltada à resolução de questões anteriores com árvore detalhada de assuntos de TI e comentários de professores e estudantes.',
     corBorda: 'border-emerald-500/40 hover:border-emerald-500/70',
     corGradiente: 'from-emerald-950/40 to-slate-900',
     pontosFortes: [
-      'Comentários de professores extremamente técnicos e detalhados em TI',
-      'Teoria sucinta embutida diretamente na aba de cada questão',
-      'Filtros por árvore de assuntos muito precisa (ex: ITIL 4 > Práticas > Gestão de Incidentes)',
-      'Estatísticas refinadas de desempenho e comparação com a média dos concorrentes'
+      'Comentários técnicos organizados por questão de TI',
+      'Filtros granulares por banca, ano, órgão e subassunto',
+      'Criação de cadernos personalizados e estatísticas de acerto',
+      'Material teórico sintético vinculado aos assuntos em planos avançados'
     ],
-    recursosPrincipais: ['Banco de Questões Exaustivo', 'Teoria por Assunto', 'Estatísticas de Erros', 'Cadernos Compartilhados'],
-    indicadoPara: 'Concurseiros em fase de treino intensivo, revisão por questões e estudo reverso para bancas como Cebraspe, FGV e Cesgranrio.',
+    recursosPrincipais: ['Banco de Questões', 'Filtros por Subtema', 'Cadernos de Erros', 'Estatísticas'],
+    indicadoPara: 'Candidatos em fase de treino intensivo por questões e revisão reversa de bancas como Cebraspe, FGV e Cesgranrio.',
     planos: [
       {
-        nome: 'Plano Padrão',
-        precoEstimado: '~R$ 39,90 / mês',
-        caracteristicas: ['Acesso ilimitado às questões', 'Filtros avançados', 'Comentários de alunos']
-      },
-      {
-        nome: 'Plano Avançado',
-        precoEstimado: '~R$ 49,90 / mês',
-        destaque: true,
-        caracteristicas: ['Tudo do Padrão', 'Comentários de professores especialistas ilimitados', 'Teoria integrada nos cadernos', 'Estatísticas completas']
+        nome: 'Planos Padrão e Avançado',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Resolução de questões e cadernos', 'Filtros por banca e assunto', 'Acesso a teoria integrada conforme o plano']
       }
     ],
     siteOficialUrl: 'https://www.tecconcursos.com.br/'
   },
   {
     id: 'qconcursos',
-    nome: 'Qconcursos (QC Concursos)',
+    nome: 'Qconcursos',
     categoria: 'QUESTOES',
     categoriaLabel: 'Comunidade & Banco de Questões',
-    slogan: 'A maior comunidade de estudantes e concurseiros do Brasil',
-    descricao: 'Plataforma pioneira no Brasil com acervo gigantesco de provas e gabaritos históricos. Seu maior diferencial é a comunidade engajada: em praticamente qualquer questão obscura de TI há comentários de colegas concurseiros com mnemônicos, mapas mentais e dicas de bancas.',
-    notaAvaliacao: 4.7,
-    badgeDestaque: 'Maior Comunidade',
+    slogan: 'Banco histórico de provas com fórum colaborativo de estudantes',
+    descricao: 'Plataforma com amplo acervo histórico de provas e comentários colaborativos de estudantes e professores para treino diário de questões.',
     corBorda: 'border-amber-500/40 hover:border-amber-500/70',
     corGradiente: 'from-amber-950/40 to-slate-900',
     pontosFortes: [
-      'Milhões de questões e comentários compartilhados pelos próprios alunos',
-      'Macetes, mnemônicos e resumos nos fóruns de discussão de cada questão',
-      'Simulados online com cronômetro real e ranking entre usuários',
-      'Raio-X de bancas examinadoras identificando tópicos mais cobrados'
+      'Acervo histórico amplo de provas anteriores e gabaritos',
+      'Fórum de comentários da comunidade por questão',
+      'Simulados cronometrados e cadernos temáticos',
+      'Estatísticas de desempenho por disciplina'
     ],
-    recursosPrincipais: ['Resolução Ilimitada de Questões', 'Comentários da Comunidade', 'Videoaulas de Questões', 'Simulados Cronometrados'],
-    indicadoPara: 'Estudantes de todos os níveis que querem treinar milhares de questões diárias com excelente custo-benefício e aproveitar a sabedoria coletiva da comunidade.',
+    recursosPrincipais: ['Banco de Questões', 'Comentários da Comunidade', 'Simulados', 'Cadernos'],
+    indicadoPara: 'Estudantes que buscam grande volume de questões e troca de resumos nos comentários da comunidade.',
     planos: [
       {
-        nome: 'Plano Pro Anual',
-        precoEstimado: 'A partir de 12x de ~R$ 19,90',
-        caracteristicas: ['Questões ilimitadas', 'Criação de cadernos', 'Acesso à comunidade e estatísticas']
-      },
-      {
-        nome: 'Plano Premium Anual',
-        precoEstimado: 'A partir de 12x de ~R$ 29,90',
-        destaque: true,
-        caracteristicas: ['Tudo do Pro', 'Aulas em vídeo integradas', 'Guias de estudo personalizados', 'Raio-X do edital']
+        nome: 'Planos de Questões e Assinaturas',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Resolução de questões e filtros', 'Cadernos personalizados', 'Recursos extras conforme plano vigente']
       }
     ],
     siteOficialUrl: 'https://www.qconcursos.com.br/'
   },
   {
     id: 'direcao-concursos',
-    nome: 'Direção Concursos (Gaviões da TI)',
+    nome: 'Direção Concursos',
     categoria: 'CURSINHOS_COMPLETOS',
-    categoriaLabel: 'Cursinho Completo (Foco em Objetividade)',
-    slogan: 'Material moderno e direto ao ponto, sem prolixidade',
-    descricao: 'Criado por ex-professores do Estratégia, o Direção foca em entregar um material direto ao ponto. Sua plataforma PDF 2.0 permite ler o texto, assistir à videoaula correspondente e tirar dúvidas na mesma janela sem perder o contexto.',
-    notaAvaliacao: 4.7,
+    categoriaLabel: 'Curso Completo (Foco em Objetividade)',
+    slogan: 'Material estruturado com integração entre leitura e vídeo',
+    descricao: 'Oferece cursos preparatórios com foco em concisão e ambiente integrado que combina leitura em PDF, videoaulas e anotações.',
     corBorda: 'border-orange-500/40 hover:border-orange-500/70',
     corGradiente: 'from-orange-950/40 to-slate-900',
     pontosFortes: [
-      'Tecnologia PDF 2.0 unificando vídeo, leitura e anotações na mesma tela',
-      'Professores renomados em TI (ex: Gabriel Pacheco e equipe)',
-      'Parceria nativa com o Qconcursos na assinatura ilimitada',
-      'Materiais objetivos focados nas bancas dominantes (Cebraspe e FGV)'
+      'Ambiente de leitura integrado com videoaulas e anotações',
+      'Cursos organizados por banca e carreira de TI',
+      'Integração com banco de questões conforme modalidade',
+      'Material enxuto voltado à objetividade'
     ],
-    recursosPrincipais: ['PDF 2.0 Interativo', 'Videoaulas Objetivas', 'Acesso ao Qconcursos', 'Mesa de Estudos'],
-    indicadoPara: 'Concurseiros que buscam um material mais enxuto que o Estratégia e valorizam uma interface de estudo integrada.',
+    recursosPrincipais: ['PDF Interativo', 'Videoaulas', 'Mesa de Estudos'],
+    indicadoPara: 'Concurseiros que preferem material teórico mais conciso e interface integrada.',
     planos: [
       {
-        nome: 'Assinatura Ilimitada Direção + QC',
-        precoEstimado: 'A partir de 12x de ~R$ 89',
-        destaque: true,
-        caracteristicas: ['Acesso a todos os cursos do Direção', 'Acesso total à plataforma Qconcursos', 'PDF 2.0 e videoaulas']
+        nome: 'Cursos por Edital e Assinaturas',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Cursos em PDF e vídeo', 'Condições e pacotes verificados no site oficial']
       }
     ],
     siteOficialUrl: 'https://www.direcaoconcursos.com.br/'
   },
   {
     id: 'alura-ti',
-    nome: 'Alura (Formação Técnica Contínua)',
+    nome: 'Alura',
     categoria: 'PRATICA_TECNICA',
     categoriaLabel: 'Cursos Práticos & TI Aplicada',
-    slogan: 'A maior escola de tecnologia do Brasil para dominar código, DevOps e Nuvem',
-    descricao: 'Embora não seja um cursinho tradicional de concurso, a Alura é o melhor complemento para editais de TI que exigem conhecimentos práticos em desenvolvimento de software (Java, Spring, Python, TypeScript), computação em nuvem (AWS/Azure), bancos relacionais/NoSQL e provas discursivas técnicas.',
-    notaAvaliacao: 4.8,
-    badgeDestaque: 'Essencial p/ Prova Prática',
+    slogan: 'Formação prática em programação, nuvem, bancos de dados e DevOps',
+    descricao: 'Embora não seja um cursinho específico para concursos, pode servir como apoio prático para candidatos que precisam reforçar código (Java, Python, SQL, TypeScript), nuvem e contêineres.',
     corBorda: 'border-indigo-500/40 hover:border-indigo-500/70',
     corGradiente: 'from-indigo-950/40 to-slate-900',
     pontosFortes: [
-      'Mais de 1.400 cursos práticos em todas as áreas de TI moderna',
-      'Cobre detalhadamente tecnologias cobradas em editais (Docker, Kubernetes, Git, CI/CD)',
-      'Projetos reais aplicados que facilitam resolver questões discursivas de TI',
-      'Certificados de conclusão emitidos para cada formação completada'
+      'Cursos práticos de linguagens e ferramentas presentes em editais de TI',
+      'Trilhas de Docker, Kubernetes, Git, bancos de dados e cloud',
+      'Exercícios aplicados úteis para questões práticas e discursivas',
+      'Fórum técnico para tirar dúvidas de código'
     ],
-    recursosPrincipais: ['Mais de 1.400 Cursos Práticos', 'Formações Hands-on', 'Fórum Técnico de Instrutores', 'App Mobile'],
-    indicadoPara: 'Candidatos a cargos de Analista de Sistemas e Engenheiro de Software que precisam aprender a programar ou entender arquiteturas modernas para provas discursivas.',
+    recursosPrincipais: ['Cursos Práticos de TI', 'Projetos Aplicados', 'Fórum Técnico', 'App Mobile'],
+    indicadoPara: 'Candidatos a cargos de desenvolvimento e infraestrutura que buscam prática complementar em código.',
     planos: [
       {
-        nome: 'Plano Plus Anual',
-        precoEstimado: '12x de ~R$ 95',
-        caracteristicas: ['Acesso a todos os cursos', 'Projetos práticos', 'Certificados ilimitados', 'App móvel offline']
-      },
-      {
-        nome: 'Plano Pro Anual',
-        precoEstimado: '12x de ~R$ 130',
-        destaque: true,
-        caracteristicas: ['Tudo do Plus', 'Acesso a formações de liderança e IA generativa', 'Desafios imersivos']
+        nome: 'Planos Plus e Pro',
+        precoEstimado: 'Consultar valores vigentes no site oficial',
+        caracteristicas: ['Acesso ao catálogo de cursos práticos', 'Modalidades e valores verificados no site oficial']
       }
     ],
     siteOficialUrl: 'https://www.alura.com.br/'
@@ -380,14 +326,6 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
               key={prep.id}
               className={`rounded-2xl border bg-gradient-to-b ${prep.corGradiente} ${prep.corBorda} p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-xl relative overflow-hidden`}
             >
-              {prep.badgeDestaque && (
-                <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1 shadow-sm">
-                    <Sparkles className="w-3 h-3 text-amber-300" />
-                    {prep.badgeDestaque}
-                  </span>
-                </div>
-              )}
 
               <div className="space-y-5">
                 {/* Header do Card */}
@@ -591,7 +529,7 @@ export const PreparatoriosView: React.FC<PreparatoriosViewProps> = ({
               </div>
 
               <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between">
-                <span className="text-[11px] font-mono text-amber-400 font-semibold">A partir de R$ 35</span>
+                <span className="text-[11px] font-mono text-amber-400 font-semibold">Consultar site oficial</span>
                 <a
                   href="https://www.apostilasopcao.com.br/"
                   target="_blank"

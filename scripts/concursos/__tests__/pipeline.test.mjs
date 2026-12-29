@@ -31,6 +31,7 @@ import {
 import {
   parseDeadlineToIso,
   isDeadlineExpired,
+  isHollowPlaceholderItem,
   reconcileConcursoItem,
   reconcileConcursosList,
   selectSafePublishPayload,
@@ -95,6 +96,8 @@ test('Parsers de descoberta (PCI, RSS, Ache Concursos) extraem apenas editais re
       <div class="cd"><a href="https://www.pciconcursos.com.br/noticias/concursos-abertos-2026">Concursos abertos em todo o país</a></div>
       <div class="ce">Lista geral</div>
     </div></div>
+    <li><a href="https://www.pciconcursos.com.br/noticias/agsus-medicos" title="500 vagas para médicos">AgSUS abre 500 vagas para médicos</a></li>
+    <li><a href="https://www.pciconcursos.com.br/noticias/pm-sp-soldado" title="2.000 vagas para Soldado">PM-SP abre concurso para Soldado</a></li>
   `;
   const pciItems = parsePciInformaticaHtml(pciHtml, {
     id: 'pci-informatica',
@@ -189,13 +192,14 @@ test('Parsers oficiais (Querido Diário, FGV, FCC, Cebraspe, DOU XML) extraem ev
   const fgvItems = parseFgvConcursosHtml(fgvHtml, {
     id: 'banca-fgv',
     name: 'FGV Conhecimento',
-    role: 'both',
+    role: 'confirm',
     trust: 90,
     maxItems: 10,
   });
   assert.equal(fgvItems.length, 1);
   assert.equal(fgvItems[0].bancaHint, 'FGV');
   assert.equal(fgvItems[0].verificationTier, 'confirmed_banca');
+  assert.equal(fgvItems[0].hasExplicitTiEvidence, false);
   assert.equal(fgvItems[0].officialUrl, 'https://conhecimento.fgv.br/concursos/bcb26');
 
   const fccHtml = `
@@ -205,13 +209,14 @@ test('Parsers oficiais (Querido Diário, FGV, FCC, Cebraspe, DOU XML) extraem ev
   const fccItems = parseFccConcursosHtml(fccHtml, {
     id: 'banca-fcc',
     name: 'FCC',
-    role: 'both',
+    role: 'confirm',
     trust: 90,
     maxItems: 10,
   });
   assert.equal(fccItems.length, 1);
   assert.equal(fccItems[0].bancaHint, 'FCC');
   assert.equal(fccItems[0].orgaoHint, 'TJ-PE');
+  assert.equal(fccItems[0].hasExplicitTiEvidence, false);
 
   const cebraspeJson = JSON.stringify({
     concursos: [
@@ -567,3 +572,116 @@ test('selectSafePublishPayload preserva último JSON íntegro se nova coleta fic
   assert.equal(decision.payload.concursos.length, 4);
   assert.equal(decision.payload.updatedAt, '2026-12-27');
 });
+
+test('Descarta cards ocos sem evidência de TI na fonte e impede regressão para placeholders', () => {
+  const genericFgvSignal = {
+    sourceId: 'banca-fgv',
+    source: 'FGV Conhecimento',
+    sourceTrust: 90,
+    title: 'Concurso Público para Prefeitura Municipal de Parintins',
+    link: 'https://conhecimento.fgv.br/concursos/prefparintins',
+    officialUrl: 'https://conhecimento.fgv.br/concursos/prefparintins',
+    snippet: 'Portal oficial da banca FGV Conhecimento: Concurso Público para Prefeitura Municipal de Parintins.',
+    orgaoHint: 'Prefeitura Municipal de Parintins',
+    bancaHint: 'FGV',
+    hasExplicitTiEvidence: false,
+    verificationTier: 'confirmed_banca',
+  };
+  const tiDiscoverySignal = {
+    sourceId: 'pci-informatica',
+    source: 'PCI Concursos',
+    sourceTrust: 55,
+    title: 'SERPRO abre concurso para Analista de Tecnologia da Informação',
+    link: 'https://www.pciconcursos.com.br/noticias/serpro-ti-2026',
+    snippet: 'Salário de R$ 11.400,00 e 50 vagas para Analista de TI.',
+    orgaoHint: 'SERPRO',
+    hasExplicitTiEvidence: true,
+    verificationTier: 'unconfirmed',
+  };
+
+  assert.equal(
+    isHollowPlaceholderItem({
+      salario: 'Conforme edital',
+      vagas: 'Cadastro de Reserva e Vagas',
+      prazoInscricao: 'A confirmar no edital',
+    }),
+    true
+  );
+
+  const reconciled = reconcileConcursosList(
+    [
+      {
+        id: 'parintins-alucinado',
+        orgao: 'Prefeitura Municipal de Parintins',
+        cargo: 'Analista de Tecnologia da Informação',
+        banca: 'FGV',
+        uf: 'AM',
+        salario: 'Conforme edital',
+        vagas: 'Cadastro de Reserva e Vagas',
+        status: 'Edital Publicado',
+        prazoInscricao: 'A confirmar no edital',
+        linkEdital: 'https://conhecimento.fgv.br/concursos/prefparintins',
+        fonteNome: 'FGV Conhecimento',
+        resumoEditorial: 'Texto genérico sem evidência real de vaga de TI.',
+        topicoRecomendado: 'Engenharia de Software',
+        materiasDestaque: ['Engenharia de Software'],
+      },
+      {
+        id: 'serpro-ti',
+        orgao: 'SERPRO',
+        cargo: 'Analista de Tecnologia da Informação',
+        banca: 'Cebraspe',
+        uf: 'Nacional',
+        salario: 'R$ 11.400,00',
+        vagas: '50 vagas',
+        status: 'Previsto',
+        prazoInscricao: '20/05/2027',
+        linkEdital: 'https://www.pciconcursos.com.br/noticias/serpro-ti-2026',
+        fonteNome: 'PCI Concursos',
+        resumoEditorial: 'Concurso de TI com dados concretos coletados na fonte.',
+        topicoRecomendado: 'Engenharia de Software',
+        materiasDestaque: ['Engenharia de Software'],
+      },
+    ],
+    {
+      confirmationSignals: [genericFgvSignal],
+      sourceSignals: [genericFgvSignal, tiDiscoverySignal],
+      referenceIsoDate: '2026-12-28',
+      checkedAtIso: '2026-12-28T06:00:00.000Z',
+      dropExpired: true,
+      dropHollowWithoutTiSignal: true,
+    }
+  );
+
+  assert.equal(reconciled.droppedHollow.length, 1);
+  assert.equal(reconciled.droppedHollow[0].id, 'parintins-alucinado');
+  assert.equal(reconciled.concursos.length, 1);
+  assert.equal(reconciled.concursos[0].id, 'serpro-ti');
+
+  const hollowCandidate = {
+    updatedAt: '2026-12-28',
+    concursos: Array.from({ length: 4 }, (_, i) => ({
+      id: `h-${i}`,
+      salario: 'Conforme edital',
+      vagas: 'A confirmar no edital',
+      prazoInscricao: 'A definir',
+    })),
+  };
+  const healthyPrevious = {
+    updatedAt: '2026-12-27',
+    concursos: Array.from({ length: 4 }, (_, i) => ({
+      id: `ok-${i}`,
+      salario: 'R$ 10.500,00',
+      vagas: '20 vagas',
+      prazoInscricao: '30/05/2027',
+    })),
+  };
+  const safeGuard = selectSafePublishPayload({
+    candidatePayload: hollowCandidate,
+    previousPayload: healthyPrevious,
+    minItems: 4,
+  });
+  assert.equal(safeGuard.preservedPrevious, true);
+  assert.equal(safeGuard.payload.updatedAt, '2026-12-27');
+});
+

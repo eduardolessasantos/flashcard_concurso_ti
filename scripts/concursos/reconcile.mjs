@@ -18,10 +18,10 @@ import { normalizeText } from './adapters.mjs';
 export const HIGH_CERTAINTY_STATUSES = new Set(['Inscrições Abertas', 'Edital Publicado']);
 
 const PLACEHOLDER_REGEX =
-  /^(a definir|a confirmar(?: no edital)?|ver edital|conforme edital|n[aã]o informado|n[aã]o divulgado|em breve|previsto|consulte o edital|-|--|—)$/i;
+  /^(a definir|a confirmar(?: no edital)?|ver(?: no)? edital|conforme edital|consulte o edital|consultar edital|n[aã]o informado|n[aã]o divulgado|em breve|previsto|cadastro de reserva e vagas|vagas e cadastro de reserva|cr e vagas|vagas \+ cr|-|--|—)$/i;
 
 const TI_CARGO_REGEX =
-  /\b(tecnologia da informa[cç][aã]o|ti|tic|sistemas|inform[aá]tica|software|dados|seguran[cç]a da informa[cç][aã]o|redes|infraestrutura|banco de dados|suporte|computa[cç][aã]o|desenvolvedor|devops|ciber(?:seguran[cç]a|n[eé]tica)|processamento de dados|perito.*inform[aá]tica)\b/i;
+  /\b(tecnologia da informa[cç][aã]o|ti|tic|sistemas|inform[aá]tica|software|dados|seguran[cç]a da informa[cç][aã]o|redes|infraestrutura|banco de dados|suporte|computa[cç][aã]o|desenvolvedor|devops|ciber(?:seguran[cç]a|n[eé]tica)|processamento de dados|perito.*inform[aá]tica|dataprev|serpro|prodesp|prodam|celepar|procergs|prodemge)\b/i;
 
 const GENERIC_NON_TI_CARGO_REGEX =
   /\b(auditor fiscal|agente administrativo|t[eé]cnico administrativo|analista administrativo|assistente administrativo|soldado|professor|enfermeiro|m[eé]dico|procurador|defensor p[uú]blico|juiz|promotor|escriv[aã]o|investigador|agente de pol[ií]cia)\b/i;
@@ -239,6 +239,45 @@ function isPlaceholder(value) {
 }
 
 /**
+ * Retorna true quando os 3 campos objetivos principais (salário, vagas e prazo) são placeholders genéricos.
+ */
+export function isHollowPlaceholderItem(item) {
+  if (!item || typeof item !== 'object') return true;
+  return (
+    isPlaceholder(item.salario) &&
+    isPlaceholder(item.vagas) &&
+    isPlaceholder(item.prazoInscricao)
+  );
+}
+
+/**
+ * Verifica se existe evidência real de TI nos sinais de origem correspondentes ao item.
+ */
+export function hasTiEvidenceInSignals(item, sourceSignals = []) {
+  if (!Array.isArray(sourceSignals) || sourceSignals.length === 0) return true;
+  const itemOrgan = normalizeOrganEntity(item?.orgao || '');
+  const itemUrls = new Set(
+    [item?.linkEdital, item?.officialUrl, item?.sourceUrl]
+      .filter(Boolean)
+      .map((u) => String(u).trim().replace(/\/+$/, '').toLowerCase())
+  );
+
+  for (const sig of sourceSignals) {
+    if (!sig) continue;
+    const sigUrl = String(sig.link || sig.officialUrl || '').trim().replace(/\/+$/, '').toLowerCase();
+    const sameUrl = sigUrl && itemUrls.has(sigUrl);
+    const sigOrgan = normalizeOrganEntity(sig.orgaoHint || sig.title || '');
+    const sameOrgan = Boolean(itemOrgan && sigOrgan && itemOrgan === sigOrgan);
+    if (!sameUrl && !sameOrgan) continue;
+
+    if (sig.hasExplicitTiEvidence === true) return true;
+    const combined = `${sig.title || ''} ${sig.snippet || ''}`;
+    if (TI_CARGO_REGEX.test(combined)) return true;
+  }
+  return false;
+}
+
+/**
  * Reconcilia um único item com evidências oficiais, regras de status, expiração e alertas.
  */
 export function reconcileConcursoItem(
@@ -375,6 +414,13 @@ export function reconcileConcursoItem(
     );
   }
 
+  // Regra 6: Sinalizar ausência simultânea dos 3 dados objetivos principais
+  if (isHollowPlaceholderItem(item)) {
+    warnings.add(
+      'Dados objetivos (salário, vagas e prazo) ainda não confirmados automaticamente; consulte o edital oficial antes de se inscrever.'
+    );
+  }
+
   const firstSeenAt = previousItem?.firstSeenAt || previousItem?.lastCheckedAt || nowIso;
 
   return {
@@ -403,10 +449,12 @@ export function reconcileConcursosList(
   rawItems,
   {
     confirmationSignals = [],
+    sourceSignals = [],
     previousConcursos = [],
     referenceIsoDate,
     checkedAtIso,
     dropExpired = true,
+    dropHollowWithoutTiSignal = false,
   } = {}
 ) {
   const prevById = new Map();
@@ -419,6 +467,7 @@ export function reconcileConcursosList(
 
   const byKey = new Map();
   const droppedExpired = [];
+  const droppedHollow = [];
   const mergedDuplicates = [];
 
   for (const raw of rawItems || []) {
@@ -436,6 +485,20 @@ export function reconcileConcursosList(
         id: item.id,
         orgao: item.orgao,
         prazoInscricao: item.prazoInscricao,
+      });
+      continue;
+    }
+
+    if (
+      dropHollowWithoutTiSignal &&
+      isHollowPlaceholderItem(item) &&
+      !hasTiEvidenceInSignals(item, sourceSignals)
+    ) {
+      droppedHollow.push({
+        id: item.id,
+        orgao: item.orgao,
+        cargo: item.cargo,
+        reason: 'Todos os campos objetivos são placeholders e a fonte original não menciona TI.',
       });
       continue;
     }
@@ -462,6 +525,7 @@ export function reconcileConcursosList(
   return {
     concursos: [...byKey.values()],
     droppedExpired,
+    droppedHollow,
     mergedDuplicates,
   };
 }
@@ -474,13 +538,35 @@ export function selectSafePublishPayload({
   candidatePayload,
   previousPayload,
   minItems = 4,
+  maxHollowRatio = 0.75,
 } = {}) {
-  const candidateValid =
-    candidatePayload &&
-    Array.isArray(candidatePayload.concursos) &&
-    candidatePayload.concursos.length >= minItems;
+  const candidateList = Array.isArray(candidatePayload?.concursos) ? candidatePayload.concursos : [];
+  const previousList = Array.isArray(previousPayload?.concursos) ? previousPayload.concursos : [];
 
-  if (candidateValid) {
+  const candidateHollowCount = candidateList.filter((c) => isHollowPlaceholderItem(c)).length;
+  const candidateHollowRatio =
+    candidateList.length > 0 ? candidateHollowCount / candidateList.length : 1;
+  const previousHollowCount = previousList.filter((c) => isHollowPlaceholderItem(c)).length;
+  const previousHollowRatio =
+    previousList.length > 0 ? previousHollowCount / previousList.length : 1;
+
+  const candidateHasEnough = candidateList.length >= minItems;
+  const previousHasEnough = previousList.length >= minItems;
+
+  if (
+    candidateHasEnough &&
+    candidateHollowRatio > maxHollowRatio &&
+    previousHasEnough &&
+    previousHollowRatio < candidateHollowRatio
+  ) {
+    return {
+      payload: previousPayload,
+      preservedPrevious: true,
+      reason: `Novo payload tem ${candidateHollowCount}/${candidateList.length} cards apenas com placeholders genéricos; preservado payload anterior mais completo.`,
+    };
+  }
+
+  if (candidateHasEnough) {
     return {
       payload: candidatePayload,
       preservedPrevious: false,
@@ -488,16 +574,11 @@ export function selectSafePublishPayload({
     };
   }
 
-  const previousValid =
-    previousPayload &&
-    Array.isArray(previousPayload.concursos) &&
-    previousPayload.concursos.length >= minItems;
-
-  if (previousValid) {
+  if (previousHasEnough) {
     return {
       payload: previousPayload,
       preservedPrevious: true,
-      reason: `Novo payload insuficiente (${candidatePayload?.concursos?.length ?? 0} itens < mínimo ${minItems}); preservado último JSON íntegro anterior.`,
+      reason: `Novo payload insuficiente (${candidateList.length} itens < mínimo ${minItems}); preservado último JSON íntegro anterior.`,
     };
   }
 

@@ -120,6 +120,16 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
               <li><strong>Cesgranrio:</strong> Perguntas literais sobre definições normativas e arquitetura de sistemas bancários.</li>
             </ul>
           </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold text-white">4. Autoria, Fontes Primárias e Independência Editorial</h2>
+            <p className="text-sm">
+              O <strong>Flash Concurso TI</strong> é idealizado, desenvolvido e mantido por <strong>Eduardo Lessa</strong>, profissional de Tecnologia da Informação responsável pela curadoria técnica e pela revisão dos conteúdos. Os materiais se baseiam em referências primárias (legislação vigente no Planalto, documentação oficial das linguagens e normas como ISO/IEC 27002:2022, ITIL 4, COBIT 2019 e Scrum Guide 2020).
+            </p>
+            <p className="text-sm">
+              A plataforma é independente, sem vínculo oficial com bancas examinadoras ou órgãos públicos, e mantém todos os recursos de estudo gratuitos.
+            </p>
+          </section>
         </article>
       )}
 

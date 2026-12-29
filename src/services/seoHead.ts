@@ -2,6 +2,7 @@ export interface PageSeoMetadata {
   title: string;
   description: string;
   canonicalUrl: string;
+  robots?: string;
   type?: 'website' | 'article';
   image?: string;
   imageAlt?: string;
@@ -45,6 +46,7 @@ export function applyPageSeo(meta: PageSeoMetadata): void {
 
   document.title = meta.title;
   upsertMetaTag('meta[name="description"]', 'name', 'description', meta.description);
+  upsertMetaTag('meta[name="robots"]', 'name', 'robots', meta.robots || 'index, follow');
   upsertCanonical(meta.canonicalUrl);
 
   upsertMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);

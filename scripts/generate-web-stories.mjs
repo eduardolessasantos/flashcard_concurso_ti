@@ -500,7 +500,7 @@ function renderAmpStoryDocument({
   <title>${escapeHtml(metaTitle)}</title>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
   <meta name="description" content="${escapeHtml(truncateText(metaDescription, 158))}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="noindex, follow, max-image-preview:large">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta property="og:type" content="article">
@@ -907,7 +907,7 @@ function renderStoriesIndexHtml(manifest) {
       name="description"
       content="Acompanhe Web Stories visuais sobre concursos abertos de TI, salários, editais e macetes técnicos em 5 telas para revisar no celular com o Flash Concurso TI."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="${SITE_ORIGIN}/stories/" />
 
     <meta property="og:type" content="website" />
@@ -952,14 +952,6 @@ function renderStoriesIndexHtml(manifest) {
       gtag('config', 'G-B91XT5E6VF');
     </script>
 
-    <!-- Google AdSense Oficial -->
-    <meta name="google-adsense-account" content="ca-pub-1242153191500402" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1242153191500402"
-      crossorigin="anonymous"
-    ></script>
-
     <script type="application/ld+json">${JSON.stringify(itemListSchema)}</script>
     <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
 
@@ -978,9 +970,11 @@ function renderStoriesIndexHtml(manifest) {
             <a href="/" class="hover:text-white transition-colors">Início</a>
             <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
             <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
-            <a href="/stories/" aria-current="page" class="text-indigo-400 font-bold">Web Stories</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/tutorial/" class="hover:text-white transition-colors">Tutorial</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
+            <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
             Praticar Flashcards
@@ -990,9 +984,11 @@ function renderStoriesIndexHtml(manifest) {
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
           <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
-          <a href="/stories/" aria-current="page" class="whitespace-nowrap text-indigo-400 font-bold">Web Stories</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
-          <a href="/tutorial/" class="whitespace-nowrap hover:text-white">Tutorial</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
+          <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
       </div>
     </header>
@@ -1020,7 +1016,9 @@ function renderStoriesIndexHtml(manifest) {
         </div>
       </div>
 
-      <!-- Seção 1: Concursos Abertos -->
+      ${
+        concursosStories.length > 0
+          ? `<!-- Seção 1: Concursos Abertos -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -1034,7 +1032,18 @@ function renderStoriesIndexHtml(manifest) {
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
 ${concursosStories.map(renderCard).join('\n')}
         </div>
-      </section>
+      </section>`
+          : `<section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Radar Diário</p>
+          <h2 class="text-lg font-bold text-white">Acompanhe os editais de TI no painel principal</h2>
+          <p class="text-xs text-slate-300">Os editais abertos e previstos são atualizados com filtros e fontes oficiais na página pilar de Concursos Abertos.</p>
+        </div>
+        <a href="/concursos-abertos/" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold whitespace-nowrap">
+          Abrir Radar de Concursos →
+        </a>
+      </section>`
+      }
 
       <!-- Seção 2: Artigos e Macetes do Blog -->
       <section class="space-y-4">
@@ -1058,11 +1067,13 @@ ${blogStories.map(renderCard).join('\n')}
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
-          <a href="/stories/" class="text-indigo-400 font-semibold">Web Stories</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
           <a href="/tutorial/" class="hover:text-white">Tutorial</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
@@ -1101,7 +1112,9 @@ async function main() {
   const expectedStoryHtmlFiles = new Set(['index.html']);
   const expectedAssetFiles = new Set([PUBLISHER_LOGO_FILENAME]);
 
-  // 1. Gerar Web Stories para Concursos Abertos
+  // 1. Web Stories voláteis de concursos desativadas por padrão (evita churn diário de 404s e cards rasos com placeholders).
+  // Mantemos apenas as Web Stories perenes vinculadas aos artigos completos do blog (acessíveis em /stories/, fora do sitemap).
+  const enableConcursoStories = process.env.ENABLE_CONCURSO_WEB_STORIES === 'true';
   const concursoPalettes = [
     ['#10b981', '#6366f1'],
     ['#38bdf8', '#6366f1'],
@@ -1109,13 +1122,12 @@ async function main() {
     ['#f59e0b', '#6366f1'],
   ];
 
-  for (const [idx, concurso] of (concursosData.concursos || []).entries()) {
+  for (const [idx, concurso] of (enableConcursoStories ? concursosData.concursos || [] : []).entries()) {
     const baseSlug = slugify(concurso.id || `${concurso.orgao}-${concurso.cargo}`);
     const slug = `concurso-${baseSlug}`;
     const posterFilename = `poster-${slug}.jpg`;
     const [accentHex, secondaryHex] = concursoPalettes[idx % concursoPalettes.length];
 
-    // Pick a relevant photographic backdrop from related article covers
     let sourceImg = null;
     for (const relSlug of concurso.artigosRelacionados || []) {
       const relArticle = articlesBySlug.get(relSlug);

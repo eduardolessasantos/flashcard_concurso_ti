@@ -54,6 +54,12 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .guide-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      .guide-table th, .guide-table td { border-bottom: 1px solid #1e293b; padding: 0.7rem; text-align: left; vertical-align: top; }
+      .guide-table th { color: #f8fafc; font-weight: 700; background-color: #0f172a; }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,12 +95,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="text-indigo-400 font-semibold">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -103,9 +111,11 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap text-indigo-400 font-semibold">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
@@ -122,33 +132,154 @@
       </nav>
 
       <div class="border-b border-slate-800 pb-6 space-y-4">
-        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia de Revisão de TI</p>
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia Técnico de Revisão · Poder Judiciário Estadual</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Concurso TJ-PE — Técnico Judiciário (Tecnologia da Informação)
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Organize sua preparação para o cargo de Técnico Judiciário na área de Tecnologia da Informação do Tribunal de Justiça de Pernambuco (TJ-PE) revisando os eixos centrais de TI — como Engenharia de Software, Bancos de Dados, Segurança da Informação, Governança de TI, Redes e Linguagens — com flashcards de repetição espaçada (SRS), artigos comentados e cadernos teóricos gratuitos.
+          Nos Tribunais de Justiça Estaduais, como o Tribunal de Justiça de Pernambuco (TJ-PE), a área de Tecnologia da Informação sustenta serviços críticos de atendimento jurisdicional — como o Processo Judicial Eletrônico (PJe), redes de comarcas interligadas, bancos relacionais, suporte de segundo nível (Service Desk) e segurança operacional alinhada às diretrizes do CNJ. Este guia apresenta o mapa de cobrança típico de tribunais estaduais, plano de revisão de 8 semanas e 3 questões comentadas.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="https://flashconcursoti.com.br/flashcards" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
             Abrir Flashcards SRS Grátis
           </a>
+          <a href="https://flashconcursoti.com.br/simulados/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
+            Fazer Mini-Simulado de TI
+          </a>
           <a href="https://flashconcursoti.com.br/concursos-abertos/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
-            Consultar radar atualizado de concursos de TI
+            Consultar Radar de Concursos TI
           </a>
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <article class="space-y-10 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Trilhas de Flashcards SRS para Provas de TI em Tribunais</h2>
+          <h2 class="text-xl font-bold text-white">1. Perfil da Prova de Técnico Judiciário (TI) em Tribunais Estaduais</h2>
           <p>
-            Escolha abaixo os baralhos de repetição espaçada disponíveis gratuitamente no Flash Concurso TI para revisar os temas recorrentes em provas de Técnico Judiciário de Tecnologia da Informação:
+            Concursos de Técnico Judiciário de TI em tribunais estaduais (realizados frequentemente por bancas como <strong>IBFC</strong>, <strong>FGV</strong> ou <strong>FCC</strong>) costumam cobrar um conteúdo programático amplo, porém fortemente ancorado em <strong>operação de serviços, infraestrutura e bancos relacionais</strong>, complementado por fundamentos de desenvolvimento web/Java e segurança da informação.
           </p>
+          <p>
+            Um erro frequente de quem vem de editais de Analista de Controle ou Bancos é subestimar <strong>ITIL 4</strong> e <strong>Redes/Sistemas Operacionais</strong> em provas de tribunais: em cargos de Técnico Judiciário, a rotina de atendimento a usuários, diagnóstico de falhas de rede em varas/comarcas, gestão de incidentes e manutenção de integridade em bancos SQL responde por fatia expressiva da prova específica.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Matriz de Disciplinas Prioritárias para o TJ-PE (TI)</h2>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Eixo Técnico</th>
+                  <th>Conteúdos com maior incidência em TJs</th>
+                  <th>Ponto de atenção na prova</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">Gerenciamento de Serviços (ITIL 4)</td>
+                  <td>Sistema de Valor de Serviço (SVS), 4 Dimensões, 7 Princípios Orientadores, Central de Serviços, Incidentes, Problemas, Mudanças e Requisições de Serviço.</td>
+                  <td>Distinguir <em>solução de contorno (workaround)</em> de correção definitiva de causa-raiz e saber o papel da Central de Serviços (ponto único de contato).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Redes &amp; Sistemas Operacionais</td>
+                  <td>Camadas OSI e TCP/IP, switches/VLANs, roteamento, DNS, DHCP, VPN, portas bem conhecidas, administração Windows/Linux e permissões de arquivos.</td>
+                  <td>Diferenciar equipamentos por camada (Hub = 1, Switch = 2, Roteador = 3) e comandos essenciais de diagnóstico (<code>ping</code>, <code>traceroute</code>, <code>netstat</code>/<code>ss</code>).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Bancos de Dados &amp; SQL</td>
+                  <td>Modelagem ER, Normalização (1FN–3FN), SQL (DDL/DML/DCL), integridade referencial, transações ACID, backup e recuperação.</td>
+                  <td>Diferenciar comandos DDL (<code>CREATE/ALTER/DROP</code>), DML (<code>SELECT/INSERT/UPDATE/DELETE</code>) e DCL (<code>GRANT/REVOKE</code>).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Desenvolvimento &amp; Engenharia</td>
+                  <td>Orientação a Objetos (encapsulamento, herança, polimorfismo), Java/HTML/CSS/JavaScript, versionamento Git, Scrum e testes.</td>
+                  <td>Leitura de pequenos trechos OO e fluxo básico de branches/commits no Git.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Segurança &amp; LGPD</td>
+                  <td>ISO/IEC 27002:2022, certificação digital (ICP-Brasil, token A3 usado no PJe), backup (completo, incremental e diferencial), malware e LGPD.</td>
+                  <td>Comparar tempo de backup vs tempo de restauração entre backup incremental e diferencial.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">3. Roteiro de 8 Semanas Adaptado ao Judiciário</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Semanas 1 a 4 — Núcleo Operacional e Dados</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li><strong>Bloco A:</strong> ITIL 4 completo (Caderno Teórico + flashcards) + Segurança (certificação digital, backup e ISO 27002).</li>
+                <li><strong>Bloco B:</strong> Redes de Computadores (OSI, TCP/IP, portas, sub-redes) + comandos Linux.</li>
+                <li><strong>Bloco C:</strong> Bancos de Dados (Modelagem, 1FN–3FN, SQL prático no <a href="/digitacao" class="text-indigo-400 underline">treino de digitação</a>).</li>
+              </ul>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Semanas 5 a 8 — Desenvolvimento, LGPD e Questões de TJs</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li>Integre Engenharia de Software, Orientação a Objetos (Java/Python) e LGPD ao ciclo semanal.</li>
+                <li>Resolva provas anteriores de Técnico Judiciário de TI de outros tribunais estaduais (TJ-SP, TJ-MG, TJ-RN, TJ-BA, TJ-SE) para mapear o vocabulário judicial.</li>
+                <li>Mantenha revisões diárias de 15 a 20 minutos nos flashcards SRS e um simulado cronometrado a cada 15 dias.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">4. Três Questões Comentadas no Estilo Técnico Judiciário (TI)</h2>
+          <div class="space-y-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 01 · ITIL 4 (Central de Serviços e Requisições)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Um servidor de uma vara judicial abre chamado solicitando a redefinição de senha e a instalação de um certificado digital homologado em sua estação de trabalho, sem que haja falha ou indisponibilidade no sistema. Na ITIL 4, esse atendimento enquadra-se na prática de:
+              </p>
+              <p class="text-xs text-slate-400">A) Gerenciamento de Problemas &nbsp;|&nbsp; B) Gerenciamento de Requisições de Serviço &nbsp;|&nbsp; C) Gerenciamento de Capacidade e Desempenho &nbsp;|&nbsp; D) Gerenciamento de Continuidade</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: B.</strong> Solicitações padronizadas, pré-acordadas e de baixo risco feitas por usuários (como reset de senha, acesso a pastas ou instalação de software homologado) são tratadas pelo <strong>Gerenciamento de Requisições de Serviço</strong> — não são incidentes (não há falha) nem problemas (não há causa-raiz de erro).
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 02 · Redes de Computadores (Modelo OSI)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Para segmentar logicamente o tráfego das redes internas de gabinetes e da rede de visitantes em um mesmo prédio do tribunal, o técnico configura VLANs (IEEE 802.1Q) em switches gerenciáveis. Esse recurso atua prioritariamente em qual camada do Modelo OSI?
+              </p>
+              <p class="text-xs text-slate-400">A) Camada 1 — Física &nbsp;|&nbsp; B) Camada 2 — Enlace de Dados &nbsp;|&nbsp; C) Camada 4 — Transporte &nbsp;|&nbsp; D) Camada 7 — Aplicação</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: B.</strong> Switches tradicionais e a marcação de quadros Ethernet via <strong>VLAN (IEEE 802.1Q)</strong> operam na <strong>Camada 2 (Enlace de Dados)</strong>, separando domínios de broadcast sem depender de roteamento IP (Camada 3), que só entra em cena para comunicação <em>entre</em> VLANs diferentes.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Questão Prática 03 · Segurança Operacional (Estratégias de Backup)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Uma rotina realiza backup completo no domingo e backups <strong>incrementais</strong> de segunda a quinta-feira. Se ocorrer perda total do servidor na quinta-feira à noite, quais conjuntos de mídia serão estritamente necessários para restaurar os dados até o estado da quinta-feira?
+              </p>
+              <p class="text-xs text-slate-400">A) Apenas o backup incremental de quinta-feira &nbsp;|&nbsp; B) O backup completo de domingo e apenas o de quinta-feira &nbsp;|&nbsp; C) O backup completo de domingo e todos os backups incrementais de segunda, terça, quarta e quinta-feira &nbsp;|&nbsp; D) Apenas o backup completo de domingo</p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: C.</strong> O backup <strong>incremental</strong> copia apenas os dados alterados desde o <em>último backup de qualquer tipo</em>; por isso é mais rápido na gravação, mas exige o completo + <strong>toda a cadeia sequencial de incrementais</strong> na restauração. (A alternativa B descreveria o backup <em>diferencial</em>.)
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">5. Trilhas de Flashcards SRS e Artigos Recomendados</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <a href="/flashcards?topico=Engenharia%20de%20Software" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Engenharia de Software</h3>
-              <p class="text-xs text-slate-400">Requisitos, métodos ágeis (Scrum e Kanban), testes de software e qualidade.</p>
+            <a href="/flashcards?topico=Governan%C3%A7a%20%26%20Gest%C3%A3o%20de%20TI" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
+              <h3 class="text-base font-bold text-white">Governança &amp; Gestão de TI</h3>
+              <p class="text-xs text-slate-400">ITIL 4, COBIT 2019, práticas de gerenciamento de serviços e governança de TI.</p>
             </a>
             <a href="/flashcards?topico=Bancos%20de%20Dados" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Bancos de Dados</h3>
@@ -156,43 +287,24 @@
             </a>
             <a href="/flashcards?topico=Seguran%C3%A7a%20da%20Informa%C3%A7%C3%A3o" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Segurança da Informação</h3>
-              <p class="text-xs text-slate-400">ISO/IEC 27002:2022, criptografia, autenticação, assinatura digital e controles.</p>
+              <p class="text-xs text-slate-400">ISO/IEC 27002:2022, criptografia, certificação digital, autenticação e controles.</p>
             </a>
-            <a href="/flashcards?topico=Governan%C3%A7a%20%26%20Gest%C3%A3o%20de%20TI" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Governança &amp; Gestão de TI</h3>
-              <p class="text-xs text-slate-400">ITIL 4, COBIT 2019, práticas de gerenciamento de serviços e governança de TI.</p>
-            </a>
-            <a href="/flashcards?topico=Linguagens%20(Java%2FPython)" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Linguagens (Java/Python)</h3>
-              <p class="text-xs text-slate-400">Estruturas de dados, orientação a objetos, coleções e tratamento de exceções.</p>
-            </a>
-            <a href="/flashcards?topico=Legisla%C3%A7%C3%A3o%20%26%20Prote%C3%A7%C3%A3o%20de%20Dados" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Legislação &amp; Proteção de Dados</h3>
-              <p class="text-xs text-slate-400">LGPD, princípios, bases legais, direitos dos titulares e normas aplicáveis.</p>
+            <a href="/flashcards?topico=Engenharia%20de%20Software" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
+              <h3 class="text-base font-bold text-white">Engenharia de Software</h3>
+              <p class="text-xs text-slate-400">Requisitos, métodos ágeis (Scrum e Kanban), testes de software e qualidade.</p>
             </a>
           </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Artigos Técnicos e Cadernos Recomendados</h2>
-          <p>
-            Combine a revisão ativa por flashcards com artigos objetivos com questões comentadas e cadernos teóricos gratuitos:
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
-            <li><a href="/blog/nucleo-duro-ti-disciplinas-maior-peso/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">O núcleo duro da TI: como dominar as disciplinas de maior peso</a></li>
-            <li><a href="/blog/normalizacao-banco-de-dados-1fn-2fn-3fn/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</a></li>
-            <li><a href="/blog/propriedades-acid-niveis-isolamento-sql/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Transações ACID e Níveis de Isolamento SQL: guia de prova</a></li>
-            <li><a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</a></li>
-            <li><a href="/blog/iso-27002-2022-4-temas-93-controles/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</a></li>
+          <ul class="list-disc pl-6 space-y-2 text-slate-300 pt-2">
             <li><a href="/blog/itil4-cadeia-de-valor/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">ITIL 4: Cadeia de Valor em 5 minutos</a></li>
-            <li><a href="/guias/iso-27002-2022/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ISO/IEC 27002:2022</a></li>
+            <li><a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</a></li>
+            <li><a href="/blog/normalizacao-banco-de-dados-1fn-2fn-3fn/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</a></li>
             <li><a href="/guias/itil4-cobit2019/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ITIL 4 e COBIT 2019</a></li>
-            <li><a href="/guias/lgpd-concursos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: LGPD para Concursos</a></li>
+            <li><a href="/guias/iso-27002-2022/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ISO/IEC 27002:2022</a></li>
           </ul>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">3. Próximos Passos e Outros Guias por Órgão</h2>
+          <h2 class="text-xl font-bold text-white">6. Outros Guias de Revisão por Órgão</h2>
           <p>
             Amplie sua preparação conferindo os <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">concursos de TI abertos e previstos</a>, entendendo o estilo das bancas na <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">análise de provas de TI</a> e reforçando a prática nos <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">simulados e questões comentadas</a>.
           </p>
@@ -215,7 +327,7 @@
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
           <h2 class="text-lg font-bold text-white">Transparência sobre dados do edital</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Esta página reúne exclusivamente materiais de revisão de Tecnologia da Informação disponíveis no Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, cronograma, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pelo TJ-PE e pela banca organizadora.
+            Esta página tem caráter estritamente educacional e reúne análise técnica e materiais gratuitos de revisão de Tecnologia da Informação do Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, cronograma, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pelo TJ-PE e pela banca organizadora.
           </p>
         </section>
       </article>
@@ -225,15 +337,17 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>

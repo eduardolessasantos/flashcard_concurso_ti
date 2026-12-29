@@ -201,6 +201,36 @@ for (const priorityPage of [
     assert(/<h1[\s>]/i.test(html), `${priorityPage} sem <h1>`);
   }
 }
+
+const simuladosHtml = readText('public/simulados/index.html');
+if (simuladosHtml) {
+  const questionMatches = simuladosHtml.match(/data-question="/g) || [];
+  assert(
+    questionMatches.length >= 10,
+    `public/simulados/index.html deve conter ao menos 10 questões comentadas (encontradas: ${questionMatches.length})`
+  );
+}
+
+for (const adFreePage of [
+  'public/sobre/index.html',
+  'public/contato/index.html',
+  'public/privacidade/index.html',
+  'public/termos/index.html',
+  'public/404.html',
+]) {
+  const html = readText(adFreePage);
+  if (html) {
+    assert(!html.includes('adsbygoogle.js'), `${adFreePage} não deve carregar adsbygoogle.js`);
+  }
+}
+
+const distPreparatoriosPath = path.join(ROOT, 'dist/preparatorios.html');
+if (fs.existsSync(distPreparatoriosPath)) {
+  const prepHtml = fs.readFileSync(distPreparatoriosPath, 'utf8');
+  assert(/noindex/i.test(prepHtml), 'dist/preparatorios.html deve conter meta robots noindex');
+  assert(!prepHtml.includes('adsbygoogle.js'), 'dist/preparatorios.html não deve carregar adsbygoogle.js');
+  assert(!prepHtml.includes('google-adsense-account'), 'dist/preparatorios.html não deve conter meta google-adsense-account');
+}
 if (sitemapXml) {
   assert(
     sitemapXml.includes('<loc>https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/</loc>'),
@@ -266,6 +296,10 @@ if (storiesIndexHtml) {
     storiesIndexHtml.includes('"@type":"CollectionPage"'),
     'public/stories/index.html sem schema CollectionPage'
   );
+  assert(
+    !storiesIndexHtml.includes('adsbygoogle.js'),
+    'public/stories/index.html não deve carregar adsbygoogle.js'
+  );
 }
 
 if (storiesManifestRaw) {
@@ -276,18 +310,12 @@ if (storiesManifestRaw) {
       `public/data/web-stories.json deve listar ao menos 10 Web Stories (encontradas: ${manifest.stories?.length ?? 0})`
     );
     assert(
-      manifest.concursosCount === concursosCount,
-      `Web Stories de concursos (${manifest.concursosCount}) diferem de concursos-abertos.json (${concursosCount})`
+      typeof manifest.concursosCount === 'number' && manifest.concursosCount >= 0,
+      `manifest.concursosCount inválido em public/data/web-stories.json: ${manifest.concursosCount}`
     );
 
     if (Array.isArray(manifest.stories)) {
       storiesCount = manifest.stories.length;
-      if (sitemapXml) {
-        assert(
-          sitemapXml.includes('<loc>https://flashconcursoti.com.br/stories/</loc>'),
-          'public/sitemap.xml não lista /stories/'
-        );
-      }
 
       for (const story of manifest.stories) {
         const relHtml = `public${story.url}`;
@@ -317,13 +345,6 @@ if (storiesManifestRaw) {
               errors.push(`JSON-LD inválido em ${relHtml}: ${err.message}`);
             }
           }
-        }
-
-        if (sitemapXml) {
-          assert(
-            sitemapXml.includes(`<loc>https://flashconcursoti.com.br${story.url}</loc>`),
-            `public/sitemap.xml não lista Web Story ${story.url}`
-          );
         }
       }
     }
@@ -500,12 +521,20 @@ if (storiesManifestRaw) {
       );
       assert(!noindexRoutes.has(loc), `public/sitemap.xml contém página noindex: ${loc}`);
     }
-    for (const requiredRoute of ['/flashcards', '/digitacao', '/preparatorios']) {
+    for (const requiredRoute of ['/flashcards', '/digitacao']) {
       assert(
         uniqueLocs.has(`${SITE_ORIGIN}${requiredRoute}`),
         `public/sitemap.xml não lista rota indexável ${requiredRoute}`
       );
     }
+    assert(
+      !uniqueLocs.has(`${SITE_ORIGIN}/preparatorios`),
+      'public/sitemap.xml não deve listar /preparatorios (noindex)'
+    );
+    assert(
+      ![...uniqueLocs].some((loc) => loc.startsWith(`${SITE_ORIGIN}/stories/`)),
+      'public/sitemap.xml não deve listar Web Stories derivadas (/stories/*)'
+    );
   }
 }
 

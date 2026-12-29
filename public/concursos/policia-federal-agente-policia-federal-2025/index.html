@@ -54,6 +54,12 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .guide-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      .guide-table th, .guide-table td { border-bottom: 1px solid #1e293b; padding: 0.7rem; text-align: left; vertical-align: top; }
+      .guide-table th { color: #f8fafc; font-weight: 700; background-color: #0f172a; }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,12 +95,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="text-indigo-400 font-semibold">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="hover:text-white transition-colors">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -103,9 +111,11 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap text-indigo-400 font-semibold">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap hover:text-white">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
@@ -122,29 +132,144 @@
       </nav>
 
       <div class="border-b border-slate-800 pb-6 space-y-4">
-        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia de Revisão de TI</p>
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Guia Técnico de Revisão · Carreira Policial Federal</p>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Concurso Polícia Federal — Agente de Polícia Federal (Revisão de TI)
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Organize sua revisão de Tecnologia da Informação e Informática para o cargo de Agente de Polícia Federal estudando temas recorrentes de provas — como Redes de Computadores, IPv4/IPv6, Segurança da Informação, Criptografia, Bancos de Dados, Python, Cloud Computing e LGPD — com flashcards de repetição espaçada (SRS), artigos comentados e cadernos teóricos gratuitos.
+          No concurso de Agente de Polícia Federal, o bloco de Informática avançada e Tecnologia da Informação deixou há anos de ser "informática básica de escritório" e passou a cobrar temas típicos de Ciência da Computação — como Redes TCP/IP, Criptografia, Bancos de Dados, Mineração de Dados, Python e Cloud — no rigoroso formato <strong>Certo/Errado do Cebraspe</strong>. Este guia explica como estudar TI para a PF com foco em nota líquida, traz um roteiro de 8 semanas e 3 itens comentados no padrão Cebraspe.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="https://flashconcursoti.com.br/flashcards?topico=Seguran%C3%A7a%20da%20Informa%C3%A7%C3%A3o" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
             Treinar Segurança da Informação
           </a>
+          <a href="https://flashconcursoti.com.br/simulados/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
+            Fazer Mini-Simulado de TI
+          </a>
           <a href="https://flashconcursoti.com.br/concursos-abertos/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
-            Explorar todos os concursos de TI abertos e previstos
+            Explorar Concursos de TI 2026
           </a>
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <article class="space-y-10 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Trilhas de Flashcards SRS para Informática e TI</h2>
+          <h2 class="text-xl font-bold text-white">1. Por Que TI Decide a Aprovação em Agente da PF</h2>
           <p>
-            Escolha abaixo os baralhos com repetição espaçada disponíveis gratuitamente no Flash Concurso TI para revisar os temas de Tecnologia da Informação mais exigidos em carreiras policiais:
+            Embora o cargo de Agente de Polícia Federal aceite formação superior em qualquer área, o bloco de Informática/TI concentra uma das maiores parcelas de itens da prova objetiva (historicamente no Bloco II). Isso cria uma assimetria clara: candidatos que dominam os fundamentos de redes, segurança, bancos de dados, análise de dados e programação constroem vantagem expressiva na pontuação líquida sem precisar adivinhar itens ambíguos.
           </p>
+          <p>
+            Sob o padrão <strong>Cebraspe (Certo/Errado com fator de correção em que 1 erro anula 1 acerto)</strong>, estudar de forma superficial é perigoso: metade do conhecimento gera confiança falsa e leva o candidato a marcar itens falsos por causa de uma única palavra restritiva ("exclusivamente", "sempre", "dispensa") ou de uma inversão sutil entre protocolos e chaves criptográficas.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Blocos Técnicos de Maior Recorrência na Polícia Federal</h2>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Bloco de TI na PF</th>
+                  <th>Tópicos essenciais para revisão</th>
+                  <th>Pegadinha frequente do Cebraspe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">Redes &amp; Internet</td>
+                  <td>Modelo OSI vs TCP/IP, protocolos (HTTP/HTTPS, DNS, SMTP/IMAP/POP3, SSH, TLS), IPv4/CIDR, IPv6, VPN, Firewall, IDS/IPS e proxy.</td>
+                  <td>Trocar TCP por UDP (ex.: atribuir confiabilidade com handshake ao UDP) ou confundir camada de transporte com camada de rede.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Segurança &amp; Criptografia</td>
+                  <td>Princípios CIDAN, criptografia simétrica vs assimétrica, função hash, assinatura e certificado digital (ICP-Brasil), malwares (ransomware, trojan, worm, rootkit) e engenharia social.</td>
+                  <td>Inverter o uso das chaves pública e privada na assinatura digital vs confidencialidade, ou afirmar que hash permite recuperar o texto original.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Bancos de Dados, BI &amp; Ciência de Dados</td>
+                  <td>Modelo relacional, chaves primária/estrangeira, normalização, SQL básico, Data Warehouse, Data Mining (classificação, agrupamento, associação), Big Data e aprendizado de máquina.</td>
+                  <td>Misturar aprendizado supervisionado (classificação/regressão com rótulos) com não supervisionado (clustering/agrupamento sem rótulos).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Programação (Python &amp; R)</td>
+                  <td>Tipos de dados em Python (<code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>), fatiamento (<em>slicing</em>), laços, funções, exceções e noções de APIs/JSON/XML.</td>
+                  <td>Errar índices negativos ou limites exclusivos no slicing (<code>lista[1:3]</code> inclui índice 1 e 2, excluindo o 3) e mutabilidade de listas vs tuplas.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Cloud, Sistemas &amp; LGPD</td>
+                  <td>Modelos de nuvem (IaaS, PaaS, SaaS; pública, privada e híbrida), APIs, metadados e princípios/bases da LGPD.</td>
+                  <td>Atribuir ao cliente de SaaS a responsabilidade de gerenciar sistema operacional ou hypervisor do provedor.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">3. Estratégia Cebraspe de Risco e Ciclo de 8 Semanas</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Calibragem de Nota Líquida (Quando Deixar em Branco)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Em provas no critério "uma errada anula uma certa", você só deve marcar um item quando conseguir apontar objetivamente <strong>qual regra técnica o torna verdadeiro ou qual erro específico o invalida</strong>. Se ficar preso em pura intuição (50%/50%) sobre um termo desconhecido, deixar em branco protege a pontuação conquistada nos tópicos que você domina. Treine essa decisão já nos simulados semanais.
+              </p>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Ciclo de 8 Semanas para TI na PF</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+                <li><strong>Semanas 1–4:</strong> Redes (OSI, portas, IPv4/IPv6), Segurança/Criptografia, Bancos de Dados e Python básico (com prática no <a href="/digitacao" class="text-indigo-400 underline">treino digitando código</a>).</li>
+                <li><strong>Semanas 5–8:</strong> Data Mining/BI, Cloud, LGPD e baterias diárias de itens Certo/Errado do Cebraspe, anotando no caderno de erros cada inversão terminológica.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">4. Três Itens Comentados no Padrão Cebraspe (PF Agente)</h2>
+          <div class="space-y-4">
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Item Prático 01 · Segurança da Informação (Função Hash)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Julgue o item a seguir (Certo ou Errado): <em>"Funções de resumo criptográfico (hash), como SHA-256, são algoritmos reversíveis que permitem recuperar integralmente o documento original a partir do valor de hash armazenado, garantindo assim a confidencialidade dos dados em trânsito."</em>
+              </p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: ERRADO.</strong> Funções de hash criptográfico são <strong>unidirecionais (irreversíveis)</strong>: não permitem reconstruir a mensagem original a partir do resumo. Além disso, seu papel principal é assegurar <strong>integridade</strong> (detectar alterações no arquivo), não confidencialidade.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Item Prático 02 · Ciência de Dados e Mineração de Dados</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Julgue o item a seguir (Certo ou Errado): <em>"Na mineração de dados, algoritmos de agrupamento (clustering), como o k-means, pertencem à abordagem de aprendizado não supervisionado, pois buscam identificar grupos naturais nos dados sem depender de rótulos de classe previamente definidos."</em>
+              </p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: CERTO.</strong> Agrupamento (<em>clustering</em>, ex.: k-means) e regras de associação são tarefas clássicas de <strong>aprendizado não supervisionado</strong> (sem variável-alvo rotulada). Já classificação e regressão pertencem ao aprendizado supervisionado.
+                </p>
+              </details>
+            </div>
+
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <p class="text-xs font-bold text-indigo-400 uppercase">Item Prático 03 · Redes de Computadores (IPv4 vs IPv6)</p>
+              <p class="text-sm text-slate-200 font-medium">
+                Julgue o item a seguir (Certo ou Errado): <em>"O protocolo IPv6 utiliza endereços de 128 bits representados em notação hexadecimal e elimina o uso de endereçamento de broadcast tradicional, substituindo essa função por endereços multicast e anycast."</em>
+              </p>
+              <details class="pt-2 border-t border-slate-800 text-xs text-slate-300">
+                <summary class="cursor-pointer font-semibold text-indigo-400 hover:text-indigo-300">Ver gabarito e justificativa</summary>
+                <p class="mt-2 p-3.5 rounded-xl bg-slate-950 border border-slate-800 leading-relaxed">
+                  <strong class="text-emerald-400">Gabarito: CERTO.</strong> Diferentemente do IPv4 (32 bits, com unicast, multicast e broadcast), o <strong>IPv6 tem 128 bits</strong> (8 grupos de 4 dígitos hexadecimais separados por dois-pontos) e <strong>não possui broadcast</strong>, operando com unicast, multicast e anycast.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">5. Trilhas de Flashcards SRS e Artigos Recomendados</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a href="/flashcards?topico=Seguran%C3%A7a%20da%20Informa%C3%A7%C3%A3o" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
               <h3 class="text-base font-bold text-white">Segurança da Informação</h3>
@@ -162,38 +287,18 @@
               <h3 class="text-base font-bold text-white">Inteligência de Negócios (BI)</h3>
               <p class="text-xs text-slate-400">Data Warehouse, ETL/ELT, mineração de dados e conceitos de ciência de dados.</p>
             </a>
-            <a href="/flashcards?topico=Legisla%C3%A7%C3%A3o%20%26%20Prote%C3%A7%C3%A3o%20de%20Dados" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Legislação &amp; Proteção de Dados</h3>
-              <p class="text-xs text-slate-400">Princípios da LGPD, bases legais, direitos dos titulares e proteção de dados.</p>
-            </a>
-            <a href="/flashcards?topico=Engenharia%20de%20Software" class="p-5 bg-slate-900 border border-slate-800 hover:border-indigo-500 rounded-2xl transition-colors block space-y-1.5">
-              <h3 class="text-base font-bold text-white">Engenharia de Software</h3>
-              <p class="text-xs text-slate-400">Ciclo de vida, métodos ágeis, versionamento e fundamentos de sistemas.</p>
-            </a>
           </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Artigos Comentados e Cadernos Teóricos</h2>
-          <p>
-            Revise os temas técnicos de maior incidência com explicações diretas, tabelas comparativas e questões comentadas:
-          </p>
-          <ul class="list-disc pl-6 space-y-2 text-slate-300">
+          <ul class="list-disc pl-6 space-y-2 text-slate-300 pt-2">
             <li><a href="/blog/modelo-osi-vs-tcp-ip-portas-protocolos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Modelo OSI vs TCP/IP e portas essenciais em provas de TI</a></li>
             <li><a href="/blog/ipv4-ipv6-calculo-mascara-subredes-concursos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Endereçamento IPv4 e IPv6: Cálculo de Máscara IP e Sub-redes</a></li>
             <li><a href="/blog/criptografia-simetrica-assimetrica-assinatura-digital/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Criptografia Simétrica, Assimétrica e Assinatura Digital para provas</a></li>
-            <li><a href="/blog/iso-27002-2022-4-temas-93-controles/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">ISO/IEC 27002:2022 em concursos: os 4 temas e 93 controles</a></li>
             <li><a href="/blog/python-list-dict-try-except/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Python: List, Dict e Try/Except</a></li>
-            <li><a href="/blog/normalizacao-banco-de-dados-1fn-2fn-3fn/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Normalização de Banco de Dados (1FN, 2FN, 3FN e BCNF) sem mistério</a></li>
             <li><a href="/blog/cloud-computing-iaas-paas-saas-modelos-servico/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">IaaS, PaaS e SaaS: qual é a diferença?</a></li>
-            <li><a href="/blog/7-principios-da-lgpd/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">7 Princípios da LGPD com exemplos de prova</a></li>
-            <li><a href="/guias/iso-27002-2022/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: ISO/IEC 27002:2022</a></li>
-            <li><a href="/guias/lgpd-concursos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Caderno Teórico: LGPD para Concursos</a></li>
           </ul>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">3. Próximos Passos e Outros Guias por Órgão</h2>
+          <h2 class="text-xl font-bold text-white">6. Outros Guias de Revisão por Órgão</h2>
           <p>
             Veja também outras oportunidades no <a href="https://flashconcursoti.com.br/concursos-abertos/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">radar de concursos de TI 2026</a>, estude como o Cebraspe cobra itens técnicos na <a href="https://flashconcursoti.com.br/analise-provas/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">análise de provas e bancas</a> e treine na página de <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">prática e questões comentadas</a>.
           </p>
@@ -216,7 +321,7 @@
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
           <h2 class="text-lg font-bold text-white">Transparência sobre dados do edital</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Esta página reúne exclusivamente materiais de revisão de Tecnologia da Informação disponíveis no Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, cronograma, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pela Polícia Federal e pela banca organizadora.
+            Esta página tem finalidade estritamente educacional e reúne análise técnica e materiais gratuitos de revisão de Tecnologia da Informação do Flash Concurso TI. Para confirmar informações oficiais sobre situação do certame, banca organizadora, número de vagas, remuneração, cronograma, requisitos e conteúdo programático completo, consulte sempre o edital oficial publicado pela Polícia Federal e pela banca organizadora.
           </p>
         </section>
       </article>
@@ -226,15 +331,17 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>

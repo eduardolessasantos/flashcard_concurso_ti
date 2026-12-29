@@ -13,11 +13,9 @@ import {
   Briefcase,
   TrendingUp,
   ExternalLink,
-  ShoppingBag,
   PlayCircle,
   Smartphone
 } from 'lucide-react';
-import { MERCADO_LIVRE_AFFILIATE } from '../config/affiliates';
 
 interface FooterProps {
   onOpenPrivacy?: () => void;
@@ -163,12 +161,20 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <a 
-                href="/preparatorios"
-                onClick={(e) => handleNav(e, 'preparatorios')}
+                href="/simulados/"
                 className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
               >
                 <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-                <span>Vitrine de Cursos Preparatórios & Assinaturas</span>
+                <span>Simulado Comentado de TI</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/analise-provas/"
+                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-sky-400" />
+                <span>Análise de Provas (FGV, Cebraspe e Cesgranrio)</span>
               </a>
             </li>
             <li>
@@ -178,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
                 className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
               >
                 <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
-                <span>Guia de Carreira & Tabela Salarial</span>
+                <span>Guia de Carreira em TI</span>
               </a>
             </li>
             <li>
@@ -194,33 +200,6 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <PlayCircle className="w-3.5 h-3.5 text-rose-400" />
                 <span>Tutorial em Vídeo (20 min/dia)</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/stories/"
-                onClick={(e) => {
-                  if (onSelectView) {
-                    e.preventDefault();
-                    onSelectView('stories');
-                  }
-                }}
-                className="hover:text-indigo-400 text-slate-300 transition-colors flex items-center gap-1.5 text-left"
-              >
-                <Smartphone className="w-3.5 h-3.5 text-sky-400" />
-                <span>Web Stories (Editais &amp; Macetes)</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={MERCADO_LIVRE_AFFILIATE.url}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="hover:text-amber-300 text-amber-400 font-medium transition-colors flex items-center gap-1.5 text-left"
-              >
-                <ShoppingBag className="w-3.5 h-3.5 text-amber-400" />
-                <span>Vitrine TI · Mercado Livre</span>
-                <ExternalLink className="w-3 h-3 opacity-70" />
               </a>
             </li>
             {onOpenEducationalGuide && (

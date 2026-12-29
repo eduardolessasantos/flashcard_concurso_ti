@@ -23,7 +23,6 @@ import { TYPING_LESSONS } from '../data/typingLessonsData';
 import { CODE_TYPING_LESSONS } from '../data/codeTypingLessonsData';
 import { CodeTypingArena } from './CodeTypingArena';
 import { SectionBackdrop } from './SectionBackdrop';
-import { MercadoLivreShowcase } from './MercadoLivreShowcase';
 import bgTypingPractice from '../assets/images/bg_typing_practice_1795821324122.jpg';
 
 interface TypingPracticeViewProps {
@@ -815,7 +814,6 @@ export const TypingPracticeView: React.FC<TypingPracticeViewProps> = ({
           </div>
         )}
         </div>
-        <MercadoLivreShowcase variant="vertical" context="digitacao" />
       </main>
     </div>
   );

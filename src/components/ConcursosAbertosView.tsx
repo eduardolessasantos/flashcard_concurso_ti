@@ -906,7 +906,7 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
             <strong className="text-white">Cargo e requisito de formação:</strong> diferencie vagas específicas de Analista ou Técnico de TI de concursos gerais que cobram apenas noções de informática, conferindo sempre a escolaridade exigida no edital oficial.
           </li>
           <li>
-            <strong className="text-white">Núcleo comum de matérias de TI:</strong> mais de 80% das provas recorrem ao mesmo eixo — Engenharia de Software, Bancos de Dados (SQL e modelagem), Segurança da Informação (ISO/IEC 27002 e LGPD), Redes e Governança (ITIL 4 e COBIT 2019).
+            <strong className="text-white">Núcleo comum de matérias de TI:</strong> boa parte dos editais de Analista e Técnico de TI recorre a um eixo recorrente — Engenharia de Software, Bancos de Dados (SQL e modelagem), Segurança da Informação (ISO/IEC 27002 e LGPD), Redes e Governança (ITIL 4 e COBIT 2019).
           </li>
           <li>
             <strong className="text-white">Rotina sustentável de revisão:</strong> reserve 20 a 30 minutos diários para revisão espaçada (SRS), alterne leitura objetiva com questões e mantenha um caderno de erros enxuto até a semana da prova.

@@ -54,6 +54,26 @@
     <link rel="stylesheet" href="/static-pages.css" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="THq8uJlMN5chU0tufthFnA" async></script>
 
+    <style>
+      .ap-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+      .ap-table th,
+      .ap-table td {
+        border-bottom: 1px solid #1e293b;
+        padding: 0.75rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .ap-table th {
+        color: #f8fafc;
+        font-weight: 700;
+        background-color: #0f172a;
+      }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,12 +108,14 @@
             <span class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center font-black text-xs text-white shrink-0">FC</span>
             <span>Flash Concurso TI</span>
           </a>
-          <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300" aria-label="Navegação principal">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300" aria-label="Navegação principal">
             <a href="/" class="hover:text-white transition-colors">Início</a>
-            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
             <a href="/concursos-abertos/" class="hover:text-white transition-colors">Concursos Abertos</a>
-            <a href="/guias/" class="hover:text-white transition-colors">Cadernos Teóricos</a>
-            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Guia de Carreira</a>
+            <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+            <a href="/guias/" class="hover:text-white transition-colors">Cadernos</a>
+            <a href="/analise-provas/" class="text-indigo-400 font-semibold">Análise de Provas</a>
+            <a href="/simulados/" class="hover:text-white transition-colors">Simulados</a>
+            <a href="/guia-carreira-ti/" class="hover:text-white transition-colors">Carreira</a>
             <a href="/sobre/" class="hover:text-white transition-colors">Sobre</a>
           </nav>
           <a href="/flashcards" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
@@ -102,9 +124,11 @@
         </div>
         <nav class="flex md:hidden items-center gap-3 overflow-x-auto pb-1 text-xs font-medium text-slate-300 border-t border-slate-800/70 pt-2" aria-label="Navegação rápida mobile">
           <a href="/" class="whitespace-nowrap hover:text-white">Início</a>
-          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/concursos-abertos/" class="whitespace-nowrap hover:text-white">Concursos</a>
+          <a href="/blog/" class="whitespace-nowrap hover:text-white">Blog</a>
           <a href="/guias/" class="whitespace-nowrap hover:text-white">Cadernos</a>
+          <a href="/analise-provas/" class="whitespace-nowrap text-indigo-400 font-semibold">Provas</a>
+          <a href="/simulados/" class="whitespace-nowrap hover:text-white">Simulados</a>
           <a href="/guia-carreira-ti/" class="whitespace-nowrap hover:text-white">Carreira</a>
           <a href="/sobre/" class="whitespace-nowrap hover:text-white">Sobre</a>
         </nav>
@@ -124,10 +148,13 @@
           Análise de Provas e Bancas para Concursos de TI
         </h1>
         <p class="text-base text-slate-300 leading-relaxed">
-          Entenda como FGV, Cebraspe e Cesgranrio cobram Tecnologia da Informação em provas de Analista, Técnico e Auditor de TI. Reunimos análises das disciplinas de maior peso, padrões recorrentes de pegadinhas, questões comentadas e atalhos diretos para revisão com flashcards SRS.
+          Entender o conteúdo técnico é apenas metade da aprovação em concursos de Tecnologia da Informação; a outra metade consiste em reconhecer como FGV, Cebraspe e Cesgranrio redigem enunciados, exploram exceções de normas (ISO 27002, COBIT 2019, ITIL 4, LGPD) e testam código ou SQL sob pressão de tempo. Este guia compara as três principais bancas de TI no Brasil e mostra como adaptar seu ciclo de revisão a cada estilo de prova.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="/flashcards" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
+          <a href="/simulados/" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm transition-colors">
+            Resolver Mini-Simulado Comentado
+          </a>
+          <a href="/flashcards" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
             Treinar por Banca nos Flashcards
           </a>
           <a href="/concursos-abertos/" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white rounded-xl font-bold text-sm transition-colors">
@@ -136,35 +163,121 @@
         </div>
       </div>
 
-      <article class="space-y-8 text-sm text-slate-300 leading-relaxed">
+      <article class="space-y-10 text-sm text-slate-300 leading-relaxed">
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">1. Perfil das Principais Bancas em TI</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <h2 class="text-xl font-bold text-white">1. Matriz Comparativa: FGV × Cebraspe × Cesgranrio em TI</h2>
+          <p>
+            Embora o núcleo de disciplinas de TI se repita entre tribunais, órgãos de controle, bancos e carreiras policiais, a forma de cobrança muda radicalmente de uma organizadora para outra. Use o comparativo abaixo para calibrar seu treino:
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="ap-table">
+              <thead>
+                <tr>
+                  <th>Dimensão</th>
+                  <th>FGV</th>
+                  <th>Cebraspe</th>
+                  <th>Cesgranrio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-white">Formato típico</td>
+                  <td>Múltipla escolha (4 ou 5 alternativas), frequentemente com enunciados situacionais longos.</td>
+                  <td>Certo/Errado (1 errada anula 1 certa na maioria dos editais) ou múltipla escolha em seleções específicas.</td>
+                  <td>Múltipla escolha (5 alternativas), enunciados mais diretos e objetivos.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Onde mais atua</td>
+                  <td>Tribunais (TJs, TRTs, TRFs), Receita Federal, TCU, CGU, Ministérios Públicos e Secretarias de Fazenda.</td>
+                  <td>Polícia Federal, Serpro, Dataprev, TCU, Agências Reguladoras e Tribunais Superiores.</td>
+                  <td>Banco do Brasil, Caixa, Petrobras, BNDES, IPEA e CNU (Concurso Nacional Unificado).</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Estilo de cobrança</td>
+                  <td>Estudos de caso práticos ("um analista precisa...", "dada a arquitetura..."), foco em interpretação e código real.</td>
+                  <td>Afirmações densas testando precisão terminológica, exceções de normas, documentação oficial e pequenos trechos de código/SQL.</td>
+                  <td>Conceitos consolidados de engenharia de software, banco de dados, programação (Java/Python), mensageria, containers e governança.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Armadilha recorrente</td>
+                  <td>Misturar duas definições corretas na mesma alternativa ou inverter a categoria de um padrão/controle (ex.: GoF, COBIT, ITIL).</td>
+                  <td>Trocar uma única palavra-chave ("sempre", "exclusivamente", "obrigatório", "chave pública vs privada") tornando todo o item falso.</td>
+                  <td>Cobrar detalhes literais de sintaxe, saída de código com laços/exceções e comparação direta entre protocolos ou camadas.</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-white">Gestão de tempo</td>
+                  <td>Alta carga de leitura; exige treino em leitura orientada ao comando final da questão.</td>
+                  <td>Ritmo ágil, porém com gestão rigorosa de risco para decidir o que deixar em branco.</td>
+                  <td>Equilibrada; favorece candidatos que dominam o núcleo técnico sem perder tempo em questões pontuais.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">2. Como Cada Eixo Técnico É Cobrado nas Provas</h2>
+          <p>
+            O mesmo tópico do edital gera questões completamente diferentes dependendo da banca. Abaixo estão os seis grandes blocos que compõem o núcleo duro dos concursos de TI e o ângulo prioritário em cada organizadora:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
-              <h3 class="text-base font-bold text-indigo-400">FGV</h3>
+              <h3 class="text-base font-bold text-indigo-400">Engenharia de Software &amp; Métodos Ágeis</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Enunciados situacionais e estudos de caso em Engenharia de Software, Padrões GoF, ITIL 4, COBIT 2019, Java e Segurança da Informação. Exige leitura cuidadosa de cenário prático.
+                <strong>FGV</strong> adora cenários de Scrum Guide 2020 (papéis, cancelamento de Sprint, artefatos e compromissos) e seleção de Padrões GoF para problemas de arquitetura. <strong>Cebraspe</strong> cobra distinções finas em testes (caixa-preta vs caixa-branca, regressão, TDD), requisitos funcionais/não funcionais e métricas de qualidade. <strong>Cesgranrio</strong> foca em UML, ciclo de vida, Kanban, DevOps e arquitetura em microsserviços.
               </p>
             </div>
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
-              <h3 class="text-base font-bold text-indigo-400">Cebraspe</h3>
+              <h3 class="text-base font-bold text-indigo-400">Bancos de Dados, SQL &amp; BI</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Forte cobrança conceitual em itens de Certo/Errado sobre Bancos de Dados (ACID, isolamento e índices), Cloud Computing, Redes, Criptografia, LGPD e ISO/IEC 27002:2022.
+                <strong>FGV</strong> exige leitura atenta de consultas SQL com <code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code>, subconsultas e funções de janela, além de identificar exatamente qual forma normal (1FN–BCNF) foi violada. <strong>Cebraspe</strong> testa propriedades ACID, anomalias de concorrência (leitura suja, não repetível e fantasma), índices B-Tree/Hash e modelagem dimensional (Star vs Snowflake). <strong>Cesgranrio</strong> equilibra SQL prático com bancos NoSQL (chave-valor, documento, colunar e grafo).
               </p>
             </div>
             <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
-              <h3 class="text-base font-bold text-indigo-400">Cesgranrio</h3>
+              <h3 class="text-base font-bold text-indigo-400">Segurança da Informação &amp; LGPD</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Questões objetivas diretas e comparativas em Desenvolvimento Web, Java, Python, Docker, Kubernetes, Mensageria, SQL e Governança de TI em empresas públicas e bancos.
+                A migração para a <strong>ISO/IEC 27002:2022</strong> (4 temas e 93 controles) virou pauta fixa em todas as bancas. Em criptografia, FGV e Cebraspe exploram persistentemente a diferença entre sigilo (chave pública do destinatário) e assinatura digital (chave privada do remetente + hash). Na <strong>LGPD (Lei 13.709/2018)</strong>, as provas testam bases legais (art. 7º e 11), princípios (art. 6º), agentes de tratamento (controlador, operador, encarregado) e sanções da ANPD.
+              </p>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Redes, Cloud &amp; Containers</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Em redes, cobram-se camadas OSI vs TCP/IP, portas padrão, cálculo de sub-redes IPv4/CIDR, tipos de endereços IPv6, TLS/HTTPS e DNS. Na frente moderna de infraestrutura, <strong>Cebraspe e Cesgranrio</strong> testam a arquitetura de containers Docker (kernel compartilhado vs VM com hypervisor), conceitos de Kubernetes (Pod, Service, Deployment) e responsabilidade compartilhada em modelos IaaS, PaaS e SaaS.
+              </p>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Governança de TI (COBIT 2019 &amp; ITIL 4)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Em órgãos de controle (como TCU e CGU) e tribunais, <strong>COBIT 2019</strong> é cobrado pela separação entre Governança (EDM) e Gestão (APO, BAI, DSS, MEA), princípios do sistema de governança e componentes. Na <strong>ITIL 4</strong>, destacam-se as 4 dimensões, os 7 princípios orientadores, o Sistema de Valor de Serviço (SVS), a Cadeia de Valor e a diferença entre incidente, problema e requisição de serviço.
+              </p>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-2">
+              <h3 class="text-base font-bold text-indigo-400">Programação (Python, Java &amp; Estruturas de Dados)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong>FGV e Cesgranrio</strong> apresentam pequenos trechos de código em Python ou Java pedindo a saída exata no console (fatiamento de listas, dicionários, mutabilidade, herança, polimorfismo, exceções e streams). <strong>Cebraspe</strong> cobra complexidade assintótica (Big-O), filas/pilhas/árvores, manipulação de dados em Python (<code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>) e boas práticas de desenvolvimento seguro (OWASP Top 10).
               </p>
             </div>
           </div>
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-white">2. Guias de Análise de Editais e Temas de Maior Peso</h2>
+          <h2 class="text-xl font-bold text-white">3. Método em 5 Passos para Fazer Engenharia Reversa do Seu Edital</h2>
           <p>
-            Explore os artigos técnicos do Flash Concurso TI com tabelas comparativas, pegadinhas de banca e questões comentadas:
+            Quando um edital novo é publicado (ou quando você escolhe um órgão-alvo no pré-edital), evite estudar linearmente da página 1 até a última linha sem prioridades. Aplique este roteiro objetivo:
+          </p>
+          <ol class="list-decimal pl-6 space-y-2.5 text-slate-300">
+            <li><strong>Separe o núcleo fixo dos tópicos periféricos:</strong> identifique as disciplinas com maior peso na nota final (em geral, Conhecimentos Específicos de TI têm peso maior ou pontuação mínima eliminatória).</li>
+            <li><strong>Baixe as duas últimas provas da banca para cargos equivalentes:</strong> conte quantas questões cada subtema recebeu na prática — frequentemente um item que ocupa uma linha no edital responde por 4 ou 5 questões na prova.</li>
+            <li><strong>Classifique o vocabulário da banca:</strong> anote termos e referências normativas citadas literalmente (ex.: Scrum Guide 2020, ISO/IEC 27002:2022, PMBOK 7, Lei 13.709/2018) e consulte o texto primário sempre que surgir dúvida.</li>
+            <li><strong>Monte um caderno de erros enxuto:</strong> para cada questão errada em simulado, registre apenas o gatilho do erro em 2 ou 3 linhas e converta o conceito em revisão espaçada nos flashcards.</li>
+            <li><strong>Faça simulados periódicos no formato exato da prova:</strong> treine o tempo médio por questão e, no caso do Cebraspe, meça sua taxa de acerto em itens de baixa confiança para calibrar quando deixar em branco.</li>
+          </ol>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-bold text-white">4. Artigos Técnicos com Tabelas e Questões Comentadas</h2>
+          <p>
+            Aprofunde os temas de maior incidência nas provas de TI com os artigos e cadernos teóricos gratuitos do Flash Concurso TI:
           </p>
           <ul class="list-disc pl-6 space-y-2 text-slate-300">
             <li><a href="/blog/nucleo-duro-ti-disciplinas-maior-peso/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">O núcleo duro da TI: como dominar as disciplinas de maior peso</a></li>
@@ -180,7 +293,7 @@
         <section class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
           <h2 class="text-lg font-bold text-white">Conecte a análise das bancas aos editais e à prática</h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Depois de identificar o estilo da sua banca, transforme os erros mais frequentes em revisão ativa nos <a href="https://flashconcursoti.com.br/flashcards" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Flashcards SRS</a>, pratique na seção de <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Prática e Questões Comentadas</a> ou consolide a teoria nos <a href="https://flashconcursoti.com.br/guias/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Cadernos Teóricos</a>.
+            Depois de identificar o estilo da sua banca, teste seu diagnóstico no <a href="https://flashconcursoti.com.br/simulados/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Mini-Simulado Comentado de 12 Questões</a>, revise os pontos fracos nos <a href="https://flashconcursoti.com.br/flashcards" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Flashcards SRS</a> ou consolide a teoria nos <a href="https://flashconcursoti.com.br/guias/" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Cadernos Teóricos</a>.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
             <a href="https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/" class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/40 transition-colors font-semibold text-indigo-300 hover:text-indigo-200">
@@ -204,15 +317,17 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="/blog/" class="hover:text-white">Blog de TI</a>
           <a href="/concursos-abertos/" class="hover:text-white">Concursos Abertos</a>
+          <a href="/blog/" class="hover:text-white">Blog</a>
           <a href="/guias/" class="hover:text-white">Cadernos Teóricos</a>
-          <a href="/tutorial/" class="hover:text-white">Tutorial em Vídeo</a>
-          <a href="/sobre/" class="hover:text-white">Sobre Nós</a>
+          <a href="/analise-provas/" class="hover:text-white">Análise de Provas</a>
+          <a href="/simulados/" class="hover:text-white">Simulados</a>
+          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira</a>
+          <a href="/tutorial/" class="hover:text-white">Tutorial</a>
+          <a href="/sobre/" class="hover:text-white">Sobre</a>
           <a href="/privacidade/" class="hover:text-white">Privacidade</a>
           <a href="/termos/" class="hover:text-white">Termos de Uso</a>
           <a href="/contato/" class="hover:text-white">Contato</a>
-          <a href="/guia-carreira-ti/" class="hover:text-white">Guia de Carreira TI</a>
           <a href="#cookies" data-open-cookie-preferences class="hover:text-white">Gerenciar cookies</a>
         </div>
       </div>

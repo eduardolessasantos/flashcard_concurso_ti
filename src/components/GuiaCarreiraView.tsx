@@ -113,7 +113,7 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
                 Adicional de Qualificação (AQ)
               </h3>
               <p className="text-xs text-slate-400">
-                Pós-graduações, mestrados, doutorados e certificações profissionais (Scrum, AWS, ITIL, CISSP) garantem aumentos salariais automáticos de 5% a 12,5% incorporados ao vencimento.
+                Diversas carreiras federais e estaduais preveem Adicional de Qualificação ou retribuição por titulação (especialização, mestrado, doutorado e ações de treinamento), conforme a lei específica de cada órgão.
               </p>
             </div>
           </div>
@@ -129,108 +129,111 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
 
         <div className="space-y-4">
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-white">A. Analista Judiciário - Área TI (TRTs, TRFs, STJ, TST, TSE)</h3>
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                R$ 15.800 a R$ 24.000
+                Estatutário · Poder Judiciário
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Responsável por manter os sistemas processuais eletrônicos (como o PJe), plataformas de audiências virtuais, segurança contra ataques distribuídos e modernização com IA. É o concurso com maior número de vagas recorrentes do país.
+              Responsável por desenvolver e manter sistemas processuais eletrônicos (como o PJe), plataformas de audiências virtuais, segurança da informação e modernização tecnológica. A remuneração segue o plano de carreira do Poder Judiciário (consulte a tabela vigente no Portal da Transparência e no edital do tribunal).
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-white">B. Auditor Fiscal e de Controle - TI (TCU, CGU, Receita Federal, SEFAZ)</h3>
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                R$ 21.000 a R$ 33.000
+                Estatutário · Controle &amp; Fisco
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Atua na fiscalização de grandes bancos de dados, detecção automatizada de fraudes tributárias, mineração de notas fiscais eletrônicas e auditoria de contratos de software do Estado. Exige forte base em Banco de Dados, Estatística e Governança.
+              Atua na fiscalização de grandes bases de dados, detecção de inconsistências fiscais e contábeis, auditoria de sistemas e governança de contratos de TI. Os vencimentos e eventuais gratificações constam das leis de carreira de cada órgão e do respectivo edital.
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white">C. Perito Criminal Federal - TI (Polícia Federal)</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-white">C. Perito Criminal Federal e Agente - TI / Informática (Polícia Federal)</h3>
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                R$ 26.500 a R$ 35.000
+                Estatutário · Carreira Policial
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Especialistas em computação forense, quebra de senhas e criptoativos, recuperação de dados deletados, análise de malware e combate a crimes cibernéticos organizados. Demanda grande domínio de Criptografia, Redes e Sistemas Operacionais.
+              Especialistas em computação forense, preservação e análise de evidências digitais, resposta a incidentes e combate a crimes cibernéticos. Demanda forte domínio de Criptografia, Redes, Sistemas Operacionais e Bancos de Dados, com subsídio definido em lei federal.
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-white">D. Analista de Empresas Públicas de TI (Dataprev, Serpro, BB Tecnologia)</h3>
               <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
-                R$ 10.200 a R$ 18.000 + PLR
+                Emprego Público (CLT)
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Contratação pelo regime CLT com proteção pública. Foco em engenharia de software pura: desenvolvimento em Java/Spring, Python, arquiteturas de nuvem distribuídas, Kubernetes, pipelines de CI/CD e Big Data para benefícios sociais e financeiros.
+              Contratação pelo regime CLT mediante concurso público, com foco prático em engenharia de software (Java, Python, TypeScript), nuvem, Kubernetes, CI/CD e dados em larga escala. Salário-base, PLR e benefícios constam dos acordos coletivos e editais vigentes de cada empresa.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 3. Tabela Comparativa de Salários */}
+      {/* 3. Quadro Comparativo de Carreiras e Fontes Oficiais */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold text-white flex items-center gap-2 border-b border-slate-800 pb-3">
           <DollarSign className="w-6 h-6 text-emerald-400" />
-          3. Quanto Ganha um Servidor Público de TI? (Tabela Atualizada 2026)
+          3. Estrutura das Carreiras de TI e Onde Conferir Remunerações Oficiais
         </h2>
+        <p className="text-sm text-slate-400 leading-relaxed">
+          Como tabelas remuneratórias, auxílios e adicionais sofrem reajustes por lei federal, estadual ou acordo coletivo, evite basear seu planejamento em valores desatualizados. Confira sempre o edital vigente e os portais oficiais de transparência:
+        </p>
 
         <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
           <table className="w-full text-left text-xs sm:text-sm text-slate-300">
             <thead className="bg-slate-950/80 text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
               <tr>
                 <th className="py-3.5 px-4">Carreira / Órgão</th>
-                <th className="py-3.5 px-4">Escolaridade</th>
-                <th className="py-3.5 px-4">Salário Inicial</th>
-                <th className="py-3.5 px-4">Salário Final</th>
-                <th className="py-3.5 px-4">Auxílios & Benefícios</th>
+                <th className="py-3.5 px-4">Escolaridade Típica</th>
+                <th className="py-3.5 px-4">Regime</th>
+                <th className="py-3.5 px-4">Eixo Técnico Principal</th>
+                <th className="py-3.5 px-4">Onde Conferir Remuneração</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">
               <tr className="hover:bg-slate-800/40 transition-colors">
-                <td className="py-3.5 px-4 font-semibold text-white">Analista Judiciário TI (TRTs / TRFs)</td>
-                <td className="py-3.5 px-4">Nível Superior TI</td>
-                <td className="py-3.5 px-4 text-emerald-400 font-bold">R$ 15.815,00</td>
-                <td className="py-3.5 px-4 text-slate-200">R$ 24.150,00</td>
-                <td className="py-3.5 px-4 text-xs text-slate-400">R$ 1.393 (Alimentação) + Saúde + AQ</td>
+                <td className="py-3.5 px-4 font-semibold text-white">Analista Judiciário TI (TRTs / TRFs / TJs)</td>
+                <td className="py-3.5 px-4">Superior em TI (ou superior + pós em TI)</td>
+                <td className="py-3.5 px-4">Estatutário</td>
+                <td className="py-3.5 px-4 text-xs text-slate-300">Eng. Software, SQL, Segurança, ITIL/COBIT</td>
+                <td className="py-3.5 px-4 text-xs text-indigo-300">Lei 11.416/2006 (PJU) / Portal do Tribunal</td>
               </tr>
               <tr className="hover:bg-slate-800/40 transition-colors">
                 <td className="py-3.5 px-4 font-semibold text-white">Auditor Federal de Controle (TCU)</td>
-                <td className="py-3.5 px-4">Qualquer Superior</td>
-                <td className="py-3.5 px-4 text-emerald-400 font-bold">R$ 24.500,00</td>
-                <td className="py-3.5 px-4 text-slate-200">R$ 34.200,00</td>
-                <td className="py-3.5 px-4 text-xs text-slate-400">R$ 1.580 (Alimentação) + Bônus Eficiência</td>
+                <td className="py-3.5 px-4">Nível Superior</td>
+                <td className="py-3.5 px-4">Estatutário</td>
+                <td className="py-3.5 px-4 text-xs text-slate-300">Governança TI, Dados/Python, SQL, Contratação TI</td>
+                <td className="py-3.5 px-4 text-xs text-indigo-300">Portal do TCU / Transparência</td>
               </tr>
               <tr className="hover:bg-slate-800/40 transition-colors">
                 <td className="py-3.5 px-4 font-semibold text-white">Analista do Banco Central (Bacen TI)</td>
                 <td className="py-3.5 px-4">Nível Superior</td>
-                <td className="py-3.5 px-4 text-emerald-400 font-bold">R$ 22.900,00</td>
-                <td className="py-3.5 px-4 text-slate-200">R$ 31.800,00</td>
-                <td className="py-3.5 px-4 text-xs text-slate-400">Plano de Saúde Integral + Gratificações</td>
+                <td className="py-3.5 px-4">Estatutário</td>
+                <td className="py-3.5 px-4 text-xs text-slate-300">Arquitetura, Cloud, Dados, Segurança Cibernética</td>
+                <td className="py-3.5 px-4 text-xs text-indigo-300">Portal do Banco Central / SIAPE</td>
               </tr>
               <tr className="hover:bg-slate-800/40 transition-colors">
-                <td className="py-3.5 px-4 font-semibold text-white">Perito Criminal Federal (PF TI)</td>
-                <td className="py-3.5 px-4">Computação / Eng.</td>
-                <td className="py-3.5 px-4 text-emerald-400 font-bold">R$ 26.500,00</td>
-                <td className="py-3.5 px-4 text-slate-200">R$ 35.800,00</td>
-                <td className="py-3.5 px-4 text-xs text-slate-400">Adicional de Fronteira + Porte Funcional</td>
+                <td className="py-3.5 px-4 font-semibold text-white">Perito Criminal Federal (PF Área TI)</td>
+                <td className="py-3.5 px-4">Graduação específica (Computação / Eng.)</td>
+                <td className="py-3.5 px-4">Estatutário (Policial)</td>
+                <td className="py-3.5 px-4 text-xs text-slate-300">Redes, Criptografia, Forense, Linux, Bancos</td>
+                <td className="py-3.5 px-4 text-xs text-indigo-300">Portal da Polícia Federal / Edital</td>
               </tr>
               <tr className="hover:bg-slate-800/40 transition-colors">
-                <td className="py-3.5 px-4 font-semibold text-white">Analista TI (Dataprev / Serpro)</td>
-                <td className="py-3.5 px-4">Superior TI</td>
-                <td className="py-3.5 px-4 text-emerald-400 font-bold">R$ 10.250,00</td>
-                <td className="py-3.5 px-4 text-slate-200">R$ 19.400,00</td>
-                <td className="py-3.5 px-4 text-xs text-slate-400">PLR até 3 salários/ano + Previdência</td>
+                <td className="py-3.5 px-4 font-semibold text-white">Analista de TI (Dataprev / Serpro)</td>
+                <td className="py-3.5 px-4">Superior em TI (conforme perfil)</td>
+                <td className="py-3.5 px-4">CLT (Empresa Pública)</td>
+                <td className="py-3.5 px-4 text-xs text-slate-300">Java/Python, Cloud, Docker/K8s, Bancos de Dados</td>
+                <td className="py-3.5 px-4 text-xs text-indigo-300">Acordo Coletivo / Edital da Empresa</td>
               </tr>
             </tbody>
           </table>
@@ -372,12 +375,12 @@ export const GuiaCarreiraView: React.FC<GuiaCarreiraViewProps> = ({
             </p>
           </a>
           <a
-            href="https://flashconcursoti.com.br/preparatorios"
+            href="https://flashconcursoti.com.br/simulados/"
             className="block p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-2"
           >
-            <h3 className="text-base font-bold text-indigo-400">Cursos preparatórios de TI</h3>
+            <h3 className="text-base font-bold text-indigo-400">Simulado Comentado de TI</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Veja opções para estruturar a base teórica em PDF e videoaulas junto aos flashcards SRS.
+              Teste seu nível atual com questões comentadas no estilo FGV e Cebraspe e diagnóstico por disciplina.
             </p>
           </a>
         </div>

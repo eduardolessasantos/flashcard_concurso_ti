@@ -1339,7 +1339,9 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
       <nav class="topbar-nav" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/concursos-abertos/">Concursos Abertos</a>
-        <a href="/guias/">Guias</a>
+        <a href="/guias/">Cadernos</a>
+        <a href="/analise-provas/">Análise de Provas</a>
+        <a href="/simulados/">Simulados</a>
         <a href="/flashcards">Flashcards</a>
         <a href="/sobre/">Sobre</a>
       </nav>
@@ -1473,6 +1475,9 @@ ${relatedCardsHtml}
       <a href="/blog/">Blog</a>
       <a href="/concursos-abertos/">Concursos Abertos</a>
       <a href="/guias/">Cadernos</a>
+      <a href="/analise-provas/">Análise de Provas</a>
+      <a href="/simulados/">Simulados</a>
+      <a href="/guia-carreira-ti/">Carreira</a>
       <a href="/tutorial/">Tutorial</a>
       <a href="/flashcards">Flashcards</a>
       <a href="/digitacao">Digitação</a>
@@ -2386,10 +2391,11 @@ ${JSON.stringify(blogBreadcrumbLdJson, null, 2)}
 
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="/">Início</a>
-        <a href="/blog/" aria-current="page">Blog</a>
         <a href="/concursos-abertos/">Concursos Abertos</a>
-        <a href="/guias/">Guias</a>
-        <a href="/flashcards">Flashcards</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/guias/">Cadernos</a>
+        <a href="/analise-provas/">Análise de Provas</a>
+        <a href="/simulados/">Simulados</a>
         <a href="/sobre/">Sobre</a>
       </nav>
 
@@ -2511,6 +2517,9 @@ ${cardsHtml}
           <a href="/">Início</a>
           <a href="/concursos-abertos/">Concursos Abertos</a>
           <a href="/guias/">Cadernos</a>
+          <a href="/analise-provas/">Análise de Provas</a>
+          <a href="/simulados/">Simulados</a>
+          <a href="/guia-carreira-ti/">Carreira</a>
           <a href="/tutorial/">Tutorial</a>
           <a href="/flashcards">Flashcards</a>
           <a href="/digitacao">Digitação</a>
@@ -2639,11 +2648,12 @@ function renderSitemap(articles) {
   // Datas reais de última alteração das páginas estáticas (evita alterar <lastmod> sem mudança real)
   const STATIC_LASTMOD = {
     tutorial: '2026-12-21',
-    guiaCarreira: '2026-12-26',
+    guiaCarreira: '2026-12-29',
     guias: '2026-12-21',
-    guiasSub: '2026-12-26',
-    spaPrerender: '2026-12-26',
-    sobre: '2026-12-21',
+    guiasSub: '2026-12-29',
+    spaPrerender: '2026-12-29',
+    orgaosEAnalise: '2026-12-29',
+    sobre: '2026-12-29',
     institucional: '2026-12-17',
   };
 
@@ -2658,31 +2668,8 @@ function renderSitemap(articles) {
     )
     .join('\n');
 
-  let storiesLastMod = TODAY;
-  let storiesEntries = '';
-  const storiesManifestPath = path.join(PUBLIC_DIR, 'data', 'web-stories.json');
-  if (fs.existsSync(storiesManifestPath)) {
-    try {
-      const parsedStories = JSON.parse(fs.readFileSync(storiesManifestPath, 'utf8'));
-      if (parsedStories?.updatedAt) storiesLastMod = parsedStories.updatedAt;
-      if (Array.isArray(parsedStories?.stories) && parsedStories.stories.length > 0) {
-        storiesEntries =
-          `  <url>\n    <loc>https://flashconcursoti.com.br/stories/</loc>\n    <lastmod>${storiesLastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n` +
-          parsedStories.stories
-            .map(
-              (s) => `  <url>
-    <loc>https://flashconcursoti.com.br${s.url}</loc>
-    <lastmod>${s.updatedAt || storiesLastMod}</lastmod>
-    <changefreq>${s.type === 'concurso' ? 'daily' : 'monthly'}</changefreq>
-    <priority>${s.type === 'concurso' ? '0.85' : '0.8'}</priority>
-  </url>`
-            )
-            .join('\n');
-      }
-    } catch {
-      // ignore invalid manifest
-    }
-  }
+  // Web Stories derivadas (/stories/*) e /preparatorios permanecem acessíveis para usuários,
+  // mas ficam fora do sitemap.xml (noindex, follow) para preservar a densidade editorial do domínio.
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -2716,37 +2703,37 @@ function renderSitemap(articles) {
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos/mpu-tecnico-tecnologia-informacao-comunicacao-2025/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos/tj-pe-tecnico-judiciario-tecnologia-informacao-2025/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/concursos/policia-federal-agente-policia-federal-2025/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/analise-provas/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://flashconcursoti.com.br/simulados/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>${STATIC_LASTMOD.orgaosEAnalise}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2769,19 +2756,12 @@ function renderSitemap(articles) {
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://flashconcursoti.com.br/preparatorios</loc>
-    <lastmod>${STATIC_LASTMOD.spaPrerender}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://flashconcursoti.com.br/blog/</loc>
     <lastmod>${blogLastMod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 ${blogEntries}
-${storiesEntries}
   <url>
     <loc>https://flashconcursoti.com.br/guias/</loc>
     <lastmod>${STATIC_LASTMOD.guias}</lastmod>

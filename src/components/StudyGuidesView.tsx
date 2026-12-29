@@ -3,7 +3,6 @@ import { STUDY_GUIDE_TOPICS } from '../data/studyGuides';
 import { Topico, StudyGuideLesson, UsefulLink } from '../types';
 import { HandwrittenNoteView } from './HandwrittenNoteView';
 import { SectionBackdrop } from './SectionBackdrop';
-import { MercadoLivreShowcase } from './MercadoLivreShowcase';
 import bgStudyGuidesNotebook from '../assets/images/bg_study_guides_notebook_1795821323341.jpg';
 import { useAuth } from '../context/AuthContext';
 import { 
@@ -647,7 +646,6 @@ export const StudyGuidesView: React.FC<StudyGuidesViewProps> = ({ onStartFlashca
           </div>
 
         </div>
-        <MercadoLivreShowcase variant="vertical" context="cadernos" />
         </div>
         </div>
       </div>

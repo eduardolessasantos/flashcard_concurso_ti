@@ -57,6 +57,30 @@
       "destination": "/contato/index.html"
     },
     {
+      "source": "/simulados",
+      "destination": "/simulados/index.html"
+    },
+    {
+      "source": "/simulados/",
+      "destination": "/simulados/index.html"
+    },
+    {
+      "source": "/analise-provas",
+      "destination": "/analise-provas/index.html"
+    },
+    {
+      "source": "/analise-provas/",
+      "destination": "/analise-provas/index.html"
+    },
+    {
+      "source": "/tutorial",
+      "destination": "/tutorial/index.html"
+    },
+    {
+      "source": "/stories",
+      "destination": "/stories/index.html"
+    },
+    {
       "source": "/((?!api/|_next/|_static/|[\\w-]+\\.\\w+).*)",
       "destination": "/index.html"
     }

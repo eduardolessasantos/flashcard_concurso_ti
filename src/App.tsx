@@ -185,6 +185,16 @@ export default function App() {
     return () => window.removeEventListener('popstate', handleLocation);
   }, []);
 
+  // Segurança extra: se algum servidor SPA responder /index.html em rotas estáticas dedicadas
+  // (/simulados/ ou /analise-provas/), carrega diretamente o documento estático em vez de cair na home.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (cleanPath === 'simulados' || cleanPath === 'analise-provas') {
+      window.location.replace(`/${cleanPath}/index.html${window.location.search}${window.location.hash}`);
+    }
+  }, []);
+
   const VIEW_PATH_MAP: Record<Exclude<ExtendedViewMode, 'blog'>, string> = {
     home: '/',
     flashcards: '/flashcards',

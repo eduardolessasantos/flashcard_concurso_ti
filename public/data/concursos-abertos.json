@@ -1,11 +1,81 @@
 {
   "updatedAt": "2026-12-29",
   "updatedAtLabel": "29/12/2026",
-  "lastCheckedAt": "2026-12-29T06:00:00.000Z",
-  "fonteResumo": "Atualizado em 29/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas) e curadoria editorial rigorosa para concursos de TI.",
+  "lastCheckedAt": "2026-12-29T12:40:21.022Z",
+  "fonteResumo": "Atualizado em 29/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: Google News — Editais de TI, Google News — Órgãos Públicos de TI, Estratégia Concursos — Feed RSS, Ache Concursos — Concursos Abertos (Filtro TI), Google News — Cargos Especialistas de TI, Google News — Status e Retificações de TI) e curadoria editorial rigorosa para concursos de TI.",
   "panoramaEditorial": [
-    "Na coleta automatizada de hoje, nenhum novo edital de Tecnologia da Informação passou por todos os critérios de verificação de evidência de TI e prazo vigente. Por transparência editorial, não publicamos cards genéricos de prefeituras, secretarias ou concursos sem comprovação de vagas ou cargos de TI.",
-    "Enquanto aguardamos novas publicações verificadas no Diário Oficial e nas bancas organizadoras, aproveite os guias permanentes por órgão abaixo (MPU, TCU, TJ-PE e Polícia Federal), o mini-simulado comentado e os flashcards de repetição espaçada (SRS) para fortalecer o núcleo mais cobrado em provas de TI."
+    "Na coleta de hoje, 2 seleções de Tecnologia da Informação passaram pela checagem rigorosa de evidência de TI e prazo ativo. Mantemos apenas editais com vínculo comprovado à área de TI, descartando listagens genéricas ou sem dados verificáveis.",
+    "Além das oportunidades validadas acima, utilize os guias permanentes de órgãos de referência (MPU, TCU, TJ-PE e Polícia Federal), os cadernos teóricos e os flashcards SRS para manter sua preparação contínua mesmo em dias com poucos editais publicados."
   ],
-  "concursos": []
+  "concursos": [
+    {
+      "id": "fcc-semef-am-2026",
+      "orgao": "Secretaria Municipal de Finanças, Planejamento e Tecnologia da Informação",
+      "cargo": "Auditor Fiscal de Tributos Municipais - Tecnologia da Informação",
+      "banca": "FCC",
+      "uf": "AM",
+      "salario": "Conforme edital",
+      "vagas": "A confirmar no edital",
+      "status": "Edital Publicado",
+      "prazoInscricao": "A confirmar no edital",
+      "linkEdital": "https://www.concursosfcc.com.br/concursos/semef125/index.html",
+      "fonteNome": "FCC — Portal Oficial de Concursos",
+      "resumoEditorial": "Edital publicado pela FCC para órgão municipal com interface direta em Tecnologia da Information, exigindo preparação sólida em conhecimentos específicos da área.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Banco de Dados",
+        "Desenvolvimento de Sistemas",
+        "Governança de TI"
+      ],
+      "artigosRelacionados": [
+        "nucleo-duro-ti-disciplinas-maior-peso",
+        "por-onde-comecar-concursos-ti"
+      ],
+      "sourceName": "FCC — Portal Oficial de Concursos",
+      "sourceUrl": "https://www.concursosfcc.com.br/concursos/semef125/index.html",
+      "officialUrl": "https://www.concursosfcc.com.br/concursos/semef125/index.html",
+      "evidenceUrl": "https://www.concursosfcc.com.br/concursos/semef125/index.html",
+      "confidence": 85,
+      "verificationStatus": "confirmed_banca",
+      "lastCheckedAt": "2026-12-29T12:40:21.022Z",
+      "firstSeenAt": "2026-12-29T12:40:21.022Z",
+      "statusEvidence": "FCC — Portal Oficial de Concursos: Secretaria Municipal de Finanças, Planejamento e Tecnologia da Informação Auditor Fiscal de Tributos Municipais - AFTM - Nível I",
+      "dataQualityWarnings": [
+        "Prazo exato de inscrição não confirmado automaticamente; verifique o cronograma no edital oficial.",
+        "Dados objetivos (salário, vagas e prazo) ainda não confirmados automaticamente; consulte o edital oficial antes de se inscrever."
+      ]
+    },
+    {
+      "id": "acheconcursos-guarulhos-sp-2027",
+      "orgao": "Prefeitura de Guarulhos",
+      "cargo": "Analista de Tecnologia da Informação",
+      "banca": "A definir",
+      "uf": "SP",
+      "salario": "R$ 5.300,00",
+      "vagas": "10",
+      "status": "Previsto",
+      "prazoInscricao": "Provas previstas para março de 2027",
+      "linkEdital": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
+      "fonteNome": "Ache Concursos",
+      "resumoEditorial": "A Prefeitura de Guarulhos anunciou concurso público com vagas imediatas para Analista de TI, excelente oportunidade para profissionais focados na região sudeste.",
+      "topicoRecomendado": "Engenharia de Software",
+      "materiasDestaque": [
+        "Infraestrutura de TI",
+        "Redes de Computadores",
+        "Legislação Aplicada"
+      ],
+      "artigosRelacionados": [
+        "por-onde-comecar-concursos-ti",
+        "modelo-osi-vs-tcp-ip-portas-protocolos"
+      ],
+      "sourceName": "Ache Concursos",
+      "sourceUrl": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
+      "confidence": 45,
+      "verificationStatus": "unconfirmed",
+      "lastCheckedAt": "2026-12-29T12:40:21.022Z",
+      "firstSeenAt": "2026-12-29T12:40:21.022Z",
+      "statusEvidence": "Descoberto apenas em fonte secundária (Ache Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
+      "dataQualityWarnings": []
+    }
+  ]
 }

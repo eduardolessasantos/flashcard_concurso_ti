@@ -32,10 +32,21 @@ import {
   parseDeadlineToIso,
   isDeadlineExpired,
   isHollowPlaceholderItem,
+  filterHealthyPreviousConcursos,
   reconcileConcursoItem,
   reconcileConcursosList,
   selectSafePublishPayload,
 } from '../reconcile.mjs';
+import {
+  buildDeterministicConcursosFromSignals,
+  extractFactualSalary,
+  extractFactualVacancies,
+  extractFactualTiCargo,
+} from '../deterministic.mjs';
+import {
+  runUpdatePipeline,
+  renderStaticConcursosHtml,
+} from '../../update-concursos-abertos.mjs';
 
 // ============================================================================
 // 1. CATÁLOGO DE FONTES E GOVERNANÇA
@@ -553,17 +564,24 @@ test('Falha/403/timeout em fontes individuais não interrompe a coleta e cache e
   fs.rmSync(tempCacheDir, { recursive: true, force: true });
 });
 
-test('selectSafePublishPayload preserva último JSON íntegro se nova coleta ficar abaixo do mínimo', () => {
+test('selectSafePublishPayload preserva último JSON íntegro (sem placeholders) apenas quando minItems > 0 é exigido', () => {
   const previousPayload = {
     updatedAt: '2026-12-27',
     updatedAtLabel: '27/12/2026',
     fonteResumo: 'Anterior',
     panoramaEditorial: ['P1', 'P2'],
-    concursos: [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }],
+    concursos: [
+      { id: '1', salario: 'R$ 9.500,00', vagas: '10 vagas', prazoInscricao: '20/05/2027' },
+      { id: '2', salario: 'R$ 10.500,00', vagas: '20 vagas', prazoInscricao: '25/05/2027' },
+      { id: '3', salario: 'R$ 11.500,00', vagas: '30 vagas', prazoInscricao: '30/05/2027' },
+      { id: '4', salario: 'R$ 12.500,00', vagas: '40 vagas', prazoInscricao: '05/06/2027' },
+    ],
   };
 
   const decision = selectSafePublishPayload({
-    candidatePayload: { concursos: [{ id: '1' }] },
+    candidatePayload: {
+      concursos: [{ id: '1', salario: 'R$ 9.500,00', vagas: '10 vagas', prazoInscricao: '20/05/2027' }],
+    },
     previousPayload,
     minItems: 4,
   });
@@ -684,4 +702,458 @@ test('Descarta cards ocos sem evidência de TI na fonte e impede regressão para
   assert.equal(safeGuard.preservedPrevious, true);
   assert.equal(safeGuard.payload.updatedAt, '2026-12-27');
 });
+
+// ============================================================================
+// 8. CENÁRIOS 0, 1, 3, 4+ ITENS, GEMINI TIMEOUT E REJEIÇÃO TOTAL DE PLACEHOLDERS
+// ============================================================================
+
+const SAMPLE_BLOG_CATALOG = [
+  { slug: 'gof-3-padroes-fgv', title: 'Padrões GoF na FGV' },
+  { slug: 'normalizacao-banco-de-dados-1fn-2fn-3fn', title: 'Normalização de Banco de Dados' },
+  { slug: 'iso-27002-2022-4-temas-93-controles', title: 'ISO 27002:2022' },
+  { slug: 'itil4-cadeia-de-valor', title: 'ITIL 4 Cadeia de Valor' },
+  { slug: '7-principios-da-lgpd', title: '7 Princípios da LGPD' },
+];
+
+function makeHollowFgvPreviousFeed() {
+  const genericOrgans = [
+    ['prefeitura-macae-fgv-2026', 'Prefeitura de Macaé', 'https://conhecimento.fgv.br/concursos/prefmacae'],
+    ['prefeitura-parintins-fgv-2026', 'Prefeitura Municipal de Parintins', 'https://conhecimento.fgv.br/concursos/prefparintins'],
+    ['seduc-sp-fgv-2027', 'SEDUC-SP', 'https://conhecimento.fgv.br/concursos/seducsp'],
+    ['seduc-pa-fgv-2026', 'SEDUC-PA', 'https://conhecimento.fgv.br/concursos/seducpa'],
+    ['seplag-rj-fgv-2026', 'SEPLAG-RJ', 'https://conhecimento.fgv.br/concursos/seplagrj'],
+    ['banco-central-do-brasil-fgv-2026', 'Banco Central do Brasil', 'https://conhecimento.fgv.br/concursos/bcb'],
+  ];
+  return {
+    updatedAt: '2026-12-28',
+    updatedAtLabel: '28/12/2026',
+    fonteResumo: 'Anterior contaminado',
+    panoramaEditorial: ['P1 antigo com placeholders.', 'P2 antigo com placeholders.'],
+    concursos: genericOrgans.map(([id, orgao, link]) => ({
+      id,
+      orgao,
+      cargo: 'Analista de Tecnologia da Informação',
+      banca: 'FGV',
+      uf: 'Nacional',
+      salario: 'Conforme edital',
+      vagas: 'A confirmar no edital',
+      status: 'Edital Publicado',
+      prazoInscricao: 'A confirmar no edital',
+      linkEdital: link,
+      fonteNome: 'FGV Conhecimento — Concursos',
+      resumoEditorial: 'Texto genérico sem evidência de TI.',
+      topicoRecomendado: 'Engenharia de Software',
+      materiasDestaque: ['Engenharia de Software'],
+      statusEvidence: `FGV Conhecimento — Concursos: ${orgao}`,
+    })),
+  };
+}
+
+function makeGenericFgvSignals() {
+  return [
+    {
+      sourceId: 'banca-fgv',
+      source: 'FGV Conhecimento',
+      sourceRole: 'confirm',
+      sourceTrust: 90,
+      title: 'Concurso Público Prefeitura de Macaé',
+      link: 'https://conhecimento.fgv.br/concursos/prefmacae',
+      officialUrl: 'https://conhecimento.fgv.br/concursos/prefmacae',
+      snippet: 'Portal oficial da banca FGV Conhecimento: Prefeitura de Macaé.',
+      orgaoHint: 'Prefeitura de Macaé',
+      bancaHint: 'FGV',
+      hasExplicitTiEvidence: false,
+      verificationTier: 'confirmed_banca',
+    },
+    {
+      sourceId: 'banca-fgv',
+      source: 'FGV Conhecimento',
+      sourceRole: 'confirm',
+      sourceTrust: 90,
+      title: 'Concurso Público Prefeitura Municipal de Parintins',
+      link: 'https://conhecimento.fgv.br/concursos/prefparintins',
+      officialUrl: 'https://conhecimento.fgv.br/concursos/prefparintins',
+      snippet: 'Portal oficial da banca FGV Conhecimento: Prefeitura Municipal de Parintins.',
+      orgaoHint: 'Prefeitura Municipal de Parintins',
+      bancaHint: 'FGV',
+      hasExplicitTiEvidence: false,
+      verificationTier: 'confirmed_banca',
+    },
+    {
+      sourceId: 'banca-fgv',
+      source: 'FGV Conhecimento',
+      sourceRole: 'confirm',
+      sourceTrust: 90,
+      title: 'Concurso Público SEDUC-SP',
+      link: 'https://conhecimento.fgv.br/concursos/seducsp',
+      officialUrl: 'https://conhecimento.fgv.br/concursos/seducsp',
+      snippet: 'Portal oficial da banca FGV Conhecimento: SEDUC-SP.',
+      orgaoHint: 'SEDUC-SP',
+      bancaHint: 'FGV',
+      hasExplicitTiEvidence: false,
+      verificationTier: 'confirmed_banca',
+    },
+    {
+      sourceId: 'banca-fgv',
+      source: 'FGV Conhecimento',
+      sourceRole: 'confirm',
+      sourceTrust: 90,
+      title: 'Concurso Público SEDUC-PA',
+      link: 'https://conhecimento.fgv.br/concursos/seducpa',
+      officialUrl: 'https://conhecimento.fgv.br/concursos/seducpa',
+      snippet: 'Portal oficial da banca FGV Conhecimento: SEDUC-PA.',
+      orgaoHint: 'SEDUC-PA',
+      bancaHint: 'FGV',
+      hasExplicitTiEvidence: false,
+      verificationTier: 'confirmed_banca',
+    },
+    {
+      sourceId: 'banca-fgv',
+      source: 'FGV Conhecimento',
+      sourceRole: 'confirm',
+      sourceTrust: 90,
+      title: 'Concurso Público SEPLAG-RJ',
+      link: 'https://conhecimento.fgv.br/concursos/seplagrj',
+      officialUrl: 'https://conhecimento.fgv.br/concursos/seplagrj',
+      snippet: 'Portal oficial da banca FGV Conhecimento: SEPLAG-RJ.',
+      orgaoHint: 'SEPLAG-RJ',
+      bancaHint: 'FGV',
+      hasExplicitTiEvidence: false,
+      verificationTier: 'confirmed_banca',
+    },
+  ];
+}
+
+function makeValidatedTiSignals(count) {
+  const catalog = [
+    {
+      sourceId: 'pci-informatica',
+      source: 'PCI Concursos',
+      sourceRole: 'discover',
+      sourceTrust: 55,
+      title: 'SERPRO abre concurso para Analista de Tecnologia da Informação',
+      link: 'https://www.pciconcursos.com.br/noticias/serpro-ti-2027',
+      snippet: 'Edital Cebraspe com 50 vagas e salário de R$ 11.400,00. Inscrições abertas até 25/05/2027.',
+      orgaoHint: 'SERPRO',
+      bancaHint: 'Cebraspe',
+      ufHint: 'Nacional',
+      deadlineHint: '25/05/2027',
+      statusHint: 'Inscrições Abertas',
+      hasExplicitTiEvidence: true,
+      verificationTier: 'unconfirmed',
+    },
+    {
+      sourceId: 'dou-open-data',
+      source: 'Diário Oficial da União (DOU)',
+      sourceRole: 'confirm',
+      sourceTrust: 100,
+      title: 'Edital nº 01/2027 — Dataprev Analista de Tecnologia da Informação',
+      link: 'https://www.in.gov.br/web/dou/-/edital-dataprev-ti-2027',
+      officialUrl: 'https://www.in.gov.br/web/dou/-/edital-dataprev-ti-2027',
+      snippet: 'Edital publicado pela banca FGV para 35 vagas de Analista de Tecnologia da Informação com salário de R$ 9.800,00 até 18/06/2027.',
+      orgaoHint: 'Dataprev',
+      bancaHint: 'FGV',
+      ufHint: 'Nacional',
+      deadlineHint: '18/06/2027',
+      statusHint: 'Edital Publicado',
+      hasExplicitTiEvidence: true,
+      verificationTier: 'confirmed_official',
+    },
+    {
+      sourceId: 'querido-diario',
+      source: 'Querido Diário (Diário Oficial Municipal)',
+      sourceRole: 'confirm',
+      sourceTrust: 98,
+      title: 'Diário Oficial de Campinas/SP — Edital de Concurso TI',
+      link: 'https://queridodiario.ok.org.br/campinas-ti-2027.pdf',
+      officialUrl: 'https://queridodiario.ok.org.br/campinas-ti-2027.pdf',
+      snippet: 'Concurso público para Técnico em Informática (SP) com 12 vagas e remuneração de R$ 6.200,00; inscrições até 30/06/2027 pela Vunesp.',
+      orgaoHint: 'Prefeitura de Campinas (SP)',
+      bancaHint: 'Vunesp',
+      ufHint: 'SP',
+      deadlineHint: '30/06/2027',
+      statusHint: 'Inscrições Abertas',
+      hasExplicitTiEvidence: true,
+      verificationTier: 'confirmed_official',
+    },
+    {
+      sourceId: 'dou-open-data',
+      source: 'Diário Oficial da União (DOU)',
+      sourceRole: 'confirm',
+      sourceTrust: 100,
+      title: 'Edital nº 04/2027 — TCU Auditor Federal de Controle Externo - Tecnologia da Informação',
+      link: 'https://www.in.gov.br/web/dou/-/edital-tcu-ti-2027',
+      officialUrl: 'https://www.in.gov.br/web/dou/-/edital-tcu-ti-2027',
+      snippet: 'Banca Cebraspe, 20 vagas para Auditor Federal de Controle Externo - Tecnologia da Informação, salário de R$ 24.800,00, inscrições até 15/07/2027.',
+      orgaoHint: 'Tribunal de Contas da União (TCU)',
+      bancaHint: 'Cebraspe',
+      ufHint: 'DF',
+      deadlineHint: '15/07/2027',
+      statusHint: 'Inscrições Abertas',
+      hasExplicitTiEvidence: true,
+      verificationTier: 'confirmed_official',
+    },
+    {
+      sourceId: 'pci-informatica',
+      source: 'PCI Concursos',
+      sourceRole: 'discover',
+      sourceTrust: 55,
+      title: 'PRODESP (SP) prevê concurso para Engenheiro de Dados com 15 vagas',
+      link: 'https://www.pciconcursos.com.br/noticias/prodesp-dados-2027',
+      snippet: 'Seleção prevista para Engenheiro de Dados em SP com 15 vagas e salário inicial de R$ 10.200,00.',
+      orgaoHint: 'PRODESP',
+      ufHint: 'SP',
+      statusHint: 'Previsto',
+      hasExplicitTiEvidence: true,
+      verificationTier: 'unconfirmed',
+    },
+  ];
+  return catalog.slice(0, count);
+}
+
+test('Cenário 0 itens: nunca preserva JSON anterior com placeholders e renderiza estado vazio honesto', async () => {
+  const prevHollow = makeHollowFgvPreviousFeed();
+  assert.equal(filterHealthyPreviousConcursos(prevHollow.concursos, '2026-12-29').length, 0);
+
+  const genericSignals = makeGenericFgvSignals();
+  const logs = [];
+  const logger = { log: (m) => logs.push(m), warn: (m) => logs.push(m) };
+
+  const result = await runUpdatePipeline({
+    today: { iso: '2026-12-29', br: '29/12/2026' },
+    blogCatalog: SAMPLE_BLOG_CATALOG,
+    previousFeed: prevHollow,
+    strictCi: true,
+    hasGeminiApiKey: true,
+    writeFiles: false,
+    logger,
+    collectSignalsFn: async () => ({
+      items: genericSignals,
+      activeSources: ['FGV Conhecimento'],
+      confirmationSignals: genericSignals,
+      discoverySignals: [],
+      sourceStats: [{ sourceId: 'banca-fgv', ok: true, count: genericSignals.length }],
+      checkedAt: '2026-12-29T06:00:00.000Z',
+    }),
+    curateWithGeminiFn: async () => ({
+      usedModel: 'mock-gemini',
+      curated: {
+        panoramaEditorial: ['P1', 'P2'],
+        // Gemini tenta reciclar os 5 genéricos sem TI
+        concursos: prevHollow.concursos,
+      },
+    }),
+  });
+
+  assert.equal(result.safeDecision.preservedPrevious, false);
+  assert.equal(result.finalPayload.concursos.length, 0);
+  assert.equal(result.finalPayload.updatedAt, '2026-12-29');
+  assert.ok(result.html.includes('id="radar-vazio"'));
+  assert.equal((result.html.match(/<article class="card"/g) || []).length, 0);
+  assert.ok(!result.html.includes('Parintins'));
+  assert.ok(!result.html.includes('Macaé'));
+});
+
+test('Cenário 1 item validado com evidência TI: publica somente esse 1 item mesmo em --strict (sem exigir >= 4)', async () => {
+  const prevHollow = makeHollowFgvPreviousFeed();
+  const genericSignals = makeGenericFgvSignals();
+  const tiSignals = makeValidatedTiSignals(1);
+  const allSignals = [...tiSignals, ...genericSignals];
+  const silentLogger = { log() {}, warn() {} };
+
+  const result = await runUpdatePipeline({
+    today: { iso: '2026-12-29', br: '29/12/2026' },
+    blogCatalog: SAMPLE_BLOG_CATALOG,
+    previousFeed: prevHollow,
+    strictCi: true,
+    hasGeminiApiKey: true,
+    writeFiles: false,
+    logger: silentLogger,
+    collectSignalsFn: async () => ({
+      items: allSignals,
+      activeSources: ['PCI Concursos', 'FGV Conhecimento'],
+      confirmationSignals: genericSignals,
+      discoverySignals: tiSignals,
+      sourceStats: [{ sourceId: 'pci-informatica', ok: true, count: 1 }],
+      checkedAt: '2026-12-29T06:00:00.000Z',
+    }),
+    curateWithGeminiFn: async () => ({
+      usedModel: 'mock-gemini',
+      curated: {
+        panoramaEditorial: [
+          'Panorama autoral válido com mais de quarenta caracteres para o radar diário de TI.',
+          'Segunda linha autoral válida com foco em revisão de engenharia de software e banco de dados.',
+        ],
+        concursos: [
+          {
+            id: 'serpro-analista-ti',
+            orgao: 'SERPRO',
+            cargo: 'Analista de Tecnologia da Informação',
+            banca: 'Cebraspe',
+            uf: 'Nacional',
+            salario: 'R$ 11.400,00',
+            vagas: '50 vagas',
+            status: 'Inscrições Abertas',
+            prazoInscricao: '25/05/2027',
+            linkEdital: 'https://www.pciconcursos.com.br/noticias/serpro-ti-2027',
+            fonteNome: 'PCI Concursos',
+            resumoEditorial: 'Concurso do SERPRO para Analista de TI com foco em desenvolvimento e banco de dados.',
+            topicoRecomendado: 'Engenharia de Software',
+            materiasDestaque: ['Engenharia de Software', 'Bancos de Dados'],
+            artigosRelacionados: ['gof-3-padroes-fgv'],
+          },
+          // Também inclui 1 genérico da FGV para provar que é descartado
+          prevHollow.concursos[0],
+        ],
+      },
+    }),
+  });
+
+  assert.equal(result.safeDecision.preservedPrevious, false);
+  assert.equal(result.finalPayload.concursos.length, 1);
+  assert.equal(result.finalPayload.concursos[0].orgao, 'SERPRO');
+  assert.equal((result.html.match(/<article class="card"/g) || []).length, 1);
+  assert.ok(!result.html.includes('id="radar-vazio"'));
+});
+
+test('Cenário 3 itens e 4+ itens validados: publica exatamente os itens validados com evidência TI', async () => {
+  const prevHollow = makeHollowFgvPreviousFeed();
+  const genericSignals = makeGenericFgvSignals();
+  const silentLogger = { log() {}, warn() {} };
+
+  for (const expectedCount of [3, 5]) {
+    const tiSignals = makeValidatedTiSignals(expectedCount);
+    const confirmTi = tiSignals.filter((s) => s.sourceRole === 'confirm');
+    const discoverTi = tiSignals.filter((s) => s.sourceRole === 'discover');
+
+    const result = await runUpdatePipeline({
+      today: { iso: '2026-12-29', br: '29/12/2026' },
+      blogCatalog: SAMPLE_BLOG_CATALOG,
+      previousFeed: prevHollow,
+      strictCi: true,
+      hasGeminiApiKey: false, // exercita caminho determinístico direto
+      writeFiles: false,
+      logger: silentLogger,
+      collectSignalsFn: async () => ({
+        items: [...tiSignals, ...genericSignals],
+        activeSources: ['DOU', 'Querido Diário', 'PCI Concursos', 'FGV Conhecimento'],
+        confirmationSignals: [...confirmTi, ...genericSignals],
+        discoverySignals: discoverTi,
+        sourceStats: [{ sourceId: 'dou-open-data', ok: true, count: expectedCount }],
+        checkedAt: '2026-12-29T06:00:00.000Z',
+      }),
+    });
+
+    assert.equal(result.safeDecision.preservedPrevious, false);
+    assert.equal(result.finalPayload.concursos.length, expectedCount);
+    assert.equal((result.html.match(/<article class="card"/g) || []).length, expectedCount);
+    for (const item of result.finalPayload.concursos) {
+      assert.ok(!/Maca[eé]|Parintins|SEDUC|SEPLAG/i.test(item.orgao));
+    }
+  }
+});
+
+test('Gemini timeout em --strict aciona fallback determinístico com logs claros, sem inventar dados e sem preservar placeholders', async () => {
+  const prevHollow = makeHollowFgvPreviousFeed();
+  const genericSignals = makeGenericFgvSignals();
+  // Sinal oficial do DOU com evidência explícita de TI mas SEM salário e SEM vagas no texto:
+  // fallback NÃO deve inventar salário, vagas nem cargo específico inexistente.
+  const sparseOfficialTiSignal = {
+    sourceId: 'dou-open-data',
+    source: 'Diário Oficial da União (DOU)',
+    sourceRole: 'confirm',
+    sourceTrust: 100,
+    title: 'Edital nº 10/2027 — SERPRO abre seleção para área de Tecnologia da Informação',
+    link: 'https://www.in.gov.br/web/dou/-/edital-serpro-2027',
+    officialUrl: 'https://www.in.gov.br/web/dou/-/edital-serpro-2027',
+    snippet: 'Publicação oficial no DOU para seleção de Tecnologia da Informação. Inscrições até 10/08/2027.',
+    orgaoHint: 'SERPRO',
+    deadlineHint: '10/08/2027',
+    statusHint: 'Edital Publicado',
+    hasExplicitTiEvidence: true,
+    verificationTier: 'confirmed_official',
+  };
+
+  const logs = [];
+  const logger = {
+    log: (m) => logs.push(String(m)),
+    warn: (m) => logs.push(String(m)),
+  };
+
+  const result = await runUpdatePipeline({
+    today: { iso: '2026-12-29', br: '29/12/2026' },
+    blogCatalog: SAMPLE_BLOG_CATALOG,
+    previousFeed: prevHollow,
+    strictCi: true,
+    hasGeminiApiKey: true,
+    writeFiles: false,
+    logger,
+    collectSignalsFn: async () => ({
+      items: [sparseOfficialTiSignal, ...genericSignals],
+      activeSources: ['DOU', 'FGV Conhecimento'],
+      confirmationSignals: [sparseOfficialTiSignal, ...genericSignals],
+      discoverySignals: [],
+      sourceStats: [
+        { sourceId: 'dou-open-data', ok: true, count: 1 },
+        { sourceId: 'banca-fgv', ok: true, count: genericSignals.length },
+      ],
+      checkedAt: '2026-12-29T06:00:00.000Z',
+    }),
+    curateWithGeminiFn: async () => {
+      throw new Error('Timeout após 90s em Gemini (gemini-4-hydrogen)');
+    },
+  });
+
+  assert.equal(result.mode, 'deterministic-gemini-fallback');
+  assert.equal(result.safeDecision.preservedPrevious, false);
+  assert.equal(result.finalPayload.concursos.length, 1);
+
+  const onlyItem = result.finalPayload.concursos[0];
+  assert.equal(onlyItem.orgao, 'SERPRO');
+  assert.equal(onlyItem.cargo, 'Cargos de Tecnologia da Informação (ver edital)');
+  assert.equal(onlyItem.salario, 'Conforme edital');
+  assert.equal(onlyItem.vagas, 'A confirmar no edital');
+  assert.equal(onlyItem.prazoInscricao, '10/08/2027');
+  assert.equal(onlyItem.verificationStatus, 'confirmed_official');
+  assert.ok(logs.some((line) => line.includes('Timeout após 90s') && line.includes('fallback determinístico')));
+});
+
+test('Extratores determinísticos nunca inventam salário, vagas ou cargo ausentes na fonte', () => {
+  assert.equal(extractFactualSalary('Edital publicado para área de TI sem valor informado'), 'Conforme edital');
+  assert.equal(extractFactualSalary('Remuneração de até R$ 14.500,00 mensais'), 'até R$ 14.500,00');
+  assert.equal(extractFactualVacancies('Concurso autorizado para TI'), 'A confirmar no edital');
+  assert.equal(extractFactualVacancies('São 25 vagas + CR para Analista de TI'), '25 vagas + CR');
+  assert.equal(
+    extractFactualTiCargo({ title: 'Concurso Prefeitura de Macaé', snippet: 'Portal FGV' }, null),
+    ''
+  );
+  assert.equal(
+    extractFactualTiCargo({ title: 'Edital para área de Tecnologia da Informação', snippet: 'Veja regras' }, null),
+    'Cargos de Tecnologia da Informação (ver edital)'
+  );
+
+  const detEmpty = buildDeterministicConcursosFromSignals({
+    signals: makeGenericFgvSignals(),
+    confirmationSignals: makeGenericFgvSignals(),
+    blogCatalog: SAMPLE_BLOG_CATALOG,
+    referenceIsoDate: '2026-12-29',
+    checkedAtIso: '2026-12-29T06:00:00.000Z',
+    logger: { log() {}, warn() {} },
+  });
+  assert.equal(detEmpty.concursos.length, 0);
+
+  const htmlZero = renderStaticConcursosHtml(
+    {
+      updatedAt: '2026-12-29',
+      updatedAtLabel: '29/12/2026',
+      fonteResumo: 'Teste',
+      panoramaEditorial: detEmpty.panoramaEditorial,
+      concursos: [],
+    },
+    new Map()
+  );
+  assert.ok(htmlZero.includes('id="radar-vazio"'));
+  assert.ok(!htmlZero.includes('id="radar-filters"'));
+});
+
 

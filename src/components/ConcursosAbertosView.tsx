@@ -373,11 +373,14 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
     return [
       {
         question: `Quais concursos de TI estão abertos em ${yearLabel}?`,
-        answer: `Na atualização de ${feed.updatedAtLabel}, o radar monitora ${counts.total} seleções: ${counts.open.length} com inscrições abertas (${openOrgansText}) e ${counts.published.length} com edital publicado (${publishedOrgansText}). Antes de se inscrever, confirme datas, requisitos e eventuais retificações no edital oficial da banca.`,
+        answer:
+          counts.total === 0
+            ? `Na atualização de ${feed.updatedAtLabel}, nenhum novo edital de TI passou por todos os critérios de verificação de evidência de TI e prazo vigente no radar automático. Por transparência editorial, não exibimos cards genéricos sem confirmação de vagas de TI; consulte os guias permanentes por órgão (MPU, TCU, TJ-PE e Polícia Federal) e os portais oficiais das bancas.`
+            : `Na atualização de ${feed.updatedAtLabel}, o radar monitora ${counts.total} ${counts.total === 1 ? 'seleção verificada' : 'seleções verificadas'}: ${counts.open.length} com inscrições abertas (${openOrgansText}) e ${counts.published.length} com edital publicado (${publishedOrgansText}). Antes de se inscrever, confirme datas, requisitos e eventuais retificações no edital oficial da banca.`,
       },
       {
         question: `Quais concursos de TI estão previstos ou autorizados para ${yearLabel}?`,
-        answer: `No radar diário atual há ${counts.predicted.length} seleção classificada como autorizada ou prevista (${predictedOrgansText}). Além disso, mantemos guias de revisão dedicados para órgãos de referência em TI como MPU, TCU, TJ-PE e Polícia Federal, que podem ser acessados na seção de guias por órgão desta página.`,
+        answer: `No radar diário atual há ${counts.predicted.length} ${counts.predicted.length === 1 ? 'seleção classificada' : 'seleções classificadas'} como autorizada ou prevista (${predictedOrgansText}). Além disso, mantemos guias de revisão dedicados para órgãos de referência em TI como MPU, TCU, TJ-PE e Polícia Federal, que podem ser acessados na seção de guias por órgão desta página.`,
       },
       {
         question: 'O que estudar primeiro para concursos de TI?',
@@ -438,13 +441,26 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
         </h1>
 
         <div className="text-sm sm:text-base text-slate-300 leading-relaxed bg-slate-900/70 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-800 space-y-4 break-words">
-          <p>
-            Hoje (<strong className="text-white">{feed.updatedAtLabel}</strong>), o radar acompanha{' '}
-            <strong className="text-white">{counts.total} concursos de TI</strong>:{' '}
-            <strong className="text-emerald-300">{counts.open.length} com inscrições abertas</strong>,{' '}
-            <strong className="text-sky-300">{counts.published.length} com edital publicado</strong> e{' '}
-            <strong className="text-indigo-300">{counts.predicted.length} autorizados ou previstos</strong>. Use este painel para filtrar por situação, conferir banca, vagas, remuneração e prazo quando disponíveis e iniciar sua revisão nas matérias prioritárias com flashcards SRS e artigos comentados. Antes de se inscrever, valide sempre prazos e retificações diretamente no edital oficial da banca organizadora.
-          </p>
+          {counts.total === 0 ? (
+            <p>
+              Hoje (<strong className="text-white">{feed.updatedAtLabel}</strong>), nenhum novo edital de TI passou pelos critérios de verificação de evidência explícita de TI e prazo vigente — portanto, o radar exibe{' '}
+              <strong className="text-white">0 cards genéricos</strong>. Use os guias permanentes por órgão, os cadernos teóricos, o mini-simulado comentado e os flashcards SRS abaixo enquanto aguardamos novas publicações oficiais.
+            </p>
+          ) : (
+            <p>
+              Hoje (<strong className="text-white">{feed.updatedAtLabel}</strong>), o radar acompanha{' '}
+              <strong className="text-white">
+                {counts.total} {counts.total === 1 ? 'concurso verificado de TI' : 'concursos verificados de TI'}
+              </strong>
+              :{' '}
+              <strong className="text-emerald-300">{counts.open.length} com inscrições abertas</strong>,{' '}
+              <strong className="text-sky-300">{counts.published.length} com edital publicado</strong> e{' '}
+              <strong className="text-indigo-300">
+                {counts.predicted.length} {counts.predicted.length === 1 ? 'autorizado ou previsto' : 'autorizados ou previstos'}
+              </strong>
+              . Use este painel para filtrar por situação, conferir banca, vagas, remuneração e prazo quando disponíveis e iniciar sua revisão nas matérias prioritárias com flashcards SRS e artigos comentados. Antes de se inscrever, valide sempre prazos e retificações diretamente no edital oficial da banca organizadora.
+            </p>
+          )}
 
           <div
             className="grid grid-cols-2 sm:grid-cols-4 gap-3"
@@ -452,7 +468,9 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
           >
             <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
               <div className="text-2xl font-extrabold text-white">{counts.total}</div>
-              <div className="text-xs font-semibold text-slate-400">Concursos monitorados</div>
+              <div className="text-xs font-semibold text-slate-400">
+                {counts.total === 1 ? 'Concurso verificado' : 'Concursos verificados'}
+              </div>
             </div>
             <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
               <div className="text-2xl font-extrabold text-emerald-400">{counts.open.length}</div>
@@ -524,67 +542,110 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
           </a>
         </div>
 
-        <div className="w-full min-w-0 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <div className="relative w-full sm:w-80 shrink-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Buscar órgão, UF, cargo ou matéria..."
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
-            />
-          </div>
+        {counts.total > 0 && (
+          <>
+            <div className="w-full min-w-0 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+              <div className="relative w-full sm:w-80 shrink-0">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Buscar órgão, UF, cargo ou matéria..."
+                  className="w-full min-h-[44px] pl-10 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                />
+              </div>
 
-          {bancaOptions.length > 1 && (
-            <div className="w-full min-w-0 sm:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-              {bancaOptions.map((banca) => (
+              {bancaOptions.length > 1 && (
+                <div className="w-full min-w-0 sm:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                  {bancaOptions.map((banca) => (
+                    <button
+                      key={banca}
+                      onClick={() => setFilterBanca(banca)}
+                      className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                        filterBanca === banca
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-slate-800 text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {banca === 'TODAS' ? 'Todas as bancas' : banca}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="w-full min-w-0 flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 border-t border-slate-800/70">
+              {[
+                { key: 'TODOS' as const, label: `Todas (${counts.total})` },
+                ...(counts.open.length > 0
+                  ? [{ key: 'abertas' as const, label: `Inscrições abertas (${counts.open.length})` }]
+                  : []),
+                ...(counts.published.length > 0
+                  ? [{ key: 'publicado' as const, label: `Edital publicado (${counts.published.length})` }]
+                  : []),
+                ...(counts.predicted.length > 0
+                  ? [{ key: 'previsto' as const, label: `Autorizados e previstos (${counts.predicted.length})` }]
+                  : []),
+              ].map((opt) => (
                 <button
-                  key={banca}
-                  onClick={() => setFilterBanca(banca)}
+                  key={opt.key}
+                  onClick={() => setFilterGroup(opt.key)}
                   className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    filterBanca === banca
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-800 text-slate-300 hover:text-white'
+                    filterGroup === opt.key
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800'
                   }`}
                 >
-                  {banca === 'TODAS' ? 'Todas as bancas' : banca}
+                  {opt.label}
                 </button>
               ))}
             </div>
-          )}
-        </div>
-
-        <div className="w-full min-w-0 flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 border-t border-slate-800/70">
-          {[
-            { key: 'TODOS' as const, label: `Todas (${counts.total})` },
-            ...(counts.open.length > 0
-              ? [{ key: 'abertas' as const, label: `Inscrições abertas (${counts.open.length})` }]
-              : []),
-            ...(counts.published.length > 0
-              ? [{ key: 'publicado' as const, label: `Edital publicado (${counts.published.length})` }]
-              : []),
-            ...(counts.predicted.length > 0
-              ? [{ key: 'previsto' as const, label: `Autorizados e previstos (${counts.predicted.length})` }]
-              : []),
-          ].map((opt) => (
-            <button
-              key={opt.key}
-              onClick={() => setFilterGroup(opt.key)}
-              className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                filterGroup === opt.key
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+          </>
+        )}
       </div>
 
-      {/* Cards Agrupados por Situação */}
-      {groupedFiltered.length === 0 ? (
+      {/* Cards Agrupados por Situação ou Estado Vazio Editorial Honesto */}
+      {counts.total === 0 ? (
+        <section
+          id="radar-vazio"
+          className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-900/70 border border-slate-800 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed"
+        >
+          <h2 className="text-lg sm:text-2xl font-bold text-white border-b border-slate-800 pb-3">
+            Nenhum edital de TI verificado no radar de hoje ({feed.updatedAtLabel})
+          </h2>
+          <p>
+            Na checagem automatizada de <strong className="text-white">{feed.updatedAtLabel}</strong>, nenhuma seleção reuniu evidência explícita de cargo ou área de Tecnologia da Informação com prazo vigente nas fontes públicas monitoradas. Por compromisso editorial e transparência,{' '}
+            <strong className="text-white">
+              não publicamos cards genéricos de prefeituras, secretarias ou portais de bancas sem comprovação de TI
+            </strong>
+            .
+          </p>
+          <p>
+            O radar volta a ser atualizado diariamente assim que novos editais de TI forem confirmados no Diário Oficial ou nas bancas organizadoras. Enquanto isso, aproveite para avançar no núcleo permanente mais cobrado nas provas de TI:
+          </p>
+          <div className="flex flex-wrap gap-2.5 pt-2">
+            <button
+              onClick={() => onSelectTopicForStudy('Engenharia de Software')}
+              className="min-h-[44px] px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-bold cursor-pointer"
+            >
+              Praticar Flashcards SRS agora →
+            </button>
+            <a
+              href="https://flashconcursoti.com.br/simulados/"
+              className="min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-indigo-500 text-sm font-bold text-slate-200 hover:text-white transition-colors"
+            >
+              Fazer Mini-Simulado de TI →
+            </a>
+            <a
+              href="#guias-por-orgao"
+              className="min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-indigo-500 text-sm font-bold text-slate-200 hover:text-white transition-colors"
+            >
+              Ver guias por órgão →
+            </a>
+          </div>
+        </section>
+      ) : groupedFiltered.length === 0 ? (
         <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
           <p className="text-base text-slate-300">
             Nenhum concurso encontrado para esse filtro no momento.

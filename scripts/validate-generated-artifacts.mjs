@@ -6,6 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { isHollowPlaceholderItem, hasOwnTiSourceEvidence } from './concursos/reconcile.mjs';
 
 const ROOT = process.cwd();
 const errors = [];
@@ -49,14 +50,18 @@ if (concursosJsonRaw) {
       'panoramaEditorial precisa ter ao menos 2 parágrafos em concursos-abertos.json'
     );
     assert(
-      Array.isArray(data.concursos) && data.concursos.length >= 4,
-      `concursos-abertos.json deve conter ao menos 4 concursos (encontrados: ${data.concursos?.length ?? 0})`
+      Array.isArray(data.concursos),
+      'concursos-abertos.json deve conter array `concursos` válido (0 ou mais itens)'
     );
 
     if (Array.isArray(data.concursos)) {
       concursosCount = data.concursos.length;
       for (const [idx, item] of data.concursos.entries()) {
         assert(Boolean(item.id && item.orgao && item.cargo), `Concurso #${idx + 1} sem id/orgao/cargo`);
+        assert(
+          !(isHollowPlaceholderItem(item) && !hasOwnTiSourceEvidence(item)),
+          `Concurso #${idx + 1} (${item.orgao || 'sem nome'}) é placeholder oco sem evidência de TI na fonte`
+        );
         assert(
           typeof item.resumoEditorial === 'string' && item.resumoEditorial.trim().length >= 30,
           `Concurso #${idx + 1} (${item.orgao || 'sem nome'}) com resumoEditorial muito curto`
@@ -119,9 +124,15 @@ if (concursosHtml) {
 
   const cardMatches = concursosHtml.match(/<article class="card"[\s>]/g) || [];
   assert(
-    cardMatches.length === concursosCount && concursosCount >= 4,
+    cardMatches.length === concursosCount,
     `Contagem de cards HTML (${cardMatches.length}) difere do JSON (${concursosCount})`
   );
+  if (concursosCount === 0) {
+    assert(
+      concursosHtml.includes('id="radar-vazio"'),
+      'public/concursos-abertos/index.html com 0 concursos precisa renderizar estado vazio editorial honesto (#radar-vazio)'
+    );
+  }
 
   const jsonLdMatch = concursosHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert(Boolean(jsonLdMatch), 'public/concursos-abertos/index.html sem JSON-LD');

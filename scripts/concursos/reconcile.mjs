@@ -442,8 +442,43 @@ export function reconcileConcursoItem(
 }
 
 /**
+/**
+ * Verifica se o item possui evidência própria de TI no nome do órgão ou na evidência de origem
+ * (sem confiar isoladamente em `cargo`, que pode ter sido inferido/alucinado em execuções antigas).
+ */
+export function hasOwnTiSourceEvidence(item) {
+  if (!item || typeof item !== 'object') return false;
+  if (item.hasVerifiedTiEvidence === true) return true;
+  const sourceEvidenceText = `${item.orgao || ''} ${item.statusEvidence || ''}`;
+  return TI_CARGO_REGEX.test(sourceEvidenceText);
+}
+
+/**
+ * Filtra itens anteriores saudáveis: descarta vencidos, cards 100% ocos (placeholders)
+ * e itens genéricos sem evidência de TI.
+ */
+export function filterHealthyPreviousConcursos(previousConcursos = [], referenceIsoDate = '') {
+  if (!Array.isArray(previousConcursos)) return [];
+  return previousConcursos.filter((item) => {
+    if (!item || typeof item !== 'object') return false;
+    if (!item.id || !item.orgao || !item.cargo || !item.linkEdital) return false;
+    if (referenceIsoDate && isDeadlineExpired(item.prazoInscricao, referenceIsoDate)) {
+      return false;
+    }
+    if (isHollowPlaceholderItem(item)) {
+      return false;
+    }
+    if (isNonExclusiveTiCargo(item.cargo) && !hasOwnTiSourceEvidence(item)) {
+      return false;
+    }
+    return true;
+  });
+}
+
+/**
  * Reconcilia lista completa de concursos: deduplica com precedência oficial,
- * remove inscrições vencidas e preserva compatibilidade com o front e validadores.
+ * remove inscrições vencidas, descarta cards genéricos sem evidência de TI
+ * e preserva compatibilidade com o front e validadores.
  */
 export function reconcileConcursosList(
   rawItems,
@@ -455,6 +490,7 @@ export function reconcileConcursosList(
     checkedAtIso,
     dropExpired = true,
     dropHollowWithoutTiSignal = false,
+    requireTiEvidence = false,
   } = {}
 ) {
   const prevById = new Map();
@@ -468,6 +504,7 @@ export function reconcileConcursosList(
   const byKey = new Map();
   const droppedExpired = [];
   const droppedHollow = [];
+  const droppedNoTiEvidence = [];
   const mergedDuplicates = [];
 
   for (const raw of rawItems || []) {
@@ -489,16 +526,38 @@ export function reconcileConcursosList(
       continue;
     }
 
+    const hasSignalTiEvidence = hasTiEvidenceInSignals(item, sourceSignals);
+    const hasPreviousHealthyTi = Boolean(
+      previousItem && !isHollowPlaceholderItem(previousItem) && !isNonExclusiveTiCargo(previousItem.cargo)
+    );
+
     if (
       dropHollowWithoutTiSignal &&
       isHollowPlaceholderItem(item) &&
-      !hasTiEvidenceInSignals(item, sourceSignals)
+      !hasSignalTiEvidence
     ) {
       droppedHollow.push({
         id: item.id,
         orgao: item.orgao,
         cargo: item.cargo,
         reason: 'Todos os campos objetivos são placeholders e a fonte original não menciona TI.',
+      });
+      continue;
+    }
+
+    if (
+      requireTiEvidence &&
+      Array.isArray(sourceSignals) &&
+      sourceSignals.length > 0 &&
+      !hasSignalTiEvidence &&
+      !hasPreviousHealthyTi &&
+      !TI_CARGO_REGEX.test(item.orgao || '')
+    ) {
+      droppedNoTiEvidence.push({
+        id: item.id,
+        orgao: item.orgao,
+        cargo: item.cargo,
+        reason: 'Nenhuma evidência explícita de TI encontrada nos sinais coletados.',
       });
       continue;
     }
@@ -526,65 +585,102 @@ export function reconcileConcursosList(
     concursos: [...byKey.values()],
     droppedExpired,
     droppedHollow,
+    droppedNoTiEvidence,
     mergedDuplicates,
   };
 }
 
 /**
- * Guardião de publicação segura: se o novo payload falhar ou ficar abaixo do mínimo seguro,
- * preserva integralmente o último payload válido anterior.
+ * Guardião de publicação segura:
+ * - Aceita 0, 1-3 ou 4+ itens validados quando `minItems = 0` (padrão atual).
+ * - NUNCA preserva um `previousPayload` contaminado por placeholders genéricos.
+ * - Se o candidato estiver contaminado por placeholders, descarta os placeholders em vez
+ *   de preservar lixo anterior (publica estado vazio honesto ou apenas itens objetivos válidos).
  */
 export function selectSafePublishPayload({
   candidatePayload,
   previousPayload,
-  minItems = 4,
+  minItems = 0,
   maxHollowRatio = 0.75,
+  referenceIsoDate = '',
+  allowEmpty = true,
+  preferCandidateOverPrevious = true,
 } = {}) {
   const candidateList = Array.isArray(candidatePayload?.concursos) ? candidatePayload.concursos : [];
   const previousList = Array.isArray(previousPayload?.concursos) ? previousPayload.concursos : [];
 
   const candidateHollowCount = candidateList.filter((c) => isHollowPlaceholderItem(c)).length;
   const candidateHollowRatio =
-    candidateList.length > 0 ? candidateHollowCount / candidateList.length : 1;
+    candidateList.length > 0 ? candidateHollowCount / candidateList.length : 0;
+
   const previousHollowCount = previousList.filter((c) => isHollowPlaceholderItem(c)).length;
   const previousHollowRatio =
-    previousList.length > 0 ? previousHollowCount / previousList.length : 1;
+    previousList.length > 0 ? previousHollowCount / previousList.length : 0;
+  const previousExpiredCount = referenceIsoDate
+    ? previousList.filter((c) => isDeadlineExpired(c.prazoInscricao, referenceIsoDate)).length
+    : 0;
+  const previousIsContaminated =
+    previousList.length === 0 ||
+    previousHollowCount > 0 ||
+    previousHollowRatio > maxHollowRatio ||
+    previousExpiredCount > 0;
+  const previousIsHealthyAndEnough =
+    !previousIsContaminated && previousList.length >= Math.max(1, minItems);
 
-  const candidateHasEnough = candidateList.length >= minItems;
-  const previousHasEnough = previousList.length >= minItems;
+  const candidateIsHollowContaminated =
+    candidateList.length > 0 && candidateHollowRatio > maxHollowRatio;
+  const candidateMeetsMin =
+    candidateList.length >= minItems && (allowEmpty || candidateList.length > 0);
 
-  if (
-    candidateHasEnough &&
-    candidateHollowRatio > maxHollowRatio &&
-    previousHasEnough &&
-    previousHollowRatio < candidateHollowRatio
-  ) {
-    return {
-      payload: previousPayload,
-      preservedPrevious: true,
-      reason: `Novo payload tem ${candidateHollowCount}/${candidateList.length} cards apenas com placeholders genéricos; preservado payload anterior mais completo.`,
-    };
-  }
+  if (candidatePayload && candidateMeetsMin && !candidateIsHollowContaminated) {
+    if (candidateList.length === 0 && !preferCandidateOverPrevious && previousIsHealthyAndEnough) {
+      return {
+        payload: previousPayload,
+        preservedPrevious: true,
+        reason: `Falha técnica sem novos itens; preservado último JSON íntegro anterior (${previousList.length} concursos sem placeholders).`,
+      };
+    }
 
-  if (candidateHasEnough) {
     return {
       payload: candidatePayload,
       preservedPrevious: false,
-      reason: 'Novo payload validado com sucesso.',
+      reason:
+        candidateList.length === 0
+          ? 'Nenhum concurso de TI passou na validação hoje; publicado estado vazio editorial honesto.'
+          : `Novo payload validado com sucesso (${candidateList.length} concurso(s) de TI).`,
     };
   }
 
-  if (previousHasEnough) {
+  // Só preserva o JSON anterior se ele for 100% livre de placeholders e expirados
+  if (previousIsHealthyAndEnough) {
     return {
       payload: previousPayload,
       preservedPrevious: true,
-      reason: `Novo payload insuficiente (${candidateList.length} itens < mínimo ${minItems}); preservado último JSON íntegro anterior.`,
+      reason: candidateIsHollowContaminated
+        ? `Novo payload tem ${candidateHollowCount}/${candidateList.length} cards apenas com placeholders genéricos; preservado payload anterior íntegro sem placeholders.`
+        : `Novo payload insuficiente (${candidateList.length} itens < mínimo ${minItems}); preservado último JSON íntegro anterior sem placeholders.`,
+    };
+  }
+
+  // Nunca preservar JSON anterior com placeholders: publica somente itens limpos ou estado vazio honesto
+  if (candidatePayload) {
+    const cleanItems = candidateList.filter((c) => !isHollowPlaceholderItem(c));
+    return {
+      payload: {
+        ...candidatePayload,
+        concursos: cleanItems,
+      },
+      preservedPrevious: false,
+      reason:
+        cleanItems.length > 0
+          ? `Descartados ${candidateList.length - cleanItems.length} cards placeholder; publicados ${cleanItems.length} concurso(s) validado(s) sem preservar JSON anterior com placeholders.`
+          : 'Nenhum card objetivo válido sobreviveu e JSON anterior continha placeholders; publicado estado vazio editorial honesto.',
     };
   }
 
   return {
-    payload: candidatePayload || previousPayload || null,
+    payload: null,
     preservedPrevious: false,
-    reason: 'Nem o novo payload nem o anterior atingiram o mínimo de itens válidos.',
+    reason: 'Nem o novo payload nem o anterior são válidos sem placeholders.',
   };
 }

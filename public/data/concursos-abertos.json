@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-29",
-  "updatedAtLabel": "29/12/2026",
-  "lastCheckedAt": "2026-12-29T14:54:54.541Z",
-  "fonteResumo": "Atualizado em 29/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: Google News — Editais de TI, Google News — Órgãos Públicos de TI, Ache Concursos — Concursos Abertos (Filtro TI), Google News — Cargos Especialistas de TI, Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos), FGV Conhecimento — Portal Oficial de Concursos) e curadoria editorial rigorosa para concursos de TI.",
+  "updatedAt": "2026-12-30",
+  "updatedAtLabel": "30/12/2026",
+  "lastCheckedAt": "2026-12-30T14:07:05.120Z",
+  "fonteResumo": "Atualizado em 30/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: Google News — Editais de TI, Google News — Órgãos Públicos de TI, Ache Concursos — Concursos Abertos (Filtro TI), Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos), FGV Conhecimento — Portal Oficial de Concursos, FCC — Portal Oficial de Concursos) e curadoria editorial rigorosa para concursos de TI.",
   "panoramaEditorial": [
-    "O radar de concursos de Tecnologia da Informação de hoje destaca duas frentes importantes para quem busca estabilidade no setor público: a oportunidade imediata em esfera municipal com a Prefeitura de Guarulhos e a expectativa de grande volume de vagas na Dataprev.",
-    "Enquanto o edital de Guarulhos oferece 10 vagas imediatas para Analista de Tecnologia da Informação com provas previstas para março de 2027, a Dataprev desponta no radar nacional com previsão de 1,8 mil vagas e iniciais atrativos.",
-    "Para aproveitar o momento, a recomendação é manter o foco no núcleo duro das disciplinas de TI — como Engenharia de Software, Redes de Computadores e Banco de Dados — adaptando a rotina de estudos conforme o perfil de cada instituição."
+    "O radar de TI desta terça-feira (30/12/2026) destaca duas oportunidades com dados concretos para quem planeja a preparação para 2027: a Prefeitura de Guarulhos (SP) e a Dataprev.",
+    "Em Guarulhos, o foco imediato é a seleção para Analista de Tecnologia da Informação com 10 vagas distribuídas em cinco especialidades e provas previstas para março de 2027.",
+    "No âmbito federal, a Dataprev segue no radar com previsão de 1.800 vagas e iniciais de até R$ 10.600,00, exigindo estudo antecipado do núcleo duro de TI, como Engenharia de Software, Banco de Dados e Segurança da Informação."
   ],
   "concursos": [
     {
@@ -21,7 +21,7 @@
       "prazoInscricao": "Provas previstas para março de 2027",
       "linkEdital": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
       "fonteNome": "Ache Concursos",
-      "resumoEditorial": "A Prefeitura de Guarulhos abriu seleção com 10 vagas imediatas distribuídas entre cinco especialidades de Analista de TI. É uma excelente porta de entrada na Grande São Paulo para profissionais que desejam consolidar a carreira pública ainda no primeiro trimestre de 2027.",
+      "resumoEditorial": "A Prefeitura de Guarulhos anunciou 10 vagas imediatas divididas entre cinco especialidades de Analista de Tecnologia da Informação. Com provas previstas para março de 2027, é uma boa oportunidade na Grande São Paulo para iniciar o ciclo de estudos focado em infraestrutura, redes e desenvolvimento.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
         "Engenharia de Software",
@@ -36,7 +36,7 @@
       "sourceUrl": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
       "confidence": 45,
       "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-29T14:54:54.541Z",
+      "lastCheckedAt": "2026-12-30T14:07:05.120Z",
       "firstSeenAt": "2026-12-29T12:40:21.022Z",
       "statusEvidence": "Descoberto apenas em fonte secundária (Ache Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
       "dataQualityWarnings": []
@@ -53,7 +53,7 @@
       "prazoInscricao": "A definir",
       "linkEdital": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
       "fonteNome": "Google News",
-      "resumoEditorial": "A Empresa de Tecnologia e Informações da Previdência (Dataprev) aparece no radar com previsão de 1,8 mil vagas e remuneração inicial de até R$ 10,6 mil. Por se tratar de uma empresa pública federal de TI, o certame exige preparação antecipada em desenvolvimento, dados e segurança.",
+      "resumoEditorial": "A Empresa de Tecnologia e Informações da Previdência (Dataprev) aparece no radar com previsão de 1.800 vagas e remuneração inicial de até R$ 10.600,00. Como empresa pública federal de TI, o certame demanda preparação consistente em banco de dados, segurança da informação e engenharia de software.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
         "Banco de Dados",
@@ -69,7 +69,7 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
       "confidence": 45,
       "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-29T14:54:54.541Z",
+      "lastCheckedAt": "2026-12-30T14:07:05.120Z",
       "firstSeenAt": "2026-12-29T14:54:54.541Z",
       "statusEvidence": "Descoberto apenas em fonte secundária (Google News); aguardando confirmação em diário oficial, portal do órgão ou banca.",
       "dataQualityWarnings": []

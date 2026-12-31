@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Shield, FileText, Info, Mail, CheckCircle2, Sparkles } from 'lucide-react';
+import { SocialChannelsSection } from './SocialChannels';
 
 export type StaticRoute = 'sobre' | 'privacidade' | 'termos' | 'contato';
 
@@ -130,6 +131,8 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
               A plataforma é independente, sem vínculo oficial com bancas examinadoras ou órgãos públicos, e mantém todos os recursos de estudo gratuitos.
             </p>
           </section>
+
+          <SocialChannelsSection utmContent="sobre" />
         </article>
       )}
 
@@ -271,6 +274,8 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
               </div>
             </div>
           </section>
+
+          <SocialChannelsSection utmContent="contato" />
         </article>
       )}
     </div>

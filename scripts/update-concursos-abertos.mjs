@@ -31,6 +31,11 @@ import { GoogleGenAI } from '@google/genai';
 import { PUBLIC_SOURCES as STRUCTURED_PUBLIC_SOURCES } from './concursos/sources.mjs';
 import { collectLayeredSignals } from './concursos/adapters.mjs';
 import {
+  SOCIAL_SAME_AS_URLS,
+  renderCustomFooterSocialCss,
+  renderCustomFooterSocialHtml,
+} from './lib/social-channels.mjs';
+import {
   reconcileConcursosList,
   selectSafePublishPayload,
   buildDedupKey,
@@ -1147,6 +1152,7 @@ export function renderStaticConcursosHtml(payload, blogTitleMap) {
       '@type': 'Organization',
       name: 'Flash Concurso TI',
       url: 'https://flashconcursoti.com.br/',
+      sameAs: SOCIAL_SAME_AS_URLS,
     },
     mainEntity: {
       '@type': 'ItemList',
@@ -1548,6 +1554,7 @@ ${g.items.map(renderCardHtml).join('\n\n')}
     .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 12px 14px; }
     .footer-links a:hover { color: #fff; }
+${renderCustomFooterSocialCss('dark')}
     @media (min-width: 640px) {
       .container { padding: 0 20px; }
       main { padding: 32px 0 56px; }
@@ -1673,7 +1680,10 @@ ${faqHtml}
       &ldquo;Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.&rdquo; — Provérbios 16:3
     </div>
     <div class="footer-inner">
-      <p style="margin:0;">© ${escapeHtml(year)} Flash Concurso TI. Plataforma educacional independente. Consulte sempre o edital oficial publicado pela banca.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0;">© ${escapeHtml(year)} Flash Concurso TI. Plataforma educacional independente. Consulte sempre o edital oficial publicado pela banca.</p>
+${renderCustomFooterSocialHtml('footer', '        ')}
+      </div>
       <div class="footer-links">
         <a href="https://flashconcursoti.com.br/blog/">Blog</a>
         <a href="https://flashconcursoti.com.br/guias/">Cadernos Teóricos</a>

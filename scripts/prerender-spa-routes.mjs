@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderInlineFooterSocialHtml } from './lib/social-channels.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,8 +52,11 @@ function renderFallbackShell({ heading, lead, bodyHtml, primaryHref, primaryLabe
         ${bodyHtml}
       </main>
       <footer style="border-top:1px solid #1e293b;background:#0f172a;padding:24px 20px;font-size:13px;color:#94a3b8;">
-        <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;">
-          <span>© 2026 Flash Concurso TI · Plataforma educacional independente.</span>
+        <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span>© 2026 Flash Concurso TI · Plataforma educacional independente.</span>
+            ${renderInlineFooterSocialHtml('footer')}
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;">
             <a href="/concursos-abertos/" style="color:#cbd5e1;text-decoration:none;">Concursos Abertos</a>
             <a href="/blog/" style="color:#cbd5e1;text-decoration:none;">Blog</a>

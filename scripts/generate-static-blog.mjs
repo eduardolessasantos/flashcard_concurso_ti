@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { transform } from 'esbuild';
+import {
+  SOCIAL_SAME_AS_URLS,
+  renderArticleInstagramCtaCss,
+  renderArticleInstagramCtaHtml,
+  renderCustomFooterSocialCss,
+  renderCustomFooterSocialHtml,
+} from './lib/social-channels.mjs';
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
@@ -133,6 +140,7 @@ function renderArticleHtml(
       '@type': 'Organization',
       name: 'Flash Concurso TI',
       url: 'https://flashconcursoti.com.br/',
+      sameAs: SOCIAL_SAME_AS_URLS,
       logo: {
         '@type': 'ImageObject',
         url: 'https://flashconcursoti.com.br/favicon.png',
@@ -1231,6 +1239,8 @@ ${JSON.stringify(breadcrumbLdJson, null, 2)}
     .article-footer a:hover {
       text-decoration: underline;
     }
+${renderArticleInstagramCtaCss()}
+${renderCustomFooterSocialCss('light')}
 
     .article-cover {
       margin: 22px 0 26px;
@@ -1462,7 +1472,7 @@ ${relatedCardsHtml}
             🔗 Copiar link
           </button>
         </div>
-      </section>${nextStepSectionHtml}${faqsSectionHtml}${continueStudyingSectionHtml}
+      </section>${nextStepSectionHtml}${faqsSectionHtml}${continueStudyingSectionHtml}${renderArticleInstagramCtaHtml()}
     </article>
   </main>
 
@@ -1470,6 +1480,7 @@ ${relatedCardsHtml}
     <div class="verse-footer-bar" role="note" aria-label="Versículo inspiracional">
       “Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.” — Provérbios 16:3
     </div>
+${renderCustomFooterSocialHtml('footer', '    ')}
     <p>
       <strong>Flash Concurso TI</strong> · Plataforma educacional independente ·
       <a href="/blog/">Blog</a>
@@ -1554,6 +1565,7 @@ function renderBlogIndexHtml(articles, categories, author) {
       '@type': 'Organization',
       name: 'Flash Concurso TI',
       url: 'https://flashconcursoti.com.br/',
+      sameAs: SOCIAL_SAME_AS_URLS,
       logo: {
         '@type': 'ImageObject',
         url: 'https://flashconcursoti.com.br/favicon.png',
@@ -2339,6 +2351,11 @@ ${JSON.stringify(blogBreadcrumbLdJson, null, 2)}
       color: var(--text-primary);
       text-decoration: underline;
     }
+${renderCustomFooterSocialCss('light')}
+    .site-footer .footer-social-links {
+      justify-content: flex-start;
+      margin: 12px 0 0;
+    }
 
     @media (min-width: 768px) {
       .container {
@@ -2512,6 +2529,7 @@ ${cardsHtml}
           <p class="footer-disclaimer">
             Plataforma educacional independente, sem vínculo com bancas ou órgãos públicos.
           </p>
+${renderCustomFooterSocialHtml('footer', '          ')}
         </div>
         <nav class="footer-links" aria-label="Links institucionais">
           <a href="/">Início</a>

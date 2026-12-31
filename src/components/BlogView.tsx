@@ -29,6 +29,7 @@ import {
 } from '../data/blogArticlesData';
 import { applyPageSeo, DEFAULT_OG_IMAGE, SITE_ORIGIN } from '../services/seoHead';
 import { MercadoLivreShowcase } from './MercadoLivreShowcase';
+import { ArticleInstagramCta } from './SocialChannels';
 
 interface BlogViewProps {
   activeSlug: string | null;
@@ -853,6 +854,9 @@ export const BlogView: React.FC<BlogViewProps> = ({
               </div>
             </section>
           )}
+
+          {/* CTA editorial discreto para o Instagram oficial */}
+          <ArticleInstagramCta />
         </article>
       </div>
     );

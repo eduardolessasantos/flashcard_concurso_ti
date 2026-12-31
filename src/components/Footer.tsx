@@ -16,6 +16,7 @@ import {
   PlayCircle,
   Smartphone
 } from 'lucide-react';
+import { SocialFooterLinks } from './SocialChannels';
 
 interface FooterProps {
   onOpenPrivacy?: () => void;
@@ -101,6 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
             <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
             <span>Conteúdo atualizado para Cebraspe, FGV e Cesgranrio</span>
           </div>
+          <SocialFooterLinks utmContent="footer" />
         </div>
 
         {/* Coluna 2: Módulos de Estudo */}

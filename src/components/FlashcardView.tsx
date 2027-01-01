@@ -88,18 +88,18 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
   return (
     <div className="w-full max-w-2xl mx-auto flex flex-col items-center">
       {/* 3D Flip Card Container with Ambient Glow */}
-      <div className="relative group w-full h-[380px] sm:h-[400px] perspective-1000 select-none mb-8">
+      <div className="relative group w-full h-[430px] sm:h-[410px] perspective-1000 select-none mb-6 sm:mb-8">
         <div className="absolute inset-0 bg-indigo-500/20 blur-3xl opacity-30 pointer-events-none transition-opacity group-hover:opacity-40" />
         
         <div
           ref={cardRef}
           onClick={handleCardClick}
-          className={`relative w-full h-full rounded-[28px] sm:rounded-[32px] cursor-pointer transition-transform duration-500 transform-style-3d shadow-2xl ${
+          className={`relative w-full h-full rounded-[24px] sm:rounded-[32px] cursor-pointer transition-transform duration-500 transform-style-3d shadow-2xl ${
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
           {/* ================= FRONT OF CARD ================= */}
-          <div className="absolute inset-0 w-full h-full bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 flex flex-col justify-between backface-hidden shadow-2xl transition-colors overflow-hidden">
+          <div className="absolute inset-0 w-full h-full bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-[24px] sm:rounded-[32px] p-4 sm:p-8 flex flex-col justify-between backface-hidden shadow-2xl transition-colors overflow-hidden">
             {/* Top Sleek Indicators & Badges */}
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
@@ -165,7 +165,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
             </div>
 
             {/* Front Footer */}
-            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+            <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
               {card.dica ? (
                 <button
                   type="button"
@@ -173,19 +173,19 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
                     e.stopPropagation();
                     setShowHint(!showHint);
                   }}
-                  className="flex items-center gap-1.5 text-xs text-amber-400/90 hover:text-amber-300 transition-colors bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 rounded-full border border-amber-500/20"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs text-amber-400/90 hover:text-amber-300 transition-colors bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 rounded-full border border-amber-500/20"
                 >
-                  <Lightbulb className="w-3.5 h-3.5" />
+                  <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                   <span>{showHint ? 'Ocultar Dica' : 'Ver Dica'}</span>
                 </button>
               ) : <div />}
 
               <button
                 type="button"
-                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs sm:text-sm font-bold transition-all shadow-lg shadow-indigo-600/25 flex items-center gap-2"
+                className="min-h-[40px] px-4 sm:px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs sm:text-sm font-bold transition-all shadow-lg shadow-indigo-600/25 flex items-center gap-2"
               >
                 <span>VER RESPOSTA</span>
-                <CornerDownLeft className="w-3.5 h-3.5 text-indigo-200" />
+                <CornerDownLeft className="w-3.5 h-3.5 text-indigo-200 shrink-0" />
               </button>
             </div>
 
@@ -204,10 +204,10 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
           </div>
 
           {/* ================= BACK OF CARD ================= */}
-          <div className="absolute inset-0 w-full h-full bg-slate-900 border border-indigo-500/30 rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 flex flex-col justify-between rotate-y-180 backface-hidden shadow-2xl overflow-hidden">
+          <div className="absolute inset-0 w-full h-full bg-slate-900 border border-indigo-500/30 rounded-[24px] sm:rounded-[32px] p-4 sm:p-8 flex flex-col justify-between rotate-y-180 backface-hidden shadow-2xl overflow-hidden">
             {/* Back Header */}
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-800">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
                     <div className="w-2 h-2 rounded-full bg-indigo-500" />
@@ -267,8 +267,8 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
             </div>
 
             {/* Back Footer */}
-            <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-500 uppercase tracking-widest">
-              <span>Como foi seu desempenho? Avalie abaixo:</span>
+            <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-1.5 text-[10px] text-slate-500 uppercase tracking-wider sm:tracking-widest">
+              <span>Avalie seu desempenho abaixo:</span>
               <span className="text-indigo-400 font-bold">SRS Leitner Ativo</span>
             </div>
           </div>
@@ -277,11 +277,11 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
 
       {/* Sleek Learning Feedback Section */}
       <div className="w-full max-w-xl flex flex-col items-center">
-        <p className="text-xs uppercase tracking-widest text-slate-500 font-bold mb-4">
+        <p className="text-xs uppercase tracking-widest text-slate-500 font-bold mb-3 sm:mb-4">
           Feedback de Aprendizado
         </p>
 
-        <div className="grid grid-cols-4 gap-3 sm:gap-4 w-full">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 w-full">
           {/* 1. ERREI */}
           <button
             id="btn-feedback-errei"

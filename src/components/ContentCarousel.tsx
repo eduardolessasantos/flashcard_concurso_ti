@@ -15,6 +15,7 @@ import {
   Keyboard
 } from 'lucide-react';
 import { Topico } from '../types';
+import { CURRENT_YEAR } from '../utils/currentYear';
 
 export interface FeaturedCarouselItem {
   id: string;
@@ -84,7 +85,7 @@ export const ContentCarousel: React.FC<ContentCarouselProps> = ({
       badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
       title: 'Guia ABNT NBR ISO/IEC 27002:2022',
       description: 'Análise profunda da nova estrutura: 4 temas, 93 controles, os 11 controles inéditos (Threat Intelligence, Cloud, DevSecOps) e questões comentadas.',
-      tag: 'Artigo Dedicado • Edital 2026',
+      tag: `Artigo Dedicado • Edital ${CURRENT_YEAR}`,
       icon: <ShieldCheck className="w-5 h-5 text-rose-400" />,
       gradient: 'from-rose-950/30 via-slate-900/90 to-slate-950',
       borderHover: 'hover:border-rose-500/40',
@@ -127,7 +128,7 @@ export const ContentCarousel: React.FC<ContentCarouselProps> = ({
       id: 'guia-carreira',
       badge: 'Planejamento Profissional',
       badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      title: 'Guia da Carreira Pública de TI 2026',
+      title: `Guia da Carreira Pública de TI ${CURRENT_YEAR}`,
       description: 'Carreiras em Tribunais, Órgãos de Controle, Fisco e Empresas Públicas de TI, plano de estudos de 6 meses e rotina do cargo.',
       tag: 'Carreiras Públicas • Planejamento',
       icon: <TrendingUp className="w-5 h-5 text-emerald-400" />,

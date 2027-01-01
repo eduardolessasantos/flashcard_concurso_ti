@@ -24,8 +24,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950/50 shrink-0">
           <div className="flex items-center gap-3">
@@ -71,9 +71,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="bg-slate-800/40 p-3 rounded-xl border border-slate-700/60 text-xs text-slate-400 flex items-center justify-between">
+              <div className="bg-slate-800/40 p-3 rounded-xl border border-slate-700/60 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-1.5">
                 <span>E-mail direto para suporte:</span>
-                <span className="font-mono text-indigo-300 font-semibold">eduardolessa2011@gmail.com</span>
+                <span className="font-mono text-indigo-300 font-semibold break-all">eduardolessa2011@gmail.com</span>
               </div>
 
               <div>

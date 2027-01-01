@@ -17,6 +17,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { Topico } from '../types';
+import { CURRENT_YEAR } from '../utils/currentYear';
 
 interface TutorialViewProps {
   onNavigateHome: () => void;
@@ -113,7 +114,7 @@ const WEEKLY_CYCLE: ReadonlyArray<{
     focus: 'Arquitetura, Cloud, Containers e BI',
     topic: 'Arquitetura de Software',
     practice: 'Digitação de Dockerfile/Docker Compose e revisão de microsserviços',
-    goal: 'Consolidar infraestrutura moderna exigida em editais de 2025/2026',
+    goal: `Consolidar infraestrutura moderna exigida em editais de ${CURRENT_YEAR - 1}/${CURRENT_YEAR}`,
   },
   {
     day: 'Domingo',

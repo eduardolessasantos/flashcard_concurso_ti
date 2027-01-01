@@ -16,6 +16,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { Topico } from '../types';
+import { CURRENT_YEAR } from '../utils/currentYear';
 import { BLOG_ARTICLES } from '../data/blogArticlesData';
 import {
   ConcursoItem,
@@ -354,7 +355,7 @@ export const ConcursosAbertosView: React.FC<ConcursosAbertosViewProps> = ({
     ].filter((g) => g.items.length > 0);
   }, [filteredConcursos]);
 
-  const yearLabel = feed.updatedAt ? feed.updatedAt.slice(0, 4) : '2026';
+  const yearLabel = feed.updatedAt ? feed.updatedAt.slice(0, 4) : String(CURRENT_YEAR);
 
   const faqItems = useMemo(() => {
     const openOrgansText =

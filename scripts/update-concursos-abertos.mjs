@@ -28,6 +28,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
+import { CURRENT_YEAR_BR } from './lib/current-year.mjs';
 import { PUBLIC_SOURCES as STRUCTURED_PUBLIC_SOURCES } from './concursos/sources.mjs';
 import { collectLayeredSignals } from './concursos/adapters.mjs';
 import {
@@ -1037,7 +1038,7 @@ function normalizeDisplayText(text) {
 }
 
 export function renderStaticConcursosHtml(payload, blogTitleMap) {
-  const year = payload.updatedAt ? payload.updatedAt.slice(0, 4) : '2026';
+  const year = payload.updatedAt ? payload.updatedAt.slice(0, 4) : String(CURRENT_YEAR_BR);
   const metaDescription = `Concursos de TI ${year} com inscrições abertas, editais publicados e previstos: banca, vagas, salários, prazos, guias por órgão e flashcards SRS grátis.`;
 
   // Deduplicação defensiva por órgão+cargo e ordenação por situação -> prazo -> relevância TI
@@ -1681,7 +1682,7 @@ ${faqHtml}
     </div>
     <div class="footer-inner">
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <p style="margin:0;">© ${escapeHtml(year)} Flash Concurso TI. Plataforma educacional independente. Consulte sempre o edital oficial publicado pela banca.</p>
+        <p style="margin:0;">© <span data-current-year>${CURRENT_YEAR_BR}</span> Flash Concurso TI. Plataforma educacional independente. Consulte sempre o edital oficial publicado pela banca.</p>
 ${renderCustomFooterSocialHtml('footer', '        ')}
       </div>
       <div class="footer-links">

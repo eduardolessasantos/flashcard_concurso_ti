@@ -21,6 +21,7 @@ import { Topico, Banca } from '../types';
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from '../data/blogArticlesData';
 import { SectionBackdrop } from './SectionBackdrop';
 import { HeroMarqueeRibbons } from './HeroMarqueeRibbons';
+import { CURRENT_YEAR } from '../utils/currentYear';
 import bgHomeHeroStudying from '../assets/images/bg_home_hero_studying_1795821319377.jpg';
 import bgHomeFocusStudy from '../assets/images/bg_home_focus_study_1795821321610.jpg';
 
@@ -233,7 +234,7 @@ export const HomePageLanding: React.FC<HomePageLandingProps> = ({
                 }}
                 className="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2"
               >
-                concursos de TI abertos e previstos em 2026
+                concursos de TI abertos e previstos em {CURRENT_YEAR}
               </a>
               .
             </p>

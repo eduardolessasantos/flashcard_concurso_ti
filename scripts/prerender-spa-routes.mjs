@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderInlineFooterSocialHtml } from './lib/social-channels.mjs';
+import { CURRENT_YEAR_BR } from './lib/current-year.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -54,7 +55,7 @@ function renderFallbackShell({ heading, lead, bodyHtml, primaryHref, primaryLabe
       <footer style="border-top:1px solid #1e293b;background:#0f172a;padding:24px 20px;font-size:13px;color:#94a3b8;">
         <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <span>© 2026 Flash Concurso TI · Plataforma educacional independente.</span>
+            <span>© <span data-current-year>${CURRENT_YEAR_BR}</span> Flash Concurso TI · Plataforma educacional independente.</span>
             ${renderInlineFooterSocialHtml('footer')}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;">

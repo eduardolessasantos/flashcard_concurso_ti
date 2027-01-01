@@ -18,20 +18,20 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 animate-in fade-in duration-300">
       {/* Top Back Navigation */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <button
           onClick={onNavigateHome}
-          className="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-3.5 py-2 rounded-xl transition-all"
+          className="min-h-[40px] flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-3.5 py-2 rounded-xl transition-all"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 shrink-0" />
           <span>Voltar para os Flashcards & Estudos</span>
         </button>
 
         {/* Tab switcher */}
-        <div className="hidden sm:flex items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl text-xs">
+        <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl text-xs overflow-x-auto max-w-full">
           <button
             onClick={() => onNavigateRoute('sobre')}
-            className={`px-3 py-1.5 rounded-lg transition-colors font-medium ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${
               route === 'sobre' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -39,7 +39,7 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
           </button>
           <button
             onClick={() => onNavigateRoute('privacidade')}
-            className={`px-3 py-1.5 rounded-lg transition-colors font-medium ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${
               route === 'privacidade' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -47,7 +47,7 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
           </button>
           <button
             onClick={() => onNavigateRoute('termos')}
-            className={`px-3 py-1.5 rounded-lg transition-colors font-medium ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${
               route === 'termos' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -55,7 +55,7 @@ export const StaticPageView: React.FC<StaticPageViewProps> = ({
           </button>
           <button
             onClick={() => onNavigateRoute('contato')}
-            className={`px-3 py-1.5 rounded-lg transition-colors font-medium ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${
               route === 'contato' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
             }`}
           >

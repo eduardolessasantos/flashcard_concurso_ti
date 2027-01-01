@@ -16,6 +16,7 @@ import {
   User,
   Calendar,
 } from 'lucide-react';
+import { CURRENT_YEAR } from '../utils/currentYear';
 import {
   BLOG_ARTICLES,
   BLOG_AUTHOR,
@@ -890,7 +891,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm font-bold">
             <a href="https://flashconcursoti.com.br/concursos-abertos/" className="text-[#1E3A8A] hover:underline">
-              Concursos de TI abertos e previstos em 2026 →
+              Concursos de TI abertos e previstos em {CURRENT_YEAR} →
             </a>
             <a href="https://flashconcursoti.com.br/guias/" className="text-[#1E3A8A] hover:underline">
               Cadernos teóricos de LGPD, ISO 27002 e ITIL 4 →

@@ -42,12 +42,12 @@
       '#' + BANNER_ID + ' .fc-cb-desc{margin:0;font-size:12.5px;color:#cbd5e1;line-height:1.5;}' +
       '#' + BANNER_ID + ' .fc-cb-desc a{color:#818cf8;text-decoration:underline;font-weight:600;}' +
       '#' + BANNER_ID + ' .fc-cb-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}' +
-      '#' + BANNER_ID + ' .fc-cb-btn{min-height:42px;padding:8px 16px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background-color .15s ease;}' +
+      '#' + BANNER_ID + ' .fc-cb-btn{min-height:44px;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:normal;text-align:center;line-height:1.25;transition:background-color .15s ease;}' +
       '#' + BANNER_ID + ' .fc-cb-reject{background:#1e293b;color:#e2e8f0;border-color:#475569;}' +
       '#' + BANNER_ID + ' .fc-cb-reject:hover{background:#334155;}' +
       '#' + BANNER_ID + ' .fc-cb-accept{background:#4f46e5;color:#ffffff;}' +
       '#' + BANNER_ID + ' .fc-cb-accept:hover{background:#6366f1;}' +
-      '@media (max-width:600px){#' + BANNER_ID + ' .fc-cb-actions{width:100%;}#' + BANNER_ID + ' .fc-cb-btn{flex:1 1 140px;}}';
+      '@media (max-width:600px){#' + BANNER_ID + '{left:8px;right:8px;bottom:10px;}#' + BANNER_ID + ' .fc-cb-card{padding:14px;}#' + BANNER_ID + ' .fc-cb-text{flex-basis:100%;}#' + BANNER_ID + ' .fc-cb-actions{width:100%;}#' + BANNER_ID + ' .fc-cb-btn{flex:1 1 130px;}}';
     document.head.appendChild(style);
   }
 
@@ -99,7 +99,18 @@
     }
   }
 
+  function syncCurrentYear() {
+    var nowYear = new Date().getFullYear();
+    var currentNodes = document.querySelectorAll('[data-current-year]');
+    for (var i = 0; i < currentNodes.length; i++) {
+      var offset = parseInt(currentNodes[i].getAttribute('data-year-offset') || '0', 10);
+      var targetYear = isNaN(offset) ? nowYear : nowYear + offset;
+      currentNodes[i].textContent = String(targetYear);
+    }
+  }
+
   function init() {
+    syncCurrentYear();
     bindTriggers();
     var saved = getSavedConsent();
     if (saved) {

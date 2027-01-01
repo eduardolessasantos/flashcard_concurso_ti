@@ -22,6 +22,7 @@ import {
   SOCIAL_SAME_AS_URLS,
   renderTailwindFooterSocialHtml,
 } from './lib/social-channels.mjs';
+import { CURRENT_YEAR_BR } from './lib/current-year.mjs';
 
 const ROOT = process.cwd();
 const SITE_ORIGIN = 'https://flashconcursoti.com.br';
@@ -1070,7 +1071,7 @@ ${blogStories.map(renderCard).join('\n')}
     <footer class="border-t border-slate-800 bg-slate-900/90 py-8 px-6 text-xs text-slate-400">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="space-y-3">
-          <p>© 2026 Flash Concurso TI. Todos os direitos reservados.</p>
+          <p>© <span data-current-year>${CURRENT_YEAR_BR}</span> Flash Concurso TI. Todos os direitos reservados.</p>
 ${renderTailwindFooterSocialHtml('footer', '          ')}
         </div>
         <div class="flex flex-wrap gap-4">

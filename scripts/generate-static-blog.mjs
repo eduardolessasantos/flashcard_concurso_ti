@@ -8,6 +8,7 @@ import {
   renderCustomFooterSocialCss,
   renderCustomFooterSocialHtml,
 } from './lib/social-channels.mjs';
+import { CURRENT_YEAR_BR } from './lib/current-year.mjs';
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, 'src/data/blogArticlesData.ts');
@@ -2434,7 +2435,7 @@ ${renderCustomFooterSocialCss('light')}
             Artigos rápidos pra fixar antes da prova — com tabelas comparativas, macetes objetivos e questões comentadas no estilo FGV e Cebraspe.
           </p>
           <p class="hero-shortcuts">
-            <a href="https://flashconcursoti.com.br/concursos-abertos/">Concursos de TI abertos e previstos em 2026 →</a>
+            <a href="https://flashconcursoti.com.br/concursos-abertos/">Concursos de TI abertos e previstos em <span data-current-year>${CURRENT_YEAR_BR}</span> →</a>
             <a href="https://flashconcursoti.com.br/guias/">Cadernos teóricos de LGPD, ISO 27002 e ITIL 4 →</a>
             <a href="https://flashconcursoti.com.br/analise-provas/">Análise de provas FGV e Cebraspe →</a>
           </p>

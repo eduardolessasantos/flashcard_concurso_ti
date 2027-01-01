@@ -5642,10 +5642,12 @@ export function getCategoryCtaLabels(category: BlogCategoryId, slug: string): Bl
   return variants[hash] || variants[0];
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
   'por-onde-comecar-concursos-ti': [
     {
-      label: 'Concursos de TI abertos e previstos em 2026',
+      label: `Concursos de TI abertos e previstos em ${CURRENT_YEAR}`,
       description: 'Consulte o radar atualizado de editais federais, tribunais, controle e bancos.',
       href: 'https://flashconcursoti.com.br/concursos-abertos/',
     },
@@ -5699,7 +5701,7 @@ const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
       href: 'https://flashconcursoti.com.br/analise-provas/',
     },
     {
-      label: 'Editais de TI abertos e previstos em 2026',
+      label: `Editais de TI abertos e previstos em ${CURRENT_YEAR}`,
       description: 'Veja quais concursos estão em andamento para alinhar sua revisão final.',
       href: 'https://flashconcursoti.com.br/concursos-abertos/',
     },
@@ -5801,7 +5803,7 @@ const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
       href: 'https://flashconcursoti.com.br/concursos/tcu-auditor-federal-controle-externo-tecnologia-informacao-2025/',
     },
     {
-      label: 'Concursos de TI abertos e previstos em 2026',
+      label: `Concursos de TI abertos e previstos em ${CURRENT_YEAR}`,
       description: 'Acompanhe editais de tribunais, ministérios e controle que cobram governança de TI.',
       href: 'https://flashconcursoti.com.br/concursos-abertos/',
     },
@@ -5893,7 +5895,7 @@ const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
   ],
   'kubernetes-k8s-arquitetura-configuracao-funcionamento': [
     {
-      label: 'Concursos de TI 2026 com cobrança de DevOps e Cloud',
+      label: `Concursos de TI ${CURRENT_YEAR} com cobrança de DevOps e Cloud`,
       description: 'Acompanhe editais abertos e previstos que exigem contêineres e orquestração.',
       href: 'https://flashconcursoti.com.br/concursos-abertos/',
     },
@@ -5927,7 +5929,7 @@ const CURATED_CONTINUE_STUDYING: Record<string, BlogContinueStudyingItem[]> = {
   ],
   'mensageria-tipos-de-exchange-filas': [
     {
-      label: 'Editais de TI 2026 para Desenvolvimento e Arquitetura',
+      label: `Editais de TI ${CURRENT_YEAR} para Desenvolvimento e Arquitetura`,
       description: 'Confira oportunidades monitoradas que cobram microsserviços e integração assíncrona.',
       href: 'https://flashconcursoti.com.br/concursos-abertos/',
     },

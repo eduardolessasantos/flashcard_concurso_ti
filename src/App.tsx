@@ -30,6 +30,7 @@ import { GamificationDashboardModal } from './components/GamificationDashboardMo
 import { TopGamificationBar } from './components/TopGamificationBar';
 import { GuestLoginCta } from './components/GuestLoginCta';
 import { applyPageSeo, DEFAULT_OG_IMAGE, PageSeoMetadata, SITE_ORIGIN } from './services/seoHead';
+import { CURRENT_YEAR } from './utils/currentYear';
 import { 
   loadGamificationState, 
   saveGamificationState, 
@@ -241,15 +242,15 @@ export default function App() {
         robots: 'noindex, follow',
       },
       'concursos-abertos': {
-        title: 'Concursos de TI 2026: Editais Abertos e Previstos',
+        title: `Concursos de TI ${CURRENT_YEAR}: Editais Abertos e Previstos`,
         description:
-          'Concursos de TI 2026 com inscrições abertas, editais publicados e previstos: banca, vagas, salários, prazos, guias por órgão e flashcards SRS grátis.',
+          `Concursos de TI ${CURRENT_YEAR} com inscrições abertas, editais publicados e previstos: banca, vagas, salários, prazos, guias por órgão e flashcards SRS grátis.`,
         canonicalUrl: `${SITE_ORIGIN}/concursos-abertos/`,
       },
       'guia-carreira-ti': {
-        title: 'Concurso de TI em 2026: cargos, matérias e por onde começar',
+        title: `Concurso de TI em ${CURRENT_YEAR}: cargos, matérias e por onde começar`,
         description:
-          'Veja como começar em concurso de TI em 2026: principais cargos, matérias mais cobradas, ordem de estudo e como montar um plano de 20 minutos por dia.',
+          `Veja como começar em concurso de TI em ${CURRENT_YEAR}: principais cargos, matérias mais cobradas, ordem de estudo e como montar um plano de 20 minutos por dia.`,
         canonicalUrl: `${SITE_ORIGIN}/guia-carreira-ti/`,
       },
       digitacao: {
@@ -1420,19 +1421,19 @@ export default function App() {
             {activeQueue.length > 0 && currentCard ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
                 {/* SRS Queue Indicator & Breadcrumb */}
-                <div className="w-full flex items-center justify-between text-xs text-slate-400 mb-4 px-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-indigo-400">
+                <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-4 px-1 sm:px-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-semibold text-indigo-400 shrink-0">
                       Card {currentIndex + 1} de {activeQueue.length}
                     </span>
-                    <span>•</span>
-                    <span className="text-slate-400">{currentCard.topico}</span>
+                    <span aria-hidden="true">•</span>
+                    <span className="text-slate-400 truncate">{currentCard.topico}</span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={handleResetSession}
-                      className="p-1 text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1"
+                      className="min-h-[36px] px-2 py-1 text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1"
                       title="Reiniciar Sessão"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />

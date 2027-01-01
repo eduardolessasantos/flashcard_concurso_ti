@@ -17,6 +17,7 @@ import {
   Smartphone
 } from 'lucide-react';
 import { SocialFooterLinks } from './SocialChannels';
+import { CURRENT_YEAR } from '../utils/currentYear';
 
 interface FooterProps {
   onOpenPrivacy?: () => void;
@@ -329,7 +330,7 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       <div className="max-w-7xl mx-auto pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>© 2026 Flash Concurso TI. Todos os direitos reservados. Ferramenta educacional independente.</p>
+        <p>© {CURRENT_YEAR} Flash Concurso TI. Todos os direitos reservados. Ferramenta educacional independente.</p>
         <p className="flex items-center gap-1">
           Feito com <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> para concurseiros de TI
         </p>

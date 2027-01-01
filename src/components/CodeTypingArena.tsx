@@ -254,22 +254,22 @@ export const CodeTypingArena: React.FC<CodeTypingArenaProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 p-4 bg-slate-950/70 rounded-2xl border border-slate-800">
-          <div className="space-y-1">
-            <span className="text-[11px] text-slate-400 font-medium">Velocidade</span>
-            <p className="text-xl sm:text-2xl font-black text-indigo-400 font-mono tabular-nums">
-              {wpm} <span className="text-xs font-normal text-slate-500">WPM</span>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-slate-950/70 rounded-2xl border border-slate-800">
+          <div className="space-y-1 min-w-0">
+            <span className="text-[11px] text-slate-400 font-medium block truncate">Velocidade</span>
+            <p className="text-lg sm:text-2xl font-black text-indigo-400 font-mono tabular-nums">
+              {wpm} <span className="text-[10px] sm:text-xs font-normal text-slate-500">WPM</span>
             </p>
           </div>
-          <div className="space-y-1 border-x border-slate-800">
-            <span className="text-[11px] text-slate-400 font-medium">Precisão</span>
-            <p className="text-xl sm:text-2xl font-black text-emerald-400 font-mono tabular-nums">
+          <div className="space-y-1 border-x border-slate-800 px-1 min-w-0">
+            <span className="text-[11px] text-slate-400 font-medium block truncate">Precisão</span>
+            <p className="text-lg sm:text-2xl font-black text-emerald-400 font-mono tabular-nums">
               {accuracy}%
             </p>
           </div>
-          <div className="space-y-1">
-            <span className="text-[11px] text-slate-400 font-medium">Tempo</span>
-            <p className="text-xl sm:text-2xl font-black text-slate-200 font-mono tabular-nums">
+          <div className="space-y-1 min-w-0">
+            <span className="text-[11px] text-slate-400 font-medium block truncate">Tempo</span>
+            <p className="text-lg sm:text-2xl font-black text-slate-200 font-mono tabular-nums">
               {formattedTime}
             </p>
           </div>

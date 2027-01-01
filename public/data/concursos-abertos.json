@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31",
-  "updatedAtLabel": "31/12/2026",
-  "lastCheckedAt": "2026-12-31T14:21:33.500Z",
-  "fonteResumo": "Atualizado em 31/12/2026 com checagem em camadas (descoberta e confirmação em fontes públicas: Google News — Editais de TI, Google News — Órgãos Públicos de TI, Ache Concursos — Concursos Abertos (Filtro TI), Google News — Cargos Especialistas de TI, Google News — Status e Retificações de TI, Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos)) e curadoria editorial rigorosa para concursos de TI.",
+  "updatedAt": "2027-01-01",
+  "updatedAtLabel": "01/01/2027",
+  "lastCheckedAt": "2027-01-01T14:51:50.588Z",
+  "fonteResumo": "Atualizado em 01/01/2027 com checagem em camadas (descoberta e confirmação em fontes públicas: Google News — Editais de TI, Google News — Órgãos Públicos de TI, Ache Concursos — Concursos Abertos (Filtro TI), Google News — Cargos Especialistas de TI, Google News — Status e Retificações de TI, Google News — Órgãos-Alvo (Tribunais, Controle, Fisco, Bancos)) e curadoria editorial rigorosa para concursos de TI.",
   "panoramaEditorial": [
-    "O mercado de concursos públicos para a área de Tecnologia da Informação mantém um ritmo constante de planejamento e publicação de editais para este final de ano.",
-    "Com oportunidades em órgãos federais e municipais, os candidatos devem focar no estudo antecipado do núcleo duro, que abrange Engenharia de Software, Gestão e Governança de TI."
+    "O mercado de concursos públicos para a área de Tecnologia da Informação inicia o ano com excelentes perspectivas, destacando-se oportunidades tanto em âmbito municipal quanto federal.",
+    "Para candidatos focados em editais de grande porte, manter a constância nos estudos do núcleo duro de TI, como engenharia de software e infraestrutura, continua sendo o diferencial competitivo."
   ],
   "concursos": [
     {
@@ -20,7 +20,7 @@
       "prazoInscricao": "Provas previstas para março de 2027",
       "linkEdital": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
       "fonteNome": "Ache Concursos",
-      "resumoEditorial": "A Prefeitura de Guarulhos anunciou 10 vagas imediatas divididas entre cinco especialidades de Analista de Tecnologia da Informação. Com provas previstas para março de 2027, é uma boa oportunidade na Grande São Paulo para iniciar o ciclo de estudos focado em infraestrutura, redes e desenvolvimento.",
+      "resumoEditorial": "A Prefeitura de Guarulhos anunciou 10 vagas imediatas divididas entre cinco especialidades de Analista de Tecnologia da Informação. Com provas previstas para o primeiro trimestre de 2027, o certame representa uma excelente oportunidade na região metropolitana de São Paulo para profissionais focados em infraestrutura e redes.",
       "topicoRecomendado": "Engenharia de Software",
       "materiasDestaque": [
         "Engenharia de Software",
@@ -35,7 +35,7 @@
       "sourceUrl": "https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-guarulhos-sp-2027-prefeitura-abre-vagas-para-analista-de-ti-95657",
       "confidence": 45,
       "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-31T14:21:33.500Z",
+      "lastCheckedAt": "2027-01-01T14:51:50.588Z",
       "firstSeenAt": "2026-12-29T12:40:21.022Z",
       "statusEvidence": "Descoberto apenas em fonte secundária (Ache Concursos); aguardando confirmação em diário oficial, portal do órgão ou banca.",
       "dataQualityWarnings": []
@@ -52,8 +52,8 @@
       "prazoInscricao": "A definir",
       "linkEdital": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
       "fonteNome": "Google News",
-      "resumoEditorial": "A Empresa de Tecnologia e Informações da Previdência (Dataprev) aparece no radar com previsão de 1.800 vagas e remuneração inicial de até R$ 10.600,00. Como empresa pública federal de TI, o certame demanda preparação consistente em banco de dados, segurança da informação e engenharia de software.",
-      "topicoRecomendado": "Engenharia de Software",
+      "resumoEditorial": "A Empresa de Tecnologia e Informações da Previdência (Dataprev) figura no radar com forte expectativa de abertura de 1.800 vagas e remunerações iniciais competitivas. Como uma das principais empresas públicas de TI do país, exige preparação avançada em banco de dados e segurança da informação.",
+      "topicoRecomendado": "Segurança da Informação",
       "materiasDestaque": [
         "Banco de Dados",
         "Segurança da Informação",
@@ -68,7 +68,7 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DUVRVUmtLSTlVaU91NVdOQkU4Z0ZCdmxBZURaNlp2S0Fsd3d1eVdOYjVuUWdVU25pZDFGYzZhMFNQRlQtQnNTR1BtaTZac3FvdXRkSGNjNnVUbEU1cUw5dXF3TFlNZzVabGfSAW9BVV95cUxNcWQ3bHFxcnc4OEpwVFd6djN0YURpeTdpa1ZvQW00aDNZWFkybnR2dzlXLXF2VzM2U0YyTTJSWV9HWjN0TWVyUUVzdEF0bFZoZWdvLXc1UmJfYW82S0owMWtRSXFqM1JCdm4yMzBNQU0?oc=5",
       "confidence": 45,
       "verificationStatus": "unconfirmed",
-      "lastCheckedAt": "2026-12-31T14:21:33.500Z",
+      "lastCheckedAt": "2027-01-01T14:51:50.588Z",
       "firstSeenAt": "2026-12-29T14:54:54.541Z",
       "statusEvidence": "Descoberto apenas em fonte secundária (Google News); aguardando confirmação em diário oficial, portal do órgão ou banca.",
       "dataQualityWarnings": []
